@@ -33,3 +33,5 @@
  docdebug_political_power_desc:0 "For testing decisions and budget buttons."
  docdebug_economy_reset:0 "Economy: reset from scratch"
  docdebug_economy_reset_desc:0 "Gives every country its 1990 starting data again: state output, debt, reserves and inflation. Resets budget settings and GDP history. For saves where the economy is already broken."
+ docdebug_leningrad_wins:0 "GKChP: the Leningrad group wins"
+ docdebug_leningrad_wins_desc:0 "Sends the USSR the event in which Moscow loses Russia: dual power ends in Leningrad's favour, the Belovezha Accords are signed at once and the Union ceases to exist 17 days later.\n\n§gNormally:§! the centre's influence in the struggle for Russia falls to zero. Signing a new union treaty with the Leningrad group leads to the same end through the Treaty with Leningrad event."

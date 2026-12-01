@@ -462,19 +462,6 @@ country_event = {
         }
     }
     option = {
-        name = doc132.9.b
-        trigger = { has_country_flag = doc132_p_talks has_country_flag = doc132_p_treaty }
-        ai_chance = { base = 2 }
-        custom_effect_tooltip = doc132.9.b.tt
-        hidden_effect = {
-            set_country_flag = doc132_path_accord
-            set_temp_variable = { doc132_amt = 4 } doc132_gain_yanaev = yes
-            set_temp_variable = { doc121_delta = 3 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
-            doc132_rsr_victory = yes RSR = { country_event = { id = doc132.45 days = 1 } }
-            doc132_bound = yes
-        }
-    }
-    option = {
         name = doc132.9.c
         trigger = { has_country_flag = doc132_p_regions has_country_flag = doc132_p_space has_country_flag = doc132_p_recognition }
         ai_chance = { base = 2 }
@@ -1341,5 +1328,41 @@ news_event = {
     option = {
         name = doc132.94.b
         trigger = { NOT = { tag = SOV } }
+    }
+}
+
+# The centre loses the struggle for Russia.
+country_event = {
+    id = doc132.46
+    title = doc132.46.t
+    desc = doc132.46.d
+    picture = GFX_DOC132_picture_leningrad
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes NOT = { has_global_flag = doc132_leningrad_won } }
+    option = {
+        name = doc132.46.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.46.a.tt
+        hidden_effect = { doc132_leningrad_prevails = yes }
+    }
+}
+
+# A treaty with the Leningrad group: the accord legitimises Russian sovereignty,
+# and the Union follows the historical path to dissolution.
+country_event = {
+    id = doc132.47
+    title = doc132.47.t
+    desc = doc132.47.d
+    picture = GFX_DOC132_picture_leningrad
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes NOT = { has_global_flag = doc132_leningrad_won } }
+    option = {
+        name = doc132.47.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.46.a.tt
+        hidden_effect = {
+            set_country_flag = doc132_path_accord
+            doc132_leningrad_prevails = yes
+        }
     }
 }

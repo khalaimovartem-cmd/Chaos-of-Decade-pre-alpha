@@ -26,7 +26,6 @@ doc132_conflict_possible = {
 doc132_any_path = {
     OR = {
         AND = { has_country_flag = doc132_p_deputies has_country_flag = doc132_p_powers }
-        AND = { has_country_flag = doc132_p_talks has_country_flag = doc132_p_treaty }
         AND = { has_country_flag = doc132_p_regions has_country_flag = doc132_p_space has_country_flag = doc132_p_recognition }
         check_variable = { doc132_isolation > 1 }
     }

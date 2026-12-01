@@ -1,6 +1,0 @@
-docecon_budget_category = {
-    icon = GFX_decision_category_generic_industry
-    visible = { has_country_flag = docecon_initialized }
-    visible_when_empty = yes
-    priority = 70
-}

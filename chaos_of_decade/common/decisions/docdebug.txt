@@ -92,6 +92,18 @@ docdebug_category = {
         ai_will_do = { factor = 0 }
     }
 
+    docdebug_leningrad_wins = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 0
+        visible = {
+            doc132_regime = yes
+            NOT = { has_global_flag = doc132_leningrad_won }
+            SOV = { NOT = { has_country_flag = doc132_rsr_resolved } }
+        }
+        complete_effect = { SOV = { country_event = { id = doc132.46 } } }
+        ai_will_do = { factor = 0 }
+    }
+
     docdebug_ruler_yazov = {
         icon = GFX_decision_generic_army_support
         cost = 0

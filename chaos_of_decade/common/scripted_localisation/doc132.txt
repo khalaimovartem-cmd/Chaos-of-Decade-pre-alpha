@@ -49,12 +49,6 @@ defined_text = {
 }
 
 defined_text = {
-    name = DOC132PathAccord
-    text = { trigger = { has_country_flag = doc132_p_talks has_country_flag = doc132_p_treaty } localization_key = DOC132PathAccord_ok }
-    text = { localization_key = DOC132PathAccord_no }
-}
-
-defined_text = {
     name = DOC132PathAdmin
     text = { trigger = { has_country_flag = doc132_p_regions has_country_flag = doc132_p_space has_country_flag = doc132_p_recognition } localization_key = DOC132PathAdmin_ok }
     text = { localization_key = DOC132PathAdmin_no }

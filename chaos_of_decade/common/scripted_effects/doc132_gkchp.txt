@@ -1802,6 +1802,53 @@ doc132_rsr_check = {
         set_country_flag = doc132_final_pending
         country_event = { id = doc132.9 days = 1 }
     }
+    # The centre has lost the struggle for Russia.
+    if = {
+        limit = {
+            check_variable = { doc132_stage < 2 }
+            has_variable = doc132_center
+            doc132_regime = yes
+            check_variable = { doc132_center < 1 }
+            NOT = { has_country_flag = doc132_rsr_resolved }
+            NOT = { has_country_flag = doc132_leningrad_pending }
+        }
+        set_country_flag = doc132_leningrad_pending
+        country_event = { id = doc132.46 days = 1 }
+    }
+}
+
+# Second outcome of the dual power: the Leningrad group prevails, either by pressure
+# (the centre's influence falls to zero) or through a treaty with it. The Union then
+# falls apart along the historical line: Belovezha now, the last act of the Union later.
+doc132_leningrad_prevails = {
+    if = {
+        limit = { NOT = { has_global_flag = doc132_leningrad_won } }
+        set_global_flag = doc132_leningrad_won
+        set_variable = { doc132_stage = 2 }
+        set_variable = { doc132_center = 0 }
+        set_country_flag = doc132_rsr_resolved
+        clr_country_flag = doc132_final_pending
+        if = {
+            limit = { country_exists = RSR }
+            RSR = {
+                remove_ideas = DOC132_leningrad
+                set_variable = { doc112_stance = 4 }
+            }
+        }
+        doc132_bound = yes
+        if = {
+            limit = { NOT = { has_global_flag = doc112_belavezha } }
+            set_global_flag = doc112_day_forest
+            set_global_flag = doc112_belavezha
+            set_variable = { doc112_previous = SOV_union_viability }
+            set_variable = { SOV_union_viability = 0 }
+            set_temp_variable = { doc121_reason = 15 }
+            doc112_log_change = yes
+            doc112_world_forest = yes
+        }
+        country_event = { id = doc130_august.2 days = 17 }
+        mark_focus_tree_layout_dirty = yes
+    }
 }
 
 doc132_rsr_victory = {

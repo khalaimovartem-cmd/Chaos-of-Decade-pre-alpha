@@ -348,11 +348,10 @@ scripted_gui = {
             }
             l_treaty_click = {
                 add_political_power = -40
-                add_to_variable = { doc132_center = 10 }
-                set_temp_variable = { doc132_amt = 2 } doc132_gain_yanaev = yes
                 doc132_all_republics_minus_3 = yes
                 set_country_flag = doc132_p_treaty
                 set_country_flag = doc132_done_l_treaty
+                country_event = { id = doc132.47 days = 1 }
                 doc132_bound = yes
             }
             l_powers_click = {
