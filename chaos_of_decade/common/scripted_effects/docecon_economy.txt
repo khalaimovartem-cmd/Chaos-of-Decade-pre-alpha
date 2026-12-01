@@ -23,7 +23,7 @@ docecon_bootstrap = {
         }
         set_global_flag = docecon_world_initialized
         set_global_flag = docecon_started
-        set_global_flag = { flag = docecon_cycle days = 25 }
+        set_variable = { global.docecon_last_tick = global.num_days }
     }
 }
 
@@ -47,6 +47,10 @@ docecon_initialize = {
         set_variable = { docecon_debt = 0 }
         set_variable = { docecon_arrears = 0 }
         set_variable = { docecon_emission = 0 }
+        set_variable = { docecon_growth_year = 0 }
+        set_variable = { docecon_hist_0 = 0 } set_variable = { docecon_hist_1 = 0 } set_variable = { docecon_hist_2 = 0 } set_variable = { docecon_hist_3 = 0 }
+        set_variable = { docecon_hist_4 = 0 } set_variable = { docecon_hist_5 = 0 } set_variable = { docecon_hist_6 = 0 } set_variable = { docecon_hist_7 = 0 }
+        set_variable = { docecon_hist_8 = 0 } set_variable = { docecon_hist_9 = 0 } set_variable = { docecon_hist_10 = 0 } set_variable = { docecon_hist_11 = 0 }
         set_variable = { docecon_industry_previous = num_of_factories }
         if = {
             limit = { NOT = { has_global_flag = docecon_started } }
@@ -234,8 +238,6 @@ docecon_choose_ai_budget = {
 }
 
 docecon_advance_output = {
-    set_variable = { docecon_previous_gdp = docecon_gdp }
-    docecon_measure_output = yes
     set_variable = { docecon_output_step = docecon_trend }
     divide_variable = { docecon_output_step = 12 }
     add_to_variable = { docecon_output_step = docecon_focus_growth }
@@ -267,7 +269,20 @@ docecon_advance_output = {
     }
     clamp_variable = { var = docecon_output_step min = -2 max = 2 }
     set_variable = { docecon_industry_previous = num_of_factories }
+    # One pass over the states: output before growth, growth of controlled states,
+    # and output after growth. Occupied states do not grow, so one sum serves both.
+    set_variable = { docecon_previous_gdp = 0 }
+    set_variable = { docecon_gdp = 0 }
+    set_variable = { docecon_occupied_output = 0 }
     every_owned_state = {
+        if = {
+            limit = { NOT = { has_variable = docecon_state_gdp } }
+            set_variable = { docecon_state_gdp = state_population_k }
+            clamp_variable = { var = docecon_state_gdp min = 1 }
+        }
+        set_temp_variable = { docecon_state_billions = docecon_state_gdp }
+        divide_temp_variable = { docecon_state_billions = 1000 }
+        add_to_variable = { PREV.docecon_previous_gdp = docecon_state_billions }
         if = {
             limit = { is_controlled_by = PREV }
             # State output uses millions to retain growth in small regions.
@@ -276,9 +291,17 @@ docecon_advance_output = {
             divide_temp_variable = { docecon_delta = 100 }
             add_to_variable = { docecon_state_gdp = docecon_delta }
             clamp_variable = { var = docecon_state_gdp min = 1 max = 1000000 }
+            set_temp_variable = { docecon_state_billions = docecon_state_gdp }
+            divide_temp_variable = { docecon_state_billions = 1000 }
         }
+        else = {
+            add_to_variable = { PREV.docecon_occupied_output = docecon_state_billions }
+        }
+        add_to_variable = { PREV.docecon_gdp = docecon_state_billions }
     }
-    docecon_measure_output = yes
+    multiply_variable = { docecon_occupied_output = 0.35 }
+    subtract_from_variable = { docecon_previous_gdp = docecon_occupied_output }
+    subtract_from_variable = { docecon_gdp = docecon_occupied_output }
     set_variable = { docecon_growth = 0 }
     if = {
         limit = { check_variable = { docecon_previous_gdp > 0 } }
@@ -424,11 +447,12 @@ docecon_month = {
         docecon_budget = yes
         docecon_settle_budget = yes
         docecon_update_prices = yes
-        docecon_report_values = yes
         docecon_apply_modifiers = yes
         docecon_push_history = yes
+        # Display values are only read by players.
         if = {
             limit = { is_ai = no }
+            docecon_report_values = yes
             docecon_ui_update = yes
         }
     }

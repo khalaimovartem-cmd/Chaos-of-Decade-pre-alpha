@@ -31,3 +31,5 @@
  docdebug_economy_month_desc:0 "Recalculates output, budgets, debt and inflation for every country, as at the start of a month. The regular settlement still runs on schedule."
  docdebug_political_power:0 "+200 political power"
  docdebug_political_power_desc:0 "For testing decisions and budget buttons."
+ docdebug_economy_reset:0 "Economy: reset from scratch"
+ docdebug_economy_reset_desc:0 "Gives every country its 1990 starting data again: state output, debt, reserves and inflation. Resets budget settings and GDP history. For saves where the economy is already broken."

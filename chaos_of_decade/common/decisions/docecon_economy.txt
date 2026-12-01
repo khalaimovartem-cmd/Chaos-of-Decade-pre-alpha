@@ -4,7 +4,7 @@ docecon_budget_category = {
         cost = 0
         days_re_enable = 1
         visible = { is_ai = no }
-        complete_effect = { docecon_ui_update = yes set_country_flag = docecon_panel_open }
+        complete_effect = { docecon_report_values = yes docecon_ui_update = yes set_country_flag = docecon_panel_open }
         ai_will_do = { factor = 0 }
     }
 

@@ -11,34 +11,23 @@ on_actions = {
             }
         }
     }
-    on_daily = {
-        effect = {
-            # Existing saves can bootstrap on the next day without a new campaign.
-            if = {
-                limit = { NOT = { has_global_flag = docecon_world_initialized } }
-                every_country = {
-                    limit = { exists = yes }
-                    docecon_bootstrap = yes
-                }
-            }
-        }
-    }
     on_monthly = {
         effect = {
-            # Monthly hooks can be called more than once. Settle the whole world once.
+            # on_monthly fires once for every country. The world is settled by the
+            # first call of the month only; the day counter guards against repeats.
             if = {
-                limit = {
-                    has_global_flag = docecon_world_initialized
-                    NOT = { has_global_flag = docecon_cycle }
+                limit = { has_global_flag = docecon_world_initialized }
+                set_temp_variable = { docecon_elapsed = global.num_days }
+                subtract_from_temp_variable = { docecon_elapsed = global.docecon_last_tick }
+                if = {
+                    limit = { check_variable = { docecon_elapsed > 20 } }
+                    set_variable = { global.docecon_last_tick = global.num_days }
+                    docecon_month = yes
                 }
-                every_country = {
-                    limit = { exists = yes }
-                    if = {
-                        limit = { NOT = { has_global_flag = docecon_cycle } }
-                        set_global_flag = { flag = docecon_cycle days = 25 }
-                        docecon_month = yes
-                    }
-                }
+            }
+            else = {
+                # A save made before the economy existed starts it at the next month.
+                docecon_bootstrap = yes
             }
         }
     }

@@ -10,6 +10,7 @@ scripted_gui = {
                     clr_country_flag = docecon_panel_open
                 }
                 else = {
+                    docecon_report_values = yes
                     docecon_ui_update = yes
                     set_country_flag = docecon_panel_open
                 }
