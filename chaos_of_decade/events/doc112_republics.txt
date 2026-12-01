@@ -1,0 +1,616 @@
+add_namespace = doc112_rep
+
+country_event = {
+    id = doc112_rep.1
+    title = doc112_rep.1.t
+    desc = doc112_rep.1.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = UKR }
+    option = {
+        name = doc112_rep.1.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.2
+    title = doc112_rep.2.t
+    desc = doc112_rep.2.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = BLR }
+    option = {
+        name = doc112_rep.2.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.3
+    title = doc112_rep.3.t
+    desc = doc112_rep.3.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = KAZ }
+    option = {
+        name = doc112_rep.3.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.4
+    title = doc112_rep.4.t
+    desc = doc112_rep.4.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = UKR }
+    option = {
+        name = doc112_rep.4.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.5
+    title = doc112_rep.5.t
+    desc = doc112_rep.5.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = BLR }
+    option = {
+        name = doc112_rep.5.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.6
+    title = doc112_rep.6.t
+    desc = doc112_rep.6.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = KAZ }
+    option = {
+        name = doc112_rep.6.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.7
+    title = doc112_rep.7.t
+    desc = doc112_rep.7.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = UKR }
+    option = {
+        name = doc112_rep.7.a
+        trigger = {
+            doc112_negotiations_open = yes
+            SOV = { check_variable = { var = SOV_union_viability value = 41 compare = greater_than_or_equals } }
+        }
+        ai_chance = {
+            factor = 5
+            modifier = { factor = 0.25 SOV = { check_variable = { SOV_union_viability < 61 } } }
+            modifier = { factor = 1.35 SOV = { check_variable = { SOV_union_viability > 80 } } }
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            set_country_flag = doc112_ukr_mandate
+            set_variable = { doc112_stance = 2 }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_gain_4
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = 4 }
+                    set_temp_variable = { doc121_reason = 3 }
+                    doc112_change = yes
+                } }
+            }
+        }
+        add_political_power = -25
+    }
+    option = {
+        name = doc112_rep.7.b
+        ai_chance = {
+            factor = 95
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            set_variable = { doc112_stance = 4 }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_loss_4
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = -4 }
+                    set_temp_variable = { doc121_reason = 3 }
+                    doc112_change = yes
+                } }
+            }
+        }
+        add_political_power = 25
+    }
+}
+
+country_event = {
+    id = doc112_rep.8
+    title = doc112_rep.8.t
+    desc = doc112_rep.8.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = BLR }
+    option = {
+        name = doc112_rep.8.a
+        trigger = {
+            doc112_negotiations_open = yes
+            SOV = { check_variable = { var = SOV_union_viability value = 41 compare = greater_than_or_equals } }
+        }
+        ai_chance = {
+            factor = 85
+            modifier = { factor = 0.25 SOV = { check_variable = { SOV_union_viability < 61 } } }
+            modifier = { factor = 1.35 SOV = { check_variable = { SOV_union_viability > 80 } } }
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            set_country_flag = doc112_blr_mandate
+            set_variable = { doc112_stance = 1 }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_gain_3
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = 3 }
+                    set_temp_variable = { doc121_reason = 4 }
+                    doc112_change = yes
+                } }
+            }
+        }
+    }
+    option = {
+        name = doc112_rep.8.b
+        ai_chance = {
+            factor = 15
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            set_variable = { doc112_stance = 3 }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_loss_2
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = -2 }
+                    set_temp_variable = { doc121_reason = 4 }
+                    doc112_change = yes
+                } }
+            }
+        }
+        add_political_power = 20
+    }
+}
+
+country_event = {
+    id = doc112_rep.9
+    title = doc112_rep.9.t
+    desc = doc112_rep.9.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = KAZ }
+    option = {
+        name = doc112_rep.9.a
+        trigger = {
+            doc112_negotiations_open = yes
+            SOV = { check_variable = { var = SOV_union_viability value = 41 compare = greater_than_or_equals } }
+        }
+        ai_chance = {
+            factor = 75
+            modifier = { factor = 0.25 SOV = { check_variable = { SOV_union_viability < 61 } } }
+            modifier = { factor = 1.35 SOV = { check_variable = { SOV_union_viability > 80 } } }
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            set_country_flag = doc112_kaz_mandate
+            set_variable = { doc112_stance = 2 }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_gain_3
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = 3 }
+                    set_temp_variable = { doc121_reason = 5 }
+                    doc112_change = yes
+                } }
+            }
+        }
+        add_political_power = -15
+    }
+    option = {
+        name = doc112_rep.9.b
+        ai_chance = {
+            factor = 25
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            set_variable = { doc112_stance = 3 }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_loss_2
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = -2 }
+                    set_temp_variable = { doc121_reason = 5 }
+                    doc112_change = yes
+                } }
+            }
+        }
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = doc112_rep.10
+    title = doc112_rep.10.t
+    desc = doc112_rep.10.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = UKR }
+    option = {
+        name = doc112_rep.10.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.11
+    title = doc112_rep.11.t
+    desc = doc112_rep.11.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = BLR }
+    option = {
+        name = doc112_rep.11.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.12
+    title = doc112_rep.12.t
+    desc = doc112_rep.12.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = KAZ }
+    option = {
+        name = doc112_rep.12.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.13
+    title = doc112_rep.13.t
+    desc = doc112_rep.13.d
+    picture = GFX_DOC112_pahonia_report
+    is_triggered_only = yes
+    trigger = { tag = BLR }
+    option = {
+        name = doc112_rep.13.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.14
+    title = doc112_rep.14.t
+    desc = doc112_rep.14.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = UKR }
+    option = {
+        name = doc112_rep.14.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.15
+    title = doc112_rep.15.t
+    desc = doc112_rep.15.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = KAZ }
+    option = {
+        name = doc112_rep.15.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.16
+    title = doc112_rep.16.t
+    desc = doc112_rep.16.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = KAZ }
+    option = {
+        name = doc112_rep.16.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.17
+    title = doc112_rep.17.t
+    desc = doc112_rep.17.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = BLR }
+    option = {
+        name = doc112_rep.17.a
+        ai_chance = {
+            factor = 55
+        }
+        add_ideas = DOC112_i_BLR_cabinet
+    }
+    option = {
+        name = doc112_rep.17.b
+        ai_chance = {
+            factor = 45
+        }
+        add_ideas = DOC112_i_BLR_chamber
+    }
+}
+
+country_event = {
+    id = doc112_rep.21
+    title = doc112_rep.21.t
+    desc = doc112_rep.21.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV }
+    option = {
+        name = doc112_rep.21.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.22
+    title = doc112_rep.22.t
+    desc = doc112_rep.22.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV }
+    option = {
+        name = doc112_rep.22.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.23
+    title = doc112_rep.23.t
+    desc = doc112_rep.23.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV }
+    option = {
+        name = doc112_rep.23.a
+    }
+}
+
+country_event = {
+    id = doc112_rep.24
+    title = doc112_rep.24.t
+    desc = doc112_rep.24.d
+    picture = GFX_DOC91_event_riga
+    is_triggered_only = yes
+    trigger = { tag = UKR }
+    option = {
+        name = doc112_rep.24.a
+        add_stability = 0.01
+    }
+}
+
+country_event = {
+    id = doc112_rep.25
+    title = doc112_rep.25.t
+    desc = doc112_rep.25.d
+    picture = GFX_DOC91_event_riga
+    is_triggered_only = yes
+    trigger = { tag = BLR }
+    option = {
+        name = doc112_rep.25.a
+        add_stability = 0.01
+    }
+}
+
+country_event = {
+    id = doc112_rep.26
+    title = doc112_rep.26.t
+    desc = doc112_rep.26.d
+    picture = GFX_DOC91_event_riga
+    is_triggered_only = yes
+    trigger = { tag = KAZ }
+    option = {
+        name = doc112_rep.26.a
+        add_stability = 0.01
+    }
+}
+
+country_event = {
+    id = doc112_rep.31
+    title = doc112_rep.31.t
+    desc = doc112_rep.31.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = UKR }
+    option = {
+        name = doc112_rep.31.a
+        ai_chance = {
+            factor = 75
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_gain_2
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = 2 }
+                    set_temp_variable = { doc121_reason = 5 }
+                    doc112_change = yes
+                } }
+            }
+            KAZ = { set_country_flag = doc112_visit_UKR }
+        }
+    }
+    option = {
+        name = doc112_rep.31.b
+        ai_chance = {
+            factor = 25
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_loss_1
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = -1 }
+                    set_temp_variable = { doc121_reason = 5 }
+                    doc112_change = yes
+                } }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = doc112_rep.32
+    title = doc112_rep.32.t
+    desc = doc112_rep.32.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = BLR }
+    option = {
+        name = doc112_rep.32.a
+        ai_chance = {
+            factor = 75
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_gain_2
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = 2 }
+                    set_temp_variable = { doc121_reason = 5 }
+                    doc112_change = yes
+                } }
+            }
+            KAZ = { set_country_flag = doc112_visit_BLR }
+        }
+    }
+    option = {
+        name = doc112_rep.32.b
+        ai_chance = {
+            factor = 25
+        }
+        if = {
+            limit = {
+                doc112_negotiations_open = yes
+            }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_loss_1
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = -1 }
+                    set_temp_variable = { doc121_reason = 5 }
+                    doc112_change = yes
+                } }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = doc112_rep.33
+    title = doc112_rep.33.t
+    desc = doc112_rep.33.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = RSR }
+    option = {
+        name = doc112_rep.33.a
+        ai_chance = {
+            factor = 85
+        }
+        BLR = {
+            if = {
+                limit = {
+                    has_idea = DOC112_i_BLR_supply
+                }
+                swap_ideas = { remove_idea = DOC112_i_BLR_supply add_idea = DOC112_i_BLR_contracts }
+            }
+            add_political_power = 10
+        }
+        add_opinion_modifier = { target = BLR modifier = doc112_partner }
+    }
+    option = {
+        name = doc112_rep.33.b
+        ai_chance = {
+            factor = 15
+        }
+        BLR = {
+            add_political_power = 10
+        }
+    }
+}
+
+country_event = {
+    id = doc112_rep.34
+    title = doc112_rep.34.t
+    desc = doc112_rep.34.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    trigger = { tag = RSR }
+    option = {
+        name = doc112_rep.34.a
+        ai_chance = {
+            factor = 85
+        }
+        KAZ = {
+            add_ideas = DOC112_i_KAZ_space
+        }
+        add_opinion_modifier = { target = KAZ modifier = doc112_partner }
+    }
+    option = {
+        name = doc112_rep.34.b
+        ai_chance = {
+            factor = 15
+        }
+        KAZ = {
+            add_political_power = 15
+        }
+    }
+}

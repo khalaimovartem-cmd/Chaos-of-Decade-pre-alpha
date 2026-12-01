@@ -1,0 +1,450 @@
+guiTypes = {
+    containerWindowType = {
+        name = "doc112_launcher_window"
+        size = { width = 100% height = 78 }
+        buttonType = {
+            name = "doc112_open"
+            position = { x = 12 y = 3 }
+            spriteType = "GFX_DOC112_open"
+            buttonText = "DOC112_open"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+        buttonType = {
+            name = "doc130_open"
+            position = { x = 12 y = 40 }
+            spriteType = "GFX_DOC112_open"
+            buttonText = "DOC130_open"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+    }
+    containerWindowType = {
+        name = "doc112_board_window"
+        orientation = center
+        position = { x = -390 y = -298 }
+        size = { width = 780 height = 596 }
+        moveable = yes
+        background = { name = "background" spriteType = "GFX_DOC112_board" }
+        instantTextBoxType = {
+            name = "title"
+            position = { x = 22 y = 12 }
+            font = "hoi_24header"
+            text = "DOC112_fate"
+            format = left
+            maxWidth = 540 maxHeight = 28
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "date"
+            position = { x = 530 y = 17 }
+            font = "hoi_16mbs"
+            text = "DOC112_date"
+            format = right
+            maxWidth = 190 maxHeight = 23
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "doc112_close"
+            position = { x = 739 y = 11 }
+            spriteType = "GFX_DOC112_close"
+            buttonText = "DOC112_close"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+            pdx_tooltip = DOC112_close_tt
+        }
+        instantTextBoxType = {
+            name = "score_title"
+            position = { x = 23 y = 51 }
+            font = "hoi_16mbs"
+            text = "DOC112_viability"
+            format = left
+            maxWidth = 368 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "score"
+            position = { x = 22 y = 72 }
+            font = "hoi_24header"
+            text = "DOC112_score"
+            format = left
+            maxWidth = 68 maxHeight = 30
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "doc112_meter_0"
+            position = { x = 101 y = 81 }
+            spriteType = "GFX_DOC112_meter"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "doc112_meter_1"
+            position = { x = 181 y = 81 }
+            spriteType = "GFX_DOC112_meter"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "doc112_meter_2"
+            position = { x = 261 y = 81 }
+            spriteType = "GFX_DOC112_meter"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "doc112_meter_3"
+            position = { x = 341 y = 81 }
+            spriteType = "GFX_DOC112_meter"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stage"
+            position = { x = 438 y = 70 }
+            font = "hoi_18mbs"
+            text = "DOC112_stage"
+            format = right
+            maxWidth = 325 maxHeight = 26
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "explanation"
+            position = { x = 22 y = 106 }
+            font = "hoi_16mbs"
+            text = "DOC112_explain"
+            format = left
+            maxWidth = 740 maxHeight = 33
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "roster"
+            position = { x = 22 y = 144 }
+            font = "hoi_18mbs"
+            text = "DOC112_roster"
+            format = left
+            maxWidth = 560 maxHeight = 24
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "count"
+            position = { x = 579 y = 146 }
+            font = "hoi_16mbs"
+            text = "DOC112_count"
+            format = right
+            maxWidth = 180 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_RSR"
+            position = { x = 22 y = 177 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_RSR"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_RSR"
+            position = { x = 50 y = 193 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_RSR"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_UKR"
+            position = { x = 22 y = 212 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_UKR"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_UKR"
+            position = { x = 50 y = 228 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_UKR"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_BLR"
+            position = { x = 22 y = 247 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_BLR"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_BLR"
+            position = { x = 50 y = 263 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_BLR"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_KAZ"
+            position = { x = 22 y = 282 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_KAZ"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_KAZ"
+            position = { x = 50 y = 298 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_KAZ"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_UZB"
+            position = { x = 22 y = 317 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_UZB"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_UZB"
+            position = { x = 50 y = 333 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_UZB"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_AZR"
+            position = { x = 22 y = 352 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_AZR"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_AZR"
+            position = { x = 50 y = 368 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_AZR"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_KYR"
+            position = { x = 22 y = 387 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_KYR"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_KYR"
+            position = { x = 50 y = 403 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_KYR"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_TAJ"
+            position = { x = 22 y = 422 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_TAJ"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_TAJ"
+            position = { x = 50 y = 438 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_TAJ"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_TMS"
+            position = { x = 403 y = 177 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_TMS"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_TMS"
+            position = { x = 431 y = 193 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_TMS"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_MOL"
+            position = { x = 403 y = 212 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_MOL"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_MOL"
+            position = { x = 431 y = 228 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_MOL"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_ARM"
+            position = { x = 403 y = 247 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_ARM"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_ARM"
+            position = { x = 431 y = 263 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_ARM"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_GEO"
+            position = { x = 403 y = 282 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_GEO"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_GEO"
+            position = { x = 431 y = 298 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_GEO"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_LIT"
+            position = { x = 403 y = 317 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_LIT"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_LIT"
+            position = { x = 431 y = 333 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_LIT"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_LAT"
+            position = { x = 403 y = 352 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_LAT"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_LAT"
+            position = { x = 431 y = 368 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_LAT"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "row_EST"
+            position = { x = 403 y = 387 }
+            font = "hoi_16mbs"
+            text = "DOC112_name_EST"
+            format = left
+            maxWidth = 360 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stance_EST"
+            position = { x = 431 y = 403 }
+            font = "hoi_16mbs"
+            text = "DOC112_stance_EST"
+            format = left
+            maxWidth = 336 maxHeight = 18
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "treaty"
+            position = { x = 22 y = 467 }
+            font = "hoi_16mbs"
+            text = "DOC112_talks"
+            format = left
+            maxWidth = 735 maxHeight = 24
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "mandates"
+            position = { x = 22 y = 491 }
+            font = "hoi_16mbs"
+            text = "DOC112_mandates"
+            format = left
+            maxWidth = 742 maxHeight = 21
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "modifiers"
+            position = { x = 22 y = 520 }
+            font = "hoi_16mbs"
+            text = "DOC112_modifiers"
+            format = left
+            maxWidth = 746 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "last"
+            position = { x = 22 y = 545 }
+            font = "hoi_16mbs"
+            text = "DOC112_recent"
+            format = left
+            maxWidth = 750 maxHeight = 19
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "previous"
+            position = { x = 22 y = 565 }
+            font = "hoi_16mbs"
+            text = "DOC112_previous"
+            format = left
+            maxWidth = 750 maxHeight = 19
+            alwaystransparent = yes
+        }
+    }
+}

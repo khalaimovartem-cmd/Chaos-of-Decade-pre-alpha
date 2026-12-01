@@ -1,0 +1,21 @@
+leader_traits = {
+    DOC132_first_among_equals = {
+        stability_factor = 0.05
+        political_power_factor = 0.05
+    }
+    DOC132_marshal = {
+        war_support_factor = 0.10
+        army_org_factor = 0.05
+        stability_factor = -0.03
+    }
+    DOC132_chekist = {
+        political_power_factor = 0.10
+        stability_factor = -0.05
+    }
+    DOC132_law_and_order = {
+        stability_factor = 0.08
+    }
+    DOC132_caretaker = {
+        political_power_factor = -0.20
+    }
+}

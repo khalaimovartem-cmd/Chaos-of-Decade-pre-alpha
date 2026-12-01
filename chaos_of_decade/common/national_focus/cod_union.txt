@@ -1,0 +1,1347 @@
+focus_tree = {
+    id = DOC91_tree
+    country = { factor = 0 modifier = { add = 100 original_tag = SOV } }
+    default = no
+    initial_show_position = { x = 3 y = 0 }
+    focus = {
+        id = DOC91_year
+        icon = GFX_goal_DOC91_year
+        x = 3
+        y = 0
+        cost = 1
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            country_event = { id = doc91_union.1 }
+        }
+    }
+    focus = {
+        id = DOC91_hawks
+        icon = GFX_goal_DOC91_hawks
+        x = 3
+        y = 1
+        cost = 3
+        prerequisite = { focus = DOC91_year }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            if = {
+                limit = {
+                    country_exists = SOV
+                    has_global_flag = doc112_ready
+                    NOT = { has_global_flag = doc112_coup_failed }
+                    NOT = { has_global_flag = doc112_belavezha }
+                }
+                custom_effect_tooltip = DOC112_step_loss_2
+                hidden_effect = { SOV = { country_event = { id = doc121_union.1148 } } }
+            }
+
+            SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = -0.06 } } }
+hidden_effect = {
+    RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = -0.06 } } }
+}
+            add_political_power = 100
+            add_popularity = { ideology = communism popularity = -0.05 }
+            country_event = { id = doc91_union.2 }
+        }
+    }
+    focus = {
+        id = DOC91_order
+        icon = GFX_goal_DOC91_order
+        x = 3
+        y = 2
+        cost = 1
+        prerequisite = { focus = DOC91_hawks }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            country_event = { id = doc91_union.3 }
+        }
+    }
+    focus = {
+        id = DOC91_blood
+        icon = GFX_goal_DOC91_blood
+        x = 3
+        y = 3
+        cost = 5
+        prerequisite = { focus = DOC91_order }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = 0.12 } } }
+hidden_effect = {
+    RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = 0.12 } } }
+}
+            add_stability = -0.05
+            add_popularity = { ideology = communism popularity = -0.05 }
+            country_event = { id = doc91_union.4 }
+        }
+    }
+    focus = {
+        id = DOC91_withdraw
+        icon = GFX_goal_DOC91_withdraw
+        x = 3
+        y = 4
+        cost = 3
+        prerequisite = { focus = DOC91_blood }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            if = {
+                limit = {
+                    country_exists = SOV
+                    has_global_flag = doc112_ready
+                    NOT = { has_global_flag = doc112_coup_failed }
+                    NOT = { has_global_flag = doc112_belavezha }
+                }
+                custom_effect_tooltip = DOC112_step_gain_2
+                hidden_effect = { SOV = { country_event = { id = doc121_union.1152 } } }
+            }
+
+            SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = 0.04 } } }
+hidden_effect = {
+    RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = 0.04 } } }
+}
+            add_popularity = { ideology = communism popularity = -0.05 }
+            add_war_support = -0.10
+        }
+    }
+    focus = {
+        id = DOC91_prepare
+        icon = GFX_goal_DOC91_prepare
+        x = 3
+        y = 5
+        cost = 45
+        prerequisite = { focus = DOC91_withdraw }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            if = {
+                limit = {
+                    country_exists = SOV
+                    has_global_flag = doc112_ready
+                    NOT = { has_global_flag = doc112_coup_failed }
+                    NOT = { has_global_flag = doc112_belavezha }
+                }
+                custom_effect_tooltip = DOC112_step_gain_1
+                hidden_effect = { SOV = { country_event = { id = doc121_union.1151 } } }
+            }
+
+            add_stability = 0.05
+        }
+    }
+    focus = {
+        id = DOC91_vote
+        icon = GFX_goal_DOC91_vote
+        x = 3
+        y = 6
+        cost = 18
+        prerequisite = { focus = DOC91_prepare }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            if = {
+                limit = {
+                    country_exists = SOV
+                    has_global_flag = doc112_ready
+                    NOT = { has_global_flag = doc112_coup_failed }
+                    NOT = { has_global_flag = doc112_belavezha }
+                }
+                custom_effect_tooltip = DOC112_step_gain_2
+                hidden_effect = { SOV = { country_event = { id = doc121_union.1152 } } }
+            }
+
+            SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = -0.07 } } }
+hidden_effect = {
+    RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = -0.07 } } }
+}
+            add_political_power = 35
+            country_event = { id = doc91_union.7 }
+        }
+    }
+    focus = {
+        id = DOC91_talks
+        icon = GFX_goal_DOC91_talks
+        x = 3
+        y = 7
+        cost = 37
+        prerequisite = { focus = DOC91_vote }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+   hidden_effect = { RSR = {
+                    if = {
+                        limit = {
+                            has_country_flag = DOC18_russian_pledge
+                    SOV = { has_country_flag = DOC18_signatures }
+                            has_completed_focus = DOC19_presidency
+                            SOV = { has_completed_focus = DOC91_talks }
+                            NOT = { has_completed_focus = DOC19_compromise }
+                        }
+                        country_event = { id = doc191_calendar.1 }
+                    }
+                } }
+
+        }
+    }
+    focus = {
+        id = DOC91_success
+        icon = GFX_goal_DOC91_success
+        x = 1
+        y = 8
+        cost = 14
+        prerequisite = { focus = DOC91_talks }
+        mutually_exclusive = { focus = DOC91_yeltsin }
+        available = {
+            doc112_negotiations_open = yes
+            custom_trigger_tooltip = {
+                tooltip = DOC18_supermajority
+                NOT = { power_balance_value = { id = DOC17_moscow value > -0.85 } }
+            }
+            custom_trigger_tooltip = {
+                tooltip = DOC18_protocol
+                has_country_flag = DOC18_signatures
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = -0.06 } } }
+hidden_effect = {
+    RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = -0.06 } } }
+}
+            add_stability = 0.04
+        }
+    }
+    focus = {
+        id = DOC91_renew
+        icon = GFX_goal_DOC91_renew
+        x = 1
+        y = 9
+        cost = 21
+        prerequisite = { focus = DOC91_success }
+        available = { doc112_protocol_valid = yes }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            hidden_effect = { SOV = { country_event = { id = doc121_union.1 } } }
+
+            SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = -0.08 } } }
+hidden_effect = {
+    RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = -0.08 } } }
+}
+            add_political_power = 50
+            add_stability = 0.05
+            add_ideas = DOC91_union_treaty
+            country_event = { id = doc91_union.10 }
+        }
+    }
+    focus = {
+        id = DOC91_future
+        icon = GFX_goal_DOC91_future
+        x = 1
+        y = 10
+        cost = 14
+        prerequisite = { focus = DOC91_renew }
+        available = { has_global_flag = doc112_renewed }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            add_stability = 0.03
+            add_political_power = 25
+            country_event = { id = doc91_union.11 }
+        }
+    }
+    focus = {
+        id = DOC91_yeltsin
+        icon = GFX_goal_DOC91_yeltsin
+        x = 5
+        y = 8
+        cost = 10
+        prerequisite = { focus = DOC91_talks }
+        mutually_exclusive = { focus = DOC91_success }
+        ai_will_do = {
+            factor = 1
+            modifier = {
+                factor = 0
+                has_country_flag = DOC18_signatures
+                NOT = { power_balance_value = { id = DOC17_moscow value > -0.85 } }
+            }
+            modifier = {
+                factor = 0
+                has_country_flag = DOC18_mandate
+                has_country_flag = DOC18_guarantees
+                NOT = { has_country_flag = DOC18_ballot_taken }
+                NOT = { power_balance_value = { id = DOC17_moscow value > -0.85 } }
+                political_power > 19
+                date < 1991.5.1
+            }
+        }
+        completion_reward = {
+            if = {
+                limit = {
+                    country_exists = SOV
+                    has_global_flag = doc112_ready
+                    NOT = { has_global_flag = doc112_coup_failed }
+                    NOT = { has_global_flag = doc112_belavezha }
+                }
+                custom_effect_tooltip = DOC112_step_loss_4
+                hidden_effect = { SOV = { country_event = { id = doc121_union.2146 } } }
+            }
+
+            SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = 0.12 } } }
+hidden_effect = {
+    RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = 0.12 } } }
+}
+            add_stability = -0.03
+            add_political_power = -20
+            country_event = { id = doc91_union.12 }
+        }
+    }
+    focus = {
+        id = DOC91_revision
+        icon = GFX_goal_DOC91_revision
+        x = 5
+        y = 9
+        cost = 58
+        prerequisite = { focus = DOC91_yeltsin }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            if = {
+                limit = {
+                    country_exists = SOV
+                    has_global_flag = doc112_ready
+                    NOT = { has_global_flag = doc112_coup_failed }
+                    NOT = { has_global_flag = doc112_belavezha }
+                }
+                custom_effect_tooltip = DOC112_step_loss_2
+                hidden_effect = { SOV = { country_event = { id = doc121_union.2148 } } }
+            }
+
+            add_political_power = -15
+        }
+    }
+    focus = {
+        id = DOC91_final
+        icon = GFX_goal_DOC91_final
+        x = 5
+        y = 10
+        cost = 46
+        prerequisite = { focus = DOC91_revision }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            if = {
+                limit = {
+                    country_exists = SOV
+                    has_global_flag = doc112_ready
+                    NOT = { has_global_flag = doc112_coup_failed }
+                    NOT = { has_global_flag = doc112_belavezha }
+                }
+                custom_effect_tooltip = DOC112_step_gain_1
+                hidden_effect = { SOV = { country_event = { id = doc121_union.1151 } } }
+            }
+
+            add_political_power = 30
+        }
+    }
+    focus = {
+        id = DOC91_foros
+        icon = GFX_goal_DOC91_foros
+        x = 5
+        y = 11
+        cost = 3
+        prerequisite = { focus = DOC91_final }
+        ai_will_do = { factor = 1 }
+        completion_reward = {
+            SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = 0.08 } } }
+hidden_effect = {
+    RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = 0.08 } } }
+}
+            add_political_power = -10
+            hidden_effect = {
+                set_country_flag = DOC91_president_in_foros
+
+            }
+            custom_effect_tooltip = DOC112_foros_date
+        }
+    }
+
+    focus = {
+        id = DOC130_H_return
+        icon = GFX_goal_DOC130_H_return
+        x = 9
+        y = 0
+        cost = 2
+        allow_branch = { has_global_flag = doc112_coup_failed }
+        available = { NOT = { date < 1991.8.22 } }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 15
+            add_stability = 0.02
+            country_event = { id = doc130_august.10 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_congress
+        icon = GFX_goal_DOC130_H_congress
+        x = 9
+        y = 1
+        cost = 12
+        prerequisite = { focus = DOC130_H_return }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc130_phase_party = yes
+            add_political_power = 20
+            country_event = { id = doc130_august.11 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_baltic
+        icon = GFX_goal_DOC130_H_baltic
+        x = 9
+        y = 2
+        cost = 1
+        prerequisite = { focus = DOC130_H_congress }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 10
+            country_event = { id = doc130_august.12 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_transition
+        icon = GFX_goal_DOC130_H_transition
+        x = 9
+        y = 3
+        cost = 14
+        prerequisite = { focus = DOC130_H_baltic }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc130_phase_transition = yes
+            add_stability = 0.02
+            country_event = { id = doc130_august.13 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_trade
+        icon = GFX_goal_DOC130_H_trade
+        x = 9
+        y = 4
+        cost = 28
+        prerequisite = { focus = DOC130_H_transition }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc130_phase_trade = yes
+            add_political_power = 15
+            country_event = { id = doc130_august.14 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_sovereigns
+        icon = GFX_goal_DOC130_H_sovereigns
+        x = 9
+        y = 5
+        cost = 27
+        prerequisite = { focus = DOC130_H_trade }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = doc130_august.15 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_attempt
+        icon = GFX_goal_DOC130_H_attempt
+        x = 9
+        y = 6
+        cost = 11
+        prerequisite = { focus = DOC130_H_sovereigns }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc130_phase_paralysis = yes
+            country_event = { id = doc130_august.16 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_kyiv
+        icon = GFX_goal_DOC130_H_kyiv
+        x = 9
+        y = 7
+        cost = 6
+        prerequisite = { focus = DOC130_H_attempt }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 10
+            country_event = { id = doc130_august.17 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_without_ukraine
+        icon = GFX_goal_DOC130_H_without_ukraine
+        x = 9
+        y = 8
+        cost = 7
+        prerequisite = { focus = DOC130_H_kyiv }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_stability = -0.02
+            country_event = { id = doc130_august.18 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_fragments
+        icon = GFX_goal_DOC130_H_fragments
+        x = 9
+        y = 9
+        cost = 13
+        prerequisite = { focus = DOC130_H_without_ukraine }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 10
+            country_event = { id = doc130_august.19 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_resignation
+        icon = GFX_goal_DOC130_H_resignation
+        x = 9
+        y = 10
+        cost = 4
+        prerequisite = { focus = DOC130_H_fragments }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc130_phase_absent = yes
+            country_event = { id = doc130_august.20 }
+        }
+    }
+
+    focus = {
+        id = DOC130_H_end
+        icon = GFX_goal_DOC130_H_end
+        x = 9
+        y = 11
+        cost = 1
+        prerequisite = { focus = DOC130_H_resignation }
+        available = { has_global_flag = doc112_belavezha NOT = { date < 1991.12.25 } }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc130_offer_end = yes
+        }
+    }
+
+    focus = {
+        id = DOC132_power
+        icon = GFX_goal_DOC132_power
+        x = 17
+        y = 0
+        cost = 3
+        allow_branch = { has_global_flag = doc112_coup_won }
+        available = { NOT = { date < 1991.8.22 } }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            set_country_flag = doc132_gui_on
+            custom_effect_tooltip = DOC132_gui_open_tt
+            add_political_power = 25
+            country_event = { id = doc132.1 }
+        }
+    }
+
+    focus = {
+        id = DOC132_session
+        icon = GFX_goal_DOC132_session
+        x = 17
+        y = 1
+        cost = 7
+        prerequisite = { focus = DOC132_power }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            country_event = { id = doc132.2 }
+        }
+    }
+
+    focus = {
+        id = DOC132_moscow
+        icon = GFX_goal_DOC132_moscow
+        x = 13
+        y = 2
+        cost = 7
+        prerequisite = { focus = DOC132_session }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            custom_effect_tooltip = DOC132_moscow_tt
+            add_political_power = 25
+            country_event = { id = doc132.3 }
+        }
+    }
+
+    focus = {
+        id = DOC132_white_house
+        icon = GFX_goal_DOC132_white_house
+        x = 13
+        y = 3
+        cost = 7
+        prerequisite = { focus = DOC132_moscow }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_center = 5 }
+            custom_effect_tooltip = DOC132_center_5_tt
+            country_event = { id = doc132.7 }
+        }
+    }
+
+    focus = {
+        id = DOC132_second_capital
+        icon = GFX_goal_DOC132_second_capital
+        x = 13
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOC132_white_house }
+        available = { custom_trigger_tooltip = { tooltip = DOC132_need_leningrad_tt check_variable = { doc132_stage > 0 } } }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 40
+            add_to_variable = { doc132_center = 4 }
+            custom_effect_tooltip = DOC132_center_4_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_russia
+        icon = GFX_goal_DOC132_russia
+        x = 13
+        y = 5
+        cost = 14
+        prerequisite = { focus = DOC132_second_capital }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 30
+            add_to_variable = { doc132_center = 6 }
+            custom_effect_tooltip = DOC132_russia_tt
+            country_event = { id = doc132.8 }
+        }
+    }
+
+    focus = {
+        id = DOC132_administration
+        icon = GFX_goal_DOC132_administration
+        x = 17
+        y = 2
+        cost = 14
+        prerequisite = { focus = DOC132_session }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_control = 10 }
+            custom_effect_tooltip = DOC132_control_10_tt
+            country_event = { id = doc132.20 }
+        }
+    }
+
+    focus = {
+        id = DOC132_perestroika
+        icon = GFX_goal_DOC132_perestroika
+        x = 17
+        y = 3
+        cost = 14
+        prerequisite = { focus = DOC132_administration }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            country_event = { id = doc132.21 }
+        }
+    }
+
+    focus = {
+        id = DOC132_brink
+        icon = GFX_goal_DOC132_brink
+        x = 17
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOC132_perestroika }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 20
+            doc132_all_republics_minus_4 = yes
+            custom_effect_tooltip = DOC132_brink_tt
+            country_event = { id = doc132.22 }
+        }
+    }
+
+    focus = {
+        id = DOC132_hold
+        icon = GFX_goal_DOC132_hold
+        x = 17
+        y = 5
+        cost = 14
+        prerequisite = { focus = DOC132_brink }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            set_country_flag = { flag = doc132_hold_republics days = 150 value = 1 }
+            custom_effect_tooltip = DOC132_hold_tt
+            country_event = { id = doc132.23 }
+        }
+    }
+
+    focus = {
+        id = DOC132_who_rules
+        icon = GFX_goal_DOC132_who_rules
+        x = 21
+        y = 2
+        cost = 7
+        prerequisite = { focus = DOC132_session }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            country_event = { id = doc132.24 }
+        }
+    }
+
+    focus = {
+        id = DOC132_emergency_powers
+        icon = GFX_goal_DOC132_emergency_powers
+        x = 21
+        y = 3
+        cost = 14
+        prerequisite = { focus = DOC132_who_rules }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 50
+            add_to_variable = { doc132_unity = 5 }
+            custom_effect_tooltip = DOC132_unity_5_tt
+            country_event = { id = doc132.25 }
+        }
+    }
+
+    focus = {
+        id = DOC132_cracks
+        icon = GFX_goal_DOC132_cracks
+        x = 21
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOC132_emergency_powers }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            country_event = { id = doc132.26 }
+        }
+    }
+
+    focus = {
+        id = DOC132_last_session
+        icon = GFX_goal_DOC132_last_session
+        x = 17
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOC132_white_house }
+        prerequisite = { focus = DOC132_hold }
+        prerequisite = { focus = DOC132_cracks }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = doc132.27 }
+        }
+    }
+
+    focus = {
+        id = DOC132_future
+        icon = GFX_goal_DOC132_future
+        x = 17
+        y = 7
+        cost = 7
+        prerequisite = { focus = DOC132_last_session }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            custom_effect_tooltip = DOC132_future_tt
+            hidden_effect = { doc132_determine_leader = yes }
+        }
+    }
+
+    focus = {
+        id = DOC132_Z_responsibility
+        icon = GFX_goal_DOC132_Z_responsibility
+        x = 17
+        y = 8
+        cost = 7
+        prerequisite = { focus = DOC132_future }
+        allow_branch = { has_country_flag = doc132_ruler_yazov }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 30
+            add_war_support = 0.05
+        }
+    }
+
+    focus = {
+        id = DOC132_Z_generals
+        icon = GFX_goal_DOC132_Z_generals
+        x = 15
+        y = 9
+        cost = 10
+        prerequisite = { focus = DOC132_Z_responsibility }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_unity = 10 }
+            add_to_variable = { doc132_control = 4 }
+            custom_effect_tooltip = DOC132_z2_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_Z_command
+        icon = GFX_goal_DOC132_Z_command
+        x = 19
+        y = 9
+        cost = 14
+        prerequisite = { focus = DOC132_Z_responsibility }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_ideas = DOC132_unified_command
+        }
+    }
+
+    focus = {
+        id = DOC132_Z_orders
+        icon = GFX_goal_DOC132_Z_orders
+        x = 17
+        y = 10
+        cost = 10
+        prerequisite = { focus = DOC132_Z_generals }
+        prerequisite = { focus = DOC132_Z_command }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_control = 10 }
+            add_stability = -0.02
+            custom_effect_tooltip = DOC132_control_10_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_Z_districts
+        icon = GFX_goal_DOC132_Z_districts
+        x = 15
+        y = 11
+        cost = 14
+        prerequisite = { focus = DOC132_Z_orders }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc132_all_republics_minus_6 = yes
+            set_country_flag = doc132_leader_grip
+            custom_effect_tooltip = DOC132_grip_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_Z_state_emergency
+        icon = GFX_goal_DOC132_Z_state_emergency
+        x = 19
+        y = 11
+        cost = 14
+        prerequisite = { focus = DOC132_Z_orders }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_stability = -0.03
+            add_to_variable = { doc132_control = 6 }
+            add_political_power = 40
+        }
+    }
+
+    focus = {
+        id = DOC132_Z_last_line
+        icon = GFX_goal_DOC132_Z_last_line
+        x = 17
+        y = 12
+        cost = 14
+        prerequisite = { focus = DOC132_Z_districts }
+        prerequisite = { focus = DOC132_Z_state_emergency }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc132_cancel_exits = yes
+            set_temp_variable = { doc121_delta = 5 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            custom_effect_tooltip = DOC132_last_line_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_Z_protected
+        icon = GFX_goal_DOC132_Z_protected
+        x = 17
+        y = 13
+        cost = 21
+        prerequisite = { focus = DOC132_Z_last_line }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            set_country_flag = doc132_regime_settled
+            custom_effect_tooltip = DOC132_settled_tt
+            country_event = { id = doc132.90 }
+        }
+    }
+
+    focus = {
+        id = DOC132_K_necessity
+        icon = GFX_goal_DOC132_K_necessity
+        x = 17
+        y = 8
+        cost = 7
+        prerequisite = { focus = DOC132_future }
+        allow_branch = { has_country_flag = doc132_ruler_kryuchkov }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 40
+        }
+    }
+
+    focus = {
+        id = DOC132_K_vertical
+        icon = GFX_goal_DOC132_K_vertical
+        x = 15
+        y = 9
+        cost = 10
+        prerequisite = { focus = DOC132_K_necessity }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_control = 6 }
+            add_ideas = DOC132_invisible_vertical
+        }
+    }
+
+    focus = {
+        id = DOC132_K_manageability
+        icon = GFX_goal_DOC132_K_manageability
+        x = 19
+        y = 9
+        cost = 14
+        prerequisite = { focus = DOC132_K_necessity }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_control = 12 }
+            add_stability = -0.02
+            custom_effect_tooltip = DOC132_control_12_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_K_information
+        icon = GFX_goal_DOC132_K_information
+        x = 17
+        y = 10
+        cost = 10
+        prerequisite = { focus = DOC132_K_vertical }
+        prerequisite = { focus = DOC132_K_manageability }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            if = { limit = { check_variable = { doc132_stage < 2 } } add_to_variable = { doc132_center = 10 } }
+            else = { add_stability = 0.03 }
+            add_political_power = 30
+            custom_effect_tooltip = DOC132_info_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_K_apparatus
+        icon = GFX_goal_DOC132_K_apparatus
+        x = 15
+        y = 11
+        cost = 14
+        prerequisite = { focus = DOC132_K_information }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_control = 8 }
+            add_to_variable = { doc132_unity = 8 }
+            custom_effect_tooltip = DOC132_k5_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_K_center
+        icon = GFX_goal_DOC132_K_center
+        x = 19
+        y = 11
+        cost = 14
+        prerequisite = { focus = DOC132_K_information }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc132_all_republics_minus_5 = yes
+            set_country_flag = doc132_leader_grip
+            custom_effect_tooltip = DOC132_grip_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_K_state_first
+        icon = GFX_goal_DOC132_K_state_first
+        x = 17
+        y = 12
+        cost = 14
+        prerequisite = { focus = DOC132_K_apparatus }
+        prerequisite = { focus = DOC132_K_center }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            set_temp_variable = { doc121_delta = 5 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            add_stability = -0.03
+            custom_effect_tooltip = DOC132_viab_5_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_K_closed_doors
+        icon = GFX_goal_DOC132_K_closed_doors
+        x = 17
+        y = 13
+        cost = 21
+        prerequisite = { focus = DOC132_K_state_first }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            set_country_flag = doc132_regime_settled
+            custom_effect_tooltip = DOC132_settled_tt
+            country_event = { id = doc132.91 }
+        }
+    }
+
+    focus = {
+        id = DOC132_P_order
+        icon = GFX_goal_DOC132_P_order
+        x = 17
+        y = 8
+        cost = 7
+        prerequisite = { focus = DOC132_future }
+        allow_branch = { has_country_flag = doc132_ruler_pugo }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 30
+            add_stability = 0.02
+        }
+    }
+
+    focus = {
+        id = DOC132_P_legality
+        icon = GFX_goal_DOC132_P_legality
+        x = 15
+        y = 9
+        cost = 10
+        prerequisite = { focus = DOC132_P_order }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_stability = 0.04
+        }
+    }
+
+    focus = {
+        id = DOC132_P_streets
+        icon = GFX_goal_DOC132_P_streets
+        x = 19
+        y = 9
+        cost = 14
+        prerequisite = { focus = DOC132_P_order }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_stability = 0.05
+            add_to_variable = { doc132_control = 4 }
+        }
+    }
+
+    focus = {
+        id = DOC132_P_mvd
+        icon = GFX_goal_DOC132_P_mvd
+        x = 17
+        y = 10
+        cost = 10
+        prerequisite = { focus = DOC132_P_legality }
+        prerequisite = { focus = DOC132_P_streets }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_control = 8 }
+            add_ideas = DOC132_unified_mvd
+        }
+    }
+
+    focus = {
+        id = DOC132_P_regions
+        icon = GFX_goal_DOC132_P_regions
+        x = 15
+        y = 11
+        cost = 14
+        prerequisite = { focus = DOC132_P_mvd }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_control = 6 }
+            doc132_all_republics_minus_3 = yes
+            set_country_flag = doc132_leader_grip
+            custom_effect_tooltip = DOC132_grip_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_P_arbitrariness
+        icon = GFX_goal_DOC132_P_arbitrariness
+        x = 19
+        y = 11
+        cost = 14
+        prerequisite = { focus = DOC132_P_mvd }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_stability = 0.04
+            add_to_variable = { doc132_unity = 5 }
+            custom_effect_tooltip = DOC132_unity_5_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_P_stability
+        icon = GFX_goal_DOC132_P_stability
+        x = 17
+        y = 12
+        cost = 14
+        prerequisite = { focus = DOC132_P_regions }
+        prerequisite = { focus = DOC132_P_arbitrariness }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_stability = 0.06
+            set_temp_variable = { doc121_delta = 4 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            custom_effect_tooltip = DOC132_viab_4_tt
+        }
+    }
+
+    focus = {
+        id = DOC132_P_union_lives
+        icon = GFX_goal_DOC132_P_union_lives
+        x = 17
+        y = 13
+        cost = 21
+        prerequisite = { focus = DOC132_P_stability }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            set_country_flag = doc132_regime_settled
+            custom_effect_tooltip = DOC132_settled_tt
+            country_event = { id = doc132.92 }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_first
+        icon = GFX_goal_DOC132_Y_first
+        x = 17
+        y = 8
+        cost = 7
+        prerequisite = { focus = DOC132_future }
+        allow_branch = { has_country_flag = doc132_ruler_yanaev }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 30
+            hidden_effect = { add_to_variable = { doc132_paralysis = 5 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_collective
+        icon = GFX_goal_DOC132_Y_collective
+        x = 17
+        y = 9
+        cost = 14
+        prerequisite = { focus = DOC132_Y_first }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_unity = 10 }
+            custom_effect_tooltip = DOC132_unity_10_tt
+            hidden_effect = { add_to_variable = { doc132_paralysis = 8 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_nobody
+        icon = GFX_goal_DOC132_Y_nobody
+        x = 17
+        y = 10
+        cost = 7
+        prerequisite = { focus = DOC132_Y_collective }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            doc132_equalize = yes
+            custom_effect_tooltip = DOC132_equalize_tt
+            hidden_effect = { add_to_variable = { doc132_paralysis = 8 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_reconcile
+        icon = GFX_goal_DOC132_Y_reconcile
+        x = 17
+        y = 11
+        cost = 14
+        prerequisite = { focus = DOC132_Y_nobody }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_to_variable = { doc132_unity = 10 }
+            custom_effect_tooltip = DOC132_unity_10_tt
+            hidden_effect = { add_to_variable = { doc132_paralysis = 8 } }
+            hidden_effect = { add_to_variable = { doc132_safety = 5 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_above
+        icon = GFX_goal_DOC132_Y_above
+        x = 17
+        y = 12
+        cost = 14
+        prerequisite = { focus = DOC132_Y_reconcile }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            set_temp_variable = { doc132_amt = 8 } doc132_gain_yanaev = yes
+            custom_effect_tooltip = DOC132_y5_tt
+            hidden_effect = { add_to_variable = { doc132_paralysis = 8 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_last_word
+        icon = GFX_goal_DOC132_Y_last_word
+        x = 17
+        y = 13
+        cost = 7
+        prerequisite = { focus = DOC132_Y_above }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_political_power = 50
+            hidden_effect = { add_to_variable = { doc132_paralysis = 8 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_outplayed
+        icon = GFX_goal_DOC132_Y_outplayed
+        x = 17
+        y = 14
+        cost = 3
+        prerequisite = { focus = DOC132_Y_last_word }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 25 }
+        completion_reward = {
+            add_stability = 0.05
+            add_political_power = 75
+            country_event = { id = doc132.93 }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_paper
+        icon = GFX_goal_DOC132_Y_paper
+        x = 15
+        y = 15
+        cost = 7
+        prerequisite = { focus = DOC132_Y_outplayed }
+        allow_branch = { has_country_flag = doc132_cat_1 }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 50 }
+        completion_reward = {
+            add_to_variable = { doc132_control = 3 }
+            hidden_effect = { add_to_variable = { doc132_safety = 4 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_silence
+        icon = GFX_goal_DOC132_Y_silence
+        x = 19
+        y = 15
+        cost = 7
+        prerequisite = { focus = DOC132_Y_outplayed }
+        allow_branch = { has_country_flag = doc132_cat_2 }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 50 }
+        completion_reward = {
+            add_political_power = 25
+            hidden_effect = { add_to_variable = { doc132_safety = 4 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_everyone
+        icon = GFX_goal_DOC132_Y_everyone
+        x = 17
+        y = 16
+        cost = 7
+        prerequisite = { focus = DOC132_Y_paper }
+        prerequisite = { focus = DOC132_Y_silence }
+        allow_branch = { has_country_flag = doc132_cat_3 }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 50 }
+        completion_reward = {
+            add_stability = 0.03
+            hidden_effect = { add_to_variable = { doc132_safety = 5 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_no_government
+        icon = GFX_goal_DOC132_Y_no_government
+        x = 17
+        y = 17
+        cost = 7
+        prerequisite = { focus = DOC132_Y_everyone }
+        allow_branch = { has_country_flag = doc132_cat_4 }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 50 }
+        completion_reward = {
+            hidden_effect = { add_to_variable = { doc132_safety = 5 } }
+        }
+    }
+
+    focus = {
+        id = DOC132_Y_gone
+        icon = GFX_goal_DOC132_Y_gone
+        x = 17
+        y = 18
+        cost = 7
+        prerequisite = { focus = DOC132_Y_no_government }
+        allow_branch = { has_country_flag = doc132_cat_4 }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        ai_will_do = { factor = 50 }
+        completion_reward = {
+            custom_effect_tooltip = DOC132_gone_tt
+            hidden_effect = { if = { limit = { NOT = { has_country_flag = doc132_disintegrated } } country_event = { id = doc132.74 } } }
+        }
+    }
+}

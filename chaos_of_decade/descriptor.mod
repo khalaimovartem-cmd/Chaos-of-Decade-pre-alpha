@@ -1,0 +1,13 @@
+version="0.1.15.1 CLAUDE VERSION"
+tags={ "Alternative History" "Historical" }
+name="Chaos of Decade — Prototype (0.1.15.1 CLAUDE VERSION)"
+supported_version="0.1.15.1 CLAUDE VERSION"
+replace_path="common/bookmarks"
+replace_path="common/frontend/backgrounds"
+replace_path="gfx/loadingscreens"
+replace_path="history/states"
+replace_path="history/countries"
+replace_path="common/national_focus"
+replace_path="events"
+replace_path="common/decisions"
+replace_path="common/on_actions"

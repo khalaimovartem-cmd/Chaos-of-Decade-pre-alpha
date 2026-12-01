@@ -1,0 +1,7 @@
+characters = {
+    DOC112_shushkevich = {
+        name = DOC112_shushkevich
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC112_shushkevich.dds" } }
+        country_leader = { ideology = centrism expire = "2000.1.1" traits = { } }
+    }
+}

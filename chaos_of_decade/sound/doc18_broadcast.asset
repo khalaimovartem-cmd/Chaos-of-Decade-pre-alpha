@@ -1,0 +1,13 @@
+sound = {
+    name = "doc18_moscow_radio_clip"
+    file = "doc18_moscow_radio.wav"
+    volume = 1.0
+}
+soundeffect = {
+    name = "doc18_moscow_radio"
+    sounds = { sound = "doc18_moscow_radio_clip" }
+    loop = no
+    is3d = no
+    max_audible = 1
+    volume = 0.9
+}

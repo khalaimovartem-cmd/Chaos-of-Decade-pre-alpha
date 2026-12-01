@@ -1,0 +1,1 @@
+opinion_modifiers = { DOC19_peace = { value = 15 } DOC19_condemn = { value = -25 } DOC19_baltic_support = { value = 35 } }

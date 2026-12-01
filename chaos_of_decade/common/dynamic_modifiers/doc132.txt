@@ -1,0 +1,6 @@
+DOC132_pressure = {
+    enable = { original_tag = SOV has_global_flag = doc112_coup_won }
+    icon = GFX_idea_DOC130_idea_mistrust
+    political_power_factor = doc132_pp_mod
+    stability_factor = doc132_st_mod
+}

@@ -1,0 +1,81 @@
+ideas = {
+    country = {
+        DOC132_committee = {
+            picture = DOC130_idea_emergency
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.10 stability_factor = -0.05 }
+        }
+        DOC132_army_rule = {
+            picture = DOC130_idea_vertical
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { war_support_factor = 0.10 army_org_factor = 0.05 stability_factor = -0.05 consumer_goods_factor = 0.03 }
+        }
+        DOC132_unified_command = {
+            picture = DOC130_idea_emergency
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { army_org_factor = 0.05 planning_speed = 0.10 }
+        }
+        DOC132_chekist_state = {
+            picture = DOC130_idea_mistrust
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = 0.15 stability_factor = -0.08 }
+        }
+        DOC132_invisible_vertical = {
+            picture = DOC130_idea_transition
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = 0.05 stability_factor = -0.02 }
+        }
+        DOC132_order_first = {
+            picture = DOC130_idea_party
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { stability_factor = 0.08 political_power_factor = -0.05 }
+        }
+        DOC132_unified_mvd = {
+            picture = DOC130_idea_vertical
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { stability_factor = 0.03 production_speed_buildings_factor = 0.05 }
+        }
+        DOC132_collective = {
+            picture = DOC130_idea_party
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { stability_factor = 0.05 political_power_factor = 0.10 }
+        }
+        DOC132_paper_orders = {
+            picture = DOC130_idea_paralysis
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.25 stability_factor = -0.10 production_speed_buildings_factor = -0.20 }
+        }
+        DOC132_breakdown = {
+            picture = DOC130_idea_absent
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.50 stability_factor = -0.30 army_org_factor = -0.30 industrial_capacity_factory = -0.25 }
+        }
+        DOC132_leningrad = {
+            picture = DOC19_street
+            removal_cost = -1
+            allowed = { original_tag = RSR }
+            modifier = { political_power_factor = 0.10 stability_factor = -0.05 }
+        }
+        DOC132_rsr_subordinate = {
+            picture = DOC130_idea_discredited
+            removal_cost = -1
+            allowed = { original_tag = RSR }
+            modifier = { political_power_factor = -0.15 }
+        }
+        DOC132_region_council = {
+            picture = DOC130_idea_absent
+            removal_cost = -1
+            modifier = { political_power_factor = -0.20 stability_factor = -0.10 }
+        }
+    }
+}

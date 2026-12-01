@@ -1,0 +1,3 @@
+DOC112_republic_desk = {
+    allowed = { OR = { original_tag = KAZ original_tag = BLR } }
+}

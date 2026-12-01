@@ -1,0 +1,127 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_DOC_wordmark"
+        texturefile = "gfx/interface/DOC/wordmark.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC_menu_panel"
+        texturefile = "gfx/interface/DOC/menu_panel.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC_countries_panel"
+        texturefile = "gfx/interface/DOC/countries_panel.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC_portrait_frame"
+        texturefile = "gfx/interface/DOC/portrait_frame.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC_scenario_panel"
+        texturefile = "gfx/interface/DOC/scenario_panel.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC_bookmark"
+        texturefile = "gfx/interface/DOC/bookmark.dds"
+    }
+    corneredTileSpriteType = {
+        name = "GFX_DOC_front_photo"
+        texturefile = "gfx/interface/DOC/cod_red_square.dds"
+        borderSize = { x = 0 y = 0 }
+        size = { x = 2560 y = 1440 }
+        tilingCenter = no
+        effectFile = "gfx/FX/doc111_menu_vhs.shader"
+    }
+    textSpriteType = {
+        name = "GFX_DOC_button_sp"
+        texturefile = "gfx/interface/DOC/button_sp.dds"
+        noOfFrames = 3
+        effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+    }
+    textSpriteType = {
+        name = "GFX_DOC_button_mp"
+        texturefile = "gfx/interface/DOC/button_mp.dds"
+        noOfFrames = 3
+        effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+    }
+    textSpriteType = {
+        name = "GFX_DOC_button_exit"
+        texturefile = "gfx/interface/DOC/button_exit.dds"
+        noOfFrames = 3
+        effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+    }
+    spriteType = {
+        name = "GFX_DOC_aux_settings"
+        texturefile = "gfx/interface/DOC/aux_settings.dds"
+        noOfFrames = 3
+        effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+    }
+    spriteType = {
+        name = "GFX_DOC_aux_career"
+        texturefile = "gfx/interface/DOC/aux_career.dds"
+        noOfFrames = 3
+        effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+    }
+    spriteType = {
+        name = "GFX_DOC_aux_friends"
+        texturefile = "gfx/interface/DOC/aux_friends.dds"
+        noOfFrames = 3
+        effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+    }
+    spriteType = {
+        name = "GFX_DOC_aux_credits"
+        texturefile = "gfx/interface/DOC/aux_credits.dds"
+        noOfFrames = 3
+        effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+    }
+    spriteType = {
+        name = "GFX_DOC_aux_sub"
+        texturefile = "gfx/interface/DOC/aux_sub.dds"
+        noOfFrames = 3
+        effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+    }
+    spriteType = {
+        name = "GFX_DOC_aux_debug"
+        texturefile = "gfx/interface/DOC/aux_debug.dds"
+        noOfFrames = 3
+        effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+    }
+    spriteType = {
+        name = "GFX_DOC_major_card"
+        texturefile = "gfx/interface/DOC/major_card.dds"
+        noOfFrames = 2
+        effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+    }
+    spriteType = {
+        name = "GFX_DOC_scenario_card"
+        texturefile = "gfx/interface/DOC/scenario_card.dds"
+        noOfFrames = 2
+        effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+    }
+    frameAnimatedSpriteType = {
+        name = "GFX_DOC_tracking"
+        texturefile = "gfx/interface/DOC/tracking.dds"
+        noOfFrames = 8
+        animation_rate_fps = 4
+        looping = yes
+        play_on_show = yes
+        pause_on_loop = 4.0
+        alwaystransparent = yes
+        effectFile = "gfx/FX/buttonstate_blendframes.lua"
+    }
+    spriteType = {
+        name = "GFX_DOC_event_protocol"
+        texturefile = "gfx/event_pictures/cod_protocol.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC_event_stores"
+        texturefile = "gfx/event_pictures/cod_stores.dds"
+    }
+    corneredTileSpriteType = {
+        name = "GFX_cod_red_square_small"
+        texturefile = "gfx/interface/DOC/cod_red_square_small.dds"
+        borderSize = { x = 0 y = 0 }
+        size = { x = 192 y = 144 }
+        tilingCenter = no
+        effectFile = "gfx/FX/buttonstate.shader"
+    }
+}

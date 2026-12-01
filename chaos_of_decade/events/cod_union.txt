@@ -1,0 +1,133 @@
+add_namespace = doc91_union
+
+country_event = {
+    id = doc91_union.1
+    title = doc91_union.1.t
+    desc = doc91_union.1.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { original_tag = SOV }
+    option = {
+        name = doc91_union.1.a
+    }
+}
+
+country_event = {
+    id = doc91_union.2
+    title = doc91_union.2.t
+    desc = doc91_union.2.d
+    picture = GFX_DOC91_event_hawks
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { original_tag = SOV }
+    option = {
+        name = doc91_union.2.a
+    }
+}
+
+country_event = {
+    id = doc91_union.3
+    title = doc91_union.3.t
+    desc = doc91_union.3.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { original_tag = SOV }
+    option = {
+        name = doc91_union.3.a
+    }
+}
+
+country_event = {
+    id = doc91_union.4
+    title = doc91_union.4.t
+    desc = doc91_union.4.d
+    picture = GFX_DOC91_event_riga
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { original_tag = SOV }
+    option = {
+        name = doc91_union.4.a
+        add_political_power = -10
+        add_stability = 0.01
+    }
+    option = {
+        name = doc91_union.4.b
+        add_political_power = 10
+        SOV = { add_power_balance_value = { id = DOC17_moscow value = 0.04 } }
+hidden_effect = {
+    RSR = { add_power_balance_value = { id = DOC19_rsr_balance value = 0.04 } }
+}
+    }
+}
+
+country_event = {
+    id = doc91_union.7
+    title = doc91_union.7.t
+    desc = doc91_union.7.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { original_tag = SOV }
+    option = {
+        name = doc91_union.7.a
+        SOV = { add_power_balance_value = { id = DOC17_moscow value = -0.05 } }
+hidden_effect = {
+    RSR = { add_power_balance_value = { id = DOC19_rsr_balance value = -0.05 } }
+}
+    }
+    option = {
+        name = doc91_union.7.b
+        add_stability = 0.02
+        SOV = { add_power_balance_value = { id = DOC17_moscow value = 0.04 } }
+hidden_effect = {
+    RSR = { add_power_balance_value = { id = DOC19_rsr_balance value = 0.04 } }
+}
+    }
+}
+
+country_event = {
+    id = doc91_union.10
+    title = doc91_union.10.t
+    desc = doc91_union.10.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { original_tag = SOV }
+    option = {
+        name = doc91_union.10.a
+    }
+}
+
+country_event = {
+    id = doc91_union.11
+    title = doc91_union.11.t
+    desc = doc91_union.11.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { original_tag = SOV }
+    option = {
+        name = doc91_union.11.a
+    }
+}
+
+country_event = {
+    id = doc91_union.12
+    title = doc91_union.12.t
+    desc = doc91_union.12.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { original_tag = SOV }
+    option = {
+        name = doc91_union.12.a
+    }
+}
+
+country_event = {
+    id = doc91_union.15
+    title = doc91_union.15.t
+    desc = doc91_union.15.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { original_tag = SOV }
+    option = {
+        name = doc91_union.15.a
+    }
+}

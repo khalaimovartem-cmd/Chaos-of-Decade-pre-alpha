@@ -1,0 +1,340 @@
+focus_tree = {
+    id = DOC112_BLR_tree
+    country = { factor = 0 modifier = { add = 100 original_tag = BLR } }
+    default = no
+    initial_show_position = { x = 4 y = 0 }
+
+    focus = {
+        id = DOC112_BLR_order
+        icon = GFX_goal_DOC112_BLR_focus_SOV_the_supreme_soviet
+        x = 4
+        y = 0
+        cost = 7
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = doc112_rep.2 }
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_preserve
+        icon = GFX_goal_DOC112_BLR_focus_generic_central_planning
+        x = 4
+        y = 1
+        cost = 35
+        prerequisite = { focus = DOC112_BLR_order }
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            add_stability = 0.05
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_march
+        icon = GFX_goal_DOC112_BLR_focus_generic_election
+        x = 4
+        y = 2
+        cost = 33
+        prerequisite = { focus = DOC112_BLR_preserve }
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            add_political_power = 20
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_loyalty
+        icon = GFX_goal_DOC112_BLR_focus_SOV_the_comecon
+        x = 2
+        y = 3
+        cost = 28
+        prerequisite = { focus = DOC112_BLR_march }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC112_BLR_loyalty_condition
+                doc112_negotiations_open = yes
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = {
+            factor = 8
+            modifier = { factor = 0.25 SOV = { check_variable = { SOV_union_viability < 41 } } }
+        }
+        completion_reward = {
+            add_opinion_modifier = { target = SOV modifier = doc112_partner }
+            country_event = { id = doc112_rep.8 }
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_treaty
+        icon = GFX_goal_DOC112_BLR_focus_generic_diplomatic_treaty
+        x = 2
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOC112_BLR_loyalty }
+        mutually_exclusive = { focus = DOC112_BLR_sovereignty }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC112_BLR_treaty_condition
+                has_global_flag = doc112_renewed
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            add_stability = 0.04
+            set_variable = { doc112_stance = 8 }
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_together
+        icon = GFX_goal_DOC112_BLR_focus_SOV_merge_plants
+        x = 2
+        y = 5
+        cost = 28
+        prerequisite = { focus = DOC112_BLR_treaty }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC112_BLR_together_condition
+                has_global_flag = doc112_renewed
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            if = {
+                limit = {
+                    has_idea = DOC112_i_BLR_supply
+                }
+                swap_ideas = { remove_idea = DOC112_i_BLR_supply add_idea = DOC112_i_BLR_contracts }
+            }
+            add_political_power = 25
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_moscow
+        icon = GFX_goal_DOC112_BLR_focus_generic_conspiracy
+        x = 6
+        y = 3
+        cost = 1
+        prerequisite = { focus = DOC112_BLR_march }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC112_BLR_moscow_condition
+                has_global_flag = DOC18_august_done
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            country_event = { id = doc112_rep.25 }
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_resign
+        icon = GFX_goal_DOC112_BLR_focus_generic_advisors
+        x = 6
+        y = 4
+        cost = 4
+        prerequisite = { focus = DOC112_BLR_moscow }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC112_BLR_resign_condition
+                doc112_historical_aftermath = yes
+                NOT = { date < 1991.8.21 }
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            add_political_power = 15
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_sovereignty
+        icon = GFX_goal_DOC112_BLR_focus_generic_commission
+        x = 6
+        y = 5
+        cost = 1
+        prerequisite = { focus = DOC112_BLR_resign }
+        mutually_exclusive = { focus = DOC112_BLR_treaty }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC112_BLR_sovereignty_condition
+                has_global_flag = doc112_day_minsk
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            add_stability = 0.03
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_republic
+        icon = GFX_goal_DOC112_BLR_shield
+        x = 6
+        y = 6
+        cost = 25
+        prerequisite = { focus = DOC112_BLR_sovereignty }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC112_BLR_republic_condition
+                doc112_historical_aftermath = yes
+                NOT = { date < 1991.8.25 }
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            add_political_power = 25
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_cabinet
+        icon = GFX_goal_DOC112_BLR_focus_generic_commission
+        x = 6
+        y = 7
+        cost = 35
+        prerequisite = { focus = DOC112_BLR_republic }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC112_BLR_cabinet_condition
+                has_global_flag = doc112_day_belarus
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            country_event = { id = doc112_rep.17 }
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_forest
+        icon = GFX_goal_DOC112_BLR_focus_generic_conference
+        x = 6
+        y = 8
+        cost = 7
+        prerequisite = { focus = DOC112_BLR_cabinet }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC112_BLR_forest_condition
+                doc112_historical_aftermath = yes
+                NOT = { date < 1991.12.1 }
+            }
+        }
+        cancel_if_invalid = yes
+        ai_will_do = {
+            factor = 8
+        }
+        completion_reward = {
+            add_opinion_modifier = { target = UKR modifier = doc112_partner }
+            add_opinion_modifier = { target = RSR modifier = doc112_partner }
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_enterprises
+        icon = GFX_goal_DOC112_BLR_focus_generic_communist_industry
+        x = 9
+        y = 1
+        cost = 28
+        prerequisite = { focus = DOC112_BLR_order }
+        ai_will_do = {
+            factor = 2
+        }
+        completion_reward = {
+            add_ideas = DOC112_i_BLR_orders
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_minsk
+        icon = GFX_goal_DOC112_BLR_goal_generic_construction2
+        x = 9
+        y = 2
+        cost = 28
+        prerequisite = { focus = DOC112_BLR_enterprises }
+        ai_will_do = {
+            factor = 2
+        }
+        completion_reward = {
+            capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_assembly
+        icon = GFX_goal_DOC112_BLR_focus_generic_tank_assembly
+        x = 9
+        y = 3
+        cost = 35
+        prerequisite = { focus = DOC112_BLR_minsk }
+        ai_will_do = {
+            factor = 2
+        }
+        completion_reward = {
+            add_ideas = DOC112_i_BLR_assembly
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_relief
+        icon = GFX_goal_DOC112_BLR_focus_generic_field_hostpital
+        x = 11
+        y = 2
+        cost = 35
+        prerequisite = { focus = DOC112_BLR_enterprises }
+        ai_will_do = {
+            factor = 2
+        }
+        completion_reward = {
+            swap_ideas = { remove_idea = DOC112_i_BLR_fallout add_idea = DOC112_i_BLR_relief }
+        }
+    }
+
+    focus = {
+        id = DOC112_BLR_links
+        icon = GFX_goal_DOC112_BLR_focus_generic_railroad
+        x = 11
+        y = 3
+        cost = 21
+        prerequisite = { focus = DOC112_BLR_relief }
+        ai_will_do = {
+            factor = 2
+        }
+        completion_reward = {
+            set_country_flag = doc112_trade_open
+            custom_effect_tooltip = DOC112_trade_tt
+        }
+    }
+}

@@ -1,0 +1,7 @@
+characters = {
+ DOC_HAI_1991 = {
+  name = DOC_HAI_1991_NAME
+  portraits = { civilian = { large = "gfx/leaders/DOC/HAI.dds" } }
+  country_leader = { ideology = conservatism expire = "2000.1.1" }
+ }
+}

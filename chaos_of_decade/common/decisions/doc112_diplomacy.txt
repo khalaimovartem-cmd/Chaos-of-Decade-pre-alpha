@@ -1,0 +1,65 @@
+DOC112_republic_desk = {
+    DOC112_visit_UKR = {
+        allowed = { original_tag = KAZ }
+        visible = {
+            has_country_flag = doc112_mediation_open
+            doc112_negotiations_open = yes
+        }
+        available = { country_exists = UKR }
+        cost = 20
+        fire_only_once = yes
+        ai_will_do = { factor = 3 }
+        complete_effect = {
+            UKR = {
+                country_event = { id = doc112_rep.31 }
+            }
+        }
+    }
+    DOC112_visit_BLR = {
+        allowed = { original_tag = KAZ }
+        visible = {
+            has_country_flag = doc112_mediation_open
+            doc112_negotiations_open = yes
+        }
+        available = { country_exists = BLR }
+        cost = 20
+        fire_only_once = yes
+        ai_will_do = { factor = 3 }
+        complete_effect = {
+            BLR = {
+                country_event = { id = doc112_rep.32 }
+            }
+        }
+    }
+    DOC112_trade = {
+        allowed = { original_tag = BLR }
+        visible = {
+            has_country_flag = doc112_trade_open
+            has_idea = DOC112_i_BLR_supply
+        }
+        available = { country_exists = RSR }
+        cost = 30
+        fire_only_once = yes
+        ai_will_do = { factor = 3 }
+        complete_effect = {
+            RSR = {
+                country_event = { id = doc112_rep.33 }
+            }
+        }
+    }
+    DOC112_space = {
+        allowed = { original_tag = KAZ }
+        visible = {
+            has_country_flag = doc112_space_open
+        }
+        available = { country_exists = RSR }
+        cost = 30
+        fire_only_once = yes
+        ai_will_do = { factor = 3 }
+        complete_effect = {
+            RSR = {
+                country_event = { id = doc112_rep.34 }
+            }
+        }
+    }
+}

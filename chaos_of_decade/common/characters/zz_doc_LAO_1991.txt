@@ -1,0 +1,7 @@
+characters = {
+ DOC_LAO_1991 = {
+  name = DOC_LAO_1991_NAME
+  portraits = { civilian = { large = "gfx/leaders/DOC/LAO.dds" } }
+  country_leader = { ideology = marxism expire = "2000.1.1" }
+ }
+}

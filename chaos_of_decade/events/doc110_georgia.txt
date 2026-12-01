@@ -1,0 +1,50 @@
+add_namespace = doc110_georgia
+
+country_event = {
+    id = doc110_georgia.1
+    hidden = yes
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = {
+        tag = GEO
+        NOT = { has_global_flag = DOC110_georgia_independent }
+    }
+    immediate = {
+        set_global_flag = DOC110_georgia_independent
+        if = {
+            limit = { is_subject = yes }
+            overlord = { end_puppet = GEO }
+        }
+        if = {
+            limit = {
+                has_country_flag = DOC18_pact_member
+                is_in_faction = yes
+                is_faction_leader = no
+            }
+            faction_leader = { remove_from_faction = GEO }
+        }
+        set_cosmetic_tag = GEO_DOC110_FREE
+        SOV = { doc121_record_geo = yes }
+        every_country = {
+            limit = { is_ai = no NOT = { has_country_flag = DOC110_georgia_news_sent } }
+            set_country_flag = DOC110_georgia_news_sent
+            news_event = { id = doc110_georgia.2 }
+        }
+    }
+}
+
+news_event = {
+    id = doc110_georgia.2
+    title = doc110_georgia.2.t
+    desc = doc110_georgia.2.d
+    picture = GFX_DOC110_georgia_independence
+    major = no
+    is_triggered_only = yes
+    trigger = {
+        is_ai = no
+        has_global_flag = DOC110_georgia_independent
+        NOT = { has_country_flag = DOC110_georgia_news_read }
+    }
+    immediate = { set_country_flag = DOC110_georgia_news_read }
+    option = { name = doc110_georgia.2.a }
+}

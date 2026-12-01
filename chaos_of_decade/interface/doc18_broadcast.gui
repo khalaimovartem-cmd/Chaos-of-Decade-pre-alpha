@@ -1,0 +1,43 @@
+guiTypes = {
+    containerWindowType = {
+        name = "doc18_broadcast_window"
+        orientation = center
+        position = { x = -334 y = -231 }
+        size = { width = 668 height = 462 }
+        moveable = yes
+        show_sound = doc18_moscow_radio
+        background = { name = "plate" spriteType = "GFX_DOC18_broadcast" }
+        instantTextBoxType = {
+            name = "caption"
+            position = { x = 36 y = 293 }
+            font = "hoi_18mbs"
+            text = "DOC18_august_title"
+            maxWidth = 596 maxHeight = 42 format = left
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "quotation"
+            position = { x = 36 y = 335 }
+            font = "hoi_18mbs"
+            text = "DOC18_august_quote"
+            maxWidth = 596 maxHeight = 52 format = left
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "attribution"
+            position = { x = 36 y = 385 }
+            font = "hoi_16mbs"
+            text = "DOC19_quote_author"
+            maxWidth = 596 maxHeight = 22 format = right
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "doc18_close"
+            position = { x = 170 y = 416 }
+            spriteType = "GFX_DOC18_broadcast_close"
+            buttonText = "DOC18_august_close"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+    }
+}

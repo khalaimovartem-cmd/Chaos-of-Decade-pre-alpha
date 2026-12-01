@@ -1,0 +1,5 @@
+spriteTypes = {
+    spriteType = { name = "GFX_DOC18_broadcast" texturefile = "gfx/interface/DOC18/broadcast.dds" }
+    spriteType = { name = "GFX_DOC18_broadcast_close" texturefile = "gfx/interface/DOC18/close.dds" effectFile = "gfx/FX/buttonstate.lua" }
+    spriteType = { name = "GFX_DOC18_prague" texturefile = "gfx/event_pictures/doc18_prague.dds" }
+}

@@ -1,0 +1,13 @@
+DOC132_category = {
+    allowed = { original_tag = SOV }
+    visible = { doc132_regime = yes has_country_flag = doc132_gui_on }
+    visible_when_empty = yes
+    priority = 150
+    scripted_gui = doc132_launcher
+}
+
+DOC132_russia = {
+    allowed = { original_tag = RSR }
+    visible = { doc132_regime = yes SOV = { check_variable = { doc132_stage < 2 } } }
+    priority = 150
+}

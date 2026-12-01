@@ -1,0 +1,148 @@
+DOC130_preservation = {
+    DOC130_dec_talks = {
+        icon = GFX_DOC130_dec_talks
+        cost = 35
+        days_remove = 14
+        fire_only_once = yes
+        allowed = { original_tag = SOV }
+        available = { doc130_preservation_open = yes check_variable = { doc112_member_count > 0 } }
+        complete_effect = { custom_effect_tooltip = DOC130_after_days }
+        remove_effect = {
+            if = {
+                limit = { doc130_preservation_open = yes }
+                DOC130_republics_up = yes
+                if = { limit = { doc132_regime = yes }
+                add_to_variable = { doc132_control = 3 }
+                doc132_all_republics_minus_2 = yes
+                doc132_bound = yes
+            } else = { DOC130_viability_gain_3 = yes }
+                add_stability = 0.01
+                doc130_review_spirits = yes
+            }
+        }
+        ai_will_do = { base = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+    }
+
+    DOC130_dec_food = {
+        icon = GFX_DOC130_dec_food
+        cost = 50
+        days_remove = 21
+        fire_only_once = yes
+        allowed = { original_tag = SOV }
+        available = { doc130_preservation_open = yes  }
+        complete_effect = { custom_effect_tooltip = DOC130_after_days }
+        remove_effect = {
+            if = {
+                limit = { doc130_preservation_open = yes }
+                DOC130_economy_up = yes
+                if = { limit = { doc132_regime = yes }
+                add_to_variable = { doc132_control = 4 }
+                doc132_all_republics_minus_2 = yes
+                doc132_bound = yes
+            } else = { DOC130_viability_gain_4 = yes }
+                add_stability = 0.03
+                doc130_review_spirits = yes
+            }
+        }
+        ai_will_do = { base = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+    }
+
+    DOC130_dec_plants = {
+        icon = GFX_DOC130_dec_plants
+        cost = 40
+        days_remove = 30
+        fire_only_once = yes
+        allowed = { original_tag = SOV }
+        available = { doc130_preservation_open = yes  }
+        complete_effect = { custom_effect_tooltip = DOC130_after_days }
+        remove_effect = {
+            if = {
+                limit = { doc130_preservation_open = yes }
+                DOC130_economy_up = yes
+                if = { limit = { doc132_regime = yes }
+                add_to_variable = { doc132_control = 3 }
+                doc132_all_republics_minus_2 = yes
+                doc132_bound = yes
+            } else = { DOC130_viability_gain_3 = yes }
+                add_stability = 0.01
+                doc130_review_spirits = yes
+            }
+        }
+        ai_will_do = { base = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+    }
+
+    DOC130_dec_summit = {
+        icon = GFX_DOC130_dec_summit
+        cost = 60
+        days_remove = 14
+        fire_only_once = yes
+        allowed = { original_tag = SOV }
+        available = { doc130_preservation_open = yes check_variable = { doc112_member_count > 0 } }
+        complete_effect = { custom_effect_tooltip = DOC130_after_days }
+        remove_effect = {
+            if = {
+                limit = { doc130_preservation_open = yes }
+                DOC130_republics_up = yes
+                DOC130_authority_up = yes
+                if = { limit = { doc132_regime = yes }
+                add_to_variable = { doc132_control = 4 }
+                doc132_all_republics_minus_2 = yes
+                doc132_bound = yes
+            } else = { DOC130_viability_gain_5 = yes }
+                add_stability = 0.02
+                doc130_review_spirits = yes
+            }
+        }
+        ai_will_do = { base = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+    }
+
+    DOC130_dec_funding = {
+        icon = GFX_DOC130_dec_funding
+        cost = 50
+        days_remove = 21
+        fire_only_once = yes
+        allowed = { original_tag = SOV }
+        available = { doc130_preservation_open = yes  }
+        complete_effect = { custom_effect_tooltip = DOC130_after_days }
+        remove_effect = {
+            if = {
+                limit = { doc130_preservation_open = yes }
+                DOC130_authority_up = yes
+                if = { limit = { doc132_regime = yes }
+                add_to_variable = { doc132_control = 4 }
+                doc132_all_republics_minus_2 = yes
+                doc132_bound = yes
+            } else = { DOC130_viability_gain_4 = yes }
+                add_stability = 0.02
+                doc130_review_spirits = yes
+            }
+        }
+        ai_will_do = { base = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+    }
+
+    DOC130_dec_guarantees = {
+        icon = GFX_DOC130_dec_guarantees
+        cost = 45
+        days_remove = 14
+        fire_only_once = yes
+        allowed = { original_tag = SOV }
+        available = { doc130_preservation_open = yes check_variable = { doc112_member_count > 0 } }
+        complete_effect = { custom_effect_tooltip = DOC130_after_days }
+        remove_effect = {
+            if = {
+                limit = { doc130_preservation_open = yes }
+                DOC130_republics_up = yes
+                DOC130_economy_up = yes
+                if = { limit = { doc132_regime = yes }
+                add_to_variable = { doc132_control = 4 }
+                doc132_all_republics_minus_2 = yes
+                doc132_bound = yes
+            } else = { DOC130_viability_gain_4 = yes }
+                add_stability = 0.01
+                doc130_review_spirits = yes
+                doc130_review_spirits = yes
+            }
+        }
+        ai_will_do = { base = 2 modifier = { factor = 0 is_historical_focus_on = yes } }
+    }
+}

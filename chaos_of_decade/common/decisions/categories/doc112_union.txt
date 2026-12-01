@@ -1,0 +1,9 @@
+DOC112_fate = {
+    allowed = {
+        OR = { tag = SOV tag = RSR tag = UKR tag = BLR tag = KAZ tag = UZB tag = AZR tag = KYR tag = TAJ tag = TMS tag = MOL tag = ARM tag = GEO tag = LIT tag = LAT tag = EST }
+    }
+    visible = { doc112_board_access = yes }
+    visible_when_empty = yes
+    priority = 100
+    scripted_gui = doc112_launcher
+}

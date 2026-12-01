@@ -1,0 +1,10 @@
+capital = 202
+recruit_character = DOC_UKR_leader
+set_politics = { ruling_party = communism elections_allowed = no }
+set_popularities = { communism = 100 }
+set_stability = 0.5
+set_war_support = 0.1
+set_research_slots = 3
+set_technology = { infantry_weapons = 1 tech_support = 1 tech_trucks = 1 gw_artillery = 1 }
+add_ideas = { civilian_economy volunteer_only free_trade DOC19_legacy DOC112_i_UKR_between DOC112_i_UKR_heart DOC112_i_UKR_rukh DOC112_i_UKR_fallout DOC112_i_UKR_miners }
+set_country_flag = DOC_prototype_country

@@ -1,0 +1,36 @@
+capital = 219
+recruit_character = DOC_SOV_leader
+set_politics = { ruling_party = communism elections_allowed = no }
+set_popularities = { communism = 100 }
+set_stability = 0.5
+set_war_support = 0.1
+set_research_slots = 3
+set_technology = { infantry_weapons = 1 tech_support = 1 tech_trucks = 1 gw_artillery = 1 }
+add_ideas = { civilian_economy volunteer_only free_trade DOC19_dual DOC19_legacy DOC110_army }
+set_country_flag = DOC_prototype_country
+create_faction = "DOC_UNION"
+set_autonomy = { target = RSR autonomous_state = autonomy_puppet }
+add_to_faction = RSR
+set_autonomy = { target = UKR autonomous_state = autonomy_puppet }
+add_to_faction = UKR
+set_autonomy = { target = BLR autonomous_state = autonomy_puppet }
+add_to_faction = BLR
+set_autonomy = { target = GEO autonomous_state = autonomy_puppet }
+add_to_faction = GEO
+set_autonomy = { target = ARM autonomous_state = autonomy_puppet }
+add_to_faction = ARM
+set_autonomy = { target = AZR autonomous_state = autonomy_puppet }
+add_to_faction = AZR
+set_autonomy = { target = KAZ autonomous_state = autonomy_puppet }
+add_to_faction = KAZ
+set_autonomy = { target = UZB autonomous_state = autonomy_puppet }
+add_to_faction = UZB
+set_autonomy = { target = KYR autonomous_state = autonomy_puppet }
+add_to_faction = KYR
+set_autonomy = { target = TAJ autonomous_state = autonomy_puppet }
+add_to_faction = TAJ
+set_autonomy = { target = TMS autonomous_state = autonomy_puppet }
+add_to_faction = TMS
+set_autonomy = { target = MOL autonomous_state = autonomy_puppet }
+add_to_faction = MOL
+set_power_balance = { id = DOC17_moscow left_side = DOC17_kremlin_side right_side = DOC17_whitehouse_side set_value = -0.30 }

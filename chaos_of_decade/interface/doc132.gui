@@ -1,0 +1,1495 @@
+guiTypes = {
+    containerWindowType = {
+        name = "doc132_launcher_window"
+        size = { width = 100% height = 42 }
+        buttonType = {
+            name = "doc132_open"
+            position = { x = 12 y = 3 }
+            spriteType = "GFX_DOC112_open"
+            buttonText = "DOC132_open"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+    }
+
+    containerWindowType = {
+        name = "doc132_window"
+        orientation = center
+        position = { x = -480 y = -350 }
+        size = { width = 960 height = 700 }
+        moveable = yes
+        background = { name = "plate" spriteType = "GFX_DOC132_panel" }
+        instantTextBoxType = {
+            name = "title"
+            position = { x = 24 y = 14 }
+            font = "hoi_24header"
+            text = "DOC132_title"
+            format = left
+            maxWidth = 760 maxHeight = 30
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "subtitle"
+            position = { x = 26 y = 44 }
+            font = "hoi_16mbs"
+            text = "DOC132_subtitle"
+            format = left
+            maxWidth = 600 maxHeight = 20
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "doc132_close"
+            position = { x = 918 y = 14 }
+            spriteType = "GFX_DOC112_close"
+            buttonText = ""
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "portrait_yanaev"
+            position = { x = 48 y = 74 }
+            spriteType = "GFX_DOC132_portrait_yanaev"
+            pdx_tooltip = "DOC132_tt_yanaev"
+        }
+        iconType = {
+            name = "leadmark_yanaev"
+            position = { x = 24 y = 74 }
+            spriteType = "GFX_DOC132_leadmark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "name_yanaev"
+            position = { x = 18 y = 186 }
+            font = "hoi_18mbs"
+            text = "DOC132_name_yanaev"
+            format = centre
+            maxWidth = 144 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "post_yanaev"
+            position = { x = 18 y = 206 }
+            font = "hoi_16mbs"
+            text = "DOC132_post_yanaev"
+            format = centre
+            maxWidth = 144 maxHeight = 32
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "inf_yanaev"
+            position = { x = 18 y = 240 }
+            font = "hoi_24header"
+            text = "DOC132_inf_yanaev"
+            format = centre
+            maxWidth = 144 maxHeight = 30
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bar_yanaev"
+            position = { x = 30 y = 272 }
+            spriteType = "GFX_DOC132_bar"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "s_yanaev"
+            position = { x = 22 y = 284 }
+            spriteType = "GFX_DOC132_btn_small"
+            buttonText = "DOC132_btn_s"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_s_yanaev_tt"
+        }
+        iconType = {
+            name = "portrait_yazov"
+            position = { x = 200 y = 74 }
+            spriteType = "GFX_DOC132_portrait_yazov"
+            pdx_tooltip = "DOC132_tt_yazov"
+        }
+        iconType = {
+            name = "leadmark_yazov"
+            position = { x = 176 y = 74 }
+            spriteType = "GFX_DOC132_leadmark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "name_yazov"
+            position = { x = 170 y = 186 }
+            font = "hoi_18mbs"
+            text = "DOC132_name_yazov"
+            format = centre
+            maxWidth = 144 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "post_yazov"
+            position = { x = 170 y = 206 }
+            font = "hoi_16mbs"
+            text = "DOC132_post_yazov"
+            format = centre
+            maxWidth = 144 maxHeight = 32
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "inf_yazov"
+            position = { x = 170 y = 240 }
+            font = "hoi_24header"
+            text = "DOC132_inf_yazov"
+            format = centre
+            maxWidth = 144 maxHeight = 30
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bar_yazov"
+            position = { x = 182 y = 272 }
+            spriteType = "GFX_DOC132_bar"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "s_yazov"
+            position = { x = 174 y = 284 }
+            spriteType = "GFX_DOC132_btn_small"
+            buttonText = "DOC132_btn_s"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_s_yazov_tt"
+        }
+        iconType = {
+            name = "portrait_kryuchkov"
+            position = { x = 352 y = 74 }
+            spriteType = "GFX_DOC132_portrait_kryuchkov"
+            pdx_tooltip = "DOC132_tt_kryuchkov"
+        }
+        iconType = {
+            name = "leadmark_kryuchkov"
+            position = { x = 328 y = 74 }
+            spriteType = "GFX_DOC132_leadmark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "name_kryuchkov"
+            position = { x = 322 y = 186 }
+            font = "hoi_18mbs"
+            text = "DOC132_name_kryuchkov"
+            format = centre
+            maxWidth = 144 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "post_kryuchkov"
+            position = { x = 322 y = 206 }
+            font = "hoi_16mbs"
+            text = "DOC132_post_kryuchkov"
+            format = centre
+            maxWidth = 144 maxHeight = 32
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "inf_kryuchkov"
+            position = { x = 322 y = 240 }
+            font = "hoi_24header"
+            text = "DOC132_inf_kryuchkov"
+            format = centre
+            maxWidth = 144 maxHeight = 30
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bar_kryuchkov"
+            position = { x = 334 y = 272 }
+            spriteType = "GFX_DOC132_bar"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "s_kryuchkov"
+            position = { x = 326 y = 284 }
+            spriteType = "GFX_DOC132_btn_small"
+            buttonText = "DOC132_btn_s"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_s_kryuchkov_tt"
+        }
+        iconType = {
+            name = "portrait_pugo"
+            position = { x = 504 y = 74 }
+            spriteType = "GFX_DOC132_portrait_pugo"
+            pdx_tooltip = "DOC132_tt_pugo"
+        }
+        iconType = {
+            name = "leadmark_pugo"
+            position = { x = 480 y = 74 }
+            spriteType = "GFX_DOC132_leadmark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "name_pugo"
+            position = { x = 474 y = 186 }
+            font = "hoi_18mbs"
+            text = "DOC132_name_pugo"
+            format = centre
+            maxWidth = 144 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "post_pugo"
+            position = { x = 474 y = 206 }
+            font = "hoi_16mbs"
+            text = "DOC132_post_pugo"
+            format = centre
+            maxWidth = 144 maxHeight = 32
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "inf_pugo"
+            position = { x = 474 y = 240 }
+            font = "hoi_24header"
+            text = "DOC132_inf_pugo"
+            format = centre
+            maxWidth = 144 maxHeight = 30
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bar_pugo"
+            position = { x = 486 y = 272 }
+            spriteType = "GFX_DOC132_bar"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "s_pugo"
+            position = { x = 478 y = 284 }
+            spriteType = "GFX_DOC132_btn_small"
+            buttonText = "DOC132_btn_s"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_s_pugo_tt"
+        }
+        instantTextBoxType = {
+            name = "state_head"
+            position = { x = 630 y = 72 }
+            font = "hoi_18mbs"
+            text = "DOC132_state_head"
+            format = left
+            maxWidth = 300 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "ind_unity"
+            position = { x = 632 y = 100 }
+            font = "hoi_16mbs"
+            text = "DOC132_ind_unity"
+            format = left
+            maxWidth = 220 maxHeight = 22
+            pdx_tooltip = "DOC132_ind_unity_tt"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "ind_unity_v"
+            position = { x = 852 y = 100 }
+            font = "hoi_18mbs"
+            text = "DOC132_ind_unity_v"
+            format = right
+            maxWidth = 80 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "ind_unity_bar"
+            position = { x = 634 y = 124 }
+            spriteType = "GFX_DOC132_bar_wide"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "ind_stab"
+            position = { x = 632 y = 144 }
+            font = "hoi_16mbs"
+            text = "DOC132_ind_stab"
+            format = left
+            maxWidth = 220 maxHeight = 22
+            pdx_tooltip = "DOC132_ind_stab_tt"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "ind_stab_v"
+            position = { x = 852 y = 144 }
+            font = "hoi_18mbs"
+            text = "DOC132_ind_stab_v"
+            format = right
+            maxWidth = 80 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "ind_stab_bar"
+            position = { x = 634 y = 168 }
+            spriteType = "GFX_DOC132_bar_wide"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "ind_control"
+            position = { x = 632 y = 188 }
+            font = "hoi_16mbs"
+            text = "DOC132_ind_control"
+            format = left
+            maxWidth = 220 maxHeight = 22
+            pdx_tooltip = "DOC132_ind_control_tt"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "ind_control_v"
+            position = { x = 852 y = 188 }
+            font = "hoi_18mbs"
+            text = "DOC132_ind_control_v"
+            format = right
+            maxWidth = 80 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "ind_control_bar"
+            position = { x = 634 y = 212 }
+            spriteType = "GFX_DOC132_bar_wide"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "ind_viab"
+            position = { x = 632 y = 232 }
+            font = "hoi_16mbs"
+            text = "DOC132_ind_viab"
+            format = left
+            maxWidth = 220 maxHeight = 22
+            pdx_tooltip = "DOC132_ind_viab_tt"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "ind_viab_v"
+            position = { x = 852 y = 232 }
+            font = "hoi_18mbs"
+            text = "DOC132_ind_viab_v"
+            format = right
+            maxWidth = 80 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "ind_viab_bar"
+            position = { x = 634 y = 256 }
+            spriteType = "GFX_DOC132_bar_wide"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "top_line"
+            position = { x = 632 y = 278 }
+            font = "hoi_16mbs"
+            text = "DOC132_top_line"
+            format = left
+            maxWidth = 300 maxHeight = 40
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "tab_rsr"
+            position = { x = 20 y = 320 }
+            spriteType = "GFX_DOC132_tab"
+            buttonText = "DOC132_tab_rsr"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "tab_rsr_on"
+            position = { x = 20 y = 320 }
+            spriteType = "GFX_DOC132_tab_on"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "tab_rep"
+            position = { x = 230 y = 320 }
+            spriteType = "GFX_DOC132_tab"
+            buttonText = "DOC132_tab_rep"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "tab_rep_on"
+            position = { x = 230 y = 320 }
+            spriteType = "GFX_DOC132_tab_on"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "tab_com"
+            position = { x = 440 y = 320 }
+            spriteType = "GFX_DOC132_tab"
+            buttonText = "DOC132_tab_com"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "tab_com_on"
+            position = { x = 440 y = 320 }
+            spriteType = "GFX_DOC132_tab_on"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "tab_hint"
+            position = { x = 660 y = 326 }
+            font = "hoi_16mbs"
+            text = "DOC132_tab_hint"
+            format = right
+            maxWidth = 280 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsr_head"
+            position = { x = 22 y = 362 }
+            font = "hoi_18mbs"
+            text = "DOC132_rsr_head"
+            format = left
+            maxWidth = 600 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsr_left"
+            position = { x = 22 y = 388 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsr_left"
+            format = left
+            maxWidth = 400 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsr_right"
+            position = { x = 520 y = 388 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsr_right"
+            format = right
+            maxWidth = 418 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rsr_balance"
+            position = { x = 20 y = 412 }
+            spriteType = "GFX_DOC132_balance"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsr_moscow"
+            position = { x = 22 y = 434 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsr_moscow"
+            format = left
+            maxWidth = 300 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsr_house"
+            position = { x = 330 y = 434 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsr_house"
+            format = left
+            maxWidth = 300 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsr_stage"
+            position = { x = 640 y = 434 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsr_stage"
+            format = left
+            maxWidth = 300 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "r_moscow"
+            position = { x = 20 y = 466 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_r_moscow_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_r_moscow_tt"
+        }
+        buttonType = {
+            name = "r_martial"
+            position = { x = 20 y = 500 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_r_martial_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_r_martial_tt"
+        }
+        buttonType = {
+            name = "r_broadcast"
+            position = { x = 20 y = 534 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_r_broadcast_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_r_broadcast_tt"
+        }
+        buttonType = {
+            name = "l_deputies"
+            position = { x = 20 y = 466 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_l_deputies_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_l_deputies_tt"
+        }
+        buttonType = {
+            name = "l_regions"
+            position = { x = 20 y = 500 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_l_regions_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_l_regions_tt"
+        }
+        buttonType = {
+            name = "l_guarantees"
+            position = { x = 20 y = 534 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_l_guarantees_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_l_guarantees_tt"
+        }
+        buttonType = {
+            name = "l_recognition"
+            position = { x = 20 y = 568 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_l_recognition_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_l_recognition_tt"
+        }
+        buttonType = {
+            name = "r_ministries"
+            position = { x = 330 y = 466 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_r_ministries_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_r_ministries_tt"
+        }
+        buttonType = {
+            name = "r_subordinate"
+            position = { x = 330 y = 500 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_r_subordinate_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_r_subordinate_tt"
+        }
+        buttonType = {
+            name = "l_space"
+            position = { x = 330 y = 466 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_l_space_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_l_space_tt"
+        }
+        buttonType = {
+            name = "l_talks"
+            position = { x = 330 y = 500 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_l_talks_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_l_talks_tt"
+        }
+        buttonType = {
+            name = "l_treaty"
+            position = { x = 330 y = 534 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_l_treaty_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_l_treaty_tt"
+        }
+        buttonType = {
+            name = "l_powers"
+            position = { x = 330 y = 568 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_l_powers_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_l_powers_tt"
+        }
+        buttonType = {
+            name = "k_isolation"
+            position = { x = 640 y = 466 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_k_isolation_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_k_isolation_tt"
+        }
+        buttonType = {
+            name = "z_district"
+            position = { x = 640 y = 500 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_z_district_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_z_district_tt"
+        }
+        instantTextBoxType = {
+            name = "rsr_paths"
+            position = { x = 642 y = 540 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsr_paths"
+            format = left
+            maxWidth = 300 maxHeight = 130
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsr_foot"
+            position = { x = 22 y = 640 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsr_foot"
+            format = left
+            maxWidth = 610 maxHeight = 44
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rep_head"
+            position = { x = 22 y = 362 }
+            font = "hoi_18mbs"
+            text = "DOC132_rep_head"
+            format = left
+            maxWidth = 600 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "h_DOC132_col_name"
+            position = { x = 36 y = 388 }
+            font = "hoi_16mbs"
+            text = "DOC132_col_name"
+            format = left
+            maxWidth = 220 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "h_DOC132_col_sov"
+            position = { x = 262 y = 388 }
+            font = "hoi_16mbs"
+            text = "DOC132_col_sov"
+            format = left
+            maxWidth = 120 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "h_DOC132_col_growth"
+            position = { x = 392 y = 388 }
+            font = "hoi_16mbs"
+            text = "DOC132_col_growth"
+            format = left
+            maxWidth = 80 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "h_DOC132_col_status"
+            position = { x = 476 y = 388 }
+            font = "hoi_16mbs"
+            text = "DOC132_col_status"
+            format = left
+            maxWidth = 160 maxHeight = 20
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "selmark_UKR"
+            position = { x = 18 y = 414 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_UKR"
+            position = { x = 36 y = 412 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_UKR"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_UKR"
+            position = { x = 262 y = 412 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_UKR"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_UKR"
+            position = { x = 308 y = 420 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_UKR"
+            position = { x = 392 y = 412 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_UKR"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_UKR"
+            position = { x = 476 y = 412 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_UKR"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_UKR"
+            position = { x = 632 y = 412 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "selmark_BLR"
+            position = { x = 18 y = 440 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_BLR"
+            position = { x = 36 y = 438 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_BLR"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_BLR"
+            position = { x = 262 y = 438 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_BLR"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_BLR"
+            position = { x = 308 y = 446 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_BLR"
+            position = { x = 392 y = 438 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_BLR"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_BLR"
+            position = { x = 476 y = 438 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_BLR"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_BLR"
+            position = { x = 632 y = 438 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "selmark_KAZ"
+            position = { x = 18 y = 466 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_KAZ"
+            position = { x = 36 y = 464 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_KAZ"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_KAZ"
+            position = { x = 262 y = 464 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_KAZ"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_KAZ"
+            position = { x = 308 y = 472 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_KAZ"
+            position = { x = 392 y = 464 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_KAZ"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_KAZ"
+            position = { x = 476 y = 464 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_KAZ"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_KAZ"
+            position = { x = 632 y = 464 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "selmark_UZB"
+            position = { x = 18 y = 492 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_UZB"
+            position = { x = 36 y = 490 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_UZB"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_UZB"
+            position = { x = 262 y = 490 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_UZB"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_UZB"
+            position = { x = 308 y = 498 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_UZB"
+            position = { x = 392 y = 490 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_UZB"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_UZB"
+            position = { x = 476 y = 490 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_UZB"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_UZB"
+            position = { x = 632 y = 490 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "selmark_AZR"
+            position = { x = 18 y = 518 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_AZR"
+            position = { x = 36 y = 516 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_AZR"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_AZR"
+            position = { x = 262 y = 516 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_AZR"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_AZR"
+            position = { x = 308 y = 524 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_AZR"
+            position = { x = 392 y = 516 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_AZR"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_AZR"
+            position = { x = 476 y = 516 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_AZR"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_AZR"
+            position = { x = 632 y = 516 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "selmark_KYR"
+            position = { x = 18 y = 544 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_KYR"
+            position = { x = 36 y = 542 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_KYR"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_KYR"
+            position = { x = 262 y = 542 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_KYR"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_KYR"
+            position = { x = 308 y = 550 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_KYR"
+            position = { x = 392 y = 542 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_KYR"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_KYR"
+            position = { x = 476 y = 542 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_KYR"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_KYR"
+            position = { x = 632 y = 542 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "selmark_TAJ"
+            position = { x = 18 y = 570 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_TAJ"
+            position = { x = 36 y = 568 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_TAJ"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_TAJ"
+            position = { x = 262 y = 568 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_TAJ"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_TAJ"
+            position = { x = 308 y = 576 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_TAJ"
+            position = { x = 392 y = 568 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_TAJ"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_TAJ"
+            position = { x = 476 y = 568 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_TAJ"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_TAJ"
+            position = { x = 632 y = 568 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "selmark_TMS"
+            position = { x = 18 y = 596 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_TMS"
+            position = { x = 36 y = 594 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_TMS"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_TMS"
+            position = { x = 262 y = 594 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_TMS"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_TMS"
+            position = { x = 308 y = 602 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_TMS"
+            position = { x = 392 y = 594 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_TMS"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_TMS"
+            position = { x = 476 y = 594 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_TMS"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_TMS"
+            position = { x = 632 y = 594 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "selmark_MOL"
+            position = { x = 18 y = 622 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_MOL"
+            position = { x = 36 y = 620 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_MOL"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_MOL"
+            position = { x = 262 y = 620 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_MOL"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_MOL"
+            position = { x = 308 y = 628 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_MOL"
+            position = { x = 392 y = 620 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_MOL"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_MOL"
+            position = { x = 476 y = 620 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_MOL"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_MOL"
+            position = { x = 632 y = 620 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "selmark_ARM"
+            position = { x = 18 y = 648 }
+            spriteType = "GFX_DOC132_sel_mark"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rname_ARM"
+            position = { x = 36 y = 646 }
+            font = "hoi_16mbs"
+            text = "DOC132_rname_ARM"
+            format = left
+            maxWidth = 224 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rsov_ARM"
+            position = { x = 262 y = 646 }
+            font = "hoi_16mbs"
+            text = "DOC132_rsov_ARM"
+            format = right
+            maxWidth = 40 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "rbar_ARM"
+            position = { x = 308 y = 654 }
+            spriteType = "GFX_DOC132_bar_small"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rgrowth_ARM"
+            position = { x = 392 y = 646 }
+            font = "hoi_16mbs"
+            text = "DOC132_rgrowth_ARM"
+            format = right
+            maxWidth = 60 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rstatus_ARM"
+            position = { x = 476 y = 646 }
+            font = "hoi_16mbs"
+            text = "DOC132_rstatus_ARM"
+            format = left
+            maxWidth = 150 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "pick_ARM"
+            position = { x = 632 y = 646 }
+            spriteType = "GFX_DOC132_btn_pick"
+            buttonText = "DOC132_pick"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+        }
+        instantTextBoxType = {
+            name = "sel_head"
+            position = { x = 722 y = 388 }
+            font = "hoi_18mbs"
+            text = "DOC132_sel_head"
+            format = left
+            maxWidth = 220 maxHeight = 44
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "sel_info"
+            position = { x = 722 y = 432 }
+            font = "hoi_16mbs"
+            text = "DOC132_sel_info"
+            format = left
+            maxWidth = 220 maxHeight = 44
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "a_troops"
+            position = { x = 718 y = 482 }
+            spriteType = "GFX_DOC132_btn_narrow"
+            buttonText = "DOC132_a_troops_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_a_troops_tt"
+        }
+        buttonType = {
+            name = "a_kgb"
+            position = { x = 718 y = 516 }
+            spriteType = "GFX_DOC132_btn_narrow"
+            buttonText = "DOC132_a_kgb_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_a_kgb_tt"
+        }
+        buttonType = {
+            name = "a_mvd"
+            position = { x = 718 y = 550 }
+            spriteType = "GFX_DOC132_btn_narrow"
+            buttonText = "DOC132_a_mvd_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_a_mvd_tt"
+        }
+        buttonType = {
+            name = "a_compromise"
+            position = { x = 718 y = 584 }
+            spriteType = "GFX_DOC132_btn_narrow"
+            buttonText = "DOC132_a_compromise_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_a_compromise_tt"
+        }
+        instantTextBoxType = {
+            name = "rep_foot"
+            position = { x = 722 y = 620 }
+            font = "hoi_16mbs"
+            text = "DOC132_rep_foot"
+            format = left
+            maxWidth = 220 maxHeight = 70
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "com_head_l"
+            position = { x = 22 y = 362 }
+            font = "hoi_18mbs"
+            text = "DOC132_com_head_l"
+            format = left
+            maxWidth = 300 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "com_head_r"
+            position = { x = 332 y = 362 }
+            font = "hoi_18mbs"
+            text = "DOC132_com_head_r"
+            format = left
+            maxWidth = 300 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "y_session"
+            position = { x = 20 y = 388 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_y_session_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_y_session_tt"
+        }
+        buttonType = {
+            name = "y_reconcile"
+            position = { x = 20 y = 420 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_y_reconcile_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_y_reconcile_tt"
+        }
+        buttonType = {
+            name = "y_presidency"
+            position = { x = 20 y = 452 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_y_presidency_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_y_presidency_tt"
+        }
+        buttonType = {
+            name = "y_redistribute"
+            position = { x = 20 y = 484 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_y_redistribute_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_y_redistribute_tt"
+        }
+        buttonType = {
+            name = "y_army"
+            position = { x = 20 y = 516 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_y_army_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_y_army_tt"
+        }
+        buttonType = {
+            name = "y_kgb"
+            position = { x = 20 y = 548 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_y_kgb_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_y_kgb_tt"
+        }
+        buttonType = {
+            name = "y_mvd"
+            position = { x = 20 y = 580 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_y_mvd_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_y_mvd_tt"
+        }
+        buttonType = {
+            name = "z_emergency"
+            position = { x = 330 y = 388 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_z_emergency_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_z_emergency_tt"
+        }
+        buttonType = {
+            name = "k_organs"
+            position = { x = 330 y = 420 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_k_organs_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_k_organs_tt"
+        }
+        buttonType = {
+            name = "k_apparatus"
+            position = { x = 330 y = 452 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_k_apparatus_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_k_apparatus_tt"
+        }
+        buttonType = {
+            name = "k_loyalty"
+            position = { x = 330 y = 484 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_k_loyalty_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_k_loyalty_tt"
+        }
+        buttonType = {
+            name = "p_order"
+            position = { x = 330 y = 516 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_p_order_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_p_order_tt"
+        }
+        buttonType = {
+            name = "p_institutions"
+            position = { x = 330 y = 548 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_p_institutions_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_p_institutions_tt"
+        }
+        buttonType = {
+            name = "p_tension"
+            position = { x = 330 y = 580 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_p_tension_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_p_tension_tt"
+        }
+        buttonType = {
+            name = "p_vertical"
+            position = { x = 330 y = 612 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_p_vertical_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_p_vertical_tt"
+        }
+        buttonType = {
+            name = "c_guarantees"
+            position = { x = 20 y = 612 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_c_guarantees_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_c_guarantees_tt"
+        }
+        buttonType = {
+            name = "c_statement"
+            position = { x = 20 y = 644 }
+            spriteType = "GFX_DOC132_btn"
+            buttonText = "DOC132_c_statement_btn"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOC132_c_statement_tt"
+        }
+        instantTextBoxType = {
+            name = "com_info"
+            position = { x = 642 y = 388 }
+            font = "hoi_16mbs"
+            text = "DOC132_com_info"
+            format = left
+            maxWidth = 296 maxHeight = 290
+            alwaystransparent = yes
+        }
+    }
+}

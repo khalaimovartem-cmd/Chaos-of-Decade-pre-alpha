@@ -1,0 +1,1 @@
+cod_red_square = { gfx = "GFX_DOC_front_photo" }

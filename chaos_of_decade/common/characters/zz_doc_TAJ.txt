@@ -1,0 +1,7 @@
+characters = {
+ DOC_TAJ_leader = {
+  name = DOC_TAJ_leader
+  portraits = { civilian = { large = "gfx/leaders/DOC/TAJ.dds" } }
+  country_leader = { ideology = marxism expire = "2100.1.1.1" traits = { } }
+ }
+}

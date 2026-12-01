@@ -1,0 +1,9 @@
+capital = 305
+recruit_character = DOC_ECU_1991
+set_politics = { ruling_party = democratic elections_allowed = no }
+set_popularities = { democratic = 100 }
+set_stability = 0.55
+set_war_support = 0.1
+set_research_slots = 3
+set_technology = { infantry_weapons = 1 tech_support = 1 tech_trucks = 1 gw_artillery = 1 }
+add_ideas = { civilian_economy volunteer_only free_trade DOC_NO_CONTENT }

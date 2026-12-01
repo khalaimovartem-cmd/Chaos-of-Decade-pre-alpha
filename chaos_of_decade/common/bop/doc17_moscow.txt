@@ -1,0 +1,62 @@
+DOC17_moscow = {
+    initial_value = -0.30
+    left_side = DOC17_kremlin_side
+    right_side = DOC17_whitehouse_side
+    decision_category = DOC17_cabinet
+    range = {
+        id = DOC17_range_dual
+        min = -0.1
+        max = 0.1
+
+    }
+    side = {
+        id = DOC17_kremlin_side
+        icon = GFX_DOC17_kremlin
+        range = {
+            id = DOC18_range_overwhelming
+            min = -1
+            max = -0.85
+
+        }
+        range = {
+            id = DOC17_range_kremlin
+            min = -0.85
+            max = -0.65
+
+        }
+        range = {
+            id = DOC17_range_mandate
+            min = -0.65
+            max = -0.35
+
+        }
+        range = {
+            id = DOC17_range_apparatus
+            min = -0.35
+            max = -0.1
+
+        }
+    }
+    side = {
+        id = DOC17_whitehouse_side
+        icon = GFX_DOC17_whitehouse
+        range = {
+            id = DOC17_range_russian
+            min = 0.1
+            max = 0.35
+
+        }
+        range = {
+            id = DOC17_range_initiative
+            min = 0.35
+            max = 0.65
+
+        }
+        range = {
+            id = DOC17_range_sovereign
+            min = 0.65
+            max = 1
+
+        }
+    }
+}

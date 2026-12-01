@@ -1,0 +1,1 @@
+ideas = { country = { DOC_NO_CONTENT = { picture = generic_morale_bonus allowed = { always = yes } removal_cost = -1 modifier = { } } } }

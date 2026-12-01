@@ -1,0 +1,34 @@
+scripted_gui = {
+    doc130_viability = {
+        context_type = player_context
+        window_name = "doc130_viability_window"
+        visible = { doc112_board_access = yes has_country_flag = doc130_report_open }
+        effects = { doc130_close_report_click = { clr_country_flag = doc130_report_open } }
+        ai_enabled = { always = no }
+        properties = { doc130_meter_0 = { frame = SOV.doc112_meter_0 } doc130_meter_1 = { frame = SOV.doc112_meter_1 } doc130_meter_2 = { frame = SOV.doc112_meter_2 } doc130_meter_3 = { frame = SOV.doc112_meter_3 } }
+    }
+
+    doc130_air_failure = {
+        context_type = player_context
+        window_name = "doc130_air_failure_window"
+        visible = { has_country_flag = doc130_air_failure NOT = { has_country_flag = doc130_air_end } }
+        effects = { doc130_close_failure_click = { clr_country_flag = doc130_air_failure } }
+        ai_enabled = { always = no }
+    }
+
+    doc130_air_victory = {
+        context_type = player_context
+        window_name = "doc130_air_victory_window"
+        visible = { has_country_flag = doc130_air_victory NOT = { has_country_flag = doc130_air_end } }
+        effects = { doc130_close_victory_click = { clr_country_flag = doc130_air_victory } }
+        ai_enabled = { always = no }
+    }
+
+    doc130_air_end = {
+        context_type = player_context
+        window_name = "doc130_air_end_window"
+        visible = { has_country_flag = doc130_air_end  }
+        effects = { doc130_close_end_click = { clr_country_flag = doc130_air_end } }
+        ai_enabled = { always = no }
+    }
+}

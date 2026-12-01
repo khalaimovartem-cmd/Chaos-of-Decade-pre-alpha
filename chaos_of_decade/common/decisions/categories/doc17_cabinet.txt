@@ -1,0 +1,5 @@
+DOC17_cabinet = {
+    allowed = { OR = { original_tag = SOV original_tag = RSR } }
+    visible = { NOT = { has_global_flag = doc130_dual_resolved } }
+    visible_when_empty = yes
+}

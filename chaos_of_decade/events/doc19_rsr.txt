@@ -1,0 +1,154 @@
+add_namespace = doc19_rsr
+
+country_event = {
+ id = doc19_rsr.1
+ title = doc19_rsr.1.t
+ desc = doc19_rsr.1.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.1.a  }
+}
+
+country_event = {
+ id = doc19_rsr.2
+ title = doc19_rsr.2.t
+ desc = doc19_rsr.2.d
+ picture = GFX_DOC91_event_riga
+ is_triggered_only = yes
+ option = { name = doc19_rsr.2.a  }
+}
+
+country_event = {
+ id = doc19_rsr.3
+ title = doc19_rsr.3.t
+ desc = doc19_rsr.3.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.3.a  }
+}
+
+country_event = {
+ id = doc19_rsr.16
+ title = doc19_rsr.16.t
+ desc = doc19_rsr.16.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.16.a  }
+}
+
+country_event = {
+ id = doc19_rsr.4
+ title = doc19_rsr.4.t
+ desc = doc19_rsr.4.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.4.a  }
+}
+
+country_event = {
+ id = doc19_rsr.5
+ title = doc19_rsr.5.t
+ desc = doc19_rsr.5.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.5.a  }
+}
+
+country_event = {
+ id = doc19_rsr.6
+ title = doc19_rsr.6.t
+ desc = doc19_rsr.6.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.6.a  }
+}
+
+country_event = {
+ id = doc19_rsr.7
+ title = doc19_rsr.7.t
+ desc = doc19_rsr.7.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.7.a  }
+}
+
+country_event = {
+ id = doc19_rsr.9
+ title = doc19_rsr.9.t
+ desc = doc19_rsr.9.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.9.a  }
+}
+
+country_event = {
+ id = doc19_rsr.10
+ title = doc19_rsr.10.t
+ desc = doc19_rsr.10.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.10.a  }
+}
+
+country_event = {
+ id = doc19_rsr.11
+ title = doc19_rsr.11.t
+ desc = doc19_rsr.11.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.11.a  }
+}
+
+country_event = {
+ id = doc19_rsr.12
+ title = doc19_rsr.12.t
+ desc = doc19_rsr.12.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.12.a  }
+}
+
+country_event = {
+ id = doc19_rsr.13
+ title = doc19_rsr.13.t
+ desc = doc19_rsr.13.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.13.a  }
+}
+
+country_event = {
+ id = doc19_rsr.14
+ title = doc19_rsr.14.t
+ desc = doc19_rsr.14.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.14.a  }
+}
+
+country_event = {
+ id = doc19_rsr.15
+ title = doc19_rsr.15.t
+ desc = doc19_rsr.15.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.15.a  }
+}
+
+country_event = {
+ id = doc19_rsr.17
+ title = doc19_rsr.17.t
+ desc = doc19_rsr.17.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.17.a  }
+}
+
+country_event = {
+ id = doc19_rsr.18
+ title = doc19_rsr.18.t
+ desc = doc19_rsr.18.d
+ picture = GFX_DOC_event_protocol
+ is_triggered_only = yes
+ option = { name = doc19_rsr.18.a  }
+}

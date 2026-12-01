@@ -1,0 +1,92 @@
+defined_text = {
+    name = DOC130Modifiers
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 81 compare = greater_than_or_equals } }
+        localization_key = DOC130_mods_81
+    }
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 61 compare = greater_than_or_equals } }
+        localization_key = DOC130_mods_61
+    }
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 41 compare = greater_than_or_equals } }
+        localization_key = DOC130_mods_41
+    }
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 21 compare = greater_than_or_equals } }
+        localization_key = DOC130_mods_21
+    }
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 1 compare = greater_than_or_equals } }
+        localization_key = DOC130_mods_1
+    }
+    text = {
+        localization_key = DOC130_mods_0
+    }
+}
+
+defined_text = {
+    name = DOC130Reading_authority
+    text = {
+        trigger = { check_variable = { doc130_authority > 64 } }
+        localization_key = DOC130_read_authority_0
+    }
+    text = {
+        trigger = { check_variable = { doc130_authority > 39 } }
+        localization_key = DOC130_read_authority_1
+    }
+    text = {
+        localization_key = DOC130_read_authority_2
+    }
+}
+
+defined_text = {
+    name = DOC130Reading_economy
+    text = {
+        trigger = { check_variable = { doc130_economy > 64 } }
+        localization_key = DOC130_read_economy_0
+    }
+    text = {
+        trigger = { check_variable = { doc130_economy > 39 } }
+        localization_key = DOC130_read_economy_1
+    }
+    text = {
+        localization_key = DOC130_read_economy_2
+    }
+}
+
+defined_text = {
+    name = DOC130Reading_republics
+    text = {
+        trigger = { check_variable = { doc130_republics > 64 } }
+        localization_key = DOC130_read_republics_0
+    }
+    text = {
+        trigger = { check_variable = { doc130_republics > 39 } }
+        localization_key = DOC130_read_republics_1
+    }
+    text = {
+        localization_key = DOC130_read_republics_2
+    }
+}
+
+defined_text = {
+    name = DOC130Reading_military
+    text = {
+        trigger = { check_variable = { doc130_military > 64 } }
+        localization_key = DOC130_read_military_0
+    }
+    text = {
+        trigger = { check_variable = { doc130_military > 39 } }
+        localization_key = DOC130_read_military_1
+    }
+    text = {
+        localization_key = DOC130_read_military_2
+    }
+}
+
+defined_text = {
+    name = DOC130WeekSign
+    text = { trigger = { check_variable = { doc130_weekly_delta > 0 } } localization_key = DOC130_week_plus }
+    text = { localization_key = DOC130_week_none }
+}

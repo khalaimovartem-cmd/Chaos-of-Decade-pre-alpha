@@ -1,0 +1,7 @@
+characters = {
+ DOC_BLR_leader = {
+  name = DOC_BLR_leader
+  portraits = { civilian = { large = "gfx/leaders/DOC/BLR.dds" } }
+  country_leader = { ideology = marxism expire = "2100.1.1.1" traits = { } }
+ }
+}

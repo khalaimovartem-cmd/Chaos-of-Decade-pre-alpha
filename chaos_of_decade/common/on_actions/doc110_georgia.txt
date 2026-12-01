@@ -1,0 +1,14 @@
+on_actions = {
+    on_daily_GEO = {
+        effect = {
+            if = {
+                limit = {
+                    NOT = { date < 1991.4.9 }
+                    date < 1991.4.10
+                    NOT = { has_global_flag = DOC110_georgia_independent }
+                }
+                country_event = { id = doc110_georgia.1 }
+            }
+        }
+    }
+}

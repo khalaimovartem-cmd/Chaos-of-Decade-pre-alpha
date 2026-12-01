@@ -1,0 +1,19 @@
+spriteTypes = {
+    spriteType = { name = "GFX_DOC17_kremlin" texturefile = "gfx/interface/DOC17/kremlin.dds" }
+    spriteType = { name = "GFX_DOC17_whitehouse" texturefile = "gfx/interface/DOC17/whitehouse.dds" }
+    spriteType = { name = "GFX_DOC17_rail" texturefile = "gfx/interface/DOC17/rail.dds" }
+    spriteType = { name = "GFX_DOC17_section" texturefile = "gfx/interface/DOC17/section.dds" }
+    spriteType = { name = "GFX_DOC17_spirit_panel" texturefile = "gfx/interface/DOC17/spirit_panel.dds" }
+    spriteType = { name = "GFX_DOC17_counter" texturefile = "gfx/interface/DOC17/counter.dds" }
+    spriteType = { name = "GFX_DOC17_counter_wide" texturefile = "gfx/interface/DOC17/counter_wide.dds" }
+    spriteType = { name = "GFX_DOC17_topbar_decisionview_button" texturefile = "gfx/interface/DOC17/nav_topbar_decisionview_button.dds" noOfFrames = 2 }
+    spriteType = { name = "GFX_DOC17_topbar_intelligence" texturefile = "gfx/interface/DOC17/nav_topbar_intelligence.dds" noOfFrames = 2 }
+    spriteType = { name = "GFX_DOC17_topbar_technology" texturefile = "gfx/interface/DOC17/nav_topbar_technology.dds" noOfFrames = 2 }
+    spriteType = { name = "GFX_DOC17_topbar_diplomacy" texturefile = "gfx/interface/DOC17/nav_topbar_diplomacy.dds" noOfFrames = 2 }
+    spriteType = { name = "GFX_DOC17_topbar_trade_button" texturefile = "gfx/interface/DOC17/nav_topbar_trade_button.dds" noOfFrames = 2 }
+    spriteType = { name = "GFX_DOC17_construction_button" texturefile = "gfx/interface/DOC17/nav_construction_button.dds" noOfFrames = 2 }
+    spriteType = { name = "GFX_DOC17_topbar_production" texturefile = "gfx/interface/DOC17/nav_topbar_production.dds" noOfFrames = 2 }
+    spriteType = { name = "GFX_DOC17_deployment_button" texturefile = "gfx/interface/DOC17/nav_deployment_button.dds" noOfFrames = 2 }
+    spriteType = { name = "GFX_DOC17_ledger_button" texturefile = "gfx/interface/DOC17/nav_ledger_button.dds" noOfFrames = 2 }
+    spriteType = { name = "GFX_DOC17_staff_office_button" texturefile = "gfx/interface/DOC17/nav_staff_office_button.dds" noOfFrames = 2 }
+}

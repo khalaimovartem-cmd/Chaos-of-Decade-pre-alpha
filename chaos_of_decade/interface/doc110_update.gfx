@@ -1,0 +1,14 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_idea_DOC110_army"
+        texturefile = "gfx/interface/ideas/doc110_army.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC19_rutskoy"
+        texturefile = "gfx/interface/ideas/doc110_rutskoy.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC110_georgia_independence"
+        texturefile = "gfx/event_pictures/doc110_georgia_independence.dds"
+    }
+}

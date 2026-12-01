@@ -1,0 +1,15 @@
+leader_traits = {
+    DOC110_union_president = {
+        random = no
+        stability_factor = 0.03
+    }
+    DOC19_elected = {
+        random = no
+        political_power_factor = 0.05
+        stability_factor = 0.05
+    }
+    DOC110_vice_president = {
+        random = no
+        political_power_gain = 0.03
+    }
+}

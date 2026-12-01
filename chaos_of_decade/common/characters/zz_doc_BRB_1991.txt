@@ -1,0 +1,7 @@
+characters = {
+ DOC_BRB_1991 = {
+  name = DOC_BRB_1991_NAME
+  portraits = { civilian = { large = "gfx/leaders/DOC/BRB.dds" } }
+  country_leader = { ideology = conservatism expire = "2000.1.1" }
+ }
+}

@@ -1,0 +1,10 @@
+ideas = {
+    country = {
+        DOC91_union_treaty = {
+            picture = DOC91_union_treaty
+            allowed = { original_tag = SOV }
+            removal_cost = -1
+            modifier = { political_power_gain = 0.10 }
+        }
+    }
+}

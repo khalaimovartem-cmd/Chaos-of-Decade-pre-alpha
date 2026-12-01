@@ -1,0 +1,2293 @@
+doc132_gain_yanaev = {
+    set_temp_variable = { doc132_pool = 100 }
+    subtract_from_temp_variable = { doc132_pool = doc132_inf_yanaev }
+    if = { limit = { check_variable = { doc132_amt > doc132_pool } } set_temp_variable = { doc132_amt = doc132_pool } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } check_variable = { doc132_pool > 0 } }
+        set_temp_variable = { doc132_t_yazov = 0 }
+        set_temp_variable = { doc132_t_kryuchkov = 0 }
+        set_temp_variable = { doc132_t_pugo = 0 }
+        set_temp_variable = { doc132_left = doc132_amt }
+        while_loop_effect = {
+            limit = { check_variable = { doc132_left > 0 } }
+            set_temp_variable = { doc132_w_yazov = doc132_inf_yazov }
+            multiply_temp_variable = { doc132_w_yazov = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_yazov }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_yazov = doc132_x }
+            set_temp_variable = { doc132_r_yazov = doc132_inf_yazov }
+            subtract_from_temp_variable = { doc132_r_yazov = doc132_t_yazov }
+            if = { limit = { check_variable = { doc132_r_yazov < 1 } } set_temp_variable = { doc132_w_yazov = -100000 } }
+            set_temp_variable = { doc132_w_kryuchkov = doc132_inf_kryuchkov }
+            multiply_temp_variable = { doc132_w_kryuchkov = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_kryuchkov }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_kryuchkov = doc132_x }
+            set_temp_variable = { doc132_r_kryuchkov = doc132_inf_kryuchkov }
+            subtract_from_temp_variable = { doc132_r_kryuchkov = doc132_t_kryuchkov }
+            if = { limit = { check_variable = { doc132_r_kryuchkov < 1 } } set_temp_variable = { doc132_w_kryuchkov = -100000 } }
+            set_temp_variable = { doc132_w_pugo = doc132_inf_pugo }
+            multiply_temp_variable = { doc132_w_pugo = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_pugo }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_pugo = doc132_x }
+            set_temp_variable = { doc132_r_pugo = doc132_inf_pugo }
+            subtract_from_temp_variable = { doc132_r_pugo = doc132_t_pugo }
+            if = { limit = { check_variable = { doc132_r_pugo < 1 } } set_temp_variable = { doc132_w_pugo = -100000 } }
+            if = {
+                limit = { NOT = { check_variable = { doc132_w_yazov < doc132_w_kryuchkov } } NOT = { check_variable = { doc132_w_yazov < doc132_w_pugo } } check_variable = { doc132_r_yazov > 0 } }
+                add_to_temp_variable = { doc132_t_yazov = 1 }
+            }
+            else_if = {
+                limit = { NOT = { check_variable = { doc132_w_kryuchkov < doc132_w_pugo } } check_variable = { doc132_r_kryuchkov > 0 } }
+                add_to_temp_variable = { doc132_t_kryuchkov = 1 }
+            }
+            else_if = {
+                limit = { check_variable = { doc132_r_pugo > 0 } }
+                add_to_temp_variable = { doc132_t_pugo = 1 }
+            }
+            subtract_from_temp_variable = { doc132_left = 1 }
+        }
+        subtract_from_variable = { doc132_inf_yazov = doc132_t_yazov }
+        subtract_from_variable = { doc132_inf_kryuchkov = doc132_t_kryuchkov }
+        subtract_from_variable = { doc132_inf_pugo = doc132_t_pugo }
+        set_variable = { doc132_inf_yanaev = 100 }
+        subtract_from_variable = { doc132_inf_yanaev = doc132_inf_yazov }
+        subtract_from_variable = { doc132_inf_yanaev = doc132_inf_kryuchkov }
+        subtract_from_variable = { doc132_inf_yanaev = doc132_inf_pugo }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_yanaev_yazov = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_yanaev } } set_temp_variable = { doc132_amt = doc132_inf_yanaev } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_yanaev = doc132_amt }
+        add_to_variable = { doc132_inf_yazov = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_yanaev_kryuchkov = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_yanaev } } set_temp_variable = { doc132_amt = doc132_inf_yanaev } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_yanaev = doc132_amt }
+        add_to_variable = { doc132_inf_kryuchkov = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_yanaev_pugo = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_yanaev } } set_temp_variable = { doc132_amt = doc132_inf_yanaev } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_yanaev = doc132_amt }
+        add_to_variable = { doc132_inf_pugo = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_gain_yazov = {
+    set_temp_variable = { doc132_pool = 100 }
+    subtract_from_temp_variable = { doc132_pool = doc132_inf_yazov }
+    if = { limit = { check_variable = { doc132_amt > doc132_pool } } set_temp_variable = { doc132_amt = doc132_pool } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } check_variable = { doc132_pool > 0 } }
+        set_temp_variable = { doc132_t_yanaev = 0 }
+        set_temp_variable = { doc132_t_kryuchkov = 0 }
+        set_temp_variable = { doc132_t_pugo = 0 }
+        set_temp_variable = { doc132_left = doc132_amt }
+        while_loop_effect = {
+            limit = { check_variable = { doc132_left > 0 } }
+            set_temp_variable = { doc132_w_yanaev = doc132_inf_yanaev }
+            multiply_temp_variable = { doc132_w_yanaev = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_yanaev }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_yanaev = doc132_x }
+            set_temp_variable = { doc132_r_yanaev = doc132_inf_yanaev }
+            subtract_from_temp_variable = { doc132_r_yanaev = doc132_t_yanaev }
+            if = { limit = { check_variable = { doc132_r_yanaev < 1 } } set_temp_variable = { doc132_w_yanaev = -100000 } }
+            set_temp_variable = { doc132_w_kryuchkov = doc132_inf_kryuchkov }
+            multiply_temp_variable = { doc132_w_kryuchkov = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_kryuchkov }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_kryuchkov = doc132_x }
+            set_temp_variable = { doc132_r_kryuchkov = doc132_inf_kryuchkov }
+            subtract_from_temp_variable = { doc132_r_kryuchkov = doc132_t_kryuchkov }
+            if = { limit = { check_variable = { doc132_r_kryuchkov < 1 } } set_temp_variable = { doc132_w_kryuchkov = -100000 } }
+            set_temp_variable = { doc132_w_pugo = doc132_inf_pugo }
+            multiply_temp_variable = { doc132_w_pugo = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_pugo }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_pugo = doc132_x }
+            set_temp_variable = { doc132_r_pugo = doc132_inf_pugo }
+            subtract_from_temp_variable = { doc132_r_pugo = doc132_t_pugo }
+            if = { limit = { check_variable = { doc132_r_pugo < 1 } } set_temp_variable = { doc132_w_pugo = -100000 } }
+            if = {
+                limit = { NOT = { check_variable = { doc132_w_yanaev < doc132_w_kryuchkov } } NOT = { check_variable = { doc132_w_yanaev < doc132_w_pugo } } check_variable = { doc132_r_yanaev > 0 } }
+                add_to_temp_variable = { doc132_t_yanaev = 1 }
+            }
+            else_if = {
+                limit = { NOT = { check_variable = { doc132_w_kryuchkov < doc132_w_pugo } } check_variable = { doc132_r_kryuchkov > 0 } }
+                add_to_temp_variable = { doc132_t_kryuchkov = 1 }
+            }
+            else_if = {
+                limit = { check_variable = { doc132_r_pugo > 0 } }
+                add_to_temp_variable = { doc132_t_pugo = 1 }
+            }
+            subtract_from_temp_variable = { doc132_left = 1 }
+        }
+        subtract_from_variable = { doc132_inf_yanaev = doc132_t_yanaev }
+        subtract_from_variable = { doc132_inf_kryuchkov = doc132_t_kryuchkov }
+        subtract_from_variable = { doc132_inf_pugo = doc132_t_pugo }
+        set_variable = { doc132_inf_yazov = 100 }
+        subtract_from_variable = { doc132_inf_yazov = doc132_inf_yanaev }
+        subtract_from_variable = { doc132_inf_yazov = doc132_inf_kryuchkov }
+        subtract_from_variable = { doc132_inf_yazov = doc132_inf_pugo }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_yazov_yanaev = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_yazov } } set_temp_variable = { doc132_amt = doc132_inf_yazov } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_yazov = doc132_amt }
+        add_to_variable = { doc132_inf_yanaev = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_yazov_kryuchkov = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_yazov } } set_temp_variable = { doc132_amt = doc132_inf_yazov } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_yazov = doc132_amt }
+        add_to_variable = { doc132_inf_kryuchkov = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_yazov_pugo = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_yazov } } set_temp_variable = { doc132_amt = doc132_inf_yazov } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_yazov = doc132_amt }
+        add_to_variable = { doc132_inf_pugo = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_gain_kryuchkov = {
+    set_temp_variable = { doc132_pool = 100 }
+    subtract_from_temp_variable = { doc132_pool = doc132_inf_kryuchkov }
+    if = { limit = { check_variable = { doc132_amt > doc132_pool } } set_temp_variable = { doc132_amt = doc132_pool } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } check_variable = { doc132_pool > 0 } }
+        set_temp_variable = { doc132_t_yanaev = 0 }
+        set_temp_variable = { doc132_t_yazov = 0 }
+        set_temp_variable = { doc132_t_pugo = 0 }
+        set_temp_variable = { doc132_left = doc132_amt }
+        while_loop_effect = {
+            limit = { check_variable = { doc132_left > 0 } }
+            set_temp_variable = { doc132_w_yanaev = doc132_inf_yanaev }
+            multiply_temp_variable = { doc132_w_yanaev = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_yanaev }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_yanaev = doc132_x }
+            set_temp_variable = { doc132_r_yanaev = doc132_inf_yanaev }
+            subtract_from_temp_variable = { doc132_r_yanaev = doc132_t_yanaev }
+            if = { limit = { check_variable = { doc132_r_yanaev < 1 } } set_temp_variable = { doc132_w_yanaev = -100000 } }
+            set_temp_variable = { doc132_w_yazov = doc132_inf_yazov }
+            multiply_temp_variable = { doc132_w_yazov = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_yazov }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_yazov = doc132_x }
+            set_temp_variable = { doc132_r_yazov = doc132_inf_yazov }
+            subtract_from_temp_variable = { doc132_r_yazov = doc132_t_yazov }
+            if = { limit = { check_variable = { doc132_r_yazov < 1 } } set_temp_variable = { doc132_w_yazov = -100000 } }
+            set_temp_variable = { doc132_w_pugo = doc132_inf_pugo }
+            multiply_temp_variable = { doc132_w_pugo = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_pugo }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_pugo = doc132_x }
+            set_temp_variable = { doc132_r_pugo = doc132_inf_pugo }
+            subtract_from_temp_variable = { doc132_r_pugo = doc132_t_pugo }
+            if = { limit = { check_variable = { doc132_r_pugo < 1 } } set_temp_variable = { doc132_w_pugo = -100000 } }
+            if = {
+                limit = { NOT = { check_variable = { doc132_w_yanaev < doc132_w_yazov } } NOT = { check_variable = { doc132_w_yanaev < doc132_w_pugo } } check_variable = { doc132_r_yanaev > 0 } }
+                add_to_temp_variable = { doc132_t_yanaev = 1 }
+            }
+            else_if = {
+                limit = { NOT = { check_variable = { doc132_w_yazov < doc132_w_pugo } } check_variable = { doc132_r_yazov > 0 } }
+                add_to_temp_variable = { doc132_t_yazov = 1 }
+            }
+            else_if = {
+                limit = { check_variable = { doc132_r_pugo > 0 } }
+                add_to_temp_variable = { doc132_t_pugo = 1 }
+            }
+            subtract_from_temp_variable = { doc132_left = 1 }
+        }
+        subtract_from_variable = { doc132_inf_yanaev = doc132_t_yanaev }
+        subtract_from_variable = { doc132_inf_yazov = doc132_t_yazov }
+        subtract_from_variable = { doc132_inf_pugo = doc132_t_pugo }
+        set_variable = { doc132_inf_kryuchkov = 100 }
+        subtract_from_variable = { doc132_inf_kryuchkov = doc132_inf_yanaev }
+        subtract_from_variable = { doc132_inf_kryuchkov = doc132_inf_yazov }
+        subtract_from_variable = { doc132_inf_kryuchkov = doc132_inf_pugo }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_kryuchkov_yanaev = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_kryuchkov } } set_temp_variable = { doc132_amt = doc132_inf_kryuchkov } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_kryuchkov = doc132_amt }
+        add_to_variable = { doc132_inf_yanaev = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_kryuchkov_yazov = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_kryuchkov } } set_temp_variable = { doc132_amt = doc132_inf_kryuchkov } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_kryuchkov = doc132_amt }
+        add_to_variable = { doc132_inf_yazov = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_kryuchkov_pugo = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_kryuchkov } } set_temp_variable = { doc132_amt = doc132_inf_kryuchkov } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_kryuchkov = doc132_amt }
+        add_to_variable = { doc132_inf_pugo = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_gain_pugo = {
+    set_temp_variable = { doc132_pool = 100 }
+    subtract_from_temp_variable = { doc132_pool = doc132_inf_pugo }
+    if = { limit = { check_variable = { doc132_amt > doc132_pool } } set_temp_variable = { doc132_amt = doc132_pool } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } check_variable = { doc132_pool > 0 } }
+        set_temp_variable = { doc132_t_yanaev = 0 }
+        set_temp_variable = { doc132_t_yazov = 0 }
+        set_temp_variable = { doc132_t_kryuchkov = 0 }
+        set_temp_variable = { doc132_left = doc132_amt }
+        while_loop_effect = {
+            limit = { check_variable = { doc132_left > 0 } }
+            set_temp_variable = { doc132_w_yanaev = doc132_inf_yanaev }
+            multiply_temp_variable = { doc132_w_yanaev = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_yanaev }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_yanaev = doc132_x }
+            set_temp_variable = { doc132_r_yanaev = doc132_inf_yanaev }
+            subtract_from_temp_variable = { doc132_r_yanaev = doc132_t_yanaev }
+            if = { limit = { check_variable = { doc132_r_yanaev < 1 } } set_temp_variable = { doc132_w_yanaev = -100000 } }
+            set_temp_variable = { doc132_w_yazov = doc132_inf_yazov }
+            multiply_temp_variable = { doc132_w_yazov = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_yazov }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_yazov = doc132_x }
+            set_temp_variable = { doc132_r_yazov = doc132_inf_yazov }
+            subtract_from_temp_variable = { doc132_r_yazov = doc132_t_yazov }
+            if = { limit = { check_variable = { doc132_r_yazov < 1 } } set_temp_variable = { doc132_w_yazov = -100000 } }
+            set_temp_variable = { doc132_w_kryuchkov = doc132_inf_kryuchkov }
+            multiply_temp_variable = { doc132_w_kryuchkov = doc132_amt }
+            set_temp_variable = { doc132_x = doc132_t_kryuchkov }
+            multiply_temp_variable = { doc132_x = doc132_pool }
+            subtract_from_temp_variable = { doc132_w_kryuchkov = doc132_x }
+            set_temp_variable = { doc132_r_kryuchkov = doc132_inf_kryuchkov }
+            subtract_from_temp_variable = { doc132_r_kryuchkov = doc132_t_kryuchkov }
+            if = { limit = { check_variable = { doc132_r_kryuchkov < 1 } } set_temp_variable = { doc132_w_kryuchkov = -100000 } }
+            if = {
+                limit = { NOT = { check_variable = { doc132_w_yanaev < doc132_w_yazov } } NOT = { check_variable = { doc132_w_yanaev < doc132_w_kryuchkov } } check_variable = { doc132_r_yanaev > 0 } }
+                add_to_temp_variable = { doc132_t_yanaev = 1 }
+            }
+            else_if = {
+                limit = { NOT = { check_variable = { doc132_w_yazov < doc132_w_kryuchkov } } check_variable = { doc132_r_yazov > 0 } }
+                add_to_temp_variable = { doc132_t_yazov = 1 }
+            }
+            else_if = {
+                limit = { check_variable = { doc132_r_kryuchkov > 0 } }
+                add_to_temp_variable = { doc132_t_kryuchkov = 1 }
+            }
+            subtract_from_temp_variable = { doc132_left = 1 }
+        }
+        subtract_from_variable = { doc132_inf_yanaev = doc132_t_yanaev }
+        subtract_from_variable = { doc132_inf_yazov = doc132_t_yazov }
+        subtract_from_variable = { doc132_inf_kryuchkov = doc132_t_kryuchkov }
+        set_variable = { doc132_inf_pugo = 100 }
+        subtract_from_variable = { doc132_inf_pugo = doc132_inf_yanaev }
+        subtract_from_variable = { doc132_inf_pugo = doc132_inf_yazov }
+        subtract_from_variable = { doc132_inf_pugo = doc132_inf_kryuchkov }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_pugo_yanaev = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_pugo } } set_temp_variable = { doc132_amt = doc132_inf_pugo } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_pugo = doc132_amt }
+        add_to_variable = { doc132_inf_yanaev = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_pugo_yazov = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_pugo } } set_temp_variable = { doc132_amt = doc132_inf_pugo } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_pugo = doc132_amt }
+        add_to_variable = { doc132_inf_yazov = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_move_pugo_kryuchkov = {
+    if = { limit = { check_variable = { doc132_amt > doc132_inf_pugo } } set_temp_variable = { doc132_amt = doc132_inf_pugo } }
+    if = {
+        limit = { check_variable = { doc132_amt > 0 } }
+        subtract_from_variable = { doc132_inf_pugo = doc132_amt }
+        add_to_variable = { doc132_inf_kryuchkov = doc132_amt }
+    }
+    doc132_after_influence = yes
+}
+
+doc132_rank = {
+    set_temp_variable = { doc132_top = 1 }
+    set_temp_variable = { doc132_topv = doc132_inf_yanaev }
+    if = { limit = { check_variable = { doc132_inf_yazov > doc132_topv } } set_temp_variable = { doc132_top = 2 } set_temp_variable = { doc132_topv = doc132_inf_yazov } }
+    if = { limit = { check_variable = { doc132_inf_kryuchkov > doc132_topv } } set_temp_variable = { doc132_top = 3 } set_temp_variable = { doc132_topv = doc132_inf_kryuchkov } }
+    if = { limit = { check_variable = { doc132_inf_pugo > doc132_topv } } set_temp_variable = { doc132_top = 4 } set_temp_variable = { doc132_topv = doc132_inf_pugo } }
+    set_temp_variable = { doc132_bottom = 1 }
+    set_temp_variable = { doc132_bottomv = doc132_inf_yanaev }
+    if = { limit = { check_variable = { doc132_inf_yazov < doc132_bottomv } } set_temp_variable = { doc132_bottom = 2 } set_temp_variable = { doc132_bottomv = doc132_inf_yazov } }
+    if = { limit = { check_variable = { doc132_inf_kryuchkov < doc132_bottomv } } set_temp_variable = { doc132_bottom = 3 } set_temp_variable = { doc132_bottomv = doc132_inf_kryuchkov } }
+    if = { limit = { check_variable = { doc132_inf_pugo < doc132_bottomv } } set_temp_variable = { doc132_bottom = 4 } set_temp_variable = { doc132_bottomv = doc132_inf_pugo } }
+    set_temp_variable = { doc132_rival = 2 }
+    set_temp_variable = { doc132_rivalv = doc132_inf_yazov }
+    if = { limit = { check_variable = { doc132_inf_kryuchkov > doc132_rivalv } } set_temp_variable = { doc132_rival = 3 } set_temp_variable = { doc132_rivalv = doc132_inf_kryuchkov } }
+    if = { limit = { check_variable = { doc132_inf_pugo > doc132_rivalv } } set_temp_variable = { doc132_rival = 4 } set_temp_variable = { doc132_rivalv = doc132_inf_pugo } }
+}
+
+doc132_top_to_yanaev = {
+    doc132_rank = yes
+    if = { limit = { check_variable = { doc132_rival = 2 } } doc132_move_yazov_yanaev = yes }
+    if = { limit = { check_variable = { doc132_rival = 3 } } doc132_move_kryuchkov_yanaev = yes }
+    if = { limit = { check_variable = { doc132_rival = 4 } } doc132_move_pugo_yanaev = yes }
+}
+
+doc132_yanaev_to_top = {
+    doc132_rank = yes
+    if = { limit = { check_variable = { doc132_rival = 2 } } doc132_move_yanaev_yazov = yes }
+    if = { limit = { check_variable = { doc132_rival = 3 } } doc132_move_yanaev_kryuchkov = yes }
+    if = { limit = { check_variable = { doc132_rival = 4 } } doc132_move_yanaev_pugo = yes }
+}
+
+doc132_top_to_bottom = {
+    doc132_rank = yes
+    if = { limit = { check_variable = { doc132_top = 1 } check_variable = { doc132_bottom = 2 } } doc132_move_yanaev_yazov = yes }
+    if = { limit = { check_variable = { doc132_top = 1 } check_variable = { doc132_bottom = 3 } } doc132_move_yanaev_kryuchkov = yes }
+    if = { limit = { check_variable = { doc132_top = 1 } check_variable = { doc132_bottom = 4 } } doc132_move_yanaev_pugo = yes }
+    if = { limit = { check_variable = { doc132_top = 2 } check_variable = { doc132_bottom = 1 } } doc132_move_yazov_yanaev = yes }
+    if = { limit = { check_variable = { doc132_top = 2 } check_variable = { doc132_bottom = 3 } } doc132_move_yazov_kryuchkov = yes }
+    if = { limit = { check_variable = { doc132_top = 2 } check_variable = { doc132_bottom = 4 } } doc132_move_yazov_pugo = yes }
+    if = { limit = { check_variable = { doc132_top = 3 } check_variable = { doc132_bottom = 1 } } doc132_move_kryuchkov_yanaev = yes }
+    if = { limit = { check_variable = { doc132_top = 3 } check_variable = { doc132_bottom = 2 } } doc132_move_kryuchkov_yazov = yes }
+    if = { limit = { check_variable = { doc132_top = 3 } check_variable = { doc132_bottom = 4 } } doc132_move_kryuchkov_pugo = yes }
+    if = { limit = { check_variable = { doc132_top = 4 } check_variable = { doc132_bottom = 1 } } doc132_move_pugo_yanaev = yes }
+    if = { limit = { check_variable = { doc132_top = 4 } check_variable = { doc132_bottom = 2 } } doc132_move_pugo_yazov = yes }
+    if = { limit = { check_variable = { doc132_top = 4 } check_variable = { doc132_bottom = 3 } } doc132_move_pugo_kryuchkov = yes }
+}
+
+doc132_after_influence = {
+    clamp_variable = { var = doc132_inf_yanaev min = 0 max = 100 }
+    clamp_variable = { var = doc132_inf_yazov min = 0 max = 100 }
+    clamp_variable = { var = doc132_inf_kryuchkov min = 0 max = 100 }
+    clamp_variable = { var = doc132_inf_pugo min = 0 max = 100 }
+    set_temp_variable = { doc132_sum = 0 }
+    add_to_temp_variable = { doc132_sum = doc132_inf_yanaev }
+    add_to_temp_variable = { doc132_sum = doc132_inf_yazov }
+    add_to_temp_variable = { doc132_sum = doc132_inf_kryuchkov }
+    add_to_temp_variable = { doc132_sum = doc132_inf_pugo }
+    if = {
+        limit = { NOT = { check_variable = { doc132_sum = 100 } } }
+        doc132_rank = yes
+        set_temp_variable = { doc132_fix = 100 }
+        subtract_from_temp_variable = { doc132_fix = doc132_sum }
+        if = { limit = { check_variable = { doc132_top = 1 } } add_to_variable = { doc132_inf_yanaev = doc132_fix } }
+        if = { limit = { check_variable = { doc132_top = 2 } } add_to_variable = { doc132_inf_yazov = doc132_fix } }
+        if = { limit = { check_variable = { doc132_top = 3 } } add_to_variable = { doc132_inf_kryuchkov = doc132_fix } }
+        if = { limit = { check_variable = { doc132_top = 4 } } add_to_variable = { doc132_inf_pugo = doc132_fix } }
+    }
+    set_variable = { doc132_bar_yanaev = doc132_inf_yanaev }
+    divide_variable = { doc132_bar_yanaev = 2 }
+    add_to_variable = { doc132_bar_yanaev = 1 }
+    clamp_variable = { var = doc132_bar_yanaev min = 1 max = 51 }
+    set_variable = { doc132_bar_yazov = doc132_inf_yazov }
+    divide_variable = { doc132_bar_yazov = 2 }
+    add_to_variable = { doc132_bar_yazov = 1 }
+    clamp_variable = { var = doc132_bar_yazov min = 1 max = 51 }
+    set_variable = { doc132_bar_kryuchkov = doc132_inf_kryuchkov }
+    divide_variable = { doc132_bar_kryuchkov = 2 }
+    add_to_variable = { doc132_bar_kryuchkov = 1 }
+    clamp_variable = { var = doc132_bar_kryuchkov min = 1 max = 51 }
+    set_variable = { doc132_bar_pugo = doc132_inf_pugo }
+    divide_variable = { doc132_bar_pugo = 2 }
+    add_to_variable = { doc132_bar_pugo = 1 }
+    clamp_variable = { var = doc132_bar_pugo min = 1 max = 51 }
+    doc132_check_thresholds = yes
+}
+
+doc132_check_thresholds = {
+    if = {
+        limit = { check_variable = { doc132_inf_yazov > 40 } NOT = { has_country_flag = doc132_seen_power_yazov } }
+        set_country_flag = doc132_seen_power_yazov
+        country_event = { id = doc132.36 days = 1 }
+    }
+    if = {
+        limit = { check_variable = { doc132_inf_kryuchkov > 40 } NOT = { has_country_flag = doc132_seen_power_kryuchkov } }
+        set_country_flag = doc132_seen_power_kryuchkov
+        country_event = { id = doc132.37 days = 1 }
+    }
+    if = {
+        limit = { check_variable = { doc132_inf_pugo > 40 } NOT = { has_country_flag = doc132_seen_power_pugo } }
+        set_country_flag = doc132_seen_power_pugo
+        country_event = { id = doc132.38 days = 1 }
+    }
+}
+
+doc132_bound = {
+    clamp_variable = { var = doc132_unity min = 0 max = 100 }
+    clamp_variable = { var = doc132_control min = 0 max = 100 }
+    clamp_variable = { var = doc132_center min = 0 max = 100 }
+    clamp_variable = { var = doc132_paralysis min = 0 max = 100 }
+    clamp_variable = { var = doc132_safety min = 0 max = 100 }
+    set_variable = { doc132_rsr_share = 100 }
+    subtract_from_variable = { doc132_rsr_share = doc132_center }
+    set_variable = { doc132_stab = stability }
+    multiply_variable = { doc132_stab = 100 }
+    set_variable = { doc132_bar_unity = doc132_unity }
+    divide_variable = { doc132_bar_unity = 2 }
+    add_to_variable = { doc132_bar_unity = 1 }
+    clamp_variable = { var = doc132_bar_unity min = 1 max = 51 }
+    set_variable = { doc132_bar_control = doc132_control }
+    divide_variable = { doc132_bar_control = 2 }
+    add_to_variable = { doc132_bar_control = 1 }
+    clamp_variable = { var = doc132_bar_control min = 1 max = 51 }
+    set_variable = { doc132_bar_stab = doc132_stab }
+    divide_variable = { doc132_bar_stab = 2 }
+    add_to_variable = { doc132_bar_stab = 1 }
+    clamp_variable = { var = doc132_bar_stab min = 1 max = 51 }
+    set_variable = { doc132_bar_center = doc132_center }
+    divide_variable = { doc132_bar_center = 2 }
+    add_to_variable = { doc132_bar_center = 1 }
+    clamp_variable = { var = doc132_bar_center min = 1 max = 51 }
+    set_variable = { doc132_bar_viab = SOV_union_viability }
+    divide_variable = { doc132_bar_viab = 2 }
+    add_to_variable = { doc132_bar_viab = 1 }
+    clamp_variable = { var = doc132_bar_viab min = 1 max = 51 }
+    set_variable = { doc132_pp_mod = 0 }
+    if = { limit = { check_variable = { doc132_rsr_share > 49 } check_variable = { doc132_stage < 2 } } set_variable = { doc132_pp_mod = -0.10 } }
+    if = { limit = { check_variable = { doc132_control < 30 } } subtract_from_variable = { doc132_pp_mod = 0.10 } }
+    set_variable = { doc132_st_mod = 0 }
+    if = { limit = { check_variable = { doc132_unity < 30 } } set_variable = { doc132_st_mod = -0.05 } }
+    set_variable = { doc132_bar_balance = doc132_center }
+    divide_variable = { doc132_bar_balance = 4 }
+    add_to_variable = { doc132_bar_balance = 1 }
+    clamp_variable = { var = doc132_bar_balance min = 1 max = 26 }
+    UKR = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    BLR = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    KAZ = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    UZB = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    AZR = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    KYR = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    TAJ = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    TMS = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    MOL = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    ARM = {
+        set_variable = { doc132_bar = doc132_sov }
+        divide_variable = { doc132_bar = 2 }
+        add_to_variable = { doc132_bar = 1 }
+        clamp_variable = { var = doc132_bar min = 1 max = 51 }
+    }
+    force_update_dynamic_modifier = yes
+    doc132_rsr_check = yes
+}
+
+doc132_rep_init_UKR = {
+    UKR = {
+        set_variable = { doc132_sov = 70 }
+        set_variable = { doc132_growth = 3 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_UKR = {
+    if = {
+        limit = { UKR = { is_subject_of = SOV } }
+        UKR = {
+            set_variable = { doc132_growth = 3 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { UKR = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_UKR = yes
+        }
+    }
+    if = {
+        limit = { UKR = { is_subject_of = SOV } }
+        UKR = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_UKR = {
+    if = {
+        limit = { UKR = { is_subject_of = SOV } }
+        end_puppet = UKR
+        if = { limit = { is_faction_leader = yes UKR = { is_in_faction_with = SOV } } remove_from_faction = UKR }
+        UKR = {
+            set_cosmetic_tag = UKR_DOC112_ACT
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_ukr = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        UKR = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_UKR = {
+    UKR = {
+        add_to_variable = { doc132_sov = -20 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.06
+    add_to_variable = { doc132_unity = -5 }
+}
+
+doc132_rep_init_BLR = {
+    BLR = {
+        set_variable = { doc132_sov = 45 }
+        set_variable = { doc132_growth = 2 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_BLR = {
+    if = {
+        limit = { BLR = { is_subject_of = SOV } }
+        BLR = {
+            set_variable = { doc132_growth = 2 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { BLR = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_BLR = yes
+        }
+    }
+    if = {
+        limit = { BLR = { is_subject_of = SOV } }
+        BLR = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_BLR = {
+    if = {
+        limit = { BLR = { is_subject_of = SOV } }
+        end_puppet = BLR
+        if = { limit = { is_faction_leader = yes BLR = { is_in_faction_with = SOV } } remove_from_faction = BLR }
+        BLR = {
+            set_cosmetic_tag = BLR_DOC112_FREE
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_blr = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        BLR = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_BLR = {
+    BLR = {
+        add_to_variable = { doc132_sov = -25 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.02
+    add_to_variable = { doc132_unity = -2 }
+}
+
+doc132_rep_init_KAZ = {
+    KAZ = {
+        set_variable = { doc132_sov = 32 }
+        set_variable = { doc132_growth = 1 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_KAZ = {
+    if = {
+        limit = { KAZ = { is_subject_of = SOV } }
+        KAZ = {
+            set_variable = { doc132_growth = 1 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { KAZ = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_KAZ = yes
+        }
+    }
+    if = {
+        limit = { KAZ = { is_subject_of = SOV } }
+        KAZ = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_KAZ = {
+    if = {
+        limit = { KAZ = { is_subject_of = SOV } }
+        end_puppet = KAZ
+        if = { limit = { is_faction_leader = yes KAZ = { is_in_faction_with = SOV } } remove_from_faction = KAZ }
+        KAZ = {
+            set_cosmetic_tag = KAZ_DOC112_FREE
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_kaz = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        KAZ = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_KAZ = {
+    KAZ = {
+        add_to_variable = { doc132_sov = -20 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.03
+    add_to_variable = { doc132_unity = -3 }
+}
+
+doc132_rep_init_UZB = {
+    UZB = {
+        set_variable = { doc132_sov = 45 }
+        set_variable = { doc132_growth = 2 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_UZB = {
+    if = {
+        limit = { UZB = { is_subject_of = SOV } }
+        UZB = {
+            set_variable = { doc132_growth = 2 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { UZB = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_UZB = yes
+        }
+    }
+    if = {
+        limit = { UZB = { is_subject_of = SOV } }
+        UZB = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_UZB = {
+    if = {
+        limit = { UZB = { is_subject_of = SOV } }
+        end_puppet = UZB
+        if = { limit = { is_faction_leader = yes UZB = { is_in_faction_with = SOV } } remove_from_faction = UZB }
+        UZB = {
+            set_cosmetic_tag = UZB_DOC112_FREE
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_uzb = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        UZB = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_UZB = {
+    UZB = {
+        add_to_variable = { doc132_sov = -20 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.03
+    add_to_variable = { doc132_unity = -3 }
+}
+
+doc132_rep_init_AZR = {
+    AZR = {
+        set_variable = { doc132_sov = 50 }
+        set_variable = { doc132_growth = 2 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_AZR = {
+    if = {
+        limit = { AZR = { is_subject_of = SOV } }
+        AZR = {
+            set_variable = { doc132_growth = 2 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { AZR = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_AZR = yes
+        }
+    }
+    if = {
+        limit = { AZR = { is_subject_of = SOV } }
+        AZR = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_AZR = {
+    if = {
+        limit = { AZR = { is_subject_of = SOV } }
+        end_puppet = AZR
+        if = { limit = { is_faction_leader = yes AZR = { is_in_faction_with = SOV } } remove_from_faction = AZR }
+        AZR = {
+            set_cosmetic_tag = AZR_DOC112_FREE
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_azr = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        AZR = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_AZR = {
+    AZR = {
+        add_to_variable = { doc132_sov = -20 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.04
+    add_to_variable = { doc132_unity = -4 }
+}
+
+doc132_rep_init_KYR = {
+    KYR = {
+        set_variable = { doc132_sov = 42 }
+        set_variable = { doc132_growth = 2 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_KYR = {
+    if = {
+        limit = { KYR = { is_subject_of = SOV } }
+        KYR = {
+            set_variable = { doc132_growth = 2 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { KYR = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_KYR = yes
+        }
+    }
+    if = {
+        limit = { KYR = { is_subject_of = SOV } }
+        KYR = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_KYR = {
+    if = {
+        limit = { KYR = { is_subject_of = SOV } }
+        end_puppet = KYR
+        if = { limit = { is_faction_leader = yes KYR = { is_in_faction_with = SOV } } remove_from_faction = KYR }
+        KYR = {
+            set_cosmetic_tag = KYR_DOC112_FREE
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_kyr = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        KYR = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_KYR = {
+    KYR = {
+        add_to_variable = { doc132_sov = -20 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.03
+    add_to_variable = { doc132_unity = -3 }
+}
+
+doc132_rep_init_TAJ = {
+    TAJ = {
+        set_variable = { doc132_sov = 38 }
+        set_variable = { doc132_growth = 1 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_TAJ = {
+    if = {
+        limit = { TAJ = { is_subject_of = SOV } }
+        TAJ = {
+            set_variable = { doc132_growth = 1 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { TAJ = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_TAJ = yes
+        }
+    }
+    if = {
+        limit = { TAJ = { is_subject_of = SOV } }
+        TAJ = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_TAJ = {
+    if = {
+        limit = { TAJ = { is_subject_of = SOV } }
+        end_puppet = TAJ
+        if = { limit = { is_faction_leader = yes TAJ = { is_in_faction_with = SOV } } remove_from_faction = TAJ }
+        TAJ = {
+            set_cosmetic_tag = TAJ_DOC112_FREE
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_taj = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        TAJ = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_TAJ = {
+    TAJ = {
+        add_to_variable = { doc132_sov = -20 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.04
+    add_to_variable = { doc132_unity = -3 }
+}
+
+doc132_rep_init_TMS = {
+    TMS = {
+        set_variable = { doc132_sov = 36 }
+        set_variable = { doc132_growth = 1 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_TMS = {
+    if = {
+        limit = { TMS = { is_subject_of = SOV } }
+        TMS = {
+            set_variable = { doc132_growth = 1 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { TMS = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_TMS = yes
+        }
+    }
+    if = {
+        limit = { TMS = { is_subject_of = SOV } }
+        TMS = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_TMS = {
+    if = {
+        limit = { TMS = { is_subject_of = SOV } }
+        end_puppet = TMS
+        if = { limit = { is_faction_leader = yes TMS = { is_in_faction_with = SOV } } remove_from_faction = TMS }
+        TMS = {
+            set_cosmetic_tag = TMS_DOC112_FREE
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_tms = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        TMS = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_TMS = {
+    TMS = {
+        add_to_variable = { doc132_sov = -25 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.02
+    add_to_variable = { doc132_unity = -2 }
+}
+
+doc132_rep_init_MOL = {
+    MOL = {
+        set_variable = { doc132_sov = 68 }
+        set_variable = { doc132_growth = 3 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_MOL = {
+    if = {
+        limit = { MOL = { is_subject_of = SOV } }
+        MOL = {
+            set_variable = { doc132_growth = 3 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { MOL = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_MOL = yes
+        }
+    }
+    if = {
+        limit = { MOL = { is_subject_of = SOV } }
+        MOL = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_MOL = {
+    if = {
+        limit = { MOL = { is_subject_of = SOV } }
+        end_puppet = MOL
+        if = { limit = { is_faction_leader = yes MOL = { is_in_faction_with = SOV } } remove_from_faction = MOL }
+        MOL = {
+            set_cosmetic_tag = MOL_DOC112_FREE
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_mol = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        MOL = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_MOL = {
+    MOL = {
+        add_to_variable = { doc132_sov = -15 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.06
+    add_to_variable = { doc132_unity = -5 }
+}
+
+doc132_rep_init_ARM = {
+    ARM = {
+        set_variable = { doc132_sov = 66 }
+        set_variable = { doc132_growth = 3 }
+        set_variable = { doc132_status = 0 }
+        if = { limit = { NOT = { is_subject_of = SOV } } set_variable = { doc132_status = 3 } }
+    }
+}
+
+doc132_rep_week_ARM = {
+    if = {
+        limit = { ARM = { is_subject_of = SOV } }
+        ARM = {
+            set_variable = { doc132_growth = 3 }
+            if = { limit = { SOV = { check_variable = { SOV_union_viability < 40 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control < 35 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { check_variable = { doc132_control > 69 } } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { check_variable = { doc132_paralysis > 59 } } } add_to_variable = { doc132_growth = 1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_collapse_growth } } add_to_variable = { doc132_growth = 3 } }
+            if = { limit = { has_country_flag = doc132_kgb } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { has_country_flag = doc132_mvd } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_hold_republics } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_leader_grip } } add_to_variable = { doc132_growth = -1 } }
+            if = { limit = { SOV = { has_country_flag = doc132_regime_settled } } add_to_variable = { doc132_growth = -2 } }
+            if = { limit = { has_country_flag = doc132_troops } if = { limit = { check_variable = { doc132_growth > 0 } } set_variable = { doc132_growth = 0 } } }
+            add_to_variable = { doc132_sov = doc132_growth }
+            clamp_variable = { var = doc132_sov min = 0 max = 100 }
+            if = {
+                limit = { check_variable = { doc132_status = 1 } }
+                subtract_from_variable = { doc132_exit_days = 7 }
+                if = { limit = { check_variable = { doc132_sov < 70 } } set_variable = { doc132_status = 0 } }
+            }
+            if = {
+                limit = { check_variable = { doc132_sov > 84 } NOT = { check_variable = { doc132_status = 1 } } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 1 }
+                set_variable = { doc132_exit_days = 35 }
+                if = {
+                    limit = { NOT = { has_country_flag = doc132_exit_news } SOV = { NOT = { has_country_flag = doc132_exit_news_any } NOT = { has_country_flag = doc132_catastrophe } } }
+                    set_country_flag = { flag = doc132_exit_news days = 120 value = 1 }
+                    SOV = { set_country_flag = { flag = doc132_exit_news_any days = 10 value = 1 } country_event = { id = doc132.50 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { doc132_status = 2 } NOT = { has_country_flag = doc132_troops } }
+                set_variable = { doc132_status = 0 }
+            }
+        }
+        if = {
+            limit = { ARM = { check_variable = { doc132_status = 1 } OR = { check_variable = { doc132_exit_days < 1 } check_variable = { doc132_sov > 99 } } } }
+            doc132_rep_leave_ARM = yes
+        }
+    }
+    if = {
+        limit = { ARM = { is_subject_of = SOV } }
+        ARM = {
+            set_variable = { doc112_stance = doc132_sov }
+            divide_variable = { doc112_stance = 11 }
+            clamp_variable = { var = doc112_stance min = 1 max = 8 }
+        }
+    }
+}
+
+doc132_rep_leave_ARM = {
+    if = {
+        limit = { ARM = { is_subject_of = SOV } }
+        end_puppet = ARM
+        if = { limit = { is_faction_leader = yes ARM = { is_in_faction_with = SOV } } remove_from_faction = ARM }
+        ARM = {
+            set_cosmetic_tag = ARM_DOC112_FREE
+            set_variable = { doc132_status = 3 }
+            set_variable = { doc132_sov = 100 }
+            set_variable = { doc112_stance = 9 }
+        }
+        doc121_record_arm = yes
+        add_to_variable = { doc132_control = -2 }
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+        set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+        ARM = {
+            country_event = { id = doc132.53 }
+            if = {
+                limit = { SOV = { NOT = { has_country_flag = doc132_mass_leave } NOT = { has_country_flag = doc132_left_news } } }
+                SOV = { set_country_flag = { flag = doc132_left_news days = 14 value = 1 } country_event = { id = doc132.51 } }
+            }
+        }
+    }
+}
+
+doc132_rep_troops_ARM = {
+    ARM = {
+        add_to_variable = { doc132_sov = -15 }
+        clamp_variable = { var = doc132_sov min = 0 max = 100 }
+        set_variable = { doc132_status = 2 }
+        set_country_flag = { flag = doc132_troops days = 56 value = 1 }
+        set_country_flag = { flag = doc132_cd_troops days = 90 value = 1 }
+        country_event = { id = doc132.52 }
+    }
+    add_stability = -0.07
+    add_to_variable = { doc132_unity = -6 }
+}
+
+doc132_republics_init = {
+    doc132_rep_init_UKR = yes
+    doc132_rep_init_BLR = yes
+    doc132_rep_init_KAZ = yes
+    doc132_rep_init_UZB = yes
+    doc132_rep_init_AZR = yes
+    doc132_rep_init_KYR = yes
+    doc132_rep_init_TAJ = yes
+    doc132_rep_init_TMS = yes
+    doc132_rep_init_MOL = yes
+    doc132_rep_init_ARM = yes
+}
+
+doc132_republics_weekly = {
+    doc132_rep_week_UKR = yes
+    doc132_rep_week_BLR = yes
+    doc132_rep_week_KAZ = yes
+    doc132_rep_week_UZB = yes
+    doc132_rep_week_AZR = yes
+    doc132_rep_week_KYR = yes
+    doc132_rep_week_TAJ = yes
+    doc132_rep_week_TMS = yes
+    doc132_rep_week_MOL = yes
+    doc132_rep_week_ARM = yes
+}
+
+doc132_all_republics_plus_2 = {
+    if = { limit = { UKR = { is_subject_of = SOV } } UKR = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { BLR = { is_subject_of = SOV } } BLR = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KAZ = { is_subject_of = SOV } } KAZ = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { UZB = { is_subject_of = SOV } } UZB = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { AZR = { is_subject_of = SOV } } AZR = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KYR = { is_subject_of = SOV } } KYR = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TAJ = { is_subject_of = SOV } } TAJ = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TMS = { is_subject_of = SOV } } TMS = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { MOL = { is_subject_of = SOV } } MOL = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { ARM = { is_subject_of = SOV } } ARM = { add_to_variable = { doc132_sov = 2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+}
+
+doc132_all_republics_plus_3 = {
+    if = { limit = { UKR = { is_subject_of = SOV } } UKR = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { BLR = { is_subject_of = SOV } } BLR = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KAZ = { is_subject_of = SOV } } KAZ = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { UZB = { is_subject_of = SOV } } UZB = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { AZR = { is_subject_of = SOV } } AZR = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KYR = { is_subject_of = SOV } } KYR = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TAJ = { is_subject_of = SOV } } TAJ = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TMS = { is_subject_of = SOV } } TMS = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { MOL = { is_subject_of = SOV } } MOL = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { ARM = { is_subject_of = SOV } } ARM = { add_to_variable = { doc132_sov = 3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+}
+
+doc132_all_republics_minus_1 = {
+    if = { limit = { UKR = { is_subject_of = SOV } } UKR = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { BLR = { is_subject_of = SOV } } BLR = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KAZ = { is_subject_of = SOV } } KAZ = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { UZB = { is_subject_of = SOV } } UZB = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { AZR = { is_subject_of = SOV } } AZR = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KYR = { is_subject_of = SOV } } KYR = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TAJ = { is_subject_of = SOV } } TAJ = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TMS = { is_subject_of = SOV } } TMS = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { MOL = { is_subject_of = SOV } } MOL = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { ARM = { is_subject_of = SOV } } ARM = { add_to_variable = { doc132_sov = -1 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+}
+
+doc132_all_republics_minus_2 = {
+    if = { limit = { UKR = { is_subject_of = SOV } } UKR = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { BLR = { is_subject_of = SOV } } BLR = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KAZ = { is_subject_of = SOV } } KAZ = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { UZB = { is_subject_of = SOV } } UZB = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { AZR = { is_subject_of = SOV } } AZR = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KYR = { is_subject_of = SOV } } KYR = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TAJ = { is_subject_of = SOV } } TAJ = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TMS = { is_subject_of = SOV } } TMS = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { MOL = { is_subject_of = SOV } } MOL = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { ARM = { is_subject_of = SOV } } ARM = { add_to_variable = { doc132_sov = -2 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+}
+
+doc132_all_republics_minus_3 = {
+    if = { limit = { UKR = { is_subject_of = SOV } } UKR = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { BLR = { is_subject_of = SOV } } BLR = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KAZ = { is_subject_of = SOV } } KAZ = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { UZB = { is_subject_of = SOV } } UZB = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { AZR = { is_subject_of = SOV } } AZR = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KYR = { is_subject_of = SOV } } KYR = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TAJ = { is_subject_of = SOV } } TAJ = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TMS = { is_subject_of = SOV } } TMS = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { MOL = { is_subject_of = SOV } } MOL = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { ARM = { is_subject_of = SOV } } ARM = { add_to_variable = { doc132_sov = -3 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+}
+
+doc132_all_republics_minus_4 = {
+    if = { limit = { UKR = { is_subject_of = SOV } } UKR = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { BLR = { is_subject_of = SOV } } BLR = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KAZ = { is_subject_of = SOV } } KAZ = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { UZB = { is_subject_of = SOV } } UZB = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { AZR = { is_subject_of = SOV } } AZR = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KYR = { is_subject_of = SOV } } KYR = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TAJ = { is_subject_of = SOV } } TAJ = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TMS = { is_subject_of = SOV } } TMS = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { MOL = { is_subject_of = SOV } } MOL = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { ARM = { is_subject_of = SOV } } ARM = { add_to_variable = { doc132_sov = -4 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+}
+
+doc132_all_republics_minus_5 = {
+    if = { limit = { UKR = { is_subject_of = SOV } } UKR = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { BLR = { is_subject_of = SOV } } BLR = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KAZ = { is_subject_of = SOV } } KAZ = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { UZB = { is_subject_of = SOV } } UZB = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { AZR = { is_subject_of = SOV } } AZR = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KYR = { is_subject_of = SOV } } KYR = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TAJ = { is_subject_of = SOV } } TAJ = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TMS = { is_subject_of = SOV } } TMS = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { MOL = { is_subject_of = SOV } } MOL = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { ARM = { is_subject_of = SOV } } ARM = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+}
+
+doc132_all_republics_minus_6 = {
+    if = { limit = { UKR = { is_subject_of = SOV } } UKR = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { BLR = { is_subject_of = SOV } } BLR = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KAZ = { is_subject_of = SOV } } KAZ = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { UZB = { is_subject_of = SOV } } UZB = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { AZR = { is_subject_of = SOV } } AZR = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { KYR = { is_subject_of = SOV } } KYR = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TAJ = { is_subject_of = SOV } } TAJ = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { TMS = { is_subject_of = SOV } } TMS = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { MOL = { is_subject_of = SOV } } MOL = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+    if = { limit = { ARM = { is_subject_of = SOV } } ARM = { add_to_variable = { doc132_sov = -6 } clamp_variable = { var = doc132_sov min = 0 max = 100 } } }
+}
+
+doc132_mass_exit = {
+    if = { limit = { UKR = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } UKR = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+    if = { limit = { BLR = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } BLR = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+    if = { limit = { KAZ = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } KAZ = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+    if = { limit = { UZB = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } UZB = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+    if = { limit = { AZR = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } AZR = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+    if = { limit = { KYR = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } KYR = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+    if = { limit = { TAJ = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } TAJ = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+    if = { limit = { TMS = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } TMS = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+    if = { limit = { MOL = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } MOL = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+    if = { limit = { ARM = { is_subject_of = SOV check_variable = { doc132_sov > 55 } NOT = { check_variable = { doc132_status = 1 } } } } ARM = { set_variable = { doc132_status = 1 } set_variable = { doc132_exit_days = 21 } clr_country_flag = doc132_troops } }
+}
+
+doc132_cancel_exits = {
+    if = { limit = { UKR = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } UKR = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+    if = { limit = { BLR = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } BLR = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+    if = { limit = { KAZ = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } KAZ = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+    if = { limit = { UZB = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } UZB = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+    if = { limit = { AZR = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } AZR = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+    if = { limit = { KYR = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } KYR = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+    if = { limit = { TAJ = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } TAJ = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+    if = { limit = { TMS = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } TMS = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+    if = { limit = { MOL = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } MOL = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+    if = { limit = { ARM = { is_subject_of = SOV check_variable = { doc132_status = 1 } } } ARM = { set_variable = { doc132_status = 0 } add_to_variable = { doc132_sov = -12 } } }
+}
+
+doc132_sel_troops = {
+    if = { limit = { check_variable = { doc132_sel = 1 } } doc132_rep_troops_UKR = yes }
+    else_if = { limit = { check_variable = { doc132_sel = 2 } } doc132_rep_troops_BLR = yes }
+    else_if = { limit = { check_variable = { doc132_sel = 3 } } doc132_rep_troops_KAZ = yes }
+    else_if = { limit = { check_variable = { doc132_sel = 4 } } doc132_rep_troops_UZB = yes }
+    else_if = { limit = { check_variable = { doc132_sel = 5 } } doc132_rep_troops_AZR = yes }
+    else_if = { limit = { check_variable = { doc132_sel = 6 } } doc132_rep_troops_KYR = yes }
+    else_if = { limit = { check_variable = { doc132_sel = 7 } } doc132_rep_troops_TAJ = yes }
+    else_if = { limit = { check_variable = { doc132_sel = 8 } } doc132_rep_troops_TMS = yes }
+    else_if = { limit = { check_variable = { doc132_sel = 9 } } doc132_rep_troops_MOL = yes }
+    else_if = { limit = { check_variable = { doc132_sel = 10 } } doc132_rep_troops_ARM = yes }
+}
+
+doc132_sel_kgb = {
+    if = { limit = { check_variable = { doc132_sel = 1 } } UKR = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 2 } } BLR = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 3 } } KAZ = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 4 } } UZB = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 5 } } AZR = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 6 } } KYR = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 7 } } TAJ = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 8 } } TMS = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 9 } } MOL = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 10 } } ARM = { add_to_variable = { doc132_sov = -8 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_kgb days = 60 value = 1 } } }
+}
+
+doc132_sel_mvd = {
+    if = { limit = { check_variable = { doc132_sel = 1 } } UKR = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 2 } } BLR = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 3 } } KAZ = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 4 } } UZB = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 5 } } AZR = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 6 } } KYR = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 7 } } TAJ = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 8 } } TMS = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 9 } } MOL = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 10 } } ARM = { add_to_variable = { doc132_sov = -5 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_mvd days = 45 value = 1 } } }
+}
+
+doc132_sel_deal = {
+    if = { limit = { check_variable = { doc132_sel = 1 } } UKR = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 2 } } BLR = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 3 } } KAZ = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 4 } } UZB = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 5 } } AZR = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 6 } } KYR = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 7 } } TAJ = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 8 } } TMS = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 9 } } MOL = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+    else_if = { limit = { check_variable = { doc132_sel = 10 } } ARM = { add_to_variable = { doc132_sov = -10 } clamp_variable = { var = doc132_sov min = 0 max = 100 } set_country_flag = { flag = doc132_deal days = 60 value = 1 } } }
+}
+
+doc132_rsr_check = {
+    if = {
+        limit = {
+            check_variable = { doc132_stage = 0 }
+            has_country_flag = doc132_moscow_full
+            check_variable = { doc132_center > 59 }
+            NOT = { has_country_flag = doc132_second_capital }
+        }
+        set_country_flag = doc132_second_capital
+        set_variable = { doc132_stage = 1 }
+        add_to_variable = { doc132_center = -10 }
+        country_event = { id = doc132.4 days = 1 }
+        if = { limit = { country_exists = RSR } RSR = { country_event = { id = doc132.5 days = 1 } add_ideas = DOC132_leningrad } }
+        mark_focus_tree_layout_dirty = yes
+    }
+    if = {
+        limit = {
+            check_variable = { doc132_stage = 1 }
+            check_variable = { doc132_center > 89 }
+            NOT = { has_country_flag = doc132_final_pending }
+            doc132_any_path = yes
+        }
+        set_country_flag = doc132_final_pending
+        country_event = { id = doc132.9 days = 1 }
+    }
+}
+
+doc132_rsr_victory = {
+    set_variable = { doc132_stage = 2 }
+    set_variable = { doc132_center = 100 }
+    set_country_flag = doc132_rsr_resolved
+    clr_country_flag = doc132_final_pending
+    if = {
+        limit = { country_exists = RSR }
+        RSR = {
+            remove_ideas = DOC132_leningrad
+            add_ideas = DOC132_rsr_subordinate
+            set_variable = { doc112_stance = 3 }
+        }
+    }
+    add_stability = 0.05
+    add_political_power = 50
+    set_temp_variable = { doc121_delta = 6 }
+    set_temp_variable = { doc121_reason = 23 }
+    doc130_apply_viability = yes
+}
+
+doc132_leningrad_week = {
+    if = {
+        limit = { check_variable = { doc132_stage < 2 } }
+        if = {
+            limit = { check_variable = { doc132_stage = 0 } check_variable = { doc132_center < 50 } }
+            add_to_variable = { doc132_center = -1 }
+        }
+        if = {
+            limit = { check_variable = { doc132_stage = 1 } check_variable = { doc132_center < 75 } }
+            add_to_variable = { doc132_center = -1 }
+        }
+        if = {
+            limit = { check_variable = { doc132_stage = 1 } NOT = { has_country_flag = doc132_leningrad_wait } }
+            set_country_flag = { flag = doc132_leningrad_wait days = 20 value = 1 }
+            set_temp_variable = { doc132_reply = 2 }
+            if = { limit = { check_variable = { doc132_unity < 40 } } add_to_temp_variable = { doc132_reply = 1 } }
+            if = { limit = { check_variable = { doc132_paralysis > 49 } } add_to_temp_variable = { doc132_reply = 1 } }
+            if = { limit = { check_variable = { SOV_union_viability < 35 } } add_to_temp_variable = { doc132_reply = 1 } }
+            if = { limit = { has_completed_focus = DOC132_russia } add_to_temp_variable = { doc132_reply = -1 } }
+            if = { limit = { check_variable = { doc132_center > 79 } } add_to_temp_variable = { doc132_reply = -1 } }
+            if = { limit = { check_variable = { doc132_reply < 1 } } set_temp_variable = { doc132_reply = 1 } }
+            if = { limit = { check_variable = { doc132_reply > 5 } } set_temp_variable = { doc132_reply = 5 } }
+            subtract_from_variable = { doc132_center = doc132_reply }
+            if = {
+                limit = { NOT = { has_country_flag = doc132_leningrad_news } }
+                set_country_flag = { flag = doc132_leningrad_news days = 75 value = 1 }
+                country_event = { id = doc132.6 }
+            }
+        }
+    }
+}
+
+doc132_weekly = {
+    set_variable = { doc132_trend = -1 }
+    if = { limit = { has_country_flag = doc132_regime_settled } set_variable = { doc132_trend = 0 } }
+    if = { limit = { check_variable = { doc132_control > 59 } } add_to_variable = { doc132_trend = 1 } }
+    if = { limit = { check_variable = { doc132_control < 35 } } add_to_variable = { doc132_trend = -1 } }
+    if = { limit = { check_variable = { doc132_unity < 30 } } add_to_variable = { doc132_trend = -1 } }
+    if = { limit = { has_country_flag = doc132_rsr_resolved } add_to_variable = { doc132_trend = 1 } }
+    if = { limit = { doc132_any_exit = yes } add_to_variable = { doc132_trend = -1 } }
+    if = { limit = { has_country_flag = doc132_catastrophe } add_to_variable = { doc132_trend = -2 } }
+    set_variable = { doc130_previous_week = SOV_union_viability }
+    set_temp_variable = { doc121_delta = doc132_trend }
+    set_temp_variable = { doc121_reason = 23 }
+    doc130_apply_viability = yes
+    set_variable = { doc130_weekly_delta = SOV_union_viability }
+    subtract_from_variable = { doc130_weekly_delta = doc130_previous_week }
+    # control drifts down when the apparatus is overloaded
+    if = { limit = { check_variable = { doc132_paralysis > 49 } } add_to_variable = { doc132_control = -1 } }
+    if = { limit = { check_variable = { doc132_unity < 35 } } add_to_variable = { doc132_control = -1 } }
+    # Yanaev's hidden paralysis: grows when he leads and the committee only bargains
+    if = {
+        limit = { doc132_yanaev_leads = yes }
+        add_to_variable = { doc132_paralysis = 1 }
+    }
+    if = {
+        limit = { check_variable = { doc132_unity > 59 } check_variable = { doc132_control < 50 } }
+        add_to_variable = { doc132_paralysis = 1 }
+    }
+    if = { limit = { has_country_flag = doc132_ruler_set NOT = { has_country_flag = doc132_ruler_yanaev } } add_to_variable = { doc132_paralysis = -2 } }
+    # moving average of influence (about four weeks)
+    multiply_variable = { doc132_avg_yanaev = 0.75 }
+    set_temp_variable = { doc132_q = doc132_inf_yanaev }
+    multiply_temp_variable = { doc132_q = 0.25 }
+    add_to_variable = { doc132_avg_yanaev = doc132_q }
+    multiply_variable = { doc132_avg_yazov = 0.75 }
+    set_temp_variable = { doc132_q = doc132_inf_yazov }
+    multiply_temp_variable = { doc132_q = 0.25 }
+    add_to_variable = { doc132_avg_yazov = doc132_q }
+    multiply_variable = { doc132_avg_kryuchkov = 0.75 }
+    set_temp_variable = { doc132_q = doc132_inf_kryuchkov }
+    multiply_temp_variable = { doc132_q = 0.25 }
+    add_to_variable = { doc132_avg_kryuchkov = doc132_q }
+    multiply_variable = { doc132_avg_pugo = 0.75 }
+    set_temp_variable = { doc132_q = doc132_inf_pugo }
+    multiply_temp_variable = { doc132_q = 0.25 }
+    add_to_variable = { doc132_avg_pugo = doc132_q }
+    if = {
+        limit = { has_idea = DOC130_international has_country_flag = doc132_rsr_resolved check_variable = { doc132_control > 59 } }
+        remove_ideas = DOC130_international
+    }
+    doc132_leningrad_week = yes
+    doc132_republics_weekly = yes
+    doc112_count_members = yes
+    doc132_signs = yes
+    doc132_ai_week = yes
+    doc132_bound = yes
+}
+
+doc132_ai_week = {
+    if = {
+        limit = { is_ai = yes has_country_flag = doc132_gui_on }
+        if = {
+            limit = { has_completed_focus = DOC132_moscow check_variable = { doc132_stage = 0 } NOT = { has_country_flag = doc132_moscow_full } has_political_power > 60 }
+            add_political_power = -40 add_to_variable = { doc132_center = 15 } set_country_flag = doc132_moscow_full set_country_flag = doc132_done_r_moscow
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_yazov = yes
+        }
+        else_if = {
+            limit = { check_variable = { doc132_stage = 0 } has_country_flag = doc132_moscow_full NOT = { has_country_flag = doc132_done_r_martial } has_political_power > 70 }
+            add_political_power = -50 add_to_variable = { doc132_center = 18 } add_stability = -0.05 set_country_flag = doc132_done_r_martial set_country_flag = doc132_martial
+            set_temp_variable = { doc132_amt = 6 } doc132_gain_yazov = yes
+        }
+        else_if = {
+            limit = { check_variable = { doc132_stage = 1 } has_political_power > 60 NOT = { has_country_flag = doc132_ai_cd } }
+            set_country_flag = { flag = doc132_ai_cd days = 28 value = 1 }
+            add_political_power = -35
+            add_to_variable = { doc132_center = 7 }
+            if = { limit = { NOT = { has_country_flag = doc132_p_deputies } } set_country_flag = doc132_p_deputies }
+            else = { set_country_flag = doc132_p_powers }
+        }
+        else_if = {
+            limit = { has_political_power > 50 NOT = { has_country_flag = doc132_ai_cd2 } doc132_any_exit = yes }
+            set_country_flag = { flag = doc132_ai_cd2 days = 42 value = 1 }
+            add_political_power = -30
+            doc132_cancel_exits = yes
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_yazov = yes
+        }
+    }
+}
+
+doc132_signs = {
+    if = {
+        limit = { has_country_flag = doc132_ruler_yanaev check_variable = { doc132_paralysis > 39 } NOT = { has_country_flag = doc132_sign_1 } }
+        set_country_flag = doc132_sign_1
+        country_event = { id = doc132.60 days = 2 }
+    }
+    if = {
+        limit = { has_country_flag = doc132_ruler_yanaev check_variable = { doc132_paralysis > 59 } NOT = { has_country_flag = doc132_sign_2 } has_country_flag = doc132_sign_1 }
+        set_country_flag = doc132_sign_2
+        country_event = { id = doc132.61 days = 3 }
+    }
+    if = {
+        limit = { has_country_flag = doc132_ruler_yanaev check_variable = { doc132_paralysis > 74 } NOT = { has_country_flag = doc132_sign_3 } has_country_flag = doc132_sign_2 }
+        set_country_flag = doc132_sign_3
+        country_event = { id = doc132.62 days = 4 }
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = doc132_ruler_yanaev }
+            check_variable = { SOV_union_viability < 1 }
+            check_variable = { doc112_member_count < 4 }
+            NOT = { has_country_flag = doc132_end_offered }
+        }
+        set_country_flag = { flag = doc132_end_offered days = 120 value = 1 }
+        country_event = { id = doc132.65 days = 1 }
+    }
+}
+
+doc132_conflicts = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = doc132_conflict_wait }
+            NOT = { has_country_flag = doc132_catastrophe }
+            check_variable = { doc132_unity < 80 }
+            doc132_conflict_possible = yes
+        }
+        random_list = {
+            25 = { set_country_flag = { flag = doc132_conflict_wait days = 25 value = 1 } }
+            25 = { set_country_flag = { flag = doc132_conflict_wait days = 30 value = 1 } }
+            25 = { set_country_flag = { flag = doc132_conflict_wait days = 35 value = 1 } }
+            25 = { set_country_flag = { flag = doc132_conflict_wait days = 40 value = 1 } }
+        }
+        random_list = {
+            10 = { modifier = { factor = 0 has_country_flag = doc132_cd_c10 } set_country_flag = { flag = doc132_cd_c10 days = 80 value = 1 } country_event = { id = doc132.10 } }
+            10 = { modifier = { factor = 0 has_country_flag = doc132_cd_c11 } set_country_flag = { flag = doc132_cd_c11 days = 80 value = 1 } country_event = { id = doc132.11 } }
+            10 = { modifier = { factor = 0 has_country_flag = doc132_cd_c12 } modifier = { factor = 0 check_variable = { doc132_stage > 1 } } set_country_flag = { flag = doc132_cd_c12 days = 80 value = 1 } country_event = { id = doc132.12 } }
+            10 = { modifier = { factor = 0 has_country_flag = doc132_cd_c13 } set_country_flag = { flag = doc132_cd_c13 days = 80 value = 1 } country_event = { id = doc132.13 } }
+            10 = { modifier = { factor = 0 has_country_flag = doc132_cd_c14 } set_country_flag = { flag = doc132_cd_c14 days = 80 value = 1 } country_event = { id = doc132.14 } }
+            10 = { modifier = { factor = 0 has_country_flag = doc132_cd_c15 } set_country_flag = { flag = doc132_cd_c15 days = 80 value = 1 } country_event = { id = doc132.15 } }
+        }
+    }
+}
+
+doc132_daily = {
+    if = {
+        limit = { NOT = { has_country_flag = doc132_week } }
+        set_country_flag = { flag = doc132_week days = 7 value = 1 }
+        doc132_weekly = yes
+    }
+    if = {
+        limit = { has_country_flag = doc132_gui_on NOT = { has_country_flag = doc132_ruler_set } }
+        doc132_conflicts = yes
+    }
+}
+
+doc132_initialize = {
+    if = {
+        limit = { NOT = { has_country_flag = doc132_initialized } }
+        set_country_flag = doc132_initialized
+        if = { limit = { NOT = { has_character = DOC130_yanaev } } recruit_character = DOC130_yanaev }
+        if = {
+            limit = { has_country_leader = { character = DOC_SOV_leader ruling_only = no } }
+            DOC_SOV_leader = { remove_country_leader_trait = DOC110_union_president }
+            remove_country_leader_role = { character = DOC_SOV_leader ideology = marxism }
+        }
+        set_politics = { ruling_party = communism elections_allowed = no }
+        promote_character = { character = DOC130_yanaev ideology = marxism }
+        doc130_end_dual_power = yes
+        set_variable = { doc132_inf_yanaev = 35 }
+        set_variable = { doc132_avg_yanaev = 35 }
+        set_variable = { doc132_inf_yazov = 25 }
+        set_variable = { doc132_avg_yazov = 25 }
+        set_variable = { doc132_inf_kryuchkov = 25 }
+        set_variable = { doc132_avg_kryuchkov = 25 }
+        set_variable = { doc132_inf_pugo = 15 }
+        set_variable = { doc132_avg_pugo = 15 }
+        set_variable = { doc132_unity = 58 }
+        set_variable = { doc132_control = 42 }
+        set_variable = { doc132_center = 38 }
+        set_variable = { doc132_stage = 0 }
+        set_variable = { doc132_paralysis = 10 }
+        set_variable = { doc132_safety = 50 }
+        set_variable = { doc132_isolation = 0 }
+        set_variable = { doc132_tab = 1 }
+        set_variable = { doc132_sel = 1 }
+        set_variable = { doc132_trend = 0 }
+        set_variable = { doc132_ties = 0 }
+        set_country_flag = { flag = doc132_week days = 7 value = 1 }
+        set_country_flag = { flag = doc132_conflict_wait days = 30 value = 1 }
+        remove_ideas = { DOC130_emergency DOC130_interim DOC130_vertical DOC130_mistrust DOC130_collapse }
+        add_ideas = DOC132_committee
+        add_dynamic_modifier = { modifier = DOC132_pressure }
+        doc132_republics_init = yes
+        set_temp_variable = { doc132_amt = 0 }
+        doc132_after_influence = yes
+        doc132_bound = yes
+    }
+}
+
+doc132_determine_leader = {
+    doc132_rank = yes
+    set_temp_variable = { doc132_raw = doc132_inf_yanaev }
+    add_to_temp_variable = { doc132_raw = doc132_avg_yanaev }
+    set_variable = { doc132_score_yanaev = 0 }
+    while_loop_effect = {
+        limit = { check_variable = { doc132_raw > 1.999 } }
+        subtract_from_temp_variable = { doc132_raw = 2 }
+        add_to_variable = { doc132_score_yanaev = 1 }
+    }
+    set_temp_variable = { doc132_raw = doc132_inf_yazov }
+    add_to_temp_variable = { doc132_raw = doc132_avg_yazov }
+    set_variable = { doc132_score_yazov = 0 }
+    while_loop_effect = {
+        limit = { check_variable = { doc132_raw > 1.999 } }
+        subtract_from_temp_variable = { doc132_raw = 2 }
+        add_to_variable = { doc132_score_yazov = 1 }
+    }
+    set_temp_variable = { doc132_raw = doc132_inf_kryuchkov }
+    add_to_temp_variable = { doc132_raw = doc132_avg_kryuchkov }
+    set_variable = { doc132_score_kryuchkov = 0 }
+    while_loop_effect = {
+        limit = { check_variable = { doc132_raw > 1.999 } }
+        subtract_from_temp_variable = { doc132_raw = 2 }
+        add_to_variable = { doc132_score_kryuchkov = 1 }
+    }
+    set_temp_variable = { doc132_raw = doc132_inf_pugo }
+    add_to_temp_variable = { doc132_raw = doc132_avg_pugo }
+    set_variable = { doc132_score_pugo = 0 }
+    while_loop_effect = {
+        limit = { check_variable = { doc132_raw > 1.999 } }
+        subtract_from_temp_variable = { doc132_raw = 2 }
+        add_to_variable = { doc132_score_pugo = 1 }
+    }
+    set_temp_variable = { doc132_best = doc132_score_yanaev }
+    if = { limit = { check_variable = { doc132_score_yazov > doc132_best } } set_temp_variable = { doc132_best = doc132_score_yazov } }
+    if = { limit = { check_variable = { doc132_score_kryuchkov > doc132_best } } set_temp_variable = { doc132_best = doc132_score_kryuchkov } }
+    if = { limit = { check_variable = { doc132_score_pugo > doc132_best } } set_temp_variable = { doc132_best = doc132_score_pugo } }
+    set_temp_variable = { doc132_count_best = 0 }
+    if = { limit = { check_variable = { doc132_score_yanaev = doc132_best } } add_to_temp_variable = { doc132_count_best = 1 } }
+    if = { limit = { check_variable = { doc132_score_yazov = doc132_best } } add_to_temp_variable = { doc132_count_best = 1 } }
+    if = { limit = { check_variable = { doc132_score_kryuchkov = doc132_best } } add_to_temp_variable = { doc132_count_best = 1 } }
+    if = { limit = { check_variable = { doc132_score_pugo = doc132_best } } add_to_temp_variable = { doc132_count_best = 1 } }
+    if = {
+        limit = { check_variable = { doc132_count_best > 1 } check_variable = { doc132_ties < 2 } }
+        add_to_variable = { doc132_ties = 1 }
+        country_event = { id = doc132.34 }
+    }
+    else_if = {
+        limit = { check_variable = { doc132_count_best > 1 } }
+        country_event = { id = doc132.33 }
+    }
+    else = {
+        if = { limit = { check_variable = { doc132_score_yazov = doc132_best } } country_event = { id = doc132.30 } }
+        else_if = { limit = { check_variable = { doc132_score_kryuchkov = doc132_best } } country_event = { id = doc132.31 } }
+        else_if = { limit = { check_variable = { doc132_score_pugo = doc132_best } } country_event = { id = doc132.32 } }
+        else_if = { limit = { always = yes } country_event = { id = doc132.33 } }
+    }
+}
+
+doc132_install_yazov = {
+    set_country_flag = doc132_ruler_set
+    set_country_flag = doc132_ruler_yazov
+    set_global_flag = doc132_ruler_yazov
+    if = { limit = { NOT = { has_character = DOC132_yazov } } recruit_character = DOC132_yazov }
+    promote_character = { character = DOC132_yazov ideology = marxism }
+    remove_ideas = DOC132_committee
+    add_ideas = DOC132_army_rule
+    set_temp_variable = { doc132_amt = 10 } doc132_gain_yazov = yes
+    mark_focus_tree_layout_dirty = yes
+}
+
+doc132_install_kryuchkov = {
+    set_country_flag = doc132_ruler_set
+    set_country_flag = doc132_ruler_kryuchkov
+    set_global_flag = doc132_ruler_kryuchkov
+    if = { limit = { NOT = { has_character = DOC132_kryuchkov } } recruit_character = DOC132_kryuchkov }
+    promote_character = { character = DOC132_kryuchkov ideology = marxism }
+    remove_ideas = DOC132_committee
+    add_ideas = DOC132_chekist_state
+    set_temp_variable = { doc132_amt = 10 } doc132_gain_kryuchkov = yes
+    mark_focus_tree_layout_dirty = yes
+}
+
+doc132_install_pugo = {
+    set_country_flag = doc132_ruler_set
+    set_country_flag = doc132_ruler_pugo
+    set_global_flag = doc132_ruler_pugo
+    if = { limit = { NOT = { has_character = DOC132_pugo } } recruit_character = DOC132_pugo }
+    promote_character = { character = DOC132_pugo ideology = marxism }
+    remove_ideas = DOC132_committee
+    add_ideas = DOC132_order_first
+    set_temp_variable = { doc132_amt = 10 } doc132_gain_pugo = yes
+    mark_focus_tree_layout_dirty = yes
+}
+
+doc132_install_yanaev = {
+    set_country_flag = doc132_ruler_set
+    set_country_flag = doc132_ruler_yanaev
+    set_global_flag = doc132_ruler_yanaev
+    DOC130_yanaev = { add_country_leader_trait = DOC132_first_among_equals }
+    remove_ideas = DOC132_committee
+    add_ideas = DOC132_collective
+    set_temp_variable = { doc132_amt = 6 } doc132_gain_yanaev = yes
+    mark_focus_tree_layout_dirty = yes
+}
+
+doc132_disintegrate = {
+    set_global_flag = doc132_disintegrated
+    set_country_flag = doc132_disintegrated
+    set_country_flag = doc132_mass_leave
+    remove_ideas = { DOC132_collective DOC132_paper_orders }
+    add_ideas = DOC132_breakdown
+    doc132_rep_leave_UKR = yes
+    doc132_rep_leave_BLR = yes
+    doc132_rep_leave_KAZ = yes
+    doc132_rep_leave_UZB = yes
+    doc132_rep_leave_AZR = yes
+    doc132_rep_leave_KYR = yes
+    doc132_rep_leave_TAJ = yes
+    doc132_rep_leave_TMS = yes
+    doc132_rep_leave_MOL = yes
+    doc132_rep_leave_ARM = yes
+    if = {
+        limit = { country_exists = RSR RSR = { is_subject_of = SOV } }
+        end_puppet = RSR
+        doc121_record_rsr = yes
+        RSR = { remove_ideas = { DOC132_rsr_subordinate DOC132_leningrad } }
+    }
+    set_temp_variable = { doc132_regions = 4 }
+    if = { limit = { check_variable = { doc132_paralysis > 69 } } add_to_temp_variable = { doc132_regions = 2 } }
+    if = { limit = { check_variable = { SOV_union_viability < 25 } } add_to_temp_variable = { doc132_regions = 2 } }
+    if = { limit = { check_variable = { doc132_control < 20 } } add_to_temp_variable = { doc132_regions = 2 } }
+    if = {
+        limit = { check_variable = { doc132_regions > 0 } NOT = { country_exists = FER } country_exists = RSR 563 = { is_owned_by = RSR } }
+        563 = { add_core_of = FER }
+        RSR = { release = FER }
+        FER = { doc132_region_setup = yes }
+    }
+    if = {
+        limit = { check_variable = { doc132_regions > 1 } NOT = { country_exists = KOM } country_exists = RSR 397 = { is_owned_by = RSR } }
+        397 = { add_core_of = KOM }
+        RSR = { release = KOM }
+        KOM = { doc132_region_setup = yes }
+    }
+    if = {
+        limit = { check_variable = { doc132_regions > 2 } NOT = { country_exists = BSK } country_exists = RSR 651 = { is_owned_by = RSR } }
+        651 = { add_core_of = BSK }
+        RSR = { release = BSK }
+        BSK = { doc132_region_setup = yes }
+    }
+    if = {
+        limit = { check_variable = { doc132_regions > 3 } NOT = { country_exists = DON } country_exists = RSR 218 = { is_owned_by = RSR } }
+        218 = { add_core_of = DON }
+        RSR = { release = DON }
+        DON = { doc132_region_setup = yes }
+    }
+    if = {
+        limit = { check_variable = { doc132_regions > 4 } NOT = { country_exists = KUB } country_exists = RSR 234 = { is_owned_by = RSR } }
+        234 = { add_core_of = KUB }
+        RSR = { release = KUB }
+        KUB = { doc132_region_setup = yes }
+    }
+    if = {
+        limit = { check_variable = { doc132_regions > 5 } NOT = { country_exists = KAR } country_exists = RSR 216 = { is_owned_by = RSR } }
+        216 = { add_core_of = KAR }
+        RSR = { release = KAR }
+        KAR = { doc132_region_setup = yes }
+    }
+    if = {
+        limit = { check_variable = { doc132_regions > 6 } NOT = { country_exists = BYA } country_exists = RSR 564 = { is_owned_by = RSR } }
+        564 = { add_core_of = BYA }
+        RSR = { release = BYA }
+        BYA = { doc132_region_setup = yes }
+    }
+    if = {
+        limit = { check_variable = { doc132_regions > 7 } NOT = { country_exists = KBK } country_exists = RSR 827 = { is_owned_by = RSR } }
+        827 = { add_core_of = KBK }
+        RSR = { release = KBK }
+        KBK = { doc132_region_setup = yes }
+    }
+    if = {
+        limit = { check_variable = { doc132_regions > 8 } NOT = { country_exists = KAL } country_exists = RSR 237 = { is_owned_by = RSR } }
+        237 = { add_core_of = KAL }
+        RSR = { release = KAL }
+        KAL = { doc132_region_setup = yes }
+    }
+    if = {
+        limit = { check_variable = { doc132_regions > 9 } NOT = { country_exists = YAM } country_exists = RSR 579 = { is_owned_by = RSR } }
+        579 = { add_core_of = YAM }
+        RSR = { release = YAM }
+        YAM = { doc132_region_setup = yes }
+    }
+    add_stability = -0.20
+    add_political_power = -150
+    set_variable = { doc132_control = 5 }
+    set_variable = { doc132_unity = 0 }
+    news_event = { id = doc132.81 days = 1 }
+}
+
+doc132_region_setup = {
+    set_politics = { ruling_party = neutrality elections_allowed = no }
+    set_popularities = { neutrality = 60 democratic = 25 communism = 15 }
+    add_ideas = DOC132_region_council
+    create_country_leader = {
+        name = DOC132_region_leader
+        picture = "gfx/leaders/DOC/DOC132_council.dds"
+        expire = "2100.1.1"
+        ideology = despotism
+        traits = { }
+    }
+}
+
+doc132_interim_government = {
+    if = { limit = { NOT = { has_character = DOC132_council } } recruit_character = DOC132_council }
+    promote_character = { character = DOC132_council ideology = marxism }
+}
+
+doc132_equalize = {
+    set_temp_variable = { doc132_rest = 100 }
+    subtract_from_temp_variable = { doc132_rest = doc132_inf_yanaev }
+    set_temp_variable = { doc132_each = doc132_rest }
+    divide_temp_variable = { doc132_each = 3 }
+    set_temp_variable = { doc132_whole = 0 }
+    while_loop_effect = {
+        limit = { check_variable = { doc132_each > 0.999 } }
+        subtract_from_temp_variable = { doc132_each = 1 }
+        add_to_temp_variable = { doc132_whole = 1 }
+    }
+    set_variable = { doc132_inf_yazov = doc132_whole }
+    set_variable = { doc132_inf_kryuchkov = doc132_whole }
+    set_variable = { doc132_inf_pugo = doc132_whole }
+    set_variable = { doc132_inf_yanaev = 100 }
+    subtract_from_variable = { doc132_inf_yanaev = doc132_inf_yazov }
+    subtract_from_variable = { doc132_inf_yanaev = doc132_inf_kryuchkov }
+    subtract_from_variable = { doc132_inf_yanaev = doc132_inf_pugo }
+    doc132_after_influence = yes
+}

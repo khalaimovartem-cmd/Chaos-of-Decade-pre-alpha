@@ -1,0 +1,7 @@
+characters = {
+ DOC_YUG_1991 = {
+  name = DOC_YUG_1991_NAME
+  portraits = { civilian = { large = "gfx/leaders/DOC/YUG.dds" } }
+  country_leader = { ideology = marxism expire = "2000.1.1" }
+ }
+}

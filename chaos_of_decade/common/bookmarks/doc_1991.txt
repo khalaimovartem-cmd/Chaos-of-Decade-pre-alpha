@@ -1,0 +1,191 @@
+bookmarks = {
+    bookmark = {
+        name = DOC_BOOKMARK
+        desc = DOC_BOOKMARK_DESC
+        date = 1991.1.1.12
+        picture = GFX_DOC_bookmark
+        default_country = SOV
+        default = yes
+        filters = { label }
+        label_order = { DOC_filter_republics DOC_filter_baltic DOC_filter_europe DOC_filter_america DOC_filter_asia DOC_filter_africa DOC_filter_oceania DOC_filter_world }
+        sort_unplayed_first = no
+        include_majors_in_minor_list = no
+        apply_filter_to_majors = no
+        SOV = { history = DOC_SOV_DESC ideology = communism version = base_game focuses = { DOC91_year DOC91_vote DOC91_talks } }
+        RSR = { history = DOC_RSR_DESC ideology = democratic version = base_game focuses = { DOC19_year DOC19_voice DOC19_oath } }
+        "---" = { history = DOC_other_desc }
+        AFG = { minor = yes history = DOC_AFG_1991_DESC ideology = communism version = base_game label = { DOC_filter_asia } }
+        ALB = { minor = yes history = DOC_ALB_1991_DESC ideology = communism version = base_game label = { DOC_filter_europe } }
+        ALG = { minor = yes history = DOC_ALG_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        ANG = { minor = yes history = DOC_ANG_1991_DESC ideology = communism version = base_game label = { DOC_filter_africa } }
+        ARG = { minor = yes history = DOC_ARG_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        ARM = { minor = yes history = DOC_ARM_briefing ideology = democratic version = base_game label = { DOC_filter_republics } }
+        AST = { minor = yes history = DOC_AST_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        AUS = { minor = yes history = DOC_AUS_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        AZR = { minor = yes history = DOC_AZR_briefing ideology = communism version = base_game label = { DOC_filter_republics } }
+        BAH = { minor = yes history = DOC_BAH_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        BAN = { minor = yes history = DOC_BAN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        BEL = { minor = yes history = DOC_BEL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        BHR = { minor = yes history = DOC_BHR_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        BHU = { minor = yes history = DOC_BHU_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        BLR = { minor = yes history = DOC_BLR_briefing ideology = communism version = base_game label = { DOC_filter_republics } focuses = { DOC112_BLR_order DOC112_BLR_minsk DOC112_BLR_forest } }
+        BLZ = { minor = yes history = DOC_BLZ_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        BOL = { minor = yes history = DOC_BOL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        BOT = { minor = yes history = DOC_BOT_1991_DESC ideology = democratic version = base_game label = { DOC_filter_africa } }
+        BRA = { minor = yes history = DOC_BRA_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        BRB = { minor = yes history = DOC_BRB_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        BRD = { minor = yes history = DOC_BRD_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        BRM = { minor = yes history = DOC_BRM_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        BRN = { minor = yes history = DOC_BRN_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        BUL = { minor = yes history = DOC_BUL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        CAM = { minor = yes history = DOC_CAM_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        CAN = { minor = yes history = DOC_CAN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        CAR = { minor = yes history = DOC_CAR_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        CHA = { minor = yes history = DOC_CHA_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        CHI = { minor = yes history = DOC_CHI_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        CHL = { minor = yes history = DOC_CHL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        CMR = { minor = yes history = DOC_CMR_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        COG = { minor = yes history = DOC_COG_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        COL = { minor = yes history = DOC_COL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        COM = { minor = yes history = DOC_COM_1991_DESC ideology = democratic version = base_game label = { DOC_filter_africa } }
+        COS = { minor = yes history = DOC_COS_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        CPV = { minor = yes history = DOC_CPV_1991_DESC ideology = communism version = base_game label = { DOC_filter_africa } }
+        CUB = { minor = yes history = DOC_CUB_1991_DESC ideology = communism version = base_game label = { DOC_filter_america } }
+        CYP = { minor = yes history = DOC_CYP_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        CZE = { minor = yes history = DOC_CZE_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        DAH = { minor = yes history = DOC_DAH_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        DEN = { minor = yes history = DOC_DEN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        DJI = { minor = yes history = DOC_DJI_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        DOM = { minor = yes history = DOC_DOM_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        ECU = { minor = yes history = DOC_ECU_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        EGY = { minor = yes history = DOC_EGY_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        ELS = { minor = yes history = DOC_ELS_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        ENG = { minor = yes history = DOC_ENG_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        EQG = { minor = yes history = DOC_EQG_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        EST = { minor = yes history = DOC_EST_briefing ideology = democratic version = base_game label = { DOC_filter_baltic } }
+        ETH = { minor = yes history = DOC_ETH_1991_DESC ideology = communism version = base_game label = { DOC_filter_africa } }
+        FIJ = { minor = yes history = DOC_FIJ_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_oceania } }
+        FIN = { minor = yes history = DOC_FIN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        FRA = { minor = yes history = DOC_FRA_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        FSM = { minor = yes history = DOC_FSM_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        GAB = { minor = yes history = DOC_GAB_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        GAM = { minor = yes history = DOC_GAM_1991_DESC ideology = democratic version = base_game label = { DOC_filter_africa } }
+        GEO = { minor = yes history = DOC_GEO_briefing ideology = democratic version = base_game label = { DOC_filter_republics } }
+        GER = { minor = yes history = DOC_GER_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        GHA = { minor = yes history = DOC_GHA_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        GNA = { minor = yes history = DOC_GNA_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        GNB = { minor = yes history = DOC_GNB_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        GND = { minor = yes history = DOC_GND_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        GRE = { minor = yes history = DOC_GRE_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        GUA = { minor = yes history = DOC_GUA_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        GYA = { minor = yes history = DOC_GYA_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        HAI = { minor = yes history = DOC_HAI_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        HOL = { minor = yes history = DOC_HOL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        HON = { minor = yes history = DOC_HON_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        HUN = { minor = yes history = DOC_HUN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        ICE = { minor = yes history = DOC_ICE_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        INS = { minor = yes history = DOC_INS_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        IRE = { minor = yes history = DOC_IRE_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        IRQ = { minor = yes history = DOC_IRQ_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        ISR = { minor = yes history = DOC_ISR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        ITA = { minor = yes history = DOC_ITA_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        IVO = { minor = yes history = DOC_IVO_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        JAM = { minor = yes history = DOC_JAM_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        JAP = { minor = yes history = DOC_JAP_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        JOR = { minor = yes history = DOC_JOR_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        KAZ = { minor = yes history = DOC_KAZ_briefing ideology = communism version = base_game label = { DOC_filter_republics } focuses = { DOC112_KAZ_steppe DOC112_KAZ_testban DOC112_KAZ_alma } }
+        KEN = { minor = yes history = DOC_KEN_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        KIR = { minor = yes history = DOC_KIR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        KOR = { minor = yes history = DOC_KOR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        KUW = { minor = yes history = DOC_KUW_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        KYR = { minor = yes history = DOC_KYR_briefing ideology = democratic version = base_game label = { DOC_filter_republics } }
+        LAO = { minor = yes history = DOC_LAO_1991_DESC ideology = communism version = base_game label = { DOC_filter_asia } }
+        LAT = { minor = yes history = DOC_LAT_briefing ideology = democratic version = base_game label = { DOC_filter_baltic } }
+        LBA = { minor = yes history = DOC_LBA_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        LEB = { minor = yes history = DOC_LEB_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        LIB = { minor = yes history = DOC_LIB_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        LIT = { minor = yes history = DOC_LIT_briefing ideology = democratic version = base_game label = { DOC_filter_baltic } }
+        LUX = { minor = yes history = DOC_LUX_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        MAD = { minor = yes history = DOC_MAD_1991_DESC ideology = communism version = base_game label = { DOC_filter_africa } }
+        MAL = { minor = yes history = DOC_MAL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        MEX = { minor = yes history = DOC_MEX_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        MHL = { minor = yes history = DOC_MHL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        MLD = { minor = yes history = DOC_MLD_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        MLI = { minor = yes history = DOC_MLI_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        MLT = { minor = yes history = DOC_MLT_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        MLW = { minor = yes history = DOC_MLW_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        MOL = { minor = yes history = DOC_MOL_briefing ideology = democratic version = base_game label = { DOC_filter_republics } }
+        MON = { minor = yes history = DOC_MON_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        MOR = { minor = yes history = DOC_MOR_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        MRT = { minor = yes history = DOC_MRT_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        MUS = { minor = yes history = DOC_MUS_1991_DESC ideology = democratic version = base_game label = { DOC_filter_africa } }
+        MZB = { minor = yes history = DOC_MZB_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        NAM = { minor = yes history = DOC_NAM_1991_DESC ideology = democratic version = base_game label = { DOC_filter_africa } }
+        NAU = { minor = yes history = DOC_NAU_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        NEP = { minor = yes history = DOC_NEP_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        NGA = { minor = yes history = DOC_NGA_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        NGR = { minor = yes history = DOC_NGR_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        NIC = { minor = yes history = DOC_NIC_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        NOR = { minor = yes history = DOC_NOR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        NZL = { minor = yes history = DOC_NZL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        OMA = { minor = yes history = DOC_OMA_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        PAK = { minor = yes history = DOC_PAK_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        PAN = { minor = yes history = DOC_PAN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        PAR = { minor = yes history = DOC_PAR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        PER = { minor = yes history = DOC_PER_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        PHI = { minor = yes history = DOC_PHI_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        PNG = { minor = yes history = DOC_PNG_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        POL = { minor = yes history = DOC_POL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        POR = { minor = yes history = DOC_POR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        PRC = { minor = yes history = DOC_PRC_1991_DESC ideology = communism version = base_game label = { DOC_filter_asia } }
+        PRK = { minor = yes history = DOC_PRK_1991_DESC ideology = communism version = base_game label = { DOC_filter_asia } }
+        PRU = { minor = yes history = DOC_PRU_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        QAT = { minor = yes history = DOC_QAT_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        RAJ = { minor = yes history = DOC_RAJ_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        RCG = { minor = yes history = DOC_RCG_1991_DESC ideology = communism version = base_game label = { DOC_filter_africa } }
+        ROM = { minor = yes history = DOC_ROM_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        RWA = { minor = yes history = DOC_RWA_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        SAF = { minor = yes history = DOC_SAF_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        SAM = { minor = yes history = DOC_SAM_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        SAU = { minor = yes history = DOC_SAU_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        SEN = { minor = yes history = DOC_SEN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_africa } }
+        SEY = { minor = yes history = DOC_SEY_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        SIA = { minor = yes history = DOC_SIA_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        SIE = { minor = yes history = DOC_SIE_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        SLC = { minor = yes history = DOC_SLC_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        SNG = { minor = yes history = DOC_SNG_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        SOL = { minor = yes history = DOC_SOL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        SOM = { minor = yes history = DOC_SOM_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        SPR = { minor = yes history = DOC_SPR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        SRL = { minor = yes history = DOC_SRL_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
+        STP = { minor = yes history = DOC_STP_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        SUD = { minor = yes history = DOC_SUD_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        SUR = { minor = yes history = DOC_SUR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        SWE = { minor = yes history = DOC_SWE_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        SWI = { minor = yes history = DOC_SWI_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        SYR = { minor = yes history = DOC_SYR_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        TAJ = { minor = yes history = DOC_TAJ_briefing ideology = communism version = base_game label = { DOC_filter_republics } }
+        TMS = { minor = yes history = DOC_TMS_briefing ideology = communism version = base_game label = { DOC_filter_republics } }
+        TOG = { minor = yes history = DOC_TOG_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        TRI = { minor = yes history = DOC_TRI_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        TUN = { minor = yes history = DOC_TUN_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        TUR = { minor = yes history = DOC_TUR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_europe } }
+        TUV = { minor = yes history = DOC_TUV_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        TZN = { minor = yes history = DOC_TZN_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        UAE = { minor = yes history = DOC_UAE_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        UGA = { minor = yes history = DOC_UGA_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        UKR = { minor = yes history = DOC_UKR_briefing ideology = communism version = base_game label = { DOC_filter_republics } focuses = { DOC112_UKR_threshold DOC112_UKR_terms DOC112_UKR_act } }
+        URG = { minor = yes history = DOC_URG_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        USA = { minor = yes history = DOC_USA_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        UZB = { minor = yes history = DOC_UZB_briefing ideology = communism version = base_game label = { DOC_filter_republics } }
+        VAN = { minor = yes history = DOC_VAN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
+        VCT = { minor = yes history = DOC_VCT_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        VEN = { minor = yes history = DOC_VEN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        VIN = { minor = yes history = DOC_VIN_1991_DESC ideology = communism version = base_game label = { DOC_filter_asia } }
+        VOL = { minor = yes history = DOC_VOL_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        YEM = { minor = yes history = DOC_YEM_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
+        YUG = { minor = yes history = DOC_YUG_1991_DESC ideology = communism version = base_game label = { DOC_filter_europe } }
+        ZAM = { minor = yes history = DOC_ZAM_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+        ZIM = { minor = yes history = DOC_ZIM_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
+    }
+}

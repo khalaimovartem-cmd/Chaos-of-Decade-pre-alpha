@@ -1,0 +1,1832 @@
+doc112_refresh = {
+    set_variable = { doc112_meter_offset = 1 }
+    if = {
+        limit = {
+            check_variable = { var = SOV_union_viability value = 61 compare = greater_than_or_equals }
+        }
+        set_variable = { doc112_meter_offset = 53 }
+    }
+    else_if = {
+        limit = {
+            check_variable = { var = SOV_union_viability value = 21 compare = greater_than_or_equals }
+        }
+        set_variable = { doc112_meter_offset = 27 }
+    }
+    set_variable = { doc112_meter_0 = SOV_union_viability }
+    clamp_variable = { var = doc112_meter_0 min = 0 max = 25 }
+    add_to_variable = { doc112_meter_0 = doc112_meter_offset }
+    set_variable = { doc112_meter_1 = SOV_union_viability }
+    subtract_from_variable = { doc112_meter_1 = 25 }
+    clamp_variable = { var = doc112_meter_1 min = 0 max = 25 }
+    add_to_variable = { doc112_meter_1 = doc112_meter_offset }
+    set_variable = { doc112_meter_2 = SOV_union_viability }
+    subtract_from_variable = { doc112_meter_2 = 50 }
+    clamp_variable = { var = doc112_meter_2 min = 0 max = 25 }
+    add_to_variable = { doc112_meter_2 = doc112_meter_offset }
+    set_variable = { doc112_meter_3 = SOV_union_viability }
+    subtract_from_variable = { doc112_meter_3 = 75 }
+    clamp_variable = { var = doc112_meter_3 min = 0 max = 25 }
+    add_to_variable = { doc112_meter_3 = doc112_meter_offset }
+    if = {
+        limit = { check_variable = { var = SOV_union_viability value = 81 compare = greater_than_or_equals } }
+        set_variable = { doc112_pp_modifier = 0.10 }
+        set_variable = { doc112_st_modifier = 0.05 }
+        set_variable = { doc130_build_modifier = 0 }
+    }
+    else_if = {
+        limit = { check_variable = { var = SOV_union_viability value = 61 compare = greater_than_or_equals } }
+        set_variable = { doc112_pp_modifier = 0.05 }
+        set_variable = { doc112_st_modifier = 0 }
+        set_variable = { doc130_build_modifier = 0 }
+    }
+    else_if = {
+        limit = { check_variable = { var = SOV_union_viability value = 41 compare = greater_than_or_equals } }
+        set_variable = { doc112_pp_modifier = -0.10 }
+        set_variable = { doc112_st_modifier = -0.05 }
+        set_variable = { doc130_build_modifier = -0.05 }
+    }
+    else_if = {
+        limit = { check_variable = { var = SOV_union_viability value = 21 compare = greater_than_or_equals } }
+        set_variable = { doc112_pp_modifier = -0.20 }
+        set_variable = { doc112_st_modifier = -0.10 }
+        set_variable = { doc130_build_modifier = -0.10 }
+    }
+    else_if = {
+        limit = { check_variable = { var = SOV_union_viability value = 1 compare = greater_than_or_equals } }
+        set_variable = { doc112_pp_modifier = -0.35 }
+        set_variable = { doc112_st_modifier = -0.20 }
+        set_variable = { doc130_build_modifier = -0.15 }
+    }
+    else_if = {
+        limit = { check_variable = { var = SOV_union_viability value = 0 compare = greater_than_or_equals } }
+        set_variable = { doc112_pp_modifier = -0.50 }
+        set_variable = { doc112_st_modifier = -0.25 }
+        set_variable = { doc130_build_modifier = -0.20 }
+    }
+    if = {
+        limit = {
+            has_dynamic_modifier = { modifier = doc112_statehood }
+        }
+        force_update_dynamic_modifier = yes
+    }
+}
+
+doc112_log_change = {
+    if = {
+        limit = { NOT = { check_variable = { SOV_union_viability = doc112_previous } } }
+        set_variable = { doc112_penultimate_reason = doc112_last_reason }
+        set_variable = { doc112_penultimate_delta = doc112_last_delta }
+        set_variable = { doc112_last_reason = doc121_reason }
+        set_variable = { doc112_last_delta = SOV_union_viability }
+        subtract_from_variable = { doc112_last_delta = doc112_previous }
+        doc112_refresh = yes
+    }
+}
+
+doc112_change = {
+    if = {
+        limit = {
+            doc112_can_shift = yes
+        }
+        set_variable = { doc112_previous = SOV_union_viability }
+        add_to_variable = { SOV_union_viability = doc121_delta }
+        clamp_variable = { var = SOV_union_viability min = 0 max = 100 }
+        doc112_log_change = yes
+    }
+}
+
+doc112_count_members = {
+    set_variable = { doc112_member_count = 0 }
+    if = {
+        limit = {
+            RSR = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            UKR = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            BLR = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            KAZ = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            UZB = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            AZR = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            KYR = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            TAJ = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            TMS = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            MOL = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            ARM = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            GEO = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            LIT = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            LAT = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+    if = {
+        limit = {
+            EST = { is_subject_of = SOV }
+        }
+        add_to_variable = { doc112_member_count = 1 }
+    }
+}
+
+doc112_initialize = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_ready }
+        }
+        set_global_flag = doc112_ready
+        set_variable = { SOV_union_viability = 65 }
+        set_variable = { doc112_last_reason = 0 }
+        set_variable = { doc112_last_delta = 0 }
+        set_variable = { doc112_penultimate_reason = 0 }
+        set_variable = { doc112_penultimate_delta = 0 }
+        set_variable = { doc112_exit_residue = 0 }
+        RSR = {
+            set_variable = { doc112_stance = 6 }
+        }
+        UKR = {
+            set_variable = { doc112_stance = 3 }
+        }
+        BLR = {
+            set_variable = { doc112_stance = 1 }
+        }
+        KAZ = {
+            set_variable = { doc112_stance = 2 }
+        }
+        UZB = {
+            set_variable = { doc112_stance = 1 }
+        }
+        AZR = {
+            set_variable = { doc112_stance = 7 }
+        }
+        KYR = {
+            set_variable = { doc112_stance = 2 }
+        }
+        TAJ = {
+            set_variable = { doc112_stance = 1 }
+        }
+        TMS = {
+            set_variable = { doc112_stance = 1 }
+        }
+        MOL = {
+            set_variable = { doc112_stance = 5 }
+        }
+        ARM = {
+            set_variable = { doc112_stance = 5 }
+        }
+        GEO = {
+            set_variable = { doc112_stance = 5 }
+        }
+        LIT = {
+            set_variable = { doc112_stance = 9 }
+        }
+        LAT = {
+            set_variable = { doc112_stance = 9 }
+        }
+        EST = {
+            set_variable = { doc112_stance = 9 }
+        }
+        set_global_flag = doc112_left_LIT
+        set_global_flag = doc112_left_LAT
+        set_global_flag = doc112_left_EST
+        doc112_count_members = yes
+        doc112_refresh = yes
+        add_dynamic_modifier = { modifier = doc112_statehood }
+    }
+}
+
+doc121_debit_exit = {
+    if = {
+        limit = { NOT = { has_global_flag = doc112_coup_failed } }
+        doc112_change = yes
+    }
+    else_if = {
+        limit = { NOT = { has_global_flag = doc112_belavezha } }
+        add_to_variable = { doc112_exit_residue = doc121_weight }
+        set_variable = { doc112_previous = SOV_union_viability }
+        while_loop_effect = {
+            limit = { check_variable = { doc112_exit_residue > 24 } }
+            subtract_from_variable = { doc112_exit_residue = 25 }
+            subtract_from_variable = { SOV_union_viability = 1 }
+        }
+        clamp_variable = { var = SOV_union_viability min = 0 max = 100 }
+        doc112_log_change = yes
+    }
+}
+
+doc121_record_rsr = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_RSR }
+        }
+        set_global_flag = doc112_left_RSR
+        set_temp_variable = { doc121_weight = 40 }
+        set_temp_variable = { doc121_delta = -40 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        RSR = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_ukr = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_UKR }
+        }
+        set_global_flag = doc112_left_UKR
+        set_temp_variable = { doc121_weight = 25 }
+        set_temp_variable = { doc121_delta = -25 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        UKR = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_blr = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_BLR }
+        }
+        set_global_flag = doc112_left_BLR
+        set_temp_variable = { doc121_weight = 8 }
+        set_temp_variable = { doc121_delta = -8 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        BLR = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_kaz = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_KAZ }
+        }
+        set_global_flag = doc112_left_KAZ
+        set_temp_variable = { doc121_weight = 10 }
+        set_temp_variable = { doc121_delta = -10 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        KAZ = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_uzb = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_UZB }
+        }
+        set_global_flag = doc112_left_UZB
+        set_temp_variable = { doc121_weight = 7 }
+        set_temp_variable = { doc121_delta = -7 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        UZB = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_azr = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_AZR }
+        }
+        set_global_flag = doc112_left_AZR
+        set_temp_variable = { doc121_weight = 5 }
+        set_temp_variable = { doc121_delta = -5 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        AZR = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_kyr = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_KYR }
+        }
+        set_global_flag = doc112_left_KYR
+        set_temp_variable = { doc121_weight = 2 }
+        set_temp_variable = { doc121_delta = -2 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        KYR = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_taj = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_TAJ }
+        }
+        set_global_flag = doc112_left_TAJ
+        set_temp_variable = { doc121_weight = 2 }
+        set_temp_variable = { doc121_delta = -2 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        TAJ = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_tms = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_TMS }
+        }
+        set_global_flag = doc112_left_TMS
+        set_temp_variable = { doc121_weight = 3 }
+        set_temp_variable = { doc121_delta = -3 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        TMS = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_mol = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_MOL }
+        }
+        set_global_flag = doc112_left_MOL
+        set_temp_variable = { doc121_weight = 3 }
+        set_temp_variable = { doc121_delta = -3 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        MOL = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_arm = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_ARM }
+        }
+        set_global_flag = doc112_left_ARM
+        set_temp_variable = { doc121_weight = 3 }
+        set_temp_variable = { doc121_delta = -3 }
+        set_temp_variable = { doc121_reason = 14 }
+        doc121_debit_exit = yes
+        ARM = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc121_record_geo = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_GEO }
+        }
+        set_global_flag = doc112_left_GEO
+        set_temp_variable = { doc121_weight = 4 }
+        set_temp_variable = { doc121_delta = -4 }
+        set_temp_variable = { doc121_reason = 17 }
+        doc121_debit_exit = yes
+        GEO = {
+            set_variable = { doc112_stance = 9 }
+            set_country_flag = { flag = doc112_new_declaration days = 6 }
+        }
+        doc112_count_members = yes
+    }
+}
+
+doc112_reconcile = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_RSR }
+            NOT = { RSR = { is_subject_of = SOV } }
+        }
+        doc121_record_rsr = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_UKR }
+            NOT = { UKR = { is_subject_of = SOV } }
+        }
+        doc121_record_ukr = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_BLR }
+            NOT = { BLR = { is_subject_of = SOV } }
+        }
+        doc121_record_blr = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_KAZ }
+            NOT = { KAZ = { is_subject_of = SOV } }
+        }
+        doc121_record_kaz = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_UZB }
+            NOT = { UZB = { is_subject_of = SOV } }
+        }
+        doc121_record_uzb = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_AZR }
+            NOT = { AZR = { is_subject_of = SOV } }
+        }
+        doc121_record_azr = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_KYR }
+            NOT = { KYR = { is_subject_of = SOV } }
+        }
+        doc121_record_kyr = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_TAJ }
+            NOT = { TAJ = { is_subject_of = SOV } }
+        }
+        doc121_record_taj = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_TMS }
+            NOT = { TMS = { is_subject_of = SOV } }
+        }
+        doc121_record_tms = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_MOL }
+            NOT = { MOL = { is_subject_of = SOV } }
+        }
+        doc121_record_mol = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_ARM }
+            NOT = { ARM = { is_subject_of = SOV } }
+        }
+        doc121_record_arm = yes
+    }
+    if = {
+        limit = {
+            NOT = { has_global_flag = doc112_left_GEO }
+            NOT = { GEO = { is_subject_of = SOV } }
+        }
+        doc121_record_geo = yes
+    }
+    doc112_count_members = yes
+}
+
+doc112_register_treaty = {
+    if = {
+        limit = {
+            doc112_protocol_valid = yes
+        }
+        SOV = {
+            set_temp_variable = { doc121_delta = 15 }
+            set_temp_variable = { doc121_reason = 16 }
+            doc112_change = yes
+        }
+        set_global_flag = doc112_renewed
+        RSR = {
+            set_variable = { doc112_stance = 8 }
+        }
+        UKR = {
+            set_variable = { doc112_stance = 8 }
+        }
+        BLR = {
+            set_variable = { doc112_stance = 8 }
+        }
+        KAZ = {
+            set_variable = { doc112_stance = 8 }
+        }
+    }
+}
+
+doc112_talks_report = {
+    if = {
+        limit = {
+            doc112_negotiations_open = yes
+            NOT = { has_global_flag = doc112_talks_reported }
+        }
+        set_global_flag = doc112_talks_reported
+        if = {
+            limit = {
+                doc112_can_shift = yes
+            }
+            custom_effect_tooltip = DOC112_step_gain_5
+            hidden_effect = { SOV = {
+                set_temp_variable = { doc121_delta = 5 }
+                set_temp_variable = { doc121_reason = 8 }
+                doc112_change = yes
+            } }
+        }
+        country_event = { id = doc112_rep.21 }
+    }
+}
+
+doc112_world_forest = {
+    every_country = {
+        limit = {
+            is_ai = no
+            NOT = { has_country_flag = doc112_received_forest }
+        }
+        set_country_flag = doc112_received_forest
+        news_event = { id = doc112_news.2 }
+    }
+}
+
+doc112_belavezha_act = {
+    if = {
+        limit = {
+            doc112_historical_aftermath = yes
+            NOT = { has_global_flag = doc112_belavezha }
+        }
+
+        set_global_flag = doc112_belavezha
+        set_variable = { doc112_previous = SOV_union_viability }
+        set_variable = { SOV_union_viability = 0 }
+        set_temp_variable = { doc121_reason = 15 }
+        doc112_log_change = yes
+        doc112_world_forest = yes
+    }
+}
+
+
+
+doc112_final_transfer = {
+    if = {
+        limit = {
+            OR = { has_global_flag = doc112_belavezha has_global_flag = doc132_alternate_dissolution }
+            country_exists = RSR
+            NOT = { has_global_flag = doc112_dissolved }
+        }
+        set_global_flag = doc112_dissolved
+        if = {
+            limit = {
+                RSR = { is_subject_of = SOV }
+            }
+            end_puppet = RSR
+        }
+        if = {
+            limit = {
+                UKR = { is_subject_of = SOV }
+            }
+            end_puppet = UKR
+        }
+        if = {
+            limit = {
+                BLR = { is_subject_of = SOV }
+            }
+            end_puppet = BLR
+        }
+        if = {
+            limit = {
+                KAZ = { is_subject_of = SOV }
+            }
+            end_puppet = KAZ
+        }
+        if = {
+            limit = {
+                UZB = { is_subject_of = SOV }
+            }
+            end_puppet = UZB
+        }
+        if = {
+            limit = {
+                AZR = { is_subject_of = SOV }
+            }
+            end_puppet = AZR
+        }
+        if = {
+            limit = {
+                KYR = { is_subject_of = SOV }
+            }
+            end_puppet = KYR
+        }
+        if = {
+            limit = {
+                TAJ = { is_subject_of = SOV }
+            }
+            end_puppet = TAJ
+        }
+        if = {
+            limit = {
+                TMS = { is_subject_of = SOV }
+            }
+            end_puppet = TMS
+        }
+        if = {
+            limit = {
+                MOL = { is_subject_of = SOV }
+            }
+            end_puppet = MOL
+        }
+        if = {
+            limit = {
+                ARM = { is_subject_of = SOV }
+            }
+            end_puppet = ARM
+        }
+        if = {
+            limit = {
+                GEO = { is_subject_of = SOV }
+            }
+            end_puppet = GEO
+        }
+        if = {
+            limit = {
+                LIT = { is_subject_of = SOV }
+            }
+            end_puppet = LIT
+        }
+        if = {
+            limit = {
+                LAT = { is_subject_of = SOV }
+            }
+            end_puppet = LAT
+        }
+        if = {
+            limit = {
+                EST = { is_subject_of = SOV }
+            }
+            end_puppet = EST
+        }
+        UKR = {
+            add_ideas = DOC112_i_broken_trade
+        }
+        BLR = {
+            add_ideas = DOC112_i_broken_trade
+        }
+        KAZ = {
+            add_ideas = DOC112_i_broken_trade
+        }
+        every_country = {
+            limit = { has_country_flag = doc112_board_open }
+            clr_country_flag = doc112_board_open
+        }
+        remove_dynamic_modifier = { modifier = doc112_statehood }
+        if = {
+            limit = { country_exists = RSR }
+            if = {
+                limit = { is_ai = no RSR = { is_ai = yes } }
+                RSR = { change_tag_from = SOV }
+            }
+            RSR = { annex_country = { target = SOV transfer_troops = yes } }
+        }
+
+    }
+}
+
+
+
+doc112_world_alma = {
+    every_country = {
+        limit = {
+            is_ai = no
+            NOT = { has_country_flag = doc112_received_alma }
+        }
+        set_country_flag = doc112_received_alma
+        news_event = { id = doc112_news.3 }
+    }
+}
+
+doc130_initialize = {
+    if = {
+        limit = { NOT = { has_country_flag = doc130_initialized } }
+        set_country_flag = doc130_initialized
+        set_variable = { doc130_authority = 55 }
+        set_variable = { doc130_economy = 45 }
+        set_variable = { doc130_negotiation = 5 }
+        set_variable = { doc130_republics = 65 }
+        set_variable = { doc130_military = 47 }
+        set_variable = { doc130_weekly_delta = 0 }
+        set_variable = { doc130_previous_week = SOV_union_viability }
+        set_country_flag = { flag = doc130_week_cooldown days = 7 }
+        doc112_refresh = yes
+    }
+}
+
+doc130_apply_viability = {
+    if = {
+        limit = {
+            tag = SOV
+            NOT = { has_global_flag = doc112_belavezha }
+            NOT = { has_global_flag = doc112_dissolved }
+        }
+        set_variable = { doc112_previous = SOV_union_viability }
+        add_to_variable = { SOV_union_viability = doc121_delta }
+        clamp_variable = { var = SOV_union_viability min = 0 max = 100 }
+        doc112_log_change = yes
+    }
+}
+
+doc130_end_dual_power = {
+    if = {
+        limit = { NOT = { has_global_flag = doc130_dual_resolved } }
+        set_global_flag = doc130_dual_resolved
+        remove_ideas = DOC19_dual
+        if = {
+            limit = { has_power_balance = { id = DOC17_moscow } }
+            remove_power_balance = { id = DOC17_moscow }
+        }
+        if = {
+            limit = { country_exists = RSR }
+            RSR = {
+                remove_ideas = DOC19_dual
+                if = {
+                    limit = { has_power_balance = { id = DOC19_rsr_balance } }
+                    remove_power_balance = { id = DOC19_rsr_balance }
+                }
+            }
+        }
+    }
+}
+
+doc130_review_spirits = {
+    if = {
+        limit = { has_idea = DOC130_collapse check_variable = { doc130_economy > 58 } }
+        remove_ideas = DOC130_collapse
+    }
+    if = {
+        limit = { has_idea = DOC130_mistrust check_variable = { doc130_republics > 69 } }
+        remove_ideas = DOC130_mistrust
+    }
+    if = {
+        limit = { has_idea = DOC130_international has_completed_focus = DOC132_future }
+        remove_ideas = DOC130_international
+    }
+}
+
+doc130_weekly_tick = {
+    set_variable = { doc130_republics = doc112_member_count }
+    multiply_variable = { doc130_republics = 5 }
+    add_to_variable = { doc130_republics = doc130_negotiation }
+    clamp_variable = { var = doc130_republics min = 0 max = 100 }
+    if = {
+        limit = { NOT = { has_country_flag = doc130_week_cooldown } NOT = { has_global_flag = doc112_coup_won } }
+        set_country_flag = { flag = doc130_week_cooldown days = 7 }
+        if = {
+            limit = { has_global_flag = doc112_coup_failed NOT = { has_global_flag = doc112_belavezha } }
+            set_temp_variable = { doc121_delta = -1 }
+            set_temp_variable = { doc121_reason = 22 }
+            doc130_apply_viability = yes
+        }
+        else_if = {
+            limit = {
+                has_global_flag = doc112_renewed
+                has_stability > 0.55
+                check_variable = { doc130_economy > 59 }
+                check_variable = { doc130_republics > 64 }
+            }
+            set_temp_variable = { doc121_delta = 1 }
+            set_temp_variable = { doc121_reason = 22 }
+            doc130_apply_viability = yes
+        }
+        set_variable = { doc130_weekly_delta = SOV_union_viability }
+        subtract_from_variable = { doc130_weekly_delta = doc130_previous_week }
+        set_variable = { doc130_previous_week = SOV_union_viability }
+    }
+    doc130_review_spirits = yes
+}
+
+doc130_phase_absent = {
+    if = {
+        limit = { check_variable = { doc130_historical_phase < 6 } }
+        set_variable = { doc130_historical_phase = 6 }
+        remove_ideas = { DOC130_discredited DOC130_party DOC130_transition DOC130_trade DOC130_paralysis }
+        add_ideas = DOC130_absent
+        clamp_variable = { var = doc130_authority min = 0 max = 13 }
+        clamp_variable = { var = doc130_economy min = 0 max = 21 }
+    }
+}
+
+doc130_offer_end = {
+    if = {
+        limit = {
+            NOT = { date < 1991.12.26 }
+            has_global_flag = doc112_belavezha
+            NOT = { has_global_flag = doc112_dissolved }
+            NOT = { has_global_flag = doc130_final_offered }
+        }
+        set_global_flag = doc130_final_offered
+        doc130_phase_absent = yes
+        country_event = { id = doc130_august.2 }
+    }
+}
+
+doc130_finish_history = {
+    if = {
+        limit = { OR = { has_global_flag = doc112_belavezha has_global_flag = doc132_alternate_dissolution } country_exists = RSR NOT = { has_global_flag = doc112_dissolved } }
+        doc130_end_dual_power = yes
+        if = {
+            limit = { is_ai = no country_exists = RSR RSR = { is_ai = yes } }
+            RSR = { set_country_flag = doc130_air_end set_country_flag = doc130_seen_end }
+        }
+        every_country = {
+            limit = {
+                is_ai = no
+                NOT = { has_country_flag = doc130_seen_end }
+            }
+            clr_country_flag = DOC18_august_on_air
+            clr_country_flag = doc130_report_open
+            clr_country_flag = doc112_board_open
+            clr_country_flag = doc132_ui_open
+            clr_country_flag = doc130_air_failure
+            clr_country_flag = doc130_air_victory
+            set_country_flag = doc130_seen_end
+            set_country_flag = doc130_air_end
+        }
+        doc112_final_transfer = yes
+    }
+}
+
+doc130_winter_assessment = {
+    if = {
+        limit = {
+            check_variable = { SOV_union_viability > 39 }
+            check_variable = { doc130_republics > 59 }
+            check_variable = { doc130_economy > 49 }
+        }
+        add_ideas = DOC130_survived
+        add_stability = 0.02
+        country_event = { id = doc130_august.37 }
+    }
+    else = { country_event = { id = doc130_august.38 } }
+}
+
+DOC130_authority_up = {
+    add_to_variable = { doc130_authority = 9 }
+    clamp_variable = { var = doc130_authority min = -20 max = 100 }
+}
+
+DOC130_economy_up = {
+    add_to_variable = { doc130_economy = 8 }
+    clamp_variable = { var = doc130_economy min = -20 max = 100 }
+}
+
+DOC130_republics_up = {
+    add_to_variable = { doc130_negotiation = 6 }
+    clamp_variable = { var = doc130_negotiation min = -20 max = 100 }
+}
+
+DOC130_military_up = {
+    add_to_variable = { doc130_military = 12 }
+    clamp_variable = { var = doc130_military min = -20 max = 100 }
+}
+
+DOC130_viability_gain_3 = {
+    set_temp_variable = { doc121_delta = 3 }
+    set_temp_variable = { doc121_reason = 21 }
+    doc130_apply_viability = yes
+}
+
+DOC130_viability_gain_4 = {
+    set_temp_variable = { doc121_delta = 4 }
+    set_temp_variable = { doc121_reason = 21 }
+    doc130_apply_viability = yes
+}
+
+DOC130_viability_gain_5 = {
+    set_temp_variable = { doc121_delta = 5 }
+    set_temp_variable = { doc121_reason = 21 }
+    doc130_apply_viability = yes
+}
+
+doc130_phase_discredited = {
+    if = {
+        limit = { check_variable = { doc130_historical_phase < 1 } }
+        set_variable = { doc130_historical_phase = 1 }
+        remove_ideas = { DOC130_party DOC130_transition DOC130_trade DOC130_paralysis DOC130_absent }
+        add_ideas = DOC130_discredited
+        clamp_variable = { var = doc130_authority min = 0 max = 38 }
+        clamp_variable = { var = doc130_economy min = 0 max = 41 }
+    }
+}
+
+doc130_phase_party = {
+    if = {
+        limit = { check_variable = { doc130_historical_phase < 2 } }
+        set_variable = { doc130_historical_phase = 2 }
+        remove_ideas = { DOC130_discredited DOC130_transition DOC130_trade DOC130_paralysis DOC130_absent }
+        add_ideas = DOC130_party
+        add_popularity = { ideology = communism popularity = -0.06 }
+        clamp_variable = { var = doc130_authority min = 0 max = 33 }
+        clamp_variable = { var = doc130_economy min = 0 max = 37 }
+    }
+}
+
+doc130_phase_transition = {
+    if = {
+        limit = { check_variable = { doc130_historical_phase < 3 } }
+        set_variable = { doc130_historical_phase = 3 }
+        remove_ideas = { DOC130_discredited DOC130_party DOC130_trade DOC130_paralysis DOC130_absent }
+        add_ideas = DOC130_transition
+        clamp_variable = { var = doc130_authority min = 0 max = 28 }
+        clamp_variable = { var = doc130_economy min = 0 max = 33 }
+    }
+}
+
+doc130_phase_trade = {
+    if = {
+        limit = { check_variable = { doc130_historical_phase < 4 } }
+        set_variable = { doc130_historical_phase = 4 }
+        remove_ideas = { DOC130_discredited DOC130_party DOC130_transition DOC130_paralysis DOC130_absent }
+        add_ideas = DOC130_trade
+        clamp_variable = { var = doc130_authority min = 0 max = 23 }
+        clamp_variable = { var = doc130_economy min = 0 max = 29 }
+    }
+}
+
+doc130_phase_paralysis = {
+    if = {
+        limit = { check_variable = { doc130_historical_phase < 5 } }
+        set_variable = { doc130_historical_phase = 5 }
+        remove_ideas = { DOC130_discredited DOC130_party DOC130_transition DOC130_trade DOC130_absent }
+        add_ideas = DOC130_paralysis
+        clamp_variable = { var = doc130_authority min = 0 max = 18 }
+        clamp_variable = { var = doc130_economy min = 0 max = 25 }
+    }
+}
+
+doc130_historical_tick = {
+    if = {
+        limit = { has_global_flag = doc112_coup_failed }
+        if = { limit = { NOT = { date < 1991.12.25 } } doc130_phase_absent = yes }
+        if = { limit = { NOT = { date < 1991.11.25 } } doc130_phase_paralysis = yes }
+        if = { limit = { NOT = { date < 1991.10.18 } } doc130_phase_trade = yes }
+        if = { limit = { NOT = { date < 1991.9.20 } } doc130_phase_transition = yes }
+        if = { limit = { NOT = { date < 1991.9.5 } } doc130_phase_party = yes }
+        if = { limit = { NOT = { date < 1991.8.21 } } doc130_phase_discredited = yes }
+    }
+}
+
+doc121_coup_failure = {
+    if = {
+        limit = { doc130_coup_unresolved = yes }
+        doc130_initialize = yes
+        clr_global_flag = doc112_coup_active
+        set_global_flag = doc112_coup_failed
+        set_global_flag = doc112_day_failure
+        set_temp_variable = { doc121_delta = -15 }
+        set_temp_variable = { doc121_reason = 13 }
+        doc130_apply_viability = yes
+        add_stability = -0.15
+        add_political_power = -75
+        add_power_balance_value = { id = DOC17_moscow value = 0.32 }
+        subtract_from_variable = { doc130_authority = 20 }
+        subtract_from_variable = { doc130_economy = 8 }
+        subtract_from_variable = { doc130_military = 9 }
+        subtract_from_variable = { doc130_negotiation = 12 }
+        doc130_phase_discredited = yes
+        RSR = {
+            set_variable = { doc112_stance = 4 }
+            add_power_balance_value = { id = DOC19_rsr_balance value = 0.32 }
+            add_stability = 0.05
+            add_political_power = 30
+            country_event = { id = doc130_august.22 }
+        }
+        UKR = { set_variable = { doc112_stance = 5 } }
+        BLR = { set_variable = { doc112_stance = 7 } }
+        KAZ = { set_variable = { doc112_stance = 2 } }
+        mark_focus_tree_layout_dirty = yes
+        every_country = {
+            limit = {
+                is_ai = no
+                NOT = { has_country_flag = doc130_seen_failure }
+            }
+            clr_country_flag = DOC18_august_on_air
+            clr_country_flag = doc130_report_open
+            clr_country_flag = doc112_board_open
+            set_country_flag = doc130_seen_failure
+            set_country_flag = doc130_air_failure
+        }
+    }
+}
+
+doc121_coup_victory = {
+    if = {
+        limit = { doc130_coup_unresolved = yes }
+        doc130_initialize = yes
+        clr_global_flag = doc112_coup_active
+        set_global_flag = doc112_coup_won
+        set_global_flag = doc112_day_victory
+        set_temp_variable = { doc121_delta = -5 }
+        set_temp_variable = { doc121_reason = 20 }
+        doc130_apply_viability = yes
+        add_stability = -0.08
+        add_political_power = 50
+        doc132_initialize = yes
+        add_ideas = DOC130_international
+        RSR = {
+            set_variable = { doc112_stance = 7 }
+            add_stability = -0.04
+            country_event = { id = doc130_august.23 }
+        }
+        UKR = { set_variable = { doc112_stance = 5 } }
+        BLR = { set_variable = { doc112_stance = 3 } }
+        KAZ = { set_variable = { doc112_stance = 2 } }
+        country_event = { id = doc130_august.24 days = 2 }
+        country_event = { id = doc130_august.25 days = 5 }
+        mark_focus_tree_layout_dirty = yes
+        every_country = {
+            limit = {
+                is_ai = no
+                NOT = { has_country_flag = doc130_seen_victory }
+            }
+            clr_country_flag = DOC18_august_on_air
+            clr_country_flag = doc130_report_open
+            clr_country_flag = doc112_board_open
+            set_country_flag = doc130_seen_victory
+            set_country_flag = doc130_air_victory
+        }
+    }
+}
+
+doc112_calendar_tick = {
+    if = {
+        limit = {
+            NOT = { date < 1991.1.13 }
+            NOT = { has_global_flag = doc112_day_vilnius }
+        }
+        set_global_flag = doc112_day_vilnius
+        if = {
+            limit = {
+                has_completed_focus = DOC91_order
+            }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_loss_8
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = -8 }
+                    set_temp_variable = { doc121_reason = 6 }
+                    doc112_change = yes
+                } }
+            }
+        }
+        if = {
+            limit = {
+                NOT = { has_completed_focus = DOC91_order }
+            }
+            if = {
+                limit = {
+                    doc112_can_shift = yes
+                }
+                custom_effect_tooltip = DOC112_step_loss_3
+                hidden_effect = { SOV = {
+                    set_temp_variable = { doc121_delta = -3 }
+                    set_temp_variable = { doc121_reason = 6 }
+                    doc112_change = yes
+                } }
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.2.5 }
+            NOT = { has_global_flag = doc112_day_baku_flag }
+        }
+        set_global_flag = doc112_day_baku_flag
+        if = {
+            limit = {
+                country_exists = AZR
+            }
+            AZR = {
+                set_cosmetic_tag = AZR_DOC112_SSR
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.3.17 }
+            NOT = { has_global_flag = doc112_day_march }
+            has_global_flag = doc191_referendum_done
+        }
+        set_global_flag = doc112_day_march
+        if = {
+            limit = {
+                doc112_can_shift = yes
+            }
+            custom_effect_tooltip = DOC112_step_gain_8
+            hidden_effect = { SOV = {
+                set_temp_variable = { doc121_delta = 8 }
+                set_temp_variable = { doc121_reason = 7 }
+                doc112_change = yes
+            } }
+        }
+        if = {
+            limit = {
+                country_exists = UKR
+            }
+            UKR = {
+                country_event = { id = doc112_rep.4 }
+            }
+        }
+        if = {
+            limit = {
+                country_exists = BLR
+            }
+            BLR = {
+                country_event = { id = doc112_rep.5 }
+            }
+        }
+        if = {
+            limit = {
+                country_exists = KAZ
+            }
+            KAZ = {
+                country_event = { id = doc112_rep.6 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.4.23 }
+            NOT = { has_global_flag = doc112_day_talks }
+            doc112_negotiations_open = yes
+        }
+        set_global_flag = doc112_day_talks
+        doc112_talks_report = yes
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.6.12 }
+            NOT = { has_global_flag = doc112_day_june }
+            has_global_flag = doc191_election_done
+        }
+        set_global_flag = doc112_day_june
+        if = {
+            limit = {
+                doc112_can_shift = yes
+            }
+            custom_effect_tooltip = DOC112_step_loss_9
+            hidden_effect = { SOV = {
+                set_temp_variable = { doc121_delta = -9 }
+                set_temp_variable = { doc121_reason = 9 }
+                doc112_change = yes
+            } }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.7.1 }
+            NOT = { has_global_flag = doc112_day_prague }
+            has_global_flag = doc191_prague_done
+        }
+        set_global_flag = doc112_day_prague
+        if = {
+            limit = {
+                doc112_can_shift = yes
+            }
+            custom_effect_tooltip = DOC112_step_loss_2
+            hidden_effect = { SOV = {
+                set_temp_variable = { doc121_delta = -2 }
+                set_temp_variable = { doc121_reason = 10 }
+                doc112_change = yes
+            } }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.7.23 }
+            NOT = { has_global_flag = doc112_day_july }
+            doc112_negotiations_open = yes
+        }
+        set_global_flag = doc112_day_july
+        if = {
+            limit = {
+                doc112_can_shift = yes
+            }
+            custom_effect_tooltip = DOC112_step_loss_6
+            hidden_effect = { SOV = {
+                set_temp_variable = { doc121_delta = -6 }
+                set_temp_variable = { doc121_reason = 11 }
+                doc112_change = yes
+            } }
+        }
+        country_event = { id = doc112_rep.22 }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.8.18 }
+            NOT = { has_global_flag = doc112_day_foros }
+            doc112_negotiations_open = yes
+        }
+        set_global_flag = doc112_day_foros
+        set_country_flag = DOC91_president_in_foros
+        country_event = { id = doc91_union.15 }
+    }
+
+
+    if = {
+        limit = {
+            NOT = { date < 1991.8.22 }
+            NOT = { has_global_flag = doc112_day_tricolour }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_tricolour
+        if = {
+            limit = {
+                country_exists = RSR
+            }
+            RSR = {
+                set_cosmetic_tag = RSR_DOC112_AUG
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.8.24 }
+            NOT = { has_global_flag = doc112_day_kyiv }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_kyiv
+        country_event = { id = doc130_august.21 }
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { UKR = { is_subject_of = SOV } }
+            end_puppet = UKR
+        }
+        if = {
+            limit = { UKR = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = UKR }
+        }
+        doc121_record_ukr = yes
+        if = {
+            limit = {
+                country_exists = UKR
+            }
+            UKR = {
+                set_cosmetic_tag = UKR_DOC112_ACT
+                add_ideas = DOC112_i_statebuilding
+                country_event = { id = doc112_rep.10 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.8.25 }
+            NOT = { has_global_flag = doc112_day_minsk }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_minsk
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { BLR = { is_subject_of = SOV } }
+            end_puppet = BLR
+        }
+        if = {
+            limit = { BLR = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = BLR }
+        }
+        doc121_record_blr = yes
+        if = {
+            limit = {
+                country_exists = BLR
+            }
+            BLR = {
+                add_ideas = DOC112_i_statebuilding
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                promote_character = DOC112_shushkevich
+                set_country_flag = doc112_shush_in_office
+                country_event = { id = doc112_rep.11 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.8.27 }
+            NOT = { has_global_flag = doc112_day_chisinau }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_chisinau
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { MOL = { is_subject_of = SOV } }
+            end_puppet = MOL
+        }
+        if = {
+            limit = { MOL = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = MOL }
+        }
+        doc121_record_mol = yes
+        if = {
+            limit = {
+                country_exists = MOL
+            }
+            MOL = {
+                set_cosmetic_tag = MOL_DOC112_FREE
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.8.29 }
+            NOT = { has_global_flag = doc112_day_polygon }
+        }
+        set_global_flag = doc112_day_polygon
+        if = {
+            limit = {
+                country_exists = KAZ
+            }
+            KAZ = {
+                set_country_flag = doc112_polygon_closed
+                if = {
+                    limit = {
+                        has_idea = DOC112_i_KAZ_scars
+                    }
+                    swap_ideas = { remove_idea = DOC112_i_KAZ_scars add_idea = DOC112_i_KAZ_closed }
+                }
+                country_event = { id = doc112_rep.12 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.8.30 }
+            NOT = { has_global_flag = doc112_day_baku }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_baku
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { AZR = { is_subject_of = SOV } }
+            end_puppet = AZR
+        }
+        if = {
+            limit = { AZR = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = AZR }
+        }
+        doc121_record_azr = yes
+        if = {
+            limit = {
+                country_exists = AZR
+            }
+            AZR = {
+                set_cosmetic_tag = AZR_DOC112_FREE
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.8.31 }
+            NOT = { has_global_flag = doc112_day_central_asia }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_central_asia
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { KYR = { is_subject_of = SOV } }
+            end_puppet = KYR
+        }
+        if = {
+            limit = { KYR = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = KYR }
+        }
+        doc121_record_kyr = yes
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { UZB = { is_subject_of = SOV } }
+            end_puppet = UZB
+        }
+        if = {
+            limit = { UZB = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = UZB }
+        }
+        doc121_record_uzb = yes
+        if = {
+            limit = {
+                country_exists = KYR
+            }
+            KYR = {
+                set_cosmetic_tag = KYR_DOC112_FREE
+            }
+        }
+        if = {
+            limit = {
+                country_exists = UZB
+            }
+            UZB = {
+                set_cosmetic_tag = UZB_DOC112_AUG
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.9.6 }
+            NOT = { has_global_flag = doc112_day_baltic }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_baltic
+        if = {
+            limit = {
+                country_exists = LIT
+            }
+            LIT = {
+                set_country_flag = doc112_recognised
+            }
+        }
+        if = {
+            limit = {
+                country_exists = LAT
+            }
+            LAT = {
+                set_country_flag = doc112_recognised
+            }
+        }
+        if = {
+            limit = {
+                country_exists = EST
+            }
+            EST = {
+                set_country_flag = doc112_recognised
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.9.9 }
+            NOT = { has_global_flag = doc112_day_dushanbe }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_dushanbe
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { TAJ = { is_subject_of = SOV } }
+            end_puppet = TAJ
+        }
+        if = {
+            limit = { TAJ = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = TAJ }
+        }
+        doc121_record_taj = yes
+        if = {
+            limit = {
+                country_exists = TAJ
+            }
+            TAJ = {
+                set_cosmetic_tag = TAJ_DOC112_FREE
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.9.18 }
+            NOT = { has_global_flag = doc112_day_ukr_flag }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_ukr_flag
+        if = {
+            limit = {
+                country_exists = UKR
+            }
+            UKR = {
+                set_cosmetic_tag = UKR_DOC112_FREE
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.9.19 }
+            NOT = { has_global_flag = doc112_day_belarus }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_belarus
+        if = {
+            limit = {
+                country_exists = BLR
+            }
+            BLR = {
+                set_cosmetic_tag = BLR_DOC112_FREE
+                set_portraits = { character = DOC112_shushkevich civilian = { large = "gfx/leaders/DOC/DOC112_shushkevich_free.dds" } }
+                country_event = { id = doc112_rep.13 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.9.21 }
+            NOT = { has_global_flag = doc112_day_yerevan_vote }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_yerevan_vote
+        if = {
+            limit = {
+                country_exists = ARM
+            }
+            ARM = {
+                set_variable = { doc112_stance = 5 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.9.23 }
+            NOT = { has_global_flag = doc112_day_yerevan }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_yerevan
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { ARM = { is_subject_of = SOV } }
+            end_puppet = ARM
+        }
+        if = {
+            limit = { ARM = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = ARM }
+        }
+        doc121_record_arm = yes
+        if = {
+            limit = {
+                country_exists = ARM
+            }
+            ARM = {
+                set_cosmetic_tag = ARM_DOC112_FREE
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.10.27 }
+            NOT = { has_global_flag = doc112_day_ashgabat }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_ashgabat
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { TMS = { is_subject_of = SOV } }
+            end_puppet = TMS
+        }
+        if = {
+            limit = { TMS = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = TMS }
+        }
+        doc121_record_tms = yes
+        if = {
+            limit = {
+                country_exists = TMS
+            }
+            TMS = {
+                set_cosmetic_tag = TMS_DOC112_FREE
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.11.18 }
+            NOT = { has_global_flag = doc112_day_tashkent_flag }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_tashkent_flag
+        if = {
+            limit = {
+                country_exists = UZB
+            }
+            UZB = {
+                set_cosmetic_tag = UZB_DOC112_FREE
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.12.1 }
+            NOT = { has_global_flag = doc112_day_december_vote }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_december_vote
+        set_variable = { doc112_previous = SOV_union_viability }
+        subtract_from_variable = { SOV_union_viability = 1 }
+        clamp_variable = { var = SOV_union_viability min = 0 max = 100 }
+        set_temp_variable = { doc121_reason = 18 }
+        doc112_log_change = yes
+        if = {
+            limit = {
+                country_exists = UKR
+            }
+            UKR = {
+                set_country_flag = doc112_elected
+                DOC_UKR_leader = { add_country_leader_trait = DOC19_elected }
+                country_event = { id = doc112_rep.14 }
+            }
+        }
+        if = {
+            limit = {
+                country_exists = KAZ
+            }
+            KAZ = {
+                set_country_flag = doc112_elected
+                DOC_KAZ_leader = { add_country_leader_trait = DOC19_elected }
+                country_event = { id = doc112_rep.15 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.12.8 }
+            NOT = { has_global_flag = doc112_day_forest }
+            doc112_historical_aftermath = yes
+        }
+        set_global_flag = doc112_day_forest
+        doc112_belavezha_act = yes
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.12.10 }
+            NOT = { has_global_flag = doc112_day_kaz_name }
+            has_global_flag = doc112_belavezha
+        }
+        set_global_flag = doc112_day_kaz_name
+        if = {
+            limit = {
+                country_exists = KAZ
+            }
+            KAZ = {
+                set_cosmetic_tag = KAZ_DOC112_FREE
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.12.12 }
+            NOT = { has_global_flag = doc112_day_russian_ratification }
+            has_global_flag = doc112_belavezha
+        }
+        set_global_flag = doc112_day_russian_ratification
+        doc130_end_dual_power = yes
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { RSR = { is_subject_of = SOV } }
+            end_puppet = RSR
+        }
+        if = {
+            limit = { RSR = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = RSR }
+        }
+        doc121_record_rsr = yes
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.12.16 }
+            NOT = { has_global_flag = doc112_day_kaz_independence }
+            has_global_flag = doc112_belavezha
+        }
+        set_global_flag = doc112_day_kaz_independence
+        # Called in SOV scope. Never release subjects of another country.
+        if = {
+            limit = { KAZ = { is_subject_of = SOV } }
+            end_puppet = KAZ
+        }
+        if = {
+            limit = { KAZ = { has_country_flag = DOC18_pact_member is_in_faction_with = SOV } }
+            if = { limit = { is_faction_leader = yes } remove_from_faction = KAZ }
+        }
+        doc121_record_kaz = yes
+        if = {
+            limit = {
+                country_exists = KAZ
+            }
+            KAZ = {
+                add_ideas = DOC112_i_statebuilding
+                country_event = { id = doc112_rep.16 }
+            }
+        }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.12.21 }
+            NOT = { has_global_flag = doc112_day_alma }
+            has_global_flag = doc112_belavezha
+        }
+        set_global_flag = doc112_day_alma
+        doc112_world_alma = yes
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.12.25 }
+            NOT = { has_global_flag = doc112_day_resignation }
+            has_global_flag = doc112_belavezha
+        }
+        set_global_flag = doc112_day_resignation
+        if = {
+            limit = {
+                country_exists = RSR
+            }
+            RSR = {
+                set_cosmetic_tag = RSR_DOC112_FREE
+            }
+        }
+        country_event = { id = doc112_rep.23 }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1991.12.26 }
+            NOT = { has_global_flag = doc112_day_end }
+            has_global_flag = doc112_belavezha
+        }
+        set_global_flag = doc112_day_end
+        doc130_offer_end = yes
+    }
+}

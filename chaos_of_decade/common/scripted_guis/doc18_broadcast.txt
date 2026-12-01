@@ -1,0 +1,8 @@
+scripted_gui = {
+    doc18_broadcast = {
+        context_type = player_context
+        window_name = "doc18_broadcast_window"
+        visible = { has_country_flag = DOC18_august_on_air }
+        effects = { doc18_close_click = { clr_country_flag = DOC18_august_on_air } }
+    }
+}

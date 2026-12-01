@@ -1,0 +1,18 @@
+DOC19_campaign = {
+ DOC19_regional_press = {
+  allowed = { original_tag = RSR }
+  available = { date < 1991.6.12 }
+  cost = 20
+  fire_only_once = yes
+  complete_effect = { add_to_variable = { DOC19_support = 2 } custom_effect_tooltip = DOC19_regional_press_tt }
+  ai_will_do = { factor = 1 }
+ }
+ DOC19_collect = {
+  allowed = { original_tag = RSR }
+  available = { date < 1991.6.12 }
+  cost = 30
+  fire_only_once = yes
+  complete_effect = { add_to_variable = { DOC19_support = 3 } custom_effect_tooltip = DOC19_collect_tt }
+  ai_will_do = { factor = 1 }
+ }
+}

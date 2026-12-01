@@ -1,0 +1,7 @@
+doc112_statehood = {
+    enable = { tag = SOV }
+    icon = GFX_focus_SOV_the_supreme_soviet
+    political_power_factor = doc112_pp_modifier
+    stability_factor = doc112_st_modifier
+    production_speed_buildings_factor = doc130_build_modifier
+}

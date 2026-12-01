@@ -1,0 +1,19 @@
+scripted_gui = {
+    doc112_launcher = {
+        context_type = decision_category
+        window_name = "doc112_launcher_window"
+        effects = {
+            doc112_open_click = { clr_country_flag = doc130_report_open clr_country_flag = doc132_ui_open set_country_flag = doc112_board_open }
+            doc130_open_click = { clr_country_flag = doc112_board_open clr_country_flag = doc132_ui_open set_country_flag = doc130_report_open }
+        }
+        ai_enabled = { always = no }
+    }
+    doc112_board = {
+        context_type = player_context
+        window_name = "doc112_board_window"
+        visible = { doc112_board_access = yes has_country_flag = doc112_board_open }
+        properties = { doc112_meter_0 = { frame = SOV.doc112_meter_0 } doc112_meter_1 = { frame = SOV.doc112_meter_1 } doc112_meter_2 = { frame = SOV.doc112_meter_2 } doc112_meter_3 = { frame = SOV.doc112_meter_3 } }
+        effects = { doc112_close_click = { clr_country_flag = doc112_board_open } }
+        ai_enabled = { always = no }
+    }
+}

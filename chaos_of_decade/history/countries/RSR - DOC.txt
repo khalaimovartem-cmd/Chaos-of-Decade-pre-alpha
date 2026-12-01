@@ -1,0 +1,13 @@
+capital = 195
+recruit_character = DOC_RSR_leader
+recruit_character = DOC110_alexander_rutskoy
+set_politics = { ruling_party = democratic elections_allowed = no }
+set_popularities = { democratic = 55 communism = 35 neutrality = 10 }
+set_stability = 0.5
+set_war_support = 0.1
+set_research_slots = 3
+set_technology = { infantry_weapons = 1 tech_support = 1 tech_trucks = 1 gw_artillery = 1 }
+add_ideas = { civilian_economy volunteer_only free_trade DOC19_dual DOC19_split DOC19_hope DOC19_legacy DOC110_army }
+set_country_flag = DOC_prototype_country
+set_variable = { DOC19_support = 47.30 }
+set_power_balance = { id = DOC19_rsr_balance left_side = DOC17_kremlin_side_rsr right_side = DOC17_whitehouse_side_rsr set_value = -0.30 }

@@ -1,0 +1,300 @@
+guiTypes = {
+    containerWindowType = {
+        name = "doc130_viability_window"
+        orientation = center
+        position = { x = -325 y = -214 }
+        size = { width = 650 height = 428 }
+        moveable = yes
+        background = { name = "plate" spriteType = "GFX_DOC130_viability_panel" }
+        instantTextBoxType = {
+            name = "title"
+            position = { x = 22 y = 14 }
+            font = "hoi_24header"
+            text = "DOC130_title"
+            format = left
+            maxWidth = 505 maxHeight = 30
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "doc130_close_report"
+            position = { x = 605 y = 12 }
+            spriteType = "GFX_DOC112_close"
+            buttonText = "DOC112_close"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+        instantTextBoxType = {
+            name = "score"
+            position = { x = 24 y = 58 }
+            font = "hoi_24header"
+            text = "DOC112_score"
+            format = left
+            maxWidth = 85 maxHeight = 35
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "stage"
+            position = { x = 112 y = 62 }
+            font = "hoi_18mbs"
+            text = "DOC112_stage"
+            format = left
+            maxWidth = 490 maxHeight = 30
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "penalties"
+            position = { x = 24 y = 124 }
+            font = "hoi_16mbs"
+            text = "DOC130_mods"
+            format = left
+            maxWidth = 590 maxHeight = 26
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "week"
+            position = { x = 24 y = 367 }
+            font = "hoi_18mbs"
+            text = "DOC130_trend"
+            format = left
+            maxWidth = 590 maxHeight = 25
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "date"
+            position = { x = 24 y = 400 }
+            font = "hoi_16mbs"
+            text = "DOC112_date"
+            format = right
+            maxWidth = 590 maxHeight = 20
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "doc130_meter_0"
+            position = { x = 25 y = 102 }
+            spriteType = "GFX_DOC112_meter"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "doc130_meter_1"
+            position = { x = 105 y = 102 }
+            spriteType = "GFX_DOC112_meter"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "doc130_meter_2"
+            position = { x = 185 y = 102 }
+            spriteType = "GFX_DOC112_meter"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "doc130_meter_3"
+            position = { x = 265 y = 102 }
+            spriteType = "GFX_DOC112_meter"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "label_authority"
+            position = { x = 25 y = 181 }
+            font = "hoi_18mbs"
+            text = "DOC130_label_authority"
+            format = left
+            maxWidth = 255 maxHeight = 23
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "value_authority"
+            position = { x = 292 y = 181 }
+            font = "hoi_18mbs"
+            text = "DOC130_value_authority"
+            format = right
+            maxWidth = 325 maxHeight = 23
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "label_economy"
+            position = { x = 25 y = 223 }
+            font = "hoi_18mbs"
+            text = "DOC130_label_economy"
+            format = left
+            maxWidth = 255 maxHeight = 23
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "value_economy"
+            position = { x = 292 y = 223 }
+            font = "hoi_18mbs"
+            text = "DOC130_value_economy"
+            format = right
+            maxWidth = 325 maxHeight = 23
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "label_republics"
+            position = { x = 25 y = 265 }
+            font = "hoi_18mbs"
+            text = "DOC130_label_republics"
+            format = left
+            maxWidth = 255 maxHeight = 23
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "value_republics"
+            position = { x = 292 y = 265 }
+            font = "hoi_18mbs"
+            text = "DOC130_value_republics"
+            format = right
+            maxWidth = 325 maxHeight = 23
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "label_military"
+            position = { x = 25 y = 307 }
+            font = "hoi_18mbs"
+            text = "DOC130_label_military"
+            format = left
+            maxWidth = 255 maxHeight = 23
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "value_military"
+            position = { x = 292 y = 307 }
+            font = "hoi_18mbs"
+            text = "DOC130_value_military"
+            format = right
+            maxWidth = 325 maxHeight = 23
+            alwaystransparent = yes
+        }
+    }
+
+    containerWindowType = {
+        name = "doc130_air_failure_window"
+        orientation = center
+        position = { x = -334 y = -231 }
+        size = { width = 668 height = 462 }
+        moveable = yes
+        background = { name = "plate" spriteType = "GFX_DOC130_air_failure" }
+        instantTextBoxType = {
+            name = "caption"
+            position = { x = 31 y = 288 }
+            font = "hoi_24header"
+            text = "DOC130_air_failure_title"
+            format = left
+            maxWidth = 610 maxHeight = 35
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "summary"
+            position = { x = 31 y = 331 }
+            font = "hoi_18mbs"
+            text = "DOC130_air_failure_caption"
+            format = left
+            maxWidth = 602 maxHeight = 45
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "date"
+            position = { x = 31 y = 385 }
+            font = "hoi_16mbs"
+            text = "DOC130_air_failure_date"
+            format = right
+            maxWidth = 602 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "doc130_close_failure"
+            position = { x = 170 y = 416 }
+            spriteType = "GFX_DOC18_broadcast_close"
+            buttonText = "DOC130_air_close"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+    }
+
+    containerWindowType = {
+        name = "doc130_air_victory_window"
+        orientation = center
+        position = { x = -334 y = -231 }
+        size = { width = 668 height = 462 }
+        moveable = yes
+        background = { name = "plate" spriteType = "GFX_DOC130_air_victory" }
+        instantTextBoxType = {
+            name = "caption"
+            position = { x = 31 y = 288 }
+            font = "hoi_24header"
+            text = "DOC130_air_victory_title"
+            format = left
+            maxWidth = 610 maxHeight = 35
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "summary"
+            position = { x = 31 y = 331 }
+            font = "hoi_18mbs"
+            text = "DOC130_air_victory_caption"
+            format = left
+            maxWidth = 602 maxHeight = 45
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "date"
+            position = { x = 31 y = 385 }
+            font = "hoi_16mbs"
+            text = "DOC130_air_victory_date"
+            format = right
+            maxWidth = 602 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "doc130_close_victory"
+            position = { x = 170 y = 416 }
+            spriteType = "GFX_DOC18_broadcast_close"
+            buttonText = "DOC130_air_close"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+    }
+
+    containerWindowType = {
+        name = "doc130_air_end_window"
+        orientation = center
+        position = { x = -334 y = -231 }
+        size = { width = 668 height = 462 }
+        moveable = yes
+        background = { name = "plate" spriteType = "GFX_DOC130_air_end" }
+        instantTextBoxType = {
+            name = "caption"
+            position = { x = 31 y = 288 }
+            font = "hoi_24header"
+            text = "DOC130_air_end_title"
+            format = left
+            maxWidth = 610 maxHeight = 35
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "summary"
+            position = { x = 31 y = 331 }
+            font = "hoi_18mbs"
+            text = "DOC130_air_end_caption"
+            format = left
+            maxWidth = 602 maxHeight = 45
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "date"
+            position = { x = 31 y = 385 }
+            font = "hoi_16mbs"
+            text = "DOC130_air_end_date"
+            format = right
+            maxWidth = 602 maxHeight = 22
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "doc130_close_end"
+            position = { x = 170 y = 416 }
+            spriteType = "GFX_DOC18_broadcast_close"
+            buttonText = "DOC130_air_close"
+            buttonFont = "hoi_18mbs"
+            clicksound = click_default
+        }
+    }
+}

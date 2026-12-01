@@ -1,0 +1,7 @@
+characters = {
+ DOC_SOV_leader = {
+  name = DOC_SOV_leader
+  portraits = { civilian = { large = "gfx/leaders/DOC/SOV.dds" } }
+  country_leader = { ideology = marxism expire = "2100.1.1.1" traits = { DOC110_union_president } }
+ }
+}

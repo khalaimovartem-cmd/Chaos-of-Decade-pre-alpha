@@ -1,0 +1,1 @@
+opinion_modifiers = { doc112_partner = { value = 25 } }

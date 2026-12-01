@@ -1,0 +1,126 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_between"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_generic_soviet_politics.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_heart"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_generic_communist_industry.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_rukh"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_generic_public_meetings.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_fallout"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_generic_nuclear_development.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_miners"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_generic_coal_mining.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_accord"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_generic_workers.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_care"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_generic_field_hostpital.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_steel"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_generic_hydroelectric_energy.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_harvest"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_SOV_breadbasket_of_the_union.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_UKR_directorates"
+        texturefile = "gfx/interface/doc112/badges/UKR_focus_generic_industrialists.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_nomen"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_SOV_the_supreme_soviet.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_workshop"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_generic_tank_assembly.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_supply"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_generic_railroad.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_fallout"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_generic_nuclear_development.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_front"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_generic_public_meetings.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_orders"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_generic_industry_1.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_assembly"
+        texturefile = "gfx/interface/doc112/badges/BLR_goal_generic_production2.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_relief"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_generic_field_hostpital.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_contracts"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_generic_diplomatic_treaty.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_cabinet"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_generic_industrialists.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_BLR_chamber"
+        texturefile = "gfx/interface/doc112/badges/BLR_focus_generic_freedom_council.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_KAZ_peoples"
+        texturefile = "gfx/interface/doc112/badges/KAZ_focus_generic_workers_and_farmers_rise.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_KAZ_wealth"
+        texturefile = "gfx/interface/doc112/badges/KAZ_focus_generic_mineral_prospecting.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_KAZ_grain"
+        texturefile = "gfx/interface/doc112/badges/KAZ_focus_generic_farmland.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_KAZ_scars"
+        texturefile = "gfx/interface/doc112/badges/KAZ_focus_generic_nuclear_development.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_KAZ_crossroads"
+        texturefile = "gfx/interface/doc112/badges/KAZ_focus_generic_conference.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_KAZ_closed"
+        texturefile = "gfx/interface/doc112/badges/KAZ_focus_generic_field_hostpital.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_KAZ_space"
+        texturefile = "gfx/interface/doc112/badges/KAZ_focus_rocketry.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_KAZ_accord"
+        texturefile = "gfx/interface/doc112/badges/KAZ_goal_generic_national_unity.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_statebuilding"
+        texturefile = "gfx/interface/goals/focus_generic_improve_the_administration.dds"
+    }
+    spriteType = {
+        name = "GFX_idea_DOC112_broken_trade"
+        texturefile = "gfx/interface/goals/goal_generic_trade.dds"
+    }
+}

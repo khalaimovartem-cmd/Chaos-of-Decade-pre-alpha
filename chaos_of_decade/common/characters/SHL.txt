@@ -1,0 +1,25 @@
+characters = {
+
+
+	SHL_hermann_ludemann = {
+
+		name = SHL_hermann_ludemann
+
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SHL_hermann_ludemann
+			}
+		}
+
+		country_leader = {
+			ideology = socialism
+			traits = { }
+			expire = "2100.1.1.1"
+			id = -1
+		}
+
+	}
+
+	
+
+}

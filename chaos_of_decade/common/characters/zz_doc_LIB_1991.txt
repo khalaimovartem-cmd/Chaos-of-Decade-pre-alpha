@@ -1,0 +1,7 @@
+characters = {
+ DOC_LIB_1991 = {
+  name = DOC_LIB_1991_NAME
+  portraits = { civilian = { large = "gfx/leaders/DOC/LIB.dds" } }
+  country_leader = { ideology = despotism expire = "2000.1.1" }
+ }
+}

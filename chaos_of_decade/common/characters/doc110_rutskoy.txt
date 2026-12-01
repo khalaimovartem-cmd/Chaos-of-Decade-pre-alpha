@@ -1,0 +1,18 @@
+characters = {
+    DOC110_alexander_rutskoy = {
+        name = DOC19_rutskoy
+        portraits = {
+            civilian = {
+                small = GFX_idea_DOC19_rutskoy
+            }
+        }
+        advisor = {
+            slot = political_advisor
+            idea_token = DOC19_rutskoy
+            allowed = { original_tag = RSR }
+            visible = { has_country_flag = DOC110_rutskoy_unlocked }
+            cost = 150
+            traits = { DOC110_vice_president }
+        }
+    }
+}

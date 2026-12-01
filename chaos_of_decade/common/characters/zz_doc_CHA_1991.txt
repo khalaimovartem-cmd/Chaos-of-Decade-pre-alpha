@@ -1,0 +1,7 @@
+characters = {
+ DOC_CHA_1991 = {
+  name = DOC_CHA_1991_NAME
+  portraits = { civilian = { large = "gfx/leaders/DOC/CHA.dds" } }
+  country_leader = { ideology = despotism expire = "2000.1.1" }
+ }
+}

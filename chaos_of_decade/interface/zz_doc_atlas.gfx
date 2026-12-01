@@ -1,0 +1,46 @@
+spriteTypes = {
+    corneredTileSpriteType = {
+        name = "GFX_COD_ATLAS_politics"
+        texturefile = "gfx/interface/DOC_atlas/politics.dds"
+        size = { x = 192 y = 192 }
+        borderSize = { x = 32 y = 32 }
+        tilingCenter = yes
+        effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+    }
+    spriteType = {
+        name = "GFX_COD_ATLAS_politics_title"
+        texturefile = "gfx/interface/DOC_atlas/politics_title.dds"
+    }
+    corneredTileSpriteType = {
+        name = "GFX_COD_ATLAS_focus"
+        texturefile = "gfx/interface/DOC_atlas/focus.dds"
+        size = { x = 192 y = 192 }
+        borderSize = { x = 32 y = 32 }
+        tilingCenter = yes
+        effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+    }
+    spriteType = {
+        name = "GFX_COD_ATLAS_focus_title"
+        texturefile = "gfx/interface/DOC_atlas/focus_title.dds"
+    }
+    corneredTileSpriteType = {
+        name = "GFX_COD_ATLAS_decisions"
+        texturefile = "gfx/interface/DOC_atlas/decisions.dds"
+        size = { x = 192 y = 192 }
+        borderSize = { x = 32 y = 32 }
+        tilingCenter = yes
+        effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+    }
+    spriteType = {
+        name = "GFX_COD_ATLAS_decisions_title"
+        texturefile = "gfx/interface/DOC_atlas/decisions_title.dds"
+    }
+    corneredTileSpriteType = {
+        name = "GFX_COD_ATLAS_focus_grid"
+        texturefile = "gfx/interface/DOC_atlas/focus_grid.dds"
+        size = { x = 160 y = 160 }
+        borderSize = { x = 16 y = 16 }
+        tilingCenter = yes
+        effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+    }
+}

@@ -1,0 +1,137 @@
+doc132_regime = {
+    country_exists = SOV
+    has_global_flag = doc112_coup_won
+    NOT = { has_global_flag = doc112_dissolved }
+}
+doc132_gui_access = {
+    original_tag = SOV
+    doc132_regime = yes
+    has_country_flag = doc132_gui_on
+}
+doc132_yanaev_leads = {
+    OR = {
+        has_country_flag = doc132_ruler_yanaev
+        AND = {
+            NOT = { has_country_flag = doc132_ruler_set }
+            check_variable = { doc132_inf_yanaev > doc132_inf_yazov }
+            check_variable = { doc132_inf_yanaev > doc132_inf_kryuchkov }
+            check_variable = { doc132_inf_yanaev > doc132_inf_pugo }
+        }
+    }
+}
+doc132_conflict_possible = {
+    has_country_flag = doc132_gui_on
+    NOT = { has_country_flag = doc132_ruler_set }
+}
+doc132_any_path = {
+    OR = {
+        AND = { has_country_flag = doc132_p_deputies has_country_flag = doc132_p_powers }
+        AND = { has_country_flag = doc132_p_talks has_country_flag = doc132_p_treaty }
+        AND = { has_country_flag = doc132_p_regions has_country_flag = doc132_p_space has_country_flag = doc132_p_recognition }
+        check_variable = { doc132_isolation > 1 }
+    }
+}
+doc132_any_exit = {
+    OR = {
+        UKR = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+        BLR = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+        KAZ = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+        UZB = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+        AZR = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+        KYR = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+        TAJ = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+        TMS = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+        MOL = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+        ARM = { is_subject_of = SOV check_variable = { doc132_status = 1 } }
+    }
+}
+doc132_sel_member = {
+    OR = {
+        AND = { check_variable = { doc132_sel = 1 } UKR = { is_subject_of = SOV } }
+        AND = { check_variable = { doc132_sel = 2 } BLR = { is_subject_of = SOV } }
+        AND = { check_variable = { doc132_sel = 3 } KAZ = { is_subject_of = SOV } }
+        AND = { check_variable = { doc132_sel = 4 } UZB = { is_subject_of = SOV } }
+        AND = { check_variable = { doc132_sel = 5 } AZR = { is_subject_of = SOV } }
+        AND = { check_variable = { doc132_sel = 6 } KYR = { is_subject_of = SOV } }
+        AND = { check_variable = { doc132_sel = 7 } TAJ = { is_subject_of = SOV } }
+        AND = { check_variable = { doc132_sel = 8 } TMS = { is_subject_of = SOV } }
+        AND = { check_variable = { doc132_sel = 9 } MOL = { is_subject_of = SOV } }
+        AND = { check_variable = { doc132_sel = 10 } ARM = { is_subject_of = SOV } }
+    }
+}
+doc132_sel_troops_ready = {
+    OR = {
+        AND = { check_variable = { doc132_sel = 1 } UKR = { NOT = { has_country_flag = doc132_cd_troops } } }
+        AND = { check_variable = { doc132_sel = 2 } BLR = { NOT = { has_country_flag = doc132_cd_troops } } }
+        AND = { check_variable = { doc132_sel = 3 } KAZ = { NOT = { has_country_flag = doc132_cd_troops } } }
+        AND = { check_variable = { doc132_sel = 4 } UZB = { NOT = { has_country_flag = doc132_cd_troops } } }
+        AND = { check_variable = { doc132_sel = 5 } AZR = { NOT = { has_country_flag = doc132_cd_troops } } }
+        AND = { check_variable = { doc132_sel = 6 } KYR = { NOT = { has_country_flag = doc132_cd_troops } } }
+        AND = { check_variable = { doc132_sel = 7 } TAJ = { NOT = { has_country_flag = doc132_cd_troops } } }
+        AND = { check_variable = { doc132_sel = 8 } TMS = { NOT = { has_country_flag = doc132_cd_troops } } }
+        AND = { check_variable = { doc132_sel = 9 } MOL = { NOT = { has_country_flag = doc132_cd_troops } } }
+        AND = { check_variable = { doc132_sel = 10 } ARM = { NOT = { has_country_flag = doc132_cd_troops } } }
+    }
+}
+doc132_sel_kgb_ready = {
+    OR = {
+        AND = { check_variable = { doc132_sel = 1 } UKR = { NOT = { has_country_flag = doc132_kgb } } }
+        AND = { check_variable = { doc132_sel = 2 } BLR = { NOT = { has_country_flag = doc132_kgb } } }
+        AND = { check_variable = { doc132_sel = 3 } KAZ = { NOT = { has_country_flag = doc132_kgb } } }
+        AND = { check_variable = { doc132_sel = 4 } UZB = { NOT = { has_country_flag = doc132_kgb } } }
+        AND = { check_variable = { doc132_sel = 5 } AZR = { NOT = { has_country_flag = doc132_kgb } } }
+        AND = { check_variable = { doc132_sel = 6 } KYR = { NOT = { has_country_flag = doc132_kgb } } }
+        AND = { check_variable = { doc132_sel = 7 } TAJ = { NOT = { has_country_flag = doc132_kgb } } }
+        AND = { check_variable = { doc132_sel = 8 } TMS = { NOT = { has_country_flag = doc132_kgb } } }
+        AND = { check_variable = { doc132_sel = 9 } MOL = { NOT = { has_country_flag = doc132_kgb } } }
+        AND = { check_variable = { doc132_sel = 10 } ARM = { NOT = { has_country_flag = doc132_kgb } } }
+    }
+}
+doc132_sel_mvd_ready = {
+    OR = {
+        AND = { check_variable = { doc132_sel = 1 } UKR = { NOT = { has_country_flag = doc132_mvd } } }
+        AND = { check_variable = { doc132_sel = 2 } BLR = { NOT = { has_country_flag = doc132_mvd } } }
+        AND = { check_variable = { doc132_sel = 3 } KAZ = { NOT = { has_country_flag = doc132_mvd } } }
+        AND = { check_variable = { doc132_sel = 4 } UZB = { NOT = { has_country_flag = doc132_mvd } } }
+        AND = { check_variable = { doc132_sel = 5 } AZR = { NOT = { has_country_flag = doc132_mvd } } }
+        AND = { check_variable = { doc132_sel = 6 } KYR = { NOT = { has_country_flag = doc132_mvd } } }
+        AND = { check_variable = { doc132_sel = 7 } TAJ = { NOT = { has_country_flag = doc132_mvd } } }
+        AND = { check_variable = { doc132_sel = 8 } TMS = { NOT = { has_country_flag = doc132_mvd } } }
+        AND = { check_variable = { doc132_sel = 9 } MOL = { NOT = { has_country_flag = doc132_mvd } } }
+        AND = { check_variable = { doc132_sel = 10 } ARM = { NOT = { has_country_flag = doc132_mvd } } }
+    }
+}
+doc132_sel_deal_ready = {
+    OR = {
+        AND = { check_variable = { doc132_sel = 1 } UKR = { NOT = { has_country_flag = doc132_deal } } }
+        AND = { check_variable = { doc132_sel = 2 } BLR = { NOT = { has_country_flag = doc132_deal } } }
+        AND = { check_variable = { doc132_sel = 3 } KAZ = { NOT = { has_country_flag = doc132_deal } } }
+        AND = { check_variable = { doc132_sel = 4 } UZB = { NOT = { has_country_flag = doc132_deal } } }
+        AND = { check_variable = { doc132_sel = 5 } AZR = { NOT = { has_country_flag = doc132_deal } } }
+        AND = { check_variable = { doc132_sel = 6 } KYR = { NOT = { has_country_flag = doc132_deal } } }
+        AND = { check_variable = { doc132_sel = 7 } TAJ = { NOT = { has_country_flag = doc132_deal } } }
+        AND = { check_variable = { doc132_sel = 8 } TMS = { NOT = { has_country_flag = doc132_deal } } }
+        AND = { check_variable = { doc132_sel = 9 } MOL = { NOT = { has_country_flag = doc132_deal } } }
+        AND = { check_variable = { doc132_sel = 10 } ARM = { NOT = { has_country_flag = doc132_deal } } }
+    }
+}
+doc132_is_top_yanaev = {
+    NOT = { check_variable = { doc132_inf_yanaev < doc132_inf_yazov } }
+    NOT = { check_variable = { doc132_inf_yanaev < doc132_inf_kryuchkov } }
+    NOT = { check_variable = { doc132_inf_yanaev < doc132_inf_pugo } }
+}
+doc132_is_top_yazov = {
+    NOT = { check_variable = { doc132_inf_yazov < doc132_inf_yanaev } }
+    NOT = { check_variable = { doc132_inf_yazov < doc132_inf_kryuchkov } }
+    NOT = { check_variable = { doc132_inf_yazov < doc132_inf_pugo } }
+}
+doc132_is_top_kryuchkov = {
+    NOT = { check_variable = { doc132_inf_kryuchkov < doc132_inf_yanaev } }
+    NOT = { check_variable = { doc132_inf_kryuchkov < doc132_inf_yazov } }
+    NOT = { check_variable = { doc132_inf_kryuchkov < doc132_inf_pugo } }
+}
+doc132_is_top_pugo = {
+    NOT = { check_variable = { doc132_inf_pugo < doc132_inf_yanaev } }
+    NOT = { check_variable = { doc132_inf_pugo < doc132_inf_yazov } }
+    NOT = { check_variable = { doc132_inf_pugo < doc132_inf_kryuchkov } }
+}

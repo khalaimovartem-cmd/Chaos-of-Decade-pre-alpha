@@ -1,0 +1,49 @@
+add_namespace = doc112_news
+
+news_event = {
+    id = doc112_news.1
+    title = doc112_news.1.t
+    desc = doc112_news.1.d
+    picture = GFX_DOC112_news_august
+    is_triggered_only = yes
+    major = no
+    option = {
+        name = doc112_news.1.a
+    }
+}
+
+news_event = {
+    id = doc112_news.2
+    title = doc112_news.2.t
+    desc = doc112_news.2.d
+    picture = GFX_DOC112_news_forest
+    is_triggered_only = yes
+    major = no
+    option = {
+        name = doc112_news.2.a
+    }
+}
+
+news_event = {
+    id = doc112_news.3
+    title = doc112_news.3.t
+    desc = doc112_news.3.d
+    picture = GFX_DOC112_news_alma
+    is_triggered_only = yes
+    major = no
+    option = {
+        name = doc112_news.3.a
+    }
+}
+
+news_event = {
+    id = doc112_news.4
+    title = doc112_news.4.t
+    desc = doc112_news.4.d
+    picture = GFX_DOC112_news_end
+    is_triggered_only = yes
+    major = no
+    option = {
+        name = doc112_news.4.a
+    }
+}

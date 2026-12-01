@@ -1,0 +1,107 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            every_country = {
+                limit = { OR = { tag = SOV is_in_faction_with = SOV } }
+                set_country_flag = DOC18_pact_member
+            }
+            set_global_flag = DOC18_tracking_pact
+            SOV = { doc112_initialize = yes doc130_initialize = yes }
+        }
+    }
+    on_leave_faction = { effect = { clr_country_flag = DOC18_pact_member } }
+    on_create_faction = {
+        effect = { if = { limit = { has_global_flag = DOC18_tracking_pact } clr_country_flag = DOC18_pact_member } }
+    }
+    on_daily_RSR = {
+        effect = {
+            if = {
+                limit = {
+                    NOT = { date < 1991.3.17 }
+                    date < 1991.3.18
+                    NOT = { has_global_flag = doc191_referendum_done }
+                }
+                country_event = { id = doc191_calendar.2 }
+            }
+            if = {
+                limit = {
+                    NOT = { date < 1991.6.12 }
+                    date < 1991.6.13
+                    NOT = { has_global_flag = doc191_election_done }
+                }
+                country_event = { id = doc191_calendar.3 }
+            }
+            if = {
+                limit = {
+                    has_country_flag = DOC18_russian_pledge
+                    SOV = { has_country_flag = DOC18_signatures }
+                    has_completed_focus = DOC19_presidency
+                    NOT = { has_completed_focus = DOC19_compromise }
+                    SOV = { has_completed_focus = DOC91_talks }
+                }
+                country_event = { id = doc191_calendar.1 }
+            }
+        }
+    }
+    on_daily_SOV = {
+        effect = {
+            doc112_initialize = yes
+            doc130_initialize = yes
+            if = {
+                limit = {
+                    NOT = { date < 1991.8.19 }
+                    NOT = { has_global_flag = doc112_day_coup }
+                    NOT = { has_global_flag = DOC18_august_done }
+                    NOT = { has_global_flag = doc112_renewed }
+                }
+                set_global_flag = doc112_day_coup
+                set_global_flag = DOC18_august_done
+                set_global_flag = doc112_coup_active
+                every_country = {
+                    limit = { is_ai = no }
+                    set_country_flag = DOC18_august_on_air
+                }
+                set_temp_variable = { doc121_delta = -10 }
+                set_temp_variable = { doc121_reason = 12 }
+                doc112_change = yes
+            }
+            if = {
+                limit = {
+                    NOT = { date < 1991.8.21 }
+                    NOT = { has_global_flag = doc130_outcome_offered }
+                    doc130_coup_unresolved = yes
+                }
+                set_global_flag = doc130_outcome_offered
+                clr_country_flag = DOC18_august_on_air
+                country_event = { id = doc130_august.1 }
+            }
+            doc112_reconcile = yes
+            if = {
+                limit = {
+                    NOT = { date < 1991.7.1 }
+                    date < 1991.7.2
+                    NOT = { has_global_flag = doc191_prague_done }
+                }
+                country_event = { id = doc191_calendar.4 }
+            }
+            doc130_historical_tick = yes
+            doc130_weekly_tick = yes
+            doc112_calendar_tick = yes
+            if = {
+                limit = { doc132_regime = yes }
+                doc132_initialize = yes
+                doc132_daily = yes
+            }
+            if = {
+                limit = {
+                    has_global_flag = doc112_coup_failed
+                    has_global_flag = doc112_belavezha
+                    NOT = { date < 1991.12.27 }
+                    NOT = { has_global_flag = doc112_dissolved }
+                    country_exists = RSR
+                }
+                doc130_finish_history = yes
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+characters = {
+ DOC_MOL_leader = {
+  name = DOC_MOL_leader
+  portraits = { civilian = { large = "gfx/leaders/DOC/MOL.dds" } }
+  country_leader = { ideology = conservatism expire = "2100.1.1.1" traits = { } }
+ }
+}

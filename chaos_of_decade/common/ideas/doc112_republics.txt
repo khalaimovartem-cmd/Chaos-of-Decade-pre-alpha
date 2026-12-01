@@ -1,0 +1,361 @@
+ideas = {
+    country = {
+        DOC112_i_UKR_between = {
+            picture = DOC112_UKR_between
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                political_power_factor = -0.10
+                stability_factor = -0.05
+            }
+        }
+
+        DOC112_i_UKR_heart = {
+            picture = DOC112_UKR_heart
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                industrial_capacity_factory = 0.10
+                production_factory_max_efficiency_factor = 0.05
+            }
+        }
+
+        DOC112_i_UKR_rukh = {
+            picture = DOC112_UKR_rukh
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.05
+                democratic_drift = 0.03
+            }
+        }
+
+        DOC112_i_UKR_fallout = {
+            picture = DOC112_UKR_fallout
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.05
+                consumer_goods_factor = 0.05
+            }
+        }
+
+        DOC112_i_UKR_miners = {
+            picture = DOC112_UKR_miners
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                industrial_capacity_factory = -0.10
+            }
+        }
+
+        DOC112_i_UKR_accord = {
+            picture = DOC112_UKR_accord
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                industrial_capacity_factory = -0.03
+            }
+        }
+
+        DOC112_i_UKR_care = {
+            picture = DOC112_UKR_care
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.02
+                consumer_goods_factor = 0.02
+            }
+        }
+
+        DOC112_i_UKR_steel = {
+            picture = DOC112_UKR_steel
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                production_factory_max_efficiency_factor = 0.05
+            }
+        }
+
+        DOC112_i_UKR_harvest = {
+            picture = DOC112_UKR_harvest
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = -0.03
+            }
+        }
+
+        DOC112_i_UKR_directorates = {
+            picture = DOC112_UKR_directorates
+            allowed = {
+                original_tag = UKR
+            }
+            removal_cost = -1
+            modifier = {
+                political_power_factor = 0.05
+            }
+        }
+
+        DOC112_i_BLR_nomen = {
+            picture = DOC112_BLR_nomen
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.10
+                political_power_factor = -0.10
+            }
+        }
+
+        DOC112_i_BLR_workshop = {
+            picture = DOC112_BLR_workshop
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                industrial_capacity_factory = 0.10
+            }
+        }
+
+        DOC112_i_BLR_supply = {
+            picture = DOC112_BLR_supply
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                production_speed_buildings_factor = -0.10
+                local_resources_factor = -0.05
+            }
+        }
+
+        DOC112_i_BLR_fallout = {
+            picture = DOC112_BLR_fallout
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.10
+                consumer_goods_factor = 0.05
+            }
+        }
+
+        DOC112_i_BLR_front = {
+            picture = DOC112_BLR_front
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                democratic_drift = 0.02
+            }
+        }
+
+        DOC112_i_BLR_orders = {
+            picture = DOC112_BLR_orders
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                industrial_capacity_factory = 0.05
+            }
+        }
+
+        DOC112_i_BLR_assembly = {
+            picture = DOC112_BLR_assembly
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                production_factory_max_efficiency_factor = 0.05
+            }
+        }
+
+        DOC112_i_BLR_relief = {
+            picture = DOC112_BLR_relief
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.04
+                consumer_goods_factor = 0.02
+            }
+        }
+
+        DOC112_i_BLR_contracts = {
+            picture = DOC112_BLR_contracts
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                production_speed_buildings_factor = -0.04
+            }
+        }
+
+        DOC112_i_BLR_cabinet = {
+            picture = DOC112_BLR_cabinet
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                industrial_capacity_factory = 0.04
+                political_power_factor = -0.02
+            }
+        }
+
+        DOC112_i_BLR_chamber = {
+            picture = DOC112_BLR_chamber
+            allowed = {
+                original_tag = BLR
+            }
+            removal_cost = -1
+            modifier = {
+                political_power_factor = 0.04
+                democratic_drift = 0.01
+            }
+        }
+
+        DOC112_i_KAZ_peoples = {
+            picture = DOC112_KAZ_peoples
+            allowed = {
+                original_tag = KAZ
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.05
+            }
+        }
+
+        DOC112_i_KAZ_wealth = {
+            picture = DOC112_KAZ_wealth
+            allowed = {
+                original_tag = KAZ
+            }
+            removal_cost = -1
+            modifier = {
+                local_resources_factor = 0.15
+            }
+        }
+
+        DOC112_i_KAZ_grain = {
+            picture = DOC112_KAZ_grain
+            allowed = {
+                original_tag = KAZ
+            }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = -0.03
+            }
+        }
+
+        DOC112_i_KAZ_scars = {
+            picture = DOC112_KAZ_scars
+            allowed = {
+                original_tag = KAZ
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.05
+                consumer_goods_factor = 0.05
+            }
+        }
+
+        DOC112_i_KAZ_crossroads = {
+            picture = DOC112_KAZ_crossroads
+            allowed = {
+                original_tag = KAZ
+            }
+            removal_cost = -1
+            modifier = {
+                political_power_factor = 0.10
+                opinion_gain_monthly_factor = 0.15
+            }
+        }
+
+        DOC112_i_KAZ_closed = {
+            picture = DOC112_KAZ_closed
+            allowed = {
+                original_tag = KAZ
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.02
+                consumer_goods_factor = 0.02
+            }
+        }
+
+        DOC112_i_KAZ_space = {
+            picture = DOC112_KAZ_space
+            allowed = {
+                original_tag = KAZ
+            }
+            removal_cost = -1
+            modifier = {
+                research_speed_factor = 0.03
+            }
+        }
+
+        DOC112_i_KAZ_accord = {
+            picture = DOC112_KAZ_accord
+            allowed = {
+                original_tag = KAZ
+            }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.05
+            }
+        }
+
+        DOC112_i_statebuilding = {
+            picture = DOC112_statebuilding
+            allowed = {
+                OR = { original_tag = UKR original_tag = BLR original_tag = KAZ }
+            }
+            removal_cost = -1
+            modifier = {
+                political_power_factor = -0.15
+                production_speed_buildings_factor = -0.10
+            }
+        }
+
+        DOC112_i_broken_trade = {
+            picture = DOC112_broken_trade
+            allowed = {
+                OR = { original_tag = UKR original_tag = BLR original_tag = KAZ }
+            }
+            removal_cost = -1
+            modifier = {
+                industrial_capacity_factory = -0.20
+                consumer_goods_factor = 0.10
+                stability_factor = -0.10
+            }
+        }
+    }
+}

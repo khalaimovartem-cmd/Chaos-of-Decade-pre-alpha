@@ -1,0 +1,1328 @@
+add_namespace = doc132
+
+country_event = {
+    id = doc132.1
+    title = doc132.1.t
+    desc = doc132.1.d
+    picture = GFX_DOC132_picture_committee
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.1.a
+        ai_chance = { base = 2 }
+        custom_effect_tooltip = doc132.1.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_unity = 5 }
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_yanaev = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.1.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.1.b.tt
+        hidden_effect = {
+            add_to_variable = { doc132_control = 5 }
+            add_to_variable = { doc132_unity = -3 }
+            set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_yazov = yes
+            set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_kryuchkov = yes
+            set_temp_variable = { doc132_amt = 1 } doc132_move_yanaev_pugo = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.2
+    title = doc132.2.t
+    desc = doc132.2.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.2.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.2.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 5 } doc132_gain_yazov = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.2.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.2.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 5 } doc132_gain_kryuchkov = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.2.c
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.2.c.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 5 } doc132_gain_pugo = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.2.d
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.2.d.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_yanaev = yes
+            add_to_variable = { doc132_unity = -2 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.3
+    title = doc132.3.t
+    desc = doc132.3.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.3.a
+        ai_chance = { base = 2 }
+        custom_effect_tooltip = doc132.3.a.tt
+    }
+    option = {
+        name = doc132.3.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.3.b.tt
+        hidden_effect = {
+            add_to_variable = { doc132_center = 3 }
+            set_temp_variable = { doc132_amt = 1 } doc132_gain_yanaev = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.4
+    title = doc132.4.t
+    desc = doc132.4.d
+    picture = GFX_DOC132_picture_leningrad
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.4.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.4.a.tt
+    }
+}
+
+country_event = {
+    id = doc132.5
+    title = doc132.5.t
+    desc = doc132.5.d
+    picture = GFX_DOC132_picture_leningrad
+    is_triggered_only = yes
+    trigger = { tag = RSR }
+    option = {
+        name = doc132.5.a
+        ai_chance = { base = 1 }
+        add_political_power = 30
+    }
+}
+
+country_event = {
+    id = doc132.6
+    title = doc132.6.t
+    desc = doc132.6.d
+    picture = GFX_DOC132_picture_leningrad
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.6.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.6.a.tt
+    }
+}
+
+country_event = {
+    id = doc132.7
+    title = doc132.7.t
+    desc = doc132.7.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.7.a
+        ai_chance = { base = 1 }
+        add_stability = -0.01
+        custom_effect_tooltip = doc132.7.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_center = 4 }
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_yazov = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.7.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.7.b.tt
+        hidden_effect = {
+            add_to_variable = { doc132_center = 2 }
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_kryuchkov = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.8
+    title = doc132.8.t
+    desc = doc132.8.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.8.a
+        ai_chance = { base = 1 }
+    }
+}
+
+country_event = {
+    id = doc132.20
+    title = doc132.20.t
+    desc = doc132.20.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.20.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.20.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_control = 3 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.20.b
+        ai_chance = { base = 1 }
+        add_political_power = 30
+    }
+}
+
+country_event = {
+    id = doc132.21
+    title = doc132.21.t
+    desc = doc132.21.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.21.a
+        ai_chance = { base = 1 }
+        add_stability = 0.03
+        custom_effect_tooltip = doc132.21.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc121_delta = -2 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+        }
+    }
+    option = {
+        name = doc132.21.b
+        ai_chance = { base = 1 }
+        add_stability = -0.03
+        custom_effect_tooltip = doc132.21.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc121_delta = 3 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+        }
+    }
+    option = {
+        name = doc132.21.c
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.21.c.tt
+        hidden_effect = {
+            set_temp_variable = { doc121_delta = 2 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            doc132_all_republics_plus_3 = yes
+            set_temp_variable = { doc132_amt = 1 } doc132_gain_yazov = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.22
+    title = doc132.22.t
+    desc = doc132.22.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.22.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.22.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_yanaev = yes
+            add_to_variable = { doc132_paralysis = 2 }
+            doc132_all_republics_minus_2 = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.22.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.22.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_yazov = yes
+            add_to_variable = { doc132_unity = -1 }
+            doc132_all_republics_minus_3 = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.23
+    title = doc132.23.t
+    desc = doc132.23.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.23.a
+        ai_chance = { base = 1 }
+    }
+}
+
+country_event = {
+    id = doc132.24
+    title = doc132.24.t
+    desc = doc132.24.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.24.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.24.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_yazov = yes
+            add_to_variable = { doc132_unity = -2 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.24.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.24.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_kryuchkov = yes
+            add_to_variable = { doc132_unity = -2 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.24.c
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.24.c.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_pugo = yes
+            add_to_variable = { doc132_unity = -2 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.24.d
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.24.d.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_yanaev = yes
+            add_to_variable = { doc132_unity = -2 }
+            add_to_variable = { doc132_paralysis = 2 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.25
+    title = doc132.25.t
+    desc = doc132.25.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.25.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.25.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 6 } doc132_gain_yazov = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.25.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.25.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 6 } doc132_gain_kryuchkov = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.25.c
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.25.c.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 6 } doc132_gain_pugo = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.25.d
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.25.d.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 6 } doc132_gain_yanaev = yes
+            add_to_variable = { doc132_paralysis = 3 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.26
+    title = doc132.26.t
+    desc = doc132.26.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.26.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.26.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 3 } doc132_move_kryuchkov_yazov = yes
+            add_to_variable = { doc132_unity = -2 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.26.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.26.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 3 } doc132_move_yazov_kryuchkov = yes
+            add_to_variable = { doc132_unity = -2 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.26.c
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.26.c.tt
+        hidden_effect = {
+            add_to_variable = { doc132_unity = -4 }
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_yanaev = yes
+            add_to_variable = { doc132_paralysis = 4 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.27
+    title = doc132.27.t
+    desc = doc132.27.d
+    picture = GFX_DOC132_picture_committee
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.27.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.27.a.tt
+    }
+}
+
+country_event = {
+    id = doc132.9
+    title = doc132.9.t
+    desc = doc132.9.d
+    picture = GFX_DOC132_picture_leningrad
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.9.a
+        trigger = { has_country_flag = doc132_p_deputies has_country_flag = doc132_p_powers }
+        ai_chance = { base = 2 }
+        custom_effect_tooltip = doc132.9.a.tt
+        hidden_effect = {
+            set_country_flag = doc132_path_parliament
+            set_temp_variable = { doc132_amt = 3 } doc132_gain_yanaev = yes
+            doc132_rsr_victory = yes RSR = { country_event = { id = doc132.45 days = 1 } }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.9.b
+        trigger = { has_country_flag = doc132_p_talks has_country_flag = doc132_p_treaty }
+        ai_chance = { base = 2 }
+        custom_effect_tooltip = doc132.9.b.tt
+        hidden_effect = {
+            set_country_flag = doc132_path_accord
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_yanaev = yes
+            set_temp_variable = { doc121_delta = 3 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            doc132_rsr_victory = yes RSR = { country_event = { id = doc132.45 days = 1 } }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.9.c
+        trigger = { has_country_flag = doc132_p_regions has_country_flag = doc132_p_space has_country_flag = doc132_p_recognition }
+        ai_chance = { base = 2 }
+        custom_effect_tooltip = doc132.9.c.tt
+        hidden_effect = {
+            set_country_flag = doc132_path_admin
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_pugo = yes
+            add_to_variable = { doc132_control = 5 }
+            doc132_rsr_victory = yes RSR = { country_event = { id = doc132.45 days = 1 } }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.9.d
+        trigger = { check_variable = { doc132_isolation > 1 } }
+        ai_chance = { base = 2 }
+        add_stability = -0.02
+        custom_effect_tooltip = doc132.9.d.tt
+        hidden_effect = {
+            set_country_flag = doc132_path_isolation
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_kryuchkov = yes
+            doc132_rsr_victory = yes RSR = { country_event = { id = doc132.45 days = 1 } }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.9.e
+        ai_chance = { base = 0 }
+        custom_effect_tooltip = doc132.9.e.tt
+        hidden_effect = {
+            add_to_variable = { doc132_center = -5 }
+            clr_country_flag = doc132_final_pending
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.45
+    title = doc132.45.t
+    desc = { trigger = { SOV = { has_country_flag = doc132_path_parliament } } text = doc132.45.d0 }
+    desc = { trigger = { SOV = { has_country_flag = doc132_path_accord } } text = doc132.45.d1 }
+    desc = { trigger = { SOV = { has_country_flag = doc132_path_admin } } text = doc132.45.d2 }
+    desc = { trigger = { always = yes } text = doc132.45.d3 }
+    picture = GFX_DOC132_picture_leningrad
+    is_triggered_only = yes
+    trigger = { tag = RSR }
+    option = {
+        name = doc132.45.a
+        ai_chance = { base = 1 }
+    }
+}
+
+country_event = {
+    id = doc132.10
+    title = doc132.10.t
+    desc = doc132.10.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.10.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.10.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 3 } doc132_gain_yazov = yes
+            add_to_variable = { doc132_control = 2 }
+            set_temp_variable = { doc121_delta = -1 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.10.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.10.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc121_delta = 2 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            add_to_variable = { doc132_unity = -3 }
+            set_temp_variable = { doc132_amt = 1 } doc132_gain_yanaev = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.10.c
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.10.c.tt
+        hidden_effect = {
+            add_to_variable = { doc132_unity = 1 }
+            add_to_variable = { doc132_paralysis = 4 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.11
+    title = doc132.11.t
+    desc = doc132.11.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.11.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.11.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 3 } doc132_gain_yazov = yes
+            add_to_variable = { doc132_center = -2 }
+            doc132_all_republics_plus_2 = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.11.b
+        ai_chance = { base = 1 }
+        add_stability = -0.01
+        custom_effect_tooltip = doc132.11.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 3 } doc132_gain_kryuchkov = yes
+            add_to_variable = { doc132_unity = -4 }
+            doc132_all_republics_minus_2 = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.11.c
+        ai_chance = { base = 1 }
+        add_stability = -0.02
+        custom_effect_tooltip = doc132.11.c.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 3 } doc132_gain_pugo = yes
+            doc132_all_republics_minus_2 = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.12
+    title = doc132.12.t
+    desc = doc132.12.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.12.a
+        ai_chance = { base = 1 }
+        add_stability = -0.03
+        custom_effect_tooltip = doc132.12.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 4 } doc132_gain_kryuchkov = yes
+            add_to_variable = { doc132_center = 4 }
+            add_to_variable = { doc132_unity = -2 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.12.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.12.b.tt
+        hidden_effect = {
+            add_to_variable = { doc132_unity = 2 }
+            set_temp_variable = { doc132_amt = 2 } doc132_move_kryuchkov_yanaev = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.12.c
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.12.c.tt
+        hidden_effect = {
+            add_to_variable = { doc132_center = 2 }
+            add_to_variable = { doc132_paralysis = 2 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.13
+    title = doc132.13.t
+    desc = doc132.13.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.13.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.13.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 3 } doc132_gain_pugo = yes
+            add_to_variable = { doc132_control = 3 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.13.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.13.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 3 } doc132_gain_kryuchkov = yes
+            add_to_variable = { doc132_control = 2 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.13.c
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.13.c.tt
+        hidden_effect = {
+            add_to_variable = { doc132_unity = 2 }
+            add_to_variable = { doc132_paralysis = 3 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.14
+    title = doc132.14.t
+    desc = doc132.14.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.14.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.14.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_yazov = yes
+            add_to_variable = { doc132_control = 2 }
+            set_temp_variable = { doc121_delta = -1 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.14.b
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.14.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc121_delta = 2 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            set_temp_variable = { doc132_amt = 2 } doc132_move_yazov_yanaev = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.14.c
+        ai_chance = { base = 1 }
+        hidden_effect = {
+            add_to_variable = { doc132_paralysis = 3 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.15
+    title = doc132.15.t
+    desc = doc132.15.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.15.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.15.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 3 } doc132_gain_kryuchkov = yes
+            add_to_variable = { doc132_unity = -3 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.15.b
+        ai_chance = { base = 1 }
+        add_stability = -0.02
+        custom_effect_tooltip = doc132.15.b.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_pugo = yes
+            add_to_variable = { doc132_center = -2 }
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.15.c
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.15.c.tt
+        hidden_effect = {
+            set_temp_variable = { doc132_amt = 2 } doc132_gain_yanaev = yes
+            add_to_variable = { doc132_paralysis = 2 }
+            doc132_all_republics_minus_1 = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.30
+    title = doc132.30.t
+    desc = doc132.30.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.30.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.30.a.tt
+        hidden_effect = {
+            doc132_install_yazov = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.31
+    title = doc132.31.t
+    desc = doc132.31.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.31.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.31.a.tt
+        hidden_effect = {
+            doc132_install_kryuchkov = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.32
+    title = doc132.32.t
+    desc = doc132.32.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.32.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.32.a.tt
+        hidden_effect = {
+            doc132_install_pugo = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.33
+    title = doc132.33.t
+    desc = doc132.33.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.33.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.33.a.tt
+        hidden_effect = {
+            doc132_install_yanaev = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.34
+    title = doc132.34.t
+    desc = doc132.34.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.34.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.34.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_unity = -3 }
+            add_to_variable = { doc132_paralysis = 3 }
+            country_event = { id = doc132.35 days = 14 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.35
+    hidden = yes
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.35.a
+        ai_chance = { base = 1 }
+        hidden_effect = {
+            doc132_determine_leader = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.36
+    title = doc132.36.t
+    desc = doc132.36.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.36.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.36.a.tt
+    }
+}
+
+country_event = {
+    id = doc132.37
+    title = doc132.37.t
+    desc = doc132.37.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.37.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.37.a.tt
+    }
+}
+
+country_event = {
+    id = doc132.38
+    title = doc132.38.t
+    desc = doc132.38.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.38.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.38.a.tt
+    }
+}
+
+country_event = {
+    id = doc132.50
+    title = doc132.50.t
+    desc = doc132.50.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.50.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.50.a.tt
+    }
+}
+
+country_event = {
+    id = doc132.51
+    title = doc132.51.t
+    desc = doc132.51.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes }
+    option = {
+        name = doc132.51.a
+        ai_chance = { base = 1 }
+    }
+}
+
+country_event = {
+    id = doc132.52
+    title = doc132.52.t
+    desc = doc132.52.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { always = yes }
+    option = {
+        name = doc132.52.a
+        ai_chance = { base = 1 }
+    }
+}
+
+country_event = {
+    id = doc132.53
+    title = doc132.53.t
+    desc = doc132.53.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { always = yes }
+    option = {
+        name = doc132.53.a
+        ai_chance = { base = 1 }
+    }
+}
+
+country_event = {
+    id = doc132.60
+    title = doc132.60.t
+    desc = doc132.60.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.60.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.60.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_control = -1 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.61
+    title = doc132.61.t
+    desc = doc132.61.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.61.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.61.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_control = -2 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.62
+    title = doc132.62.t
+    desc = doc132.62.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.62.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.62.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_control = -2 }
+            set_temp_variable = { doc121_delta = -1 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.65
+    title = doc132.65.t
+    desc = doc132.65.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV doc132_regime = yes NOT = { has_country_flag = doc132_ruler_yanaev } }
+    option = {
+        name = doc132.65.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.65.a.tt
+        hidden_effect = {
+            set_global_flag = doc132_alternate_dissolution doc130_finish_history = yes
+            doc132_bound = yes
+        }
+    }
+    option = {
+        name = doc132.65.b
+        ai_chance = { base = 1 }
+        add_political_power = -50
+    }
+}
+
+country_event = {
+    id = doc132.93
+    title = doc132.93.t
+    desc = doc132.93.d
+    picture = GFX_DOC132_picture_committee
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.93.a
+        ai_chance = { base = 1 }
+        hidden_effect = {
+            set_country_flag = doc132_catastrophe_armed country_event = { id = doc132.70 days = 14 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.70
+    title = doc132.70.t
+    desc = doc132.70.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.70.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.70.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_control = -10 }
+            set_country_flag = doc132_cat_1 set_country_flag = doc132_catastrophe set_country_flag = doc132_collapse_growth swap_ideas = { remove_idea = DOC132_collective add_idea = DOC132_paper_orders } mark_focus_tree_layout_dirty = yes country_event = { id = doc132.71 days = 21 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.71
+    title = doc132.71.t
+    desc = doc132.71.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.71.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.71.a.tt
+        hidden_effect = {
+            set_country_flag = doc132_cat_2 mark_focus_tree_layout_dirty = yes doc132_mass_exit = yes country_event = { id = doc132.72 days = 21 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.72
+    title = doc132.72.t
+    desc = doc132.72.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.72.a
+        ai_chance = { base = 1 }
+        add_stability = -0.1
+        custom_effect_tooltip = doc132.72.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_unity = -30 }
+            set_temp_variable = { doc121_delta = -10 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+            set_country_flag = doc132_cat_3 mark_focus_tree_layout_dirty = yes country_event = { id = doc132.73 days = 21 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.73
+    title = doc132.73.t
+    desc = doc132.73.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.73.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.73.a.tt
+        hidden_effect = {
+            add_to_variable = { doc132_control = -20 }
+            set_country_flag = doc132_cat_4 mark_focus_tree_layout_dirty = yes country_event = { id = doc132.74 days = 30 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.74
+    title = doc132.74.t
+    desc = doc132.74.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev NOT = { has_country_flag = doc132_disintegrated } }
+    option = {
+        name = doc132.74.a
+        ai_chance = { base = 1 }
+        custom_effect_tooltip = doc132.74.a.tt
+        hidden_effect = {
+            doc132_disintegrate = yes country_event = { id = doc132.75 days = 7 }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.75
+    title = doc132.75.t
+    desc = doc132.75.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.75.a
+        ai_chance = { base = 1 }
+        hidden_effect = {
+            country_event = { id = doc132.76 days = 3 }
+        }
+    }
+}
+
+country_event = {
+    id = doc132.76
+    hidden = yes
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.76.a
+        ai_chance = { base = 1 }
+        hidden_effect = {
+            if = { limit = { check_variable = { doc132_safety > 59 } } country_event = { id = doc132.77 } }
+            else_if = { limit = { check_variable = { doc132_safety > 39 } } country_event = { id = doc132.78 } }
+            else_if = { limit = { check_variable = { doc132_safety > 19 } } country_event = { id = doc132.79 } }
+            else = { country_event = { id = doc132.80 } }
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.77
+    title = doc132.77.t
+    desc = doc132.77.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.77.a
+        ai_chance = { base = 1 }
+        hidden_effect = {
+            doc132_interim_government = yes set_country_flag = doc132_yanaev_fate_done
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.78
+    title = doc132.78.t
+    desc = doc132.78.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.78.a
+        ai_chance = { base = 1 }
+        hidden_effect = {
+            doc132_interim_government = yes set_country_flag = doc132_yanaev_fate_done
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.79
+    title = doc132.79.t
+    desc = doc132.79.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.79.a
+        ai_chance = { base = 1 }
+        hidden_effect = {
+            doc132_interim_government = yes set_country_flag = doc132_yanaev_fate_done
+            doc132_bound = yes
+        }
+    }
+}
+
+country_event = {
+    id = doc132.80
+    title = doc132.80.t
+    desc = doc132.80.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    option = {
+        name = doc132.80.a
+        ai_chance = { base = 1 }
+        hidden_effect = {
+            doc132_interim_government = yes set_country_flag = doc132_yanaev_fate_done
+            doc132_bound = yes
+        }
+    }
+}
+
+news_event = {
+    id = doc132.81
+    title = doc132.81.t
+    desc = doc132.81.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    major = yes
+    trigger = { always = yes }
+    option = {
+        name = doc132.81.a
+        ai_chance = { base = 1 }
+    }
+}
+
+country_event = {
+    id = doc132.90
+    title = doc132.90.t
+    desc = doc132.90.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yazov }
+    option = {
+        name = doc132.90.a
+        ai_chance = { base = 1 }
+        add_stability = 0.05
+        add_political_power = 50
+    }
+}
+
+country_event = {
+    id = doc132.91
+    title = doc132.91.t
+    desc = doc132.91.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_kryuchkov }
+    option = {
+        name = doc132.91.a
+        ai_chance = { base = 1 }
+        add_stability = 0.03
+        add_political_power = 75
+    }
+}
+
+country_event = {
+    id = doc132.92
+    title = doc132.92.t
+    desc = doc132.92.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc132_ruler_pugo }
+    option = {
+        name = doc132.92.a
+        ai_chance = { base = 1 }
+        add_stability = 0.08
+        custom_effect_tooltip = doc132.92.a.tt
+        hidden_effect = {
+            set_temp_variable = { doc121_delta = 5 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
+        }
+    }
+}

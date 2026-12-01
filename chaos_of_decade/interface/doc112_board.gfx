@@ -1,0 +1,39 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_DOC112_board"
+        texturefile = "gfx/interface/doc112/board.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC112_open"
+        texturefile = "gfx/interface/doc112/open.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC112_close"
+        texturefile = "gfx/interface/doc112/close.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC112_meter"
+        texturefile = "gfx/interface/doc112/meter.dds"
+        noOfFrames = 78
+    }
+    spriteType = {
+        name = "GFX_DOC112_news_august"
+        texturefile = "gfx/interface/doc112/news_august.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC112_news_forest"
+        texturefile = "gfx/interface/doc112/news_forest.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC112_news_alma"
+        texturefile = "gfx/interface/doc112/news_alma.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC112_news_end"
+        texturefile = "gfx/interface/doc112/news_end.dds"
+    }
+    spriteType = {
+        name = "GFX_DOC112_pahonia_report"
+        texturefile = "gfx/interface/doc112/pahonia_report.dds"
+    }
+}

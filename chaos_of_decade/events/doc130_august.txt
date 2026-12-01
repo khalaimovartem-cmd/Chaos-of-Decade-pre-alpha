@@ -1,0 +1,414 @@
+add_namespace = doc130_august
+
+country_event = {
+    id = doc130_august.1
+    title = doc130_august.1.t
+    desc = doc130_august.1.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = SOV doc130_coup_unresolved = yes }
+    timeout_days = 3650
+    option = {
+        name = doc130_august.1.a
+        ai_chance = { base = 90 }
+        custom_effect_tooltip = DOC130_failure_tt
+        hidden_effect = { doc121_coup_failure = yes }
+    }
+    option = {
+        name = doc130_august.1.b
+        ai_chance = { base = 10 modifier = { factor = 0 is_historical_focus_on = yes } }
+        custom_effect_tooltip = DOC132_victory_tt
+        hidden_effect = { doc121_coup_victory = yes }
+    }
+}
+
+country_event = {
+    id = doc130_august.2
+    title = doc130_august.2.t
+    desc = doc130_august.2.d
+    picture = GFX_DOC130_picture_december
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_belavezha NOT = { has_global_flag = doc112_dissolved } }
+    timeout_days = 3650
+    option = {
+        name = doc130_august.2.a
+        doc130_finish_history = yes
+    }
+}
+
+country_event = {
+    id = doc130_august.10
+    title = doc130_august.10.t
+    desc = doc130_august.10.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.10.a
+    }
+}
+
+country_event = {
+    id = doc130_august.11
+    title = doc130_august.11.t
+    desc = doc130_august.11.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.11.a
+    }
+}
+
+country_event = {
+    id = doc130_august.12
+    title = doc130_august.12.t
+    desc = doc130_august.12.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.12.a
+    }
+}
+
+country_event = {
+    id = doc130_august.13
+    title = doc130_august.13.t
+    desc = doc130_august.13.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.13.a
+    }
+}
+
+country_event = {
+    id = doc130_august.14
+    title = doc130_august.14.t
+    desc = doc130_august.14.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.14.a
+    }
+}
+
+country_event = {
+    id = doc130_august.15
+    title = doc130_august.15.t
+    desc = doc130_august.15.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.15.a
+    }
+}
+
+country_event = {
+    id = doc130_august.16
+    title = doc130_august.16.t
+    desc = doc130_august.16.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.16.a
+    }
+}
+
+country_event = {
+    id = doc130_august.17
+    title = doc130_august.17.t
+    desc = doc130_august.17.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.17.a
+    }
+}
+
+country_event = {
+    id = doc130_august.18
+    title = doc130_august.18.t
+    desc = doc130_august.18.d
+    picture = GFX_DOC130_picture_december
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.18.a
+    }
+}
+
+country_event = {
+    id = doc130_august.19
+    title = doc130_august.19.t
+    desc = doc130_august.19.d
+    picture = GFX_DOC130_picture_alma
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.19.a
+    }
+}
+
+country_event = {
+    id = doc130_august.20
+    title = doc130_august.20.t
+    desc = doc130_august.20.d
+    picture = GFX_DOC130_picture_december
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.20.a
+    }
+}
+
+country_event = {
+    id = doc130_august.21
+    title = doc130_august.21.t
+    desc = doc130_august.21.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.21.a
+    }
+}
+
+country_event = {
+    id = doc130_august.22
+    title = doc130_august.22.t
+    desc = doc130_august.22.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = RSR has_global_flag = doc112_coup_failed }
+    option = {
+        name = doc130_august.22.a
+    }
+}
+
+country_event = {
+    id = doc130_august.23
+    title = doc130_august.23.t
+    desc = doc130_august.23.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = RSR has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.23.a
+    }
+}
+
+country_event = {
+    id = doc130_august.24
+    title = doc130_august.24.t
+    desc = doc130_august.24.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.24.a
+        add_stability = 0.01
+        set_country_flag = doc130_gorbachev_guarantees
+    }
+    option = {
+        name = doc130_august.24.b
+        add_political_power = 15
+        set_country_flag = doc130_gorbachev_status_open
+    }
+}
+
+country_event = {
+    id = doc130_august.25
+    title = doc130_august.25.t
+    desc = doc130_august.25.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.25.a
+    }
+}
+
+country_event = {
+    id = doc130_august.30
+    title = doc130_august.30.t
+    desc = doc130_august.30.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.30.a
+    }
+}
+
+country_event = {
+    id = doc130_august.31
+    title = doc130_august.31.t
+    desc = doc130_august.31.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.31.a
+        add_stability = 0.02
+    }
+    option = {
+        name = doc130_august.31.b
+        add_political_power = 20
+        add_stability = -0.02
+    }
+}
+
+country_event = {
+    id = doc130_august.32
+    title = doc130_august.32.t
+    desc = doc130_august.32.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.32.a
+        DOC130_military_up = yes
+        add_command_power = 10
+    }
+    option = {
+        name = doc130_august.32.b
+        DOC130_military_up = yes
+        add_political_power = -10
+        add_stability = 0.02
+    }
+}
+
+country_event = {
+    id = doc130_august.33
+    title = doc130_august.33.t
+    desc = doc130_august.33.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.33.a
+        DOC130_economy_up = yes
+        add_stability = 0.02
+    }
+    option = {
+        name = doc130_august.33.b
+        DOC130_economy_up = yes
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = doc130_august.34
+    title = doc130_august.34.t
+    desc = doc130_august.34.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.34.a
+    }
+}
+
+country_event = {
+    id = doc130_august.35
+    title = doc130_august.35.t
+    desc = doc130_august.35.d
+    picture = GFX_DOC130_picture_alma
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.35.a
+    }
+}
+
+country_event = {
+    id = doc130_august.36
+    title = doc130_august.36.t
+    desc = doc130_august.36.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.36.a
+    }
+}
+
+country_event = {
+    id = doc130_august.37
+    title = doc130_august.37.t
+    desc = doc130_august.37.d
+    picture = GFX_DOC130_picture_yanaev
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.37.a
+    }
+}
+
+country_event = {
+    id = doc130_august.38
+    title = doc130_august.38.t
+    desc = doc130_august.38.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.38.a
+    }
+}
+
+country_event = {
+    id = doc130_august.39
+    title = doc130_august.39.t
+    desc = doc130_august.39.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = UKR has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.39.a
+        SOV = { DOC130_republics_up = yes }
+    }
+    option = {
+        name = doc130_august.39.b
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = doc130_august.40
+    title = doc130_august.40.t
+    desc = doc130_august.40.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = RSR has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.40.a
+        ai_chance = { base = 85 }
+        SOV = { doc130_end_dual_power = yes country_event = { id = doc130_august.41 } }
+        add_stability = 0.02
+    }
+    option = {
+        name = doc130_august.40.b
+        ai_chance = { base = 15 }
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = doc130_august.41
+    title = doc130_august.41.t
+    desc = doc130_august.41.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_global_flag = doc112_coup_won }
+    option = {
+        name = doc130_august.41.a
+    }
+}

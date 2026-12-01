@@ -1,0 +1,7 @@
+characters = {
+ DOC_MLT_1991 = {
+  name = DOC_MLT_1991_NAME
+  portraits = { civilian = { large = "gfx/leaders/DOC/MLT.dds" } }
+  country_leader = { ideology = conservatism expire = "2000.1.1" }
+ }
+}

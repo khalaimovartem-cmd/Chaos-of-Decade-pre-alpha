@@ -1,0 +1,5 @@
+DOC130_preservation = {
+    allowed = { original_tag = SOV }
+    visible = { doc130_preservation_open = yes }
+    priority = 99
+}

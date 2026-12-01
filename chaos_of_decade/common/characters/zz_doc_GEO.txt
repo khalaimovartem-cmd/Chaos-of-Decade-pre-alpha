@@ -1,0 +1,7 @@
+characters = {
+ DOC_GEO_leader = {
+  name = DOC_GEO_leader
+  portraits = { civilian = { large = "gfx/leaders/DOC/GEO.dds" } }
+  country_leader = { ideology = conservatism expire = "2100.1.1.1" traits = { } }
+ }
+}

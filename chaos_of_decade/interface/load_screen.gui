@@ -1,0 +1,101 @@
+guiTypes = {
+    windowType = {
+        name = "load_screen"
+        backGround = ""
+        position = { x = 0 y = 0 }
+        size = { x = 1024 y = 768 }
+        moveable = 0
+        dontRender = ""
+        horizontalBorder = "0"
+        verticalBorder = ""
+        fullScreen = yes
+        orientation = UPPER_LEFT
+
+        iconType = {
+            name = "bg_clausewitz_logo"
+            spriteType = "GFX_DOC111_load_blank"
+            position = { x = 23 y = -152 }
+            orientation = LOWER_LEFT
+            alwaysTransparent = yes
+        }
+        iconType = {
+            name = "bg_pdx_int_logo"
+            spriteType = "GFX_DOC111_load_blank"
+            position = { x = -130 y = -158 }
+            orientation = LOWER_RIGHT
+            alwaysTransparent = yes
+        }
+
+        windowType = {
+            name = "status"
+            backGround = ""
+            position = { x = 0 y = 0 }
+            size = { x = 1024 y = 768 }
+            moveable = 0
+            dontRender = ""
+            horizontalBorder = "0"
+            verticalBorder = ""
+            fullScreen = no
+            orientation = CENTER_UP
+
+            iconType = {
+                name = "bg_load_screen2"
+                spriteType = "GFX_loadingstatus_bg"
+                position = { x = -492 y = 16 }
+                alwaysTransparent = yes
+            }
+            instantTextBoxType = {
+                name = "text"
+                position = { x = -440 y = 20 }
+                textureFile = ""
+                font = "loadscreen_header"
+                borderSize = { x = 0 y = 0 }
+                text = ""
+                maxWidth = 880
+                maxHeight = 38
+                fixedsize = yes
+                format = centre
+                vertical_alignment = center
+            }
+            iconType = {
+                name = "progressbar"
+                spriteType = "GFX_loadingstatus_progress"
+                position = { x = -452 y = 64 }
+                alwaysTransparent = yes
+            }
+        }
+
+        windowType = {
+            name = "tip"
+            backGround = ""
+            position = { x = 0 y = 0 }
+            size = { x = 1024 y = 200 }
+            moveable = 0
+            dontRender = ""
+            horizontalBorder = "0"
+            verticalBorder = ""
+            fullScreen = no
+            orientation = CENTER_DOWN
+
+            iconType = {
+                name = "bg_load_screen"
+                spriteType = "GFX_loadingtip_bg"
+                position = { x = -532 y = -120 }
+                alwaysTransparent = yes
+            }
+            instantTextBoxType = {
+                name = "text"
+                position = { x = -477 y = -116 }
+                textureFile = ""
+                font = "loadscreen_tip"
+                borderSize = { x = 0 y = 0 }
+                text = ""
+                maxWidth = 954
+                maxHeight = 84
+                fixedsize = yes
+                format = centre
+                vertical_alignment = center
+            }
+        }
+    }
+}

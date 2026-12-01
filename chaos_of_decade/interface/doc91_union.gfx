@@ -1,0 +1,35 @@
+spriteTypes = {
+    spriteType = { name = "GFX_DOC91_event_hawks" texturefile = "gfx/event_pictures/doc91_hawks.dds" }
+    spriteType = { name = "GFX_DOC91_event_riga" texturefile = "gfx/event_pictures/doc91_riga.dds" }
+    spriteType = { name = "GFX_goal_DOC91_year" texturefile = "gfx/interface/goals/DOC91_year.dds" }
+    spriteType = { name = "GFX_goal_DOC91_year_shine" texturefile = "gfx/interface/goals/DOC91_year.dds" }
+    spriteType = { name = "GFX_goal_DOC91_hawks" texturefile = "gfx/interface/goals/DOC91_hawks.dds" }
+    spriteType = { name = "GFX_goal_DOC91_hawks_shine" texturefile = "gfx/interface/goals/DOC91_hawks.dds" }
+    spriteType = { name = "GFX_goal_DOC91_order" texturefile = "gfx/interface/goals/DOC91_order.dds" }
+    spriteType = { name = "GFX_goal_DOC91_order_shine" texturefile = "gfx/interface/goals/DOC91_order.dds" }
+    spriteType = { name = "GFX_goal_DOC91_blood" texturefile = "gfx/interface/goals/DOC91_blood.dds" }
+    spriteType = { name = "GFX_goal_DOC91_blood_shine" texturefile = "gfx/interface/goals/DOC91_blood.dds" }
+    spriteType = { name = "GFX_goal_DOC91_withdraw" texturefile = "gfx/interface/goals/DOC91_withdraw.dds" }
+    spriteType = { name = "GFX_goal_DOC91_withdraw_shine" texturefile = "gfx/interface/goals/DOC91_withdraw.dds" }
+    spriteType = { name = "GFX_goal_DOC91_prepare" texturefile = "gfx/interface/goals/DOC91_prepare.dds" }
+    spriteType = { name = "GFX_goal_DOC91_prepare_shine" texturefile = "gfx/interface/goals/DOC91_prepare.dds" }
+    spriteType = { name = "GFX_goal_DOC91_vote" texturefile = "gfx/interface/goals/DOC91_vote.dds" }
+    spriteType = { name = "GFX_goal_DOC91_vote_shine" texturefile = "gfx/interface/goals/DOC91_vote.dds" }
+    spriteType = { name = "GFX_goal_DOC91_talks" texturefile = "gfx/interface/goals/DOC91_talks.dds" }
+    spriteType = { name = "GFX_goal_DOC91_talks_shine" texturefile = "gfx/interface/goals/DOC91_talks.dds" }
+    spriteType = { name = "GFX_goal_DOC91_success" texturefile = "gfx/interface/goals/DOC91_success.dds" }
+    spriteType = { name = "GFX_goal_DOC91_success_shine" texturefile = "gfx/interface/goals/DOC91_success.dds" }
+    spriteType = { name = "GFX_goal_DOC91_renew" texturefile = "gfx/interface/goals/DOC91_renew.dds" }
+    spriteType = { name = "GFX_goal_DOC91_renew_shine" texturefile = "gfx/interface/goals/DOC91_renew.dds" }
+    spriteType = { name = "GFX_goal_DOC91_future" texturefile = "gfx/interface/goals/DOC91_future.dds" }
+    spriteType = { name = "GFX_goal_DOC91_future_shine" texturefile = "gfx/interface/goals/DOC91_future.dds" }
+    spriteType = { name = "GFX_goal_DOC91_yeltsin" texturefile = "gfx/interface/goals/DOC91_yeltsin.dds" }
+    spriteType = { name = "GFX_goal_DOC91_yeltsin_shine" texturefile = "gfx/interface/goals/DOC91_yeltsin.dds" }
+    spriteType = { name = "GFX_goal_DOC91_revision" texturefile = "gfx/interface/goals/DOC91_revision.dds" }
+    spriteType = { name = "GFX_goal_DOC91_revision_shine" texturefile = "gfx/interface/goals/DOC91_revision.dds" }
+    spriteType = { name = "GFX_goal_DOC91_final" texturefile = "gfx/interface/goals/DOC91_final.dds" }
+    spriteType = { name = "GFX_goal_DOC91_final_shine" texturefile = "gfx/interface/goals/DOC91_final.dds" }
+    spriteType = { name = "GFX_goal_DOC91_foros" texturefile = "gfx/interface/goals/DOC91_foros.dds" }
+    spriteType = { name = "GFX_goal_DOC91_foros_shine" texturefile = "gfx/interface/goals/DOC91_foros.dds" }
+    spriteType = { name = "GFX_idea_DOC91_union_treaty" texturefile = "gfx/interface/goals/DOC91_renew.dds" }
+}

@@ -1,0 +1,94 @@
+ideas = {
+    country = {
+        DOC130_discredited = {
+            picture = DOC130_idea_discredited
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.12 stability_factor = -0.04 }
+        }
+
+        DOC130_party = {
+            picture = DOC130_idea_party
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.18 stability_factor = -0.06 }
+        }
+
+        DOC130_transition = {
+            picture = DOC130_idea_transition
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.13 production_speed_buildings_factor = -0.06 }
+        }
+
+        DOC130_trade = {
+            picture = DOC130_idea_trade
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { production_speed_buildings_factor = -0.10 industrial_capacity_factory = -0.12 }
+        }
+
+        DOC130_paralysis = {
+            picture = DOC130_idea_paralysis
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.20 stability_factor = -0.08 }
+        }
+
+        DOC130_absent = {
+            picture = DOC130_idea_absent
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.25 production_speed_buildings_factor = -0.12 }
+        }
+
+        DOC130_emergency = {
+            picture = DOC130_idea_emergency
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { stability_factor = -0.07 political_power_factor = -0.05 }
+        }
+
+        DOC130_interim = {
+            picture = DOC130_idea_interim
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.06 stability_factor = -0.04 }
+        }
+
+        DOC130_vertical = {
+            picture = DOC130_idea_vertical
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = 0.04 }
+        }
+
+        DOC130_mistrust = {
+            picture = DOC130_idea_mistrust
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { stability_factor = -0.06 }
+        }
+
+        DOC130_international = {
+            picture = DOC130_idea_international
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { trade_opinion_factor = -0.15 }
+        }
+
+        DOC130_collapse = {
+            picture = DOC130_idea_collapse
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { consumer_goods_factor = 0.12 industrial_capacity_factory = -0.07 }
+        }
+
+        DOC130_survived = {
+            picture = DOC130_idea_survived
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { stability_factor = 0.03 political_power_factor = 0.03 }
+        }
+    }
+}

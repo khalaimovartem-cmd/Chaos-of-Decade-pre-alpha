@@ -1,0 +1,22 @@
+characters = {
+    DOC132_yazov = {
+        name = DOC132_yazov
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC132_yazov.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1" traits = { DOC132_marshal } }
+    }
+    DOC132_kryuchkov = {
+        name = DOC132_kryuchkov
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC132_kryuchkov.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1" traits = { DOC132_chekist } }
+    }
+    DOC132_pugo = {
+        name = DOC132_pugo
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC132_pugo.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1" traits = { DOC132_law_and_order } }
+    }
+    DOC132_council = {
+        name = DOC132_council
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC132_council.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1" traits = { DOC132_caretaker } }
+    }
+}

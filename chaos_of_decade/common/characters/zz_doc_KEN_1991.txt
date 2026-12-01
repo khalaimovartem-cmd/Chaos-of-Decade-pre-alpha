@@ -1,0 +1,7 @@
+characters = {
+ DOC_KEN_1991 = {
+  name = DOC_KEN_1991_NAME
+  portraits = { civilian = { large = "gfx/leaders/DOC/KEN.dds" } }
+  country_leader = { ideology = despotism expire = "2000.1.1" }
+ }
+}

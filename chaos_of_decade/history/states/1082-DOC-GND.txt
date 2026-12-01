@@ -1,0 +1,15 @@
+state = {
+ id = 1082
+ name = "STATE_1082"
+ manpower = 96000
+ state_category = small_island
+ history = {
+  owner = GND
+  controller = GND
+  add_core_of = GND
+  victory_points = { 11106 1 }
+  buildings = { infrastructure = 2 11106 = { naval_base = 1 } }
+ }
+ provinces = { 11106 }
+ local_supplies = 1
+}

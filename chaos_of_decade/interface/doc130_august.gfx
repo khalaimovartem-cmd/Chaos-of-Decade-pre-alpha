@@ -1,0 +1,411 @@
+spriteTypes = {
+    spriteType = { name = "GFX_DOC130_picture_august" texturefile = "gfx/interface/DOC130/event_august.dds" }
+    spriteType = { name = "GFX_DOC130_picture_parliament" texturefile = "gfx/interface/DOC130/event_parliament.dds" }
+    spriteType = { name = "GFX_DOC130_picture_protocol" texturefile = "gfx/interface/DOC130/event_protocol.dds" }
+    spriteType = { name = "GFX_DOC130_picture_december" texturefile = "gfx/interface/DOC130/event_december.dds" }
+    spriteType = { name = "GFX_DOC130_picture_alma" texturefile = "gfx/interface/DOC130/event_alma.dds" }
+    spriteType = { name = "GFX_DOC130_picture_yanaev" texturefile = "gfx/interface/DOC130/event_yanaev.dds" }
+    spriteType = { name = "GFX_DOC130_air_failure" texturefile = "gfx/interface/DOC130/air_failure.dds" }
+    spriteType = { name = "GFX_DOC130_air_victory" texturefile = "gfx/interface/DOC130/air_victory.dds" }
+    spriteType = { name = "GFX_DOC130_air_end" texturefile = "gfx/interface/DOC130/air_end.dds" }
+    spriteType = { name = "GFX_goal_DOC130_H_return" texturefile = "gfx/interface/DOC130/DOC130_H_return.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_return_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_return.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_return.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_congress" texturefile = "gfx/interface/DOC130/DOC130_H_congress.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_congress_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_congress.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_congress.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_baltic" texturefile = "gfx/interface/DOC130/DOC130_H_baltic.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_baltic_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_baltic.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_baltic.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_transition" texturefile = "gfx/interface/DOC130/DOC130_H_transition.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_transition_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_transition.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_transition.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_trade" texturefile = "gfx/interface/DOC130/DOC130_H_trade.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_trade_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_trade.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_trade.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_sovereigns" texturefile = "gfx/interface/DOC130/DOC130_H_sovereigns.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_sovereigns_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_sovereigns.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_sovereigns.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_attempt" texturefile = "gfx/interface/DOC130/DOC130_H_attempt.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_attempt_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_attempt.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_attempt.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_kyiv" texturefile = "gfx/interface/DOC130/DOC130_H_kyiv.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_kyiv_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_kyiv.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_kyiv.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_without_ukraine" texturefile = "gfx/interface/DOC130/DOC130_H_without_ukraine.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_without_ukraine_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_without_ukraine.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_without_ukraine.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_fragments" texturefile = "gfx/interface/DOC130/DOC130_H_fragments.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_fragments_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_fragments.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_fragments.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_resignation" texturefile = "gfx/interface/DOC130/DOC130_H_resignation.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_resignation_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_resignation.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_resignation.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_H_end" texturefile = "gfx/interface/DOC130/DOC130_H_end.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_H_end_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_H_end.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_H_end.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_V_dual" texturefile = "gfx/interface/DOC130/DOC130_V_dual.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_V_dual_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_V_dual.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_V_dual.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_V_cabinet" texturefile = "gfx/interface/DOC130/DOC130_V_cabinet.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_V_cabinet_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_V_cabinet.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_V_cabinet.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_V_vertical" texturefile = "gfx/interface/DOC130/DOC130_V_vertical.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_V_vertical_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_V_vertical.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_V_vertical.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_V_economy" texturefile = "gfx/interface/DOC130/DOC130_V_economy.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_V_economy_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_V_economy.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_V_economy.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_V_october" texturefile = "gfx/interface/DOC130/DOC130_V_october.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_V_october_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_V_october.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_V_october.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_V_republics" texturefile = "gfx/interface/DOC130/DOC130_V_republics.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_V_republics_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_V_republics.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_V_republics.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_V_treaty" texturefile = "gfx/interface/DOC130/DOC130_V_treaty.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_V_treaty_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_V_treaty.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_V_treaty.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_goal_DOC130_V_winter" texturefile = "gfx/interface/DOC130/DOC130_V_winter.dds" }
+    spriteType = {
+        name = "GFX_goal_DOC130_V_winter_shine"
+        texturefile = "gfx/interface/DOC130/DOC130_V_winter.dds"
+        legacy_lazy_load = no
+        effectFile = "gfx/FX/buttonstate.lua"
+        animation = {
+            animationmaskfile = "gfx/interface/DOC130/DOC130_V_winter.dds"
+            animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+            animationrotation = -90
+            animationlooping = no
+            animationtime = 0.75
+            animationdelay = 0
+            animationblendmode = "add"
+            animationtype = "scrolling"
+            animationrotationoffset = { x = 0 y = 0 }
+            animationtexturescale = { x = 1 y = 1 }
+        }
+    }
+    spriteType = { name = "GFX_idea_DOC130_idea_discredited" texturefile = "gfx/interface/DOC130/idea_discredited.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_party" texturefile = "gfx/interface/DOC130/idea_party.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_transition" texturefile = "gfx/interface/DOC130/idea_transition.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_trade" texturefile = "gfx/interface/DOC130/idea_trade.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_paralysis" texturefile = "gfx/interface/DOC130/idea_paralysis.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_absent" texturefile = "gfx/interface/DOC130/idea_absent.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_emergency" texturefile = "gfx/interface/DOC130/idea_emergency.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_interim" texturefile = "gfx/interface/DOC130/idea_interim.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_vertical" texturefile = "gfx/interface/DOC130/idea_vertical.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_mistrust" texturefile = "gfx/interface/DOC130/idea_mistrust.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_international" texturefile = "gfx/interface/DOC130/idea_international.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_collapse" texturefile = "gfx/interface/DOC130/idea_collapse.dds" }
+    spriteType = { name = "GFX_idea_DOC130_idea_survived" texturefile = "gfx/interface/DOC130/idea_survived.dds" }
+    spriteType = { name = "GFX_DOC130_dec_talks" texturefile = "gfx/interface/DOC130/dec_talks.dds" }
+    spriteType = { name = "GFX_DOC130_dec_food" texturefile = "gfx/interface/DOC130/dec_food.dds" }
+    spriteType = { name = "GFX_DOC130_dec_plants" texturefile = "gfx/interface/DOC130/dec_plants.dds" }
+    spriteType = { name = "GFX_DOC130_dec_summit" texturefile = "gfx/interface/DOC130/dec_summit.dds" }
+    spriteType = { name = "GFX_DOC130_dec_funding" texturefile = "gfx/interface/DOC130/dec_funding.dds" }
+    spriteType = { name = "GFX_DOC130_dec_guarantees" texturefile = "gfx/interface/DOC130/dec_guarantees.dds" }
+    spriteType = { name = "GFX_DOC130_viability_panel" texturefile = "gfx/interface/DOC130/viability.dds" }
+}

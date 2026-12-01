@@ -1,0 +1,132 @@
+defined_text = {
+    name = DOC132TopName
+    text = { trigger = { doc132_is_top_yanaev = yes } localization_key = DOC132_top_yanaev }
+    text = { trigger = { doc132_is_top_yazov = yes } localization_key = DOC132_top_yazov }
+    text = { trigger = { doc132_is_top_kryuchkov = yes } localization_key = DOC132_top_kryuchkov }
+    text = { trigger = { doc132_is_top_pugo = yes } localization_key = DOC132_top_pugo }
+    text = { localization_key = DOC132_top_none }
+}
+
+defined_text = {
+    name = DOC132RsrHead
+    text = { trigger = { check_variable = { doc132_stage = 0 } } localization_key = DOC132_head_s0 }
+    text = { trigger = { check_variable = { doc132_stage = 1 } } localization_key = DOC132_head_s1 }
+    text = { localization_key = DOC132_head_s2 }
+}
+
+defined_text = {
+    name = DOC132RsrSide
+    text = { trigger = { check_variable = { doc132_stage = 1 } } localization_key = DOC132_side_len }
+    text = { localization_key = DOC132_side_rsr }
+}
+
+defined_text = {
+    name = DOC132MoscowState
+    text = { trigger = { check_variable = { doc132_stage > 0 } } localization_key = DOC132_moscow_full }
+    text = { trigger = { has_country_flag = doc132_martial } localization_key = DOC132_moscow_martial }
+    text = { trigger = { has_country_flag = doc132_moscow_full } localization_key = DOC132_moscow_ctrl }
+    text = { localization_key = DOC132_moscow_partial }
+}
+
+defined_text = {
+    name = DOC132HouseState
+    text = { trigger = { check_variable = { doc132_stage > 0 } } localization_key = DOC132_house_taken }
+    text = { trigger = { has_country_flag = doc132_moscow_full } localization_key = DOC132_house_siege }
+    text = { localization_key = DOC132_house_free }
+}
+
+defined_text = {
+    name = DOC132StageName
+    text = { trigger = { check_variable = { doc132_stage = 0 } } localization_key = DOC132_stage_0 }
+    text = { trigger = { check_variable = { doc132_stage = 1 } } localization_key = DOC132_stage_1 }
+    text = { localization_key = DOC132_stage_2 }
+}
+
+defined_text = {
+    name = DOC132PathParl
+    text = { trigger = { has_country_flag = doc132_p_deputies has_country_flag = doc132_p_powers } localization_key = DOC132PathParl_ok }
+    text = { localization_key = DOC132PathParl_no }
+}
+
+defined_text = {
+    name = DOC132PathAccord
+    text = { trigger = { has_country_flag = doc132_p_talks has_country_flag = doc132_p_treaty } localization_key = DOC132PathAccord_ok }
+    text = { localization_key = DOC132PathAccord_no }
+}
+
+defined_text = {
+    name = DOC132PathAdmin
+    text = { trigger = { has_country_flag = doc132_p_regions has_country_flag = doc132_p_space has_country_flag = doc132_p_recognition } localization_key = DOC132PathAdmin_ok }
+    text = { localization_key = DOC132PathAdmin_no }
+}
+
+defined_text = {
+    name = DOC132PathIso
+    text = { trigger = { check_variable = { doc132_isolation > 1 } } localization_key = DOC132PathIso_ok }
+    text = { localization_key = DOC132PathIso_no }
+}
+
+defined_text = {
+    name = DOC132RepStatus
+    text = { trigger = { NOT = { is_subject_of = SOV } } localization_key = DOC132_rs_left }
+    text = { trigger = { check_variable = { doc132_status = 1 } } localization_key = DOC132_rs_exit }
+    text = { trigger = { has_country_flag = doc132_troops } localization_key = DOC132_rs_troops }
+    text = { trigger = { check_variable = { doc132_sov > 69 } } localization_key = DOC132_rs_high }
+    text = { trigger = { check_variable = { doc132_sov > 49 } } localization_key = DOC132_rs_mid }
+    text = { localization_key = DOC132_rs_low }
+}
+
+defined_text = {
+    name = DOC132SelName
+    text = { trigger = { check_variable = { doc132_sel = 1 } } localization_key = DOC132_sel_UKR }
+    text = { trigger = { check_variable = { doc132_sel = 2 } } localization_key = DOC132_sel_BLR }
+    text = { trigger = { check_variable = { doc132_sel = 3 } } localization_key = DOC132_sel_KAZ }
+    text = { trigger = { check_variable = { doc132_sel = 4 } } localization_key = DOC132_sel_UZB }
+    text = { trigger = { check_variable = { doc132_sel = 5 } } localization_key = DOC132_sel_AZR }
+    text = { trigger = { check_variable = { doc132_sel = 6 } } localization_key = DOC132_sel_KYR }
+    text = { trigger = { check_variable = { doc132_sel = 7 } } localization_key = DOC132_sel_TAJ }
+    text = { trigger = { check_variable = { doc132_sel = 8 } } localization_key = DOC132_sel_TMS }
+    text = { trigger = { check_variable = { doc132_sel = 9 } } localization_key = DOC132_sel_MOL }
+    text = { trigger = { check_variable = { doc132_sel = 10 } } localization_key = DOC132_sel_ARM }
+    text = { localization_key = DOC132_sel_none }
+}
+
+defined_text = {
+    name = DOC132SelInfo
+    text = { trigger = { check_variable = { doc132_sel = 1 } } localization_key = DOC132_seli_UKR }
+    text = { trigger = { check_variable = { doc132_sel = 2 } } localization_key = DOC132_seli_BLR }
+    text = { trigger = { check_variable = { doc132_sel = 3 } } localization_key = DOC132_seli_KAZ }
+    text = { trigger = { check_variable = { doc132_sel = 4 } } localization_key = DOC132_seli_UZB }
+    text = { trigger = { check_variable = { doc132_sel = 5 } } localization_key = DOC132_seli_AZR }
+    text = { trigger = { check_variable = { doc132_sel = 6 } } localization_key = DOC132_seli_KYR }
+    text = { trigger = { check_variable = { doc132_sel = 7 } } localization_key = DOC132_seli_TAJ }
+    text = { trigger = { check_variable = { doc132_sel = 8 } } localization_key = DOC132_seli_TMS }
+    text = { trigger = { check_variable = { doc132_sel = 9 } } localization_key = DOC132_seli_MOL }
+    text = { trigger = { check_variable = { doc132_sel = 10 } } localization_key = DOC132_seli_ARM }
+    text = { localization_key = DOC132_seli_none }
+}
+
+defined_text = {
+    name = DOC132PowYazov
+    text = { trigger = { check_variable = { doc132_inf_yazov > 40 } } localization_key = DOC132_pow_yazov_on }
+    text = { localization_key = DOC132_pow_yazov_off }
+}
+
+defined_text = {
+    name = DOC132PowKryuchkov
+    text = { trigger = { check_variable = { doc132_inf_kryuchkov > 40 } } localization_key = DOC132_pow_kryuchkov_on }
+    text = { localization_key = DOC132_pow_kryuchkov_off }
+}
+
+defined_text = {
+    name = DOC132PowPugo
+    text = { trigger = { check_variable = { doc132_inf_pugo > 40 } } localization_key = DOC132_pow_pugo_on }
+    text = { localization_key = DOC132_pow_pugo_off }
+}
+
+defined_text = {
+    name = DOC132ComInfo
+    text = { trigger = { has_country_flag = doc132_catastrophe } localization_key = DOC132_ci_cat }
+    text = { trigger = { has_country_flag = doc132_ruler_set } localization_key = DOC132_ci_set }
+    text = { localization_key = DOC132_ci_open }
+}

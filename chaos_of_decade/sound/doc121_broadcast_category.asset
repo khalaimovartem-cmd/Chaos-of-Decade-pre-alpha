@@ -1,0 +1,4 @@
+category = {
+    name = "DOC121_Broadcast"
+    soundeffects = { doc18_moscow_radio }
+}

@@ -1,0 +1,7 @@
+characters = {
+ DOC_PNG_1991 = {
+  name = DOC_PNG_1991_NAME
+  portraits = { civilian = { large = "gfx/leaders/DOC/PNG.dds" } }
+  country_leader = { ideology = conservatism expire = "2000.1.1" }
+ }
+}

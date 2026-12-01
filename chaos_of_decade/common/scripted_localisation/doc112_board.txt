@@ -1,0 +1,572 @@
+defined_text = {
+    name = DOC112Stage
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 81 compare = greater_than_or_equals } }
+        localization_key = DOC130_stage_81
+    }
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 61 compare = greater_than_or_equals } }
+        localization_key = DOC130_stage_61
+    }
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 41 compare = greater_than_or_equals } }
+        localization_key = DOC130_stage_41
+    }
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 21 compare = greater_than_or_equals } }
+        localization_key = DOC130_stage_21
+    }
+    text = {
+        trigger = { check_variable = { var = SOV_union_viability value = 1 compare = greater_than_or_equals } }
+        localization_key = DOC130_stage_1
+    }
+    text = {
+        localization_key = DOC130_stage_0
+    }
+}
+
+defined_text = {
+    name = DOC112Interpretation
+    text = {
+        trigger = {
+            check_variable = { var = SOV_union_viability value = 81 compare = greater_than_or_equals }
+        }
+        localization_key = DOC112_Interpretation_81
+    }
+    text = {
+        trigger = {
+            check_variable = { var = SOV_union_viability value = 61 compare = greater_than_or_equals }
+        }
+        localization_key = DOC112_Interpretation_61
+    }
+    text = {
+        trigger = {
+            check_variable = { var = SOV_union_viability value = 41 compare = greater_than_or_equals }
+        }
+        localization_key = DOC112_Interpretation_41
+    }
+    text = {
+        trigger = {
+            check_variable = { var = SOV_union_viability value = 21 compare = greater_than_or_equals }
+        }
+        localization_key = DOC112_Interpretation_21
+    }
+    text = {
+        trigger = {
+            check_variable = { var = SOV_union_viability value = 11 compare = greater_than_or_equals }
+        }
+        localization_key = DOC112_Interpretation_11
+    }
+    text = {
+        trigger = {
+            check_variable = { var = SOV_union_viability value = 1 compare = greater_than_or_equals }
+        }
+        localization_key = DOC112_Interpretation_1
+    }
+    text = {
+        localization_key = DOC112_Interpretation_0
+    }
+}
+
+defined_text = {
+    name = DOC112Last
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 1 compare = equals }
+        }
+        localization_key = DOC112_cause_1
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 2 compare = equals }
+        }
+        localization_key = DOC112_cause_2
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 3 compare = equals }
+        }
+        localization_key = DOC112_cause_3
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 4 compare = equals }
+        }
+        localization_key = DOC112_cause_4
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 5 compare = equals }
+        }
+        localization_key = DOC112_cause_5
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 6 compare = equals }
+        }
+        localization_key = DOC112_cause_6
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 7 compare = equals }
+        }
+        localization_key = DOC112_cause_7
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 8 compare = equals }
+        }
+        localization_key = DOC112_cause_8
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 9 compare = equals }
+        }
+        localization_key = DOC112_cause_9
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 10 compare = equals }
+        }
+        localization_key = DOC112_cause_10
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 11 compare = equals }
+        }
+        localization_key = DOC112_cause_11
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 12 compare = equals }
+        }
+        localization_key = DOC112_cause_12
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 13 compare = equals }
+        }
+        localization_key = DOC112_cause_13
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 14 compare = equals }
+        }
+        localization_key = DOC112_cause_14
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 15 compare = equals }
+        }
+        localization_key = DOC112_cause_15
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 16 compare = equals }
+        }
+        localization_key = DOC112_cause_16
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 17 compare = equals }
+        }
+        localization_key = DOC112_cause_17
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 18 compare = equals }
+        }
+        localization_key = DOC112_cause_18
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_last_reason value = 19 compare = equals }
+        }
+        localization_key = DOC112_cause_19
+    }
+    text = {
+        trigger = { check_variable = { var = doc112_last_reason value = 20 compare = equals } }
+        localization_key = DOC112_cause_20
+    }
+    text = {
+        trigger = { check_variable = { var = doc112_last_reason value = 21 compare = equals } }
+        localization_key = DOC112_cause_21
+    }
+    text = {
+        trigger = { check_variable = { var = doc112_last_reason value = 22 compare = equals } }
+        localization_key = DOC112_cause_22
+    }
+    text = { trigger = { check_variable = { var = doc112_last_reason value = 23 compare = equals } } localization_key = DOC112_cause_23 }
+    text = {
+        localization_key = DOC112_cause_0
+    }
+}
+
+defined_text = {
+    name = DOC112Previous
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 1 compare = equals }
+        }
+        localization_key = DOC112_cause_1
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 2 compare = equals }
+        }
+        localization_key = DOC112_cause_2
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 3 compare = equals }
+        }
+        localization_key = DOC112_cause_3
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 4 compare = equals }
+        }
+        localization_key = DOC112_cause_4
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 5 compare = equals }
+        }
+        localization_key = DOC112_cause_5
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 6 compare = equals }
+        }
+        localization_key = DOC112_cause_6
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 7 compare = equals }
+        }
+        localization_key = DOC112_cause_7
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 8 compare = equals }
+        }
+        localization_key = DOC112_cause_8
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 9 compare = equals }
+        }
+        localization_key = DOC112_cause_9
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 10 compare = equals }
+        }
+        localization_key = DOC112_cause_10
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 11 compare = equals }
+        }
+        localization_key = DOC112_cause_11
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 12 compare = equals }
+        }
+        localization_key = DOC112_cause_12
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 13 compare = equals }
+        }
+        localization_key = DOC112_cause_13
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 14 compare = equals }
+        }
+        localization_key = DOC112_cause_14
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 15 compare = equals }
+        }
+        localization_key = DOC112_cause_15
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 16 compare = equals }
+        }
+        localization_key = DOC112_cause_16
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 17 compare = equals }
+        }
+        localization_key = DOC112_cause_17
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 18 compare = equals }
+        }
+        localization_key = DOC112_cause_18
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_penultimate_reason value = 19 compare = equals }
+        }
+        localization_key = DOC112_cause_19
+    }
+    text = {
+        trigger = { check_variable = { var = doc112_penultimate_reason value = 20 compare = equals } }
+        localization_key = DOC112_cause_20
+    }
+    text = {
+        trigger = { check_variable = { var = doc112_penultimate_reason value = 21 compare = equals } }
+        localization_key = DOC112_cause_21
+    }
+    text = {
+        trigger = { check_variable = { var = doc112_penultimate_reason value = 22 compare = equals } }
+        localization_key = DOC112_cause_22
+    }
+    text = { trigger = { check_variable = { var = doc112_penultimate_reason value = 23 compare = equals } } localization_key = DOC112_cause_23 }
+    text = {
+        localization_key = DOC112_cause_0
+    }
+}
+
+defined_text = {
+    name = DOC112Position
+    text = {
+        trigger = {
+            has_country_flag = doc112_new_declaration
+        }
+        localization_key = DOC112_declared
+    }
+    text = {
+        trigger = {
+            has_country_flag = doc112_recognised NOT = { is_subject_of = SOV }
+        }
+        localization_key = DOC112_position_recognised
+    }
+    text = {
+        trigger = {
+            NOT = { is_subject_of = SOV }
+        }
+        localization_key = DOC112_position_9
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_stance value = 1 compare = equals }
+        }
+        localization_key = DOC112_position_1
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_stance value = 2 compare = equals }
+        }
+        localization_key = DOC112_position_2
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_stance value = 3 compare = equals }
+        }
+        localization_key = DOC112_position_3
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_stance value = 4 compare = equals }
+        }
+        localization_key = DOC112_position_4
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_stance value = 5 compare = equals }
+        }
+        localization_key = DOC112_position_5
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_stance value = 6 compare = equals }
+        }
+        localization_key = DOC112_position_6
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_stance value = 7 compare = equals }
+        }
+        localization_key = DOC112_position_7
+    }
+    text = {
+        trigger = {
+            check_variable = { var = doc112_stance value = 8 compare = equals }
+        }
+        localization_key = DOC112_position_8
+    }
+    text = {
+        localization_key = DOC112_position_default
+    }
+}
+
+defined_text = {
+    name = DOC112Ink
+    text = {
+        trigger = {
+            has_country_flag = doc112_new_declaration
+        }
+        localization_key = DOC112_text_red
+    }
+    text = {
+        trigger = {
+            NOT = { is_subject_of = SOV }
+        }
+        localization_key = DOC112_text_grey
+    }
+    text = {
+        localization_key = DOC112_text_gold
+    }
+}
+
+defined_text = {
+    name = DOC112Negotiation
+    text = {
+        trigger = {
+            has_global_flag = doc112_belavezha
+        }
+        localization_key = DOC112_phase_0
+    }
+    text = {
+        trigger = {
+            has_global_flag = doc112_coup_failed
+        }
+        localization_key = DOC112_phase_1
+    }
+    text = {
+        trigger = {
+            has_global_flag = doc112_coup_won
+        }
+        localization_key = DOC112_phase_2
+    }
+    text = {
+        trigger = {
+            has_global_flag = doc112_coup_active
+        }
+        localization_key = DOC112_phase_3
+    }
+    text = {
+        trigger = {
+            has_global_flag = doc112_renewed
+        }
+        localization_key = DOC112_phase_4
+    }
+    text = {
+        trigger = {
+            has_country_flag = DOC18_signatures
+        }
+        localization_key = DOC112_phase_5
+    }
+    text = {
+        trigger = {
+            has_country_flag = DOC18_ballot_taken
+        }
+        localization_key = DOC112_phase_6
+    }
+    text = {
+        trigger = {
+            has_global_flag = doc112_day_july
+        }
+        localization_key = DOC112_phase_7
+    }
+    text = {
+        trigger = {
+            has_global_flag = doc112_talks_reported
+        }
+        localization_key = DOC112_phase_8
+    }
+    text = {
+        trigger = {
+            has_global_flag = doc191_referendum_done
+        }
+        localization_key = DOC112_phase_9
+    }
+    text = {
+        localization_key = DOC112_phase_10
+    }
+}
+
+defined_text = {
+    name = DOC112InkRSR
+    text = {
+        trigger = {
+            has_global_flag = doc112_coup_failed
+        }
+        localization_key = DOC112_mandate_closed
+    }
+    text = {
+        trigger = {
+            has_country_flag = DOC18_russian_pledge
+        }
+        localization_key = DOC112_mandate_yes
+    }
+    text = {
+        localization_key = DOC112_mandate_no
+    }
+}
+
+defined_text = {
+    name = DOC112InkUKR
+    text = {
+        trigger = {
+            has_global_flag = doc112_coup_failed
+        }
+        localization_key = DOC112_mandate_closed
+    }
+    text = {
+        trigger = {
+            has_country_flag = doc112_ukr_mandate
+        }
+        localization_key = DOC112_mandate_yes
+    }
+    text = {
+        localization_key = DOC112_mandate_no
+    }
+}
+
+defined_text = {
+    name = DOC112InkBLR
+    text = {
+        trigger = {
+            has_global_flag = doc112_coup_failed
+        }
+        localization_key = DOC112_mandate_closed
+    }
+    text = {
+        trigger = {
+            has_country_flag = doc112_blr_mandate
+        }
+        localization_key = DOC112_mandate_yes
+    }
+    text = {
+        localization_key = DOC112_mandate_no
+    }
+}
+
+defined_text = {
+    name = DOC112InkKAZ
+    text = {
+        trigger = {
+            has_global_flag = doc112_coup_failed
+        }
+        localization_key = DOC112_mandate_closed
+    }
+    text = {
+        trigger = {
+            has_country_flag = doc112_kaz_mandate
+        }
+        localization_key = DOC112_mandate_yes
+    }
+    text = {
+        localization_key = DOC112_mandate_no
+    }
+}

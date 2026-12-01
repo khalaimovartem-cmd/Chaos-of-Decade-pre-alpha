@@ -1,0 +1,16 @@
+add_namespace = doc18_world
+
+country_event = {
+    id = doc18_world.2
+    title = doc18_world.2.t
+    desc = doc18_world.2.d
+    is_triggered_only = yes
+    option = { name = doc18_world.2.a }
+}
+country_event = {
+    id = doc18_world.3
+    title = doc18_world.3.t
+    desc = doc18_world.3.d
+    is_triggered_only = yes
+    option = { name = doc18_world.3.a }
+}

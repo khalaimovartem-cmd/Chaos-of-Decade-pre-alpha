@@ -1,0 +1,167 @@
+add_namespace = doc121_union
+
+# Ratification of the signed protocol
+country_event = {
+    id = doc121_union.1
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        doc112_register_treaty = yes
+    }
+}
+
+# Union viability -2, cause 1
+country_event = {
+    id = doc121_union.1148
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = -2 }
+        set_temp_variable = { doc121_reason = 1 }
+        doc112_change = yes
+    }
+}
+
+# Union viability +1, cause 1
+country_event = {
+    id = doc121_union.1151
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = 1 }
+        set_temp_variable = { doc121_reason = 1 }
+        doc112_change = yes
+    }
+}
+
+# Union viability +2, cause 1
+country_event = {
+    id = doc121_union.1152
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = 2 }
+        set_temp_variable = { doc121_reason = 1 }
+        doc112_change = yes
+    }
+}
+
+# Union viability -3, cause 2
+country_event = {
+    id = doc121_union.1247
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = -3 }
+        set_temp_variable = { doc121_reason = 2 }
+        doc112_change = yes
+    }
+}
+
+# Union viability -2, cause 2
+country_event = {
+    id = doc121_union.1248
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = -2 }
+        set_temp_variable = { doc121_reason = 2 }
+        doc112_change = yes
+    }
+}
+
+# Union viability +1, cause 2
+country_event = {
+    id = doc121_union.1251
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = 1 }
+        set_temp_variable = { doc121_reason = 2 }
+        doc112_change = yes
+    }
+}
+
+# Union viability -3, cause 3
+country_event = {
+    id = doc121_union.1347
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = -3 }
+        set_temp_variable = { doc121_reason = 3 }
+        doc112_change = yes
+    }
+}
+
+# Union viability -2, cause 3
+country_event = {
+    id = doc121_union.1348
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = -2 }
+        set_temp_variable = { doc121_reason = 3 }
+        doc112_change = yes
+    }
+}
+
+# Union viability -1, cause 3
+country_event = {
+    id = doc121_union.1349
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = -1 }
+        set_temp_variable = { doc121_reason = 3 }
+        doc112_change = yes
+    }
+}
+
+# Union viability +3, cause 3
+country_event = {
+    id = doc121_union.1353
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = 3 }
+        set_temp_variable = { doc121_reason = 3 }
+        doc112_change = yes
+    }
+}
+
+# Union viability +3, cause 5
+country_event = {
+    id = doc121_union.1553
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = 3 }
+        set_temp_variable = { doc121_reason = 5 }
+        doc112_change = yes
+    }
+}
+
+# Union viability -4, cause 11
+country_event = {
+    id = doc121_union.2146
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = -4 }
+        set_temp_variable = { doc121_reason = 11 }
+        doc112_change = yes
+    }
+}
+
+# Union viability -2, cause 11
+country_event = {
+    id = doc121_union.2148
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { doc121_delta = -2 }
+        set_temp_variable = { doc121_reason = 11 }
+        doc112_change = yes
+    }
+}
