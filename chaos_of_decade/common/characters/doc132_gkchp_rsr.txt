@@ -1,0 +1,19 @@
+# Copies of the GKChP rulers for the RSFSR. When every other republic has left the
+# Union, the RSFSR absorbs the union centre and the ruler continues as its leader.
+characters = {
+    DOC132_yazov_rsr = {
+        name = DOC132_yazov
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC132_yazov.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1" traits = { DOC132_marshal } }
+    }
+    DOC132_kryuchkov_rsr = {
+        name = DOC132_kryuchkov
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC132_kryuchkov.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1" traits = { DOC132_chekist } }
+    }
+    DOC132_pugo_rsr = {
+        name = DOC132_pugo
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC132_pugo.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1" traits = { DOC132_law_and_order } }
+    }
+}

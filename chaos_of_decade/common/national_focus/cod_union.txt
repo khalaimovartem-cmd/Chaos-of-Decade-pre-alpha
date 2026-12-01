@@ -762,6 +762,13 @@ hidden_effect = {
         y = 7
         cost = 7
         prerequisite = { focus = DOC132_last_session }
+        available = {
+            custom_trigger_tooltip = {
+                tooltip = DOC132_need_leningrad_defeated_tt
+                has_country_flag = doc132_rsr_resolved
+                NOT = { has_global_flag = doc132_leningrad_won }
+            }
+        }
         search_filters = { FOCUS_FILTER_POLITICAL }
         ai_will_do = { factor = 25 }
         completion_reward = {

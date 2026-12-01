@@ -1019,22 +1019,20 @@ country_event = {
     id = doc132.65
     title = doc132.65.t
     desc = doc132.65.d
-    picture = GFX_DOC130_picture_yanaev
+    picture = GFX_DOC132_picture_committee
     is_triggered_only = yes
-    trigger = { tag = SOV doc132_regime = yes NOT = { has_country_flag = doc132_ruler_yanaev } }
+    trigger = {
+        tag = SOV
+        doc132_regime = yes
+        has_country_flag = doc132_ruler_set
+        NOT = { has_country_flag = doc132_ruler_yanaev }
+        doc132_only_rsr_left = yes
+    }
     option = {
         name = doc132.65.a
         ai_chance = { base = 1 }
         custom_effect_tooltip = doc132.65.a.tt
-        hidden_effect = {
-            set_global_flag = doc132_alternate_dissolution doc130_finish_history = yes
-            doc132_bound = yes
-        }
-    }
-    option = {
-        name = doc132.65.b
-        ai_chance = { base = 1 }
-        add_political_power = -50
+        hidden_effect = { doc132_rsr_inherits = yes }
     }
 }
 
@@ -1272,7 +1270,7 @@ country_event = {
     desc = doc132.90.d
     picture = GFX_DOC130_picture_august
     is_triggered_only = yes
-    trigger = { tag = SOV has_country_flag = doc132_ruler_yazov }
+    trigger = { OR = { tag = SOV tag = RSR } has_country_flag = doc132_ruler_yazov }
     option = {
         name = doc132.90.a
         ai_chance = { base = 1 }
@@ -1287,7 +1285,7 @@ country_event = {
     desc = doc132.91.d
     picture = GFX_DOC130_picture_protocol
     is_triggered_only = yes
-    trigger = { tag = SOV has_country_flag = doc132_ruler_kryuchkov }
+    trigger = { OR = { tag = SOV tag = RSR } has_country_flag = doc132_ruler_kryuchkov }
     option = {
         name = doc132.91.a
         ai_chance = { base = 1 }
@@ -1302,7 +1300,7 @@ country_event = {
     desc = doc132.92.d
     picture = GFX_DOC130_picture_parliament
     is_triggered_only = yes
-    trigger = { tag = SOV has_country_flag = doc132_ruler_pugo }
+    trigger = { OR = { tag = SOV tag = RSR } has_country_flag = doc132_ruler_pugo }
     option = {
         name = doc132.92.a
         ai_chance = { base = 1 }

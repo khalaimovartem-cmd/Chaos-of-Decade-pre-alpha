@@ -134,3 +134,23 @@ doc132_is_top_pugo = {
     NOT = { check_variable = { doc132_inf_pugo < doc132_inf_yazov } }
     NOT = { check_variable = { doc132_inf_pugo < doc132_inf_kryuchkov } }
 }
+
+# Every republic except the RSFSR has left the Union.
+doc132_only_rsr_left = {
+    country_exists = RSR
+    RSR = { is_subject_of = SOV }
+    NOT = { UKR = { is_subject_of = SOV } }
+    NOT = { BLR = { is_subject_of = SOV } }
+    NOT = { KAZ = { is_subject_of = SOV } }
+    NOT = { UZB = { is_subject_of = SOV } }
+    NOT = { AZR = { is_subject_of = SOV } }
+    NOT = { KYR = { is_subject_of = SOV } }
+    NOT = { TAJ = { is_subject_of = SOV } }
+    NOT = { TMS = { is_subject_of = SOV } }
+    NOT = { MOL = { is_subject_of = SOV } }
+    NOT = { ARM = { is_subject_of = SOV } }
+    NOT = { GEO = { is_subject_of = SOV } }
+    NOT = { LIT = { is_subject_of = SOV } }
+    NOT = { LAT = { is_subject_of = SOV } }
+    NOT = { EST = { is_subject_of = SOV } }
+}

@@ -9,7 +9,7 @@ ideas = {
         DOC132_army_rule = {
             picture = DOC130_idea_vertical
             removal_cost = -1
-            allowed = { original_tag = SOV }
+            allowed = { OR = { original_tag = SOV original_tag = RSR } }
             modifier = { war_support_factor = 0.10 army_org_factor = 0.05 stability_factor = -0.05 consumer_goods_factor = 0.03 }
         }
         DOC132_unified_command = {
@@ -21,7 +21,7 @@ ideas = {
         DOC132_chekist_state = {
             picture = DOC130_idea_mistrust
             removal_cost = -1
-            allowed = { original_tag = SOV }
+            allowed = { OR = { original_tag = SOV original_tag = RSR } }
             modifier = { political_power_factor = 0.15 stability_factor = -0.08 }
         }
         DOC132_invisible_vertical = {
@@ -33,7 +33,7 @@ ideas = {
         DOC132_order_first = {
             picture = DOC130_idea_party
             removal_cost = -1
-            allowed = { original_tag = SOV }
+            allowed = { OR = { original_tag = SOV original_tag = RSR } }
             modifier = { stability_factor = 0.08 political_power_factor = -0.05 }
         }
         DOC132_unified_mvd = {

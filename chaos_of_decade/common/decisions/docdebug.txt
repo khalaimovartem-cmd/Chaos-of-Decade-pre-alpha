@@ -107,7 +107,7 @@ docdebug_category = {
     docdebug_ruler_yazov = {
         icon = GFX_decision_generic_army_support
         cost = 0
-        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        visible = { doc132_regime = yes NOT = { has_global_flag = doc132_leningrad_won } SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
         complete_effect = { SOV = { country_event = { id = doc132.30 } } }
         ai_will_do = { factor = 0 }
     }
@@ -115,7 +115,7 @@ docdebug_category = {
     docdebug_ruler_kryuchkov = {
         icon = GFX_decision_generic_intelligence_operation
         cost = 0
-        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        visible = { doc132_regime = yes NOT = { has_global_flag = doc132_leningrad_won } SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
         complete_effect = { SOV = { country_event = { id = doc132.31 } } }
         ai_will_do = { factor = 0 }
     }
@@ -123,7 +123,7 @@ docdebug_category = {
     docdebug_ruler_pugo = {
         icon = GFX_decision_generic_civil_support
         cost = 0
-        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        visible = { doc132_regime = yes NOT = { has_global_flag = doc132_leningrad_won } SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
         complete_effect = { SOV = { country_event = { id = doc132.32 } } }
         ai_will_do = { factor = 0 }
     }
@@ -131,7 +131,7 @@ docdebug_category = {
     docdebug_ruler_yanaev = {
         icon = GFX_decision_generic_political_discourse
         cost = 0
-        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        visible = { doc132_regime = yes NOT = { has_global_flag = doc132_leningrad_won } SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
         complete_effect = { SOV = { country_event = { id = doc132.33 } } }
         ai_will_do = { factor = 0 }
     }
@@ -141,9 +141,31 @@ docdebug_category = {
         cost = 0
         visible = {
             doc132_regime = yes
-            SOV = { NOT = { has_country_flag = doc132_ruler_yanaev } }
+            NOT = { has_global_flag = doc132_leningrad_won }
+            SOV = {
+                has_country_flag = doc132_ruler_set
+                NOT = { has_country_flag = doc132_ruler_yanaev }
+            }
         }
-        complete_effect = { SOV = { country_event = { id = doc132.65 } } }
+        complete_effect = {
+            SOV = {
+                if = { limit = { UKR = { is_subject_of = SOV } } end_puppet = UKR }
+                if = { limit = { BLR = { is_subject_of = SOV } } end_puppet = BLR }
+                if = { limit = { KAZ = { is_subject_of = SOV } } end_puppet = KAZ }
+                if = { limit = { UZB = { is_subject_of = SOV } } end_puppet = UZB }
+                if = { limit = { AZR = { is_subject_of = SOV } } end_puppet = AZR }
+                if = { limit = { KYR = { is_subject_of = SOV } } end_puppet = KYR }
+                if = { limit = { TAJ = { is_subject_of = SOV } } end_puppet = TAJ }
+                if = { limit = { TMS = { is_subject_of = SOV } } end_puppet = TMS }
+                if = { limit = { MOL = { is_subject_of = SOV } } end_puppet = MOL }
+                if = { limit = { ARM = { is_subject_of = SOV } } end_puppet = ARM }
+                if = { limit = { GEO = { is_subject_of = SOV } } end_puppet = GEO }
+                if = { limit = { LIT = { is_subject_of = SOV } } end_puppet = LIT }
+                if = { limit = { LAT = { is_subject_of = SOV } } end_puppet = LAT }
+                if = { limit = { EST = { is_subject_of = SOV } } end_puppet = EST }
+                country_event = { id = doc132.65 days = 1 }
+            }
+        }
         ai_will_do = { factor = 0 }
     }
 
