@@ -1,0 +1,30 @@
+defined_text = {
+    name = GetDoceconFinancing
+    text = {
+        trigger = { check_variable = { docecon_financing = 2 } }
+        localization_key = docecon_financing_print
+    }
+    text = {
+        trigger = { check_variable = { docecon_financing = 1 } }
+        localization_key = docecon_financing_loans
+    }
+    text = { localization_key = docecon_financing_reserves }
+}
+
+defined_text = {
+    name = GetDoceconDataSource
+    text = {
+        trigger = { check_variable = { docecon_gdp_source = 1 } }
+        localization_key = docecon_data_wdi
+    }
+    text = { localization_key = docecon_data_estimate }
+}
+
+defined_text = {
+    name = GetDoceconBudgetUnit
+    text = {
+        trigger = { check_variable = { docecon_gdp < 10 } }
+        localization_key = docecon_unit_millions
+    }
+    text = { localization_key = docecon_unit_billions }
+}

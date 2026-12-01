@@ -1,0 +1,8 @@
+docecon_budget_modifier = {
+    enable = { exists = yes }
+    icon = GFX_decision_generic_industry
+    stability_factor = docecon_stability_modifier
+    production_speed_infrastructure_factor = docecon_infrastructure_modifier
+    production_speed_arms_factory_factor = docecon_military_modifier
+    production_speed_dockyard_factor = docecon_military_modifier
+}

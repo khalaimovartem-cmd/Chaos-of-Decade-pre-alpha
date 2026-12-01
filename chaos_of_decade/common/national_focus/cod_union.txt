@@ -216,6 +216,7 @@ hidden_effect = {
         cancel_if_invalid = yes
         ai_will_do = { factor = 1 }
         completion_reward = {
+            custom_effect_tooltip = docecon_union_treaty_tt
             hidden_effect = { SOV = { country_event = { id = doc121_union.1 } } }
 
             SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = -0.08 } } }

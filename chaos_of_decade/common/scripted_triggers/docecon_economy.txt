@@ -1,0 +1,9 @@
+docecon_ruble_member = {
+    is_subject_of = SOV
+    OR = { tag = RSR tag = UKR tag = BLR tag = KAZ tag = UZB tag = AZR tag = KYR tag = TAJ tag = TMS tag = MOL tag = ARM tag = GEO tag = LIT tag = LAT tag = EST }
+}
+
+docecon_can_emit = {
+    NOT = { docecon_ruble_member = yes }
+    OR = { is_subject = no tag = SOV }
+}

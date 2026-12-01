@@ -769,6 +769,7 @@ doc112_final_transfer = {
         remove_dynamic_modifier = { modifier = doc112_statehood }
         if = {
             limit = { country_exists = RSR }
+            docecon_union_succession = yes
             if = {
                 limit = { is_ai = no RSR = { is_ai = yes } }
                 RSR = { change_tag_from = SOV }

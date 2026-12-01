@@ -111,6 +111,6 @@ focus_tree = {
         x = 0
         y = 0
         cost = 7
-        completion_reward = { add_political_power = 25 }
+        completion_reward = { add_political_power = 25 custom_effect_tooltip = docecon_local_administration_tt }
     }
 }

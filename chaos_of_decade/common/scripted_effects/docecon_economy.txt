@@ -1,0 +1,498 @@
+# GDP is in billions, state output in millions, and fiscal amounts in hundreds of millions of 1990 dollars.
+# Rates and budget shares are percentage points; HOI4 modifiers are fractions.
+
+docecon_bootstrap = {
+    set_global_flag = docecon_world_initialized
+    docecon_seed_states = yes
+    every_country = {
+        limit = { exists = yes }
+        docecon_initialize = yes
+        docecon_measure_output = yes
+        docecon_policy = yes
+    }
+    docecon_transfers = yes
+    every_country = {
+        limit = { exists = yes }
+        docecon_budget = yes
+        docecon_report_values = yes
+        docecon_apply_modifiers = yes
+    }
+}
+
+docecon_initialize = {
+    if = {
+        limit = { NOT = { has_country_flag = docecon_initialized } }
+        set_country_flag = docecon_initialized
+        set_variable = { docecon_gdp = 0 }
+        set_variable = { docecon_growth = 0 }
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_tax = 0 }
+        set_variable = { docecon_social = 0 }
+        set_variable = { docecon_investment = 0 }
+        set_variable = { docecon_defence = 0 }
+        set_variable = { docecon_financing = 0 }
+        set_variable = { docecon_revenue_base = 21 }
+        set_variable = { docecon_expense_base = 24 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 0 }
+        set_variable = { docecon_debt = 0 }
+        set_variable = { docecon_arrears = 0 }
+        set_variable = { docecon_emission = 0 }
+        set_variable = { docecon_industry_previous = num_of_factories }
+        if = {
+            limit = { NOT = { has_global_flag = docecon_started } }
+            docecon_seed_country = yes
+        }
+        set_variable = { docecon_price_anchor = docecon_inflation }
+    }
+}
+
+docecon_measure_output = {
+    set_variable = { docecon_gdp = 0 }
+    set_variable = { docecon_occupied_output = 0 }
+    every_owned_state = {
+        if = {
+            limit = { NOT = { has_variable = docecon_state_gdp } }
+            # Fallback for a state added by another version of the map.
+            set_variable = { docecon_state_gdp = state_population_k }
+            clamp_variable = { var = docecon_state_gdp min = 1 }
+        }
+        set_temp_variable = { docecon_state_billions = docecon_state_gdp }
+        divide_temp_variable = { docecon_state_billions = 1000 }
+        add_to_variable = { PREV.docecon_gdp = docecon_state_billions }
+        if = {
+            limit = { NOT = { is_controlled_by = PREV } }
+            add_to_variable = { PREV.docecon_occupied_output = docecon_state_billions }
+        }
+    }
+    multiply_variable = { docecon_occupied_output = 0.35 }
+    subtract_from_variable = { docecon_gdp = docecon_occupied_output }
+}
+
+docecon_policy = {
+    set_variable = { docecon_revenue_rate = docecon_tax }
+    multiply_variable = { docecon_revenue_rate = 1.5 }
+    add_to_variable = { docecon_revenue_rate = docecon_revenue_base }
+
+    set_variable = { docecon_expense_rate = docecon_social }
+    multiply_variable = { docecon_expense_rate = 1.25 }
+    set_temp_variable = { docecon_adjustment = docecon_investment }
+    multiply_temp_variable = { docecon_adjustment = 0.75 }
+    add_to_variable = { docecon_expense_rate = docecon_adjustment }
+    set_temp_variable = { docecon_adjustment = docecon_defence }
+    multiply_temp_variable = { docecon_adjustment = 1 }
+    add_to_variable = { docecon_expense_rate = docecon_adjustment }
+    add_to_variable = { docecon_expense_rate = docecon_expense_base }
+    if = {
+        limit = { has_war = yes }
+        add_to_variable = { docecon_expense_rate = 3 }
+    }
+    if = {
+        limit = { tag = SOV has_global_flag = doc112_renewed }
+        add_to_variable = { docecon_expense_rate = 0.75 }
+    }
+
+    set_variable = { docecon_focus_growth = 0 }
+    if = {
+        limit = { OR = { has_completed_focus = DOC_local_administration has_completed_focus = DOC_GENERIC_FOCUS } }
+        add_to_variable = { docecon_revenue_rate = 0.5 }
+    }
+    if = {
+        limit = { tag = UKR has_completed_focus = DOC112_UKR_factories }
+        add_to_variable = { docecon_revenue_rate = 0.75 }
+    }
+    if = {
+        limit = { tag = BLR has_completed_focus = DOC112_BLR_enterprises }
+        add_to_variable = { docecon_expense_rate = 0.5 }
+        add_to_variable = { docecon_focus_growth = 0.05 }
+    }
+    if = {
+        limit = { tag = KAZ has_completed_focus = DOC112_KAZ_tengiz }
+        add_to_variable = { docecon_revenue_rate = 0.5 }
+    }
+}
+
+docecon_transfers = {
+    every_country = {
+        limit = { exists = yes }
+        set_variable = { docecon_transfer = 0 }
+    }
+    if = {
+        limit = { country_exists = SOV NOT = { has_global_flag = doc112_dissolved } }
+        every_country = {
+            limit = { exists = yes docecon_ruble_member = yes }
+            # Levy a share of republican tax revenue; the centre receives exactly the debit.
+            set_variable = { docecon_transfer = docecon_gdp }
+            multiply_variable = { docecon_transfer = docecon_revenue_rate }
+            divide_variable = { docecon_transfer = 120 }
+            if = {
+                limit = { has_global_flag = doc112_renewed }
+                multiply_variable = { docecon_transfer = 0.12 }
+            }
+            else = { multiply_variable = { docecon_transfer = 0.08 } }
+            add_to_variable = { SOV.docecon_transfer = docecon_transfer }
+            multiply_variable = { docecon_transfer = -1 }
+        }
+    }
+}
+
+docecon_budget = {
+    # Revenue and expenses are monthly. Transfers and debt service are included.
+    set_variable = { docecon_revenue = docecon_gdp }
+    multiply_variable = { docecon_revenue = docecon_revenue_rate }
+    divide_variable = { docecon_revenue = 120 }
+    set_variable = { docecon_expenses = docecon_gdp }
+    multiply_variable = { docecon_expenses = docecon_expense_rate }
+    divide_variable = { docecon_expenses = 120 }
+    if = {
+        limit = { check_variable = { docecon_transfer < 0 } }
+        subtract_from_variable = { docecon_expenses = docecon_transfer }
+    }
+    else = { add_to_variable = { docecon_revenue = docecon_transfer } }
+
+    docecon_ratios = yes
+    set_temp_variable = { docecon_interest = 3 }
+    if = {
+        limit = { check_variable = { docecon_debt_ratio > 75 } }
+        add_to_temp_variable = { docecon_interest = 2 }
+    }
+    if = {
+        limit = { check_variable = { docecon_debt_ratio > 110 } }
+        add_to_temp_variable = { docecon_interest = 3 }
+    }
+    set_variable = { docecon_debt_service = docecon_debt }
+    divide_variable = { docecon_debt_service = 12 }
+    multiply_variable = { docecon_debt_service = docecon_interest }
+    divide_variable = { docecon_debt_service = 100 }
+    add_to_variable = { docecon_expenses = docecon_debt_service }
+    set_variable = { docecon_balance = docecon_revenue }
+    subtract_from_variable = { docecon_balance = docecon_expenses }
+
+    set_variable = { docecon_cash_goal = docecon_gdp }
+    multiply_variable = { docecon_cash_goal = 0.35 }
+}
+
+docecon_ratios = {
+    set_variable = { docecon_debt_ratio = 0 }
+    if = {
+        limit = { check_variable = { docecon_gdp > 0 } }
+        set_variable = { docecon_debt_ratio = docecon_debt }
+        divide_variable = { docecon_debt_ratio = docecon_gdp }
+        multiply_variable = { docecon_debt_ratio = 10 }
+    }
+}
+
+docecon_choose_ai_budget = {
+    if = {
+        limit = { is_ai = yes }
+        set_variable = { docecon_tax = 0 }
+        set_variable = { docecon_social = 0 }
+        set_variable = { docecon_investment = 0 }
+        set_variable = { docecon_defence = 0 }
+        set_variable = { docecon_financing = 0 }
+        if = {
+            limit = {
+                OR = {
+                    check_variable = { docecon_debt_ratio > 85 }
+                    check_variable = { docecon_arrears > 0 }
+                    AND = {
+                        check_variable = { docecon_balance < 0 }
+                        check_variable = { docecon_cash < docecon_cash_goal }
+                    }
+                }
+            }
+            set_variable = { docecon_tax = 1 }
+            if = {
+                limit = { has_war = no }
+                set_variable = { docecon_defence = -1 }
+            }
+        }
+        else_if = {
+            limit = {
+                check_variable = { docecon_cash > docecon_cash_goal }
+                check_variable = { docecon_balance > 0 }
+                check_variable = { docecon_inflation < 20 }
+                has_war = no
+            }
+            set_variable = { docecon_investment = 1 }
+        }
+        if = {
+            limit = { has_war = yes check_variable = { docecon_debt_ratio < 95 } }
+            set_variable = { docecon_defence = 1 }
+            set_variable = { docecon_financing = 1 }
+        }
+    }
+}
+
+docecon_advance_output = {
+    set_variable = { docecon_previous_gdp = docecon_gdp }
+    docecon_measure_output = yes
+    set_variable = { docecon_output_step = docecon_trend }
+    divide_variable = { docecon_output_step = 12 }
+    add_to_variable = { docecon_output_step = docecon_focus_growth }
+    set_temp_variable = { docecon_adjustment = docecon_investment }
+    multiply_temp_variable = { docecon_adjustment = 0.10 }
+    add_to_variable = { docecon_output_step = docecon_adjustment }
+    set_temp_variable = { docecon_adjustment = docecon_tax }
+    multiply_temp_variable = { docecon_adjustment = 0.08 }
+    subtract_from_variable = { docecon_output_step = docecon_adjustment }
+    if = {
+        limit = { has_stability < 0.4 }
+        subtract_from_variable = { docecon_output_step = 0.15 }
+    }
+    if = {
+        limit = { check_variable = { docecon_inflation > 20 } }
+        subtract_from_variable = { docecon_output_step = 0.18 }
+    }
+    if = {
+        limit = { check_variable = { docecon_inflation > 80 } }
+        subtract_from_variable = { docecon_output_step = 0.3 }
+    }
+    if = {
+        limit = { check_variable = { num_of_factories > docecon_industry_previous } }
+        add_to_variable = { docecon_output_step = 0.2 }
+    }
+    else_if = {
+        limit = { check_variable = { num_of_factories < docecon_industry_previous } }
+        subtract_from_variable = { docecon_output_step = 0.2 }
+    }
+    clamp_variable = { var = docecon_output_step min = -2 max = 2 }
+    set_variable = { docecon_industry_previous = num_of_factories }
+    every_owned_state = {
+        if = {
+            limit = { is_controlled_by = PREV }
+            # State output uses millions to retain growth in small regions.
+            set_temp_variable = { docecon_delta = docecon_state_gdp }
+            multiply_temp_variable = { docecon_delta = PREV.docecon_output_step }
+            divide_temp_variable = { docecon_delta = 100 }
+            add_to_variable = { docecon_state_gdp = docecon_delta }
+            clamp_variable = { var = docecon_state_gdp min = 1 max = 1000000 }
+        }
+    }
+    docecon_measure_output = yes
+    set_variable = { docecon_growth = 0 }
+    if = {
+        limit = { check_variable = { docecon_previous_gdp > 0 } }
+        set_variable = { docecon_growth = docecon_gdp }
+        subtract_from_variable = { docecon_growth = docecon_previous_gdp }
+        multiply_variable = { docecon_growth = 100 }
+        divide_variable = { docecon_growth = docecon_previous_gdp }
+    }
+
+    # Move the 1990 starting trend gradually toward a neutral long-run trend.
+    subtract_from_variable = { docecon_trend = 2 }
+    multiply_variable = { docecon_trend = 0.94 }
+    add_to_variable = { docecon_trend = 2 }
+}
+
+docecon_draw_cash = {
+    set_temp_variable = { docecon_draw = docecon_funding_gap }
+    clamp_temp_variable = { var = docecon_draw min = 0 max = docecon_cash }
+    subtract_from_variable = { docecon_cash = docecon_draw }
+    subtract_from_variable = { docecon_funding_gap = docecon_draw }
+}
+
+docecon_borrow = {
+    set_temp_variable = { docecon_credit_room = docecon_gdp }
+    multiply_temp_variable = { docecon_credit_room = 14 }
+    subtract_from_temp_variable = { docecon_credit_room = docecon_debt }
+    clamp_temp_variable = { var = docecon_credit_room min = 0 }
+    set_temp_variable = { docecon_draw = docecon_funding_gap }
+    clamp_temp_variable = { var = docecon_draw min = 0 max = docecon_credit_room }
+    add_to_variable = { docecon_debt = docecon_draw }
+    subtract_from_variable = { docecon_funding_gap = docecon_draw }
+}
+
+docecon_settle_budget = {
+    set_variable = { docecon_emission = 0 }
+    if = {
+        limit = { check_variable = { docecon_balance < 0 } }
+        set_variable = { docecon_funding_gap = docecon_balance }
+        multiply_variable = { docecon_funding_gap = -1 }
+        if = {
+            limit = { check_variable = { docecon_financing = 2 } docecon_can_emit = yes }
+            set_variable = { docecon_emission = docecon_funding_gap }
+            set_variable = { docecon_funding_gap = 0 }
+        }
+        else_if = {
+            limit = { check_variable = { docecon_financing = 1 } }
+            docecon_borrow = yes
+            docecon_draw_cash = yes
+        }
+        else = {
+            docecon_draw_cash = yes
+            docecon_borrow = yes
+        }
+        add_to_variable = { docecon_arrears = docecon_funding_gap }
+    }
+    else = {
+        set_temp_variable = { docecon_surplus = docecon_balance }
+        set_temp_variable = { docecon_repay = docecon_surplus }
+        clamp_temp_variable = { var = docecon_repay min = 0 max = docecon_arrears }
+        subtract_from_variable = { docecon_arrears = docecon_repay }
+        subtract_from_temp_variable = { docecon_surplus = docecon_repay }
+        add_to_variable = { docecon_cash = docecon_surplus }
+        set_temp_variable = { docecon_repay = docecon_cash }
+        subtract_from_temp_variable = { docecon_repay = docecon_cash_goal }
+        clamp_temp_variable = { var = docecon_repay min = 0 max = docecon_debt }
+        subtract_from_variable = { docecon_debt = docecon_repay }
+        subtract_from_variable = { docecon_cash = docecon_repay }
+    }
+    docecon_ratios = yes
+}
+
+docecon_update_prices = {
+    # Inflation is a modelled annual rate, adjusted monthly from the starting CPI reading.
+    subtract_from_variable = { docecon_price_anchor = 4 }
+    multiply_variable = { docecon_price_anchor = 0.965 }
+    add_to_variable = { docecon_price_anchor = 4 }
+    set_temp_variable = { docecon_price_target = docecon_price_anchor }
+    if = {
+        limit = { check_variable = { docecon_gdp > 0 } }
+        set_temp_variable = { docecon_pressure = docecon_emission }
+        multiply_temp_variable = { docecon_pressure = 360 }
+        divide_temp_variable = { docecon_pressure = docecon_gdp }
+        add_to_temp_variable = { docecon_price_target = docecon_pressure }
+        set_temp_variable = { docecon_pressure = docecon_occupied_output }
+        multiply_temp_variable = { docecon_pressure = 25 }
+        divide_temp_variable = { docecon_pressure = docecon_gdp }
+        add_to_temp_variable = { docecon_price_target = docecon_pressure }
+    }
+    if = {
+        limit = { has_war = yes }
+        add_to_temp_variable = { docecon_price_target = 3 }
+    }
+    set_temp_variable = { docecon_pressure = docecon_price_target }
+    subtract_from_temp_variable = { docecon_pressure = docecon_inflation }
+    multiply_temp_variable = { docecon_pressure = 0.30 }
+    add_to_variable = { docecon_inflation = docecon_pressure }
+    clamp_variable = { var = docecon_inflation min = -10 max = 10000 }
+}
+
+docecon_apply_modifiers = {
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = docecon_budget_modifier } } }
+        add_dynamic_modifier = { modifier = docecon_budget_modifier }
+    }
+    set_variable = { docecon_stability_modifier = docecon_inflation }
+    subtract_from_variable = { docecon_stability_modifier = 5 }
+    clamp_variable = { var = docecon_stability_modifier min = 0 max = 85 }
+    multiply_variable = { docecon_stability_modifier = -0.002 }
+    set_temp_variable = { docecon_adjustment = docecon_social }
+    multiply_temp_variable = { docecon_adjustment = 0.018 }
+    add_to_variable = { docecon_stability_modifier = docecon_adjustment }
+    if = {
+        limit = { check_variable = { docecon_tax > 0 } }
+        set_temp_variable = { docecon_adjustment = docecon_tax }
+        multiply_temp_variable = { docecon_adjustment = 0.012 }
+        subtract_from_variable = { docecon_stability_modifier = docecon_adjustment }
+    }
+    if = {
+        limit = { check_variable = { docecon_arrears > 0 } }
+        subtract_from_variable = { docecon_stability_modifier = 0.025 }
+    }
+    set_variable = { docecon_infrastructure_modifier = docecon_investment }
+    multiply_variable = { docecon_infrastructure_modifier = 0.05 }
+    set_variable = { docecon_military_modifier = docecon_defence }
+    multiply_variable = { docecon_military_modifier = 0.025 }
+}
+
+docecon_month = {
+    every_country = {
+        limit = { exists = yes }
+        docecon_initialize = yes
+        docecon_choose_ai_budget = yes
+        if = {
+            limit = { check_variable = { docecon_financing = 2 } docecon_can_emit = no }
+            set_variable = { docecon_financing = 0 }
+        }
+        docecon_policy = yes
+        docecon_advance_output = yes
+    }
+    docecon_transfers = yes
+    every_country = {
+        limit = { exists = yes }
+        docecon_budget = yes
+        docecon_settle_budget = yes
+        docecon_update_prices = yes
+        docecon_report_values = yes
+        docecon_apply_modifiers = yes
+    }
+}
+
+# From the releaser to the new tag. The states themselves already carry their output.
+docecon_release = {
+    if = {
+        limit = {
+            has_global_flag = docecon_started
+            NOT = { has_country_flag = docecon_initialized }
+            FROM = { has_country_flag = docecon_initialized }
+        }
+        docecon_initialize = yes
+        docecon_measure_output = yes
+        FROM = { docecon_measure_output = yes }
+        set_temp_variable = { docecon_release_total = docecon_gdp }
+        add_to_temp_variable = { docecon_release_total = FROM.docecon_gdp }
+        if = {
+            limit = { check_variable = { docecon_release_total > 0 } }
+            set_temp_variable = { docecon_share = docecon_gdp }
+            divide_temp_variable = { docecon_share = docecon_release_total }
+            set_variable = { docecon_cash = FROM.docecon_cash }
+            multiply_variable = { docecon_cash = docecon_share }
+            subtract_from_variable = { FROM.docecon_cash = docecon_cash }
+            set_variable = { docecon_debt = FROM.docecon_debt }
+            multiply_variable = { docecon_debt = docecon_share }
+            subtract_from_variable = { FROM.docecon_debt = docecon_debt }
+            set_variable = { docecon_arrears = FROM.docecon_arrears }
+            multiply_variable = { docecon_arrears = docecon_share }
+            subtract_from_variable = { FROM.docecon_arrears = docecon_arrears }
+        }
+        set_variable = { docecon_inflation = FROM.docecon_inflation }
+        set_variable = { docecon_price_anchor = FROM.docecon_price_anchor }
+        set_variable = { docecon_transfer = 0 }
+        docecon_policy = yes
+        docecon_budget = yes
+        docecon_report_values = yes
+        docecon_apply_modifiers = yes
+    }
+}
+
+# Display small budgets in millions and larger budgets in billions.
+docecon_report_values = {
+    set_temp_variable = { docecon_report_factor = 0.1 }
+    if = {
+        limit = { check_variable = { docecon_gdp < 10 } }
+        set_temp_variable = { docecon_report_factor = 100 }
+    }
+    set_variable = { docecon_report_revenue = docecon_revenue }
+    multiply_variable = { docecon_report_revenue = docecon_report_factor }
+    set_variable = { docecon_report_expenses = docecon_expenses }
+    multiply_variable = { docecon_report_expenses = docecon_report_factor }
+    set_variable = { docecon_report_balance = docecon_balance }
+    multiply_variable = { docecon_report_balance = docecon_report_factor }
+    set_variable = { docecon_report_debt_service = docecon_debt_service }
+    multiply_variable = { docecon_report_debt_service = docecon_report_factor }
+    set_variable = { docecon_report_transfer = docecon_transfer }
+    multiply_variable = { docecon_report_transfer = docecon_report_factor }
+    set_variable = { docecon_report_emission = docecon_emission }
+    multiply_variable = { docecon_report_emission = docecon_report_factor }
+    set_variable = { docecon_report_cash = docecon_cash }
+    multiply_variable = { docecon_report_cash = docecon_report_factor }
+    set_variable = { docecon_report_arrears = docecon_arrears }
+    multiply_variable = { docecon_report_arrears = docecon_report_factor }
+    set_variable = { docecon_report_debt = docecon_debt }
+    multiply_variable = { docecon_report_debt = docecon_report_factor }
+}
+
+docecon_union_succession = {
+    if = {
+        limit = { has_country_flag = docecon_initialized RSR = { has_country_flag = docecon_initialized } }
+        add_to_variable = { RSR.docecon_cash = docecon_cash }
+        set_variable = { docecon_cash = 0 }
+        add_to_variable = { RSR.docecon_debt = docecon_debt }
+        set_variable = { docecon_debt = 0 }
+        add_to_variable = { RSR.docecon_arrears = docecon_arrears }
+        set_variable = { docecon_arrears = 0 }
+    }
+}

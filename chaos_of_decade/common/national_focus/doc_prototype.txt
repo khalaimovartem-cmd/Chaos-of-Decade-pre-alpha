@@ -2,5 +2,5 @@ focus_tree = {
  id = DOC_prototype_tree
  default = yes
  country = { factor = 1 }
- focus = { id = DOC_GENERIC_FOCUS icon = GFX_goal_generic_political_pressure x = 0 y = 0 cost = 7 completion_reward = { add_political_power = 25 } }
+ focus = { id = DOC_GENERIC_FOCUS icon = GFX_goal_generic_political_pressure x = 0 y = 0 cost = 7 completion_reward = { add_political_power = 25 custom_effect_tooltip = docecon_local_administration_tt } }
 }

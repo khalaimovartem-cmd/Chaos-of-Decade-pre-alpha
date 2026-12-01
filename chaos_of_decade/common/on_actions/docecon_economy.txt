@@ -1,0 +1,32 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            if = {
+                limit = { NOT = { has_global_flag = docecon_world_initialized } }
+                docecon_bootstrap = yes
+                set_global_flag = docecon_started
+                set_global_flag = { flag = docecon_cycle days = 25 }
+            }
+        }
+    }
+    on_monthly = {
+        effect = {
+            # This on-action can fire for each country. The whole world settles once,
+            # after contributions have been collected from all republics.
+            if = {
+                limit = { NOT = { has_global_flag = docecon_cycle } }
+                set_global_flag = { flag = docecon_cycle days = 25 }
+                if = {
+                    limit = { has_global_flag = docecon_world_initialized }
+                    docecon_month = yes
+                }
+                else = {
+                    docecon_bootstrap = yes
+                    set_global_flag = docecon_started
+                }
+            }
+        }
+    }
+    on_release_as_free = { effect = { docecon_release = yes } }
+    on_release_as_puppet = { effect = { docecon_release = yes } }
+}

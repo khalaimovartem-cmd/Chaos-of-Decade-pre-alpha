@@ -389,6 +389,7 @@ focus_tree = {
             factor = 2
         }
         completion_reward = {
+            custom_effect_tooltip = docecon_UKR_industry_tt
             add_ideas = DOC112_i_UKR_directorates
             if = {
                 limit = {

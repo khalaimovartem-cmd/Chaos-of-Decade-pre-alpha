@@ -1,0 +1,9 @@
+add_namespace = docecon
+
+country_event = {
+    id = docecon.1
+    title = docecon_report_title
+    desc = docecon_report_desc
+    is_triggered_only = yes
+    option = { name = docecon_report_close }
+}

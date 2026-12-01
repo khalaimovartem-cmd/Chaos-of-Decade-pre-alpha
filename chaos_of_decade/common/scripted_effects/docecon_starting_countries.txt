@@ -1,0 +1,1930 @@
+# Starting profiles for countries owning states at the 1991 bookmark.
+# GDP is seeded by state, separately from the country's fiscal ledger.
+# Fields marked as estimates are scenario inputs, not historical statistics.
+docecon_seed_country = {
+    if = {
+        limit = { tag = AFG }
+        # AFG: GDP estimate, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 6.38 }
+        set_variable = { docecon_debt = 36.02 }
+    }
+    else_if = {
+        limit = { tag = ALB }
+        # ALB: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -9.58 }
+        set_variable = { docecon_cash = 1.12 }
+        set_variable = { docecon_debt = 9.33 }
+    }
+    else_if = {
+        limit = { tag = ALG }
+        # DZA: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 16.65 }
+        set_variable = { docecon_trend = 0.8 }
+        set_variable = { docecon_cash = 27.03 }
+        set_variable = { docecon_debt = 241.99 }
+    }
+    else_if = {
+        limit = { tag = ANG }
+        # AGO: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -3.45 }
+        set_variable = { docecon_cash = 6.18 }
+        set_variable = { docecon_debt = 51.66 }
+    }
+    else_if = {
+        limit = { tag = ARG }
+        # ARG: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 20 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -2.47 }
+        set_variable = { docecon_cash = 62.22 }
+        set_variable = { docecon_debt = 636.09 }
+    }
+    else_if = {
+        limit = { tag = ARM }
+        # ARM: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 1.24 }
+        set_variable = { docecon_debt = 10.38 }
+    }
+    else_if = {
+        limit = { tag = AST }
+        # AUS: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 7.33 }
+        set_variable = { docecon_trend = 3.57 }
+        set_variable = { docecon_cash = 193.19 }
+        set_variable = { docecon_debt = 380.76 }
+    }
+    else_if = {
+        limit = { tag = AUS }
+        # AUT: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 34 }
+        set_variable = { docecon_expense_base = 36 }
+        set_variable = { docecon_inflation = 3.26 }
+        set_variable = { docecon_trend = 4.35 }
+        set_variable = { docecon_cash = 172.28 }
+        set_variable = { docecon_debt = 364.78 }
+    }
+    else_if = {
+        limit = { tag = AZR }
+        # AZE: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 4.89 }
+        set_variable = { docecon_debt = 40.87 }
+    }
+    else_if = {
+        limit = { tag = BAH }
+        # BHS: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 4.67 }
+        set_variable = { docecon_trend = -1.6 }
+        set_variable = { docecon_cash = 1.58 }
+        set_variable = { docecon_debt = 7.73 }
+    }
+    else_if = {
+        limit = { tag = BAN }
+        # BGD: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6.13 }
+        set_variable = { docecon_trend = 5.62 }
+        set_variable = { docecon_cash = 6.6 }
+        set_variable = { docecon_debt = 145.35 }
+    }
+    else_if = {
+        limit = { tag = BEL }
+        # BEL: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 3.45 }
+        set_variable = { docecon_trend = 3.14 }
+        set_variable = { docecon_cash = 237.89 }
+        set_variable = { docecon_debt = 985.59 }
+    }
+    else_if = {
+        limit = { tag = BHR }
+        # BHR: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 0.93 }
+        set_variable = { docecon_trend = 4.44 }
+        set_variable = { docecon_cash = 12.93 }
+        set_variable = { docecon_debt = 3.69 }
+    }
+    else_if = {
+        limit = { tag = BHU }
+        # BTN: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 10.01 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 0.89 }
+        set_variable = { docecon_debt = 1.54 }
+    }
+    else_if = {
+        limit = { tag = BLR }
+        # BLR: GDP WDI, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 30 }
+        set_variable = { docecon_expense_base = 31 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 9.56 }
+        set_variable = { docecon_debt = 13.91 }
+    }
+    else_if = {
+        limit = { tag = BLZ }
+        # BLZ: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 3.06 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 0.7 }
+        set_variable = { docecon_debt = 1.16 }
+    }
+    else_if = {
+        limit = { tag = BOL }
+        # BOL: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 17.12 }
+        set_variable = { docecon_trend = 4.64 }
+        set_variable = { docecon_cash = 5.11 }
+        set_variable = { docecon_debt = 22.39 }
+    }
+    else_if = {
+        limit = { tag = BOT }
+        # BWA: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 11.4 }
+        set_variable = { docecon_trend = 6.77 }
+        set_variable = { docecon_cash = 33.31 }
+        set_variable = { docecon_debt = 4.31 }
+    }
+    else_if = {
+        limit = { tag = BRA }
+        # BRA: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 24 }
+        set_variable = { docecon_expense_base = 28 }
+        set_variable = { docecon_inflation = 2947.73 }
+        set_variable = { docecon_trend = -4.35 }
+        set_variable = { docecon_cash = 99.98 }
+        set_variable = { docecon_debt = 2463.74 }
+    }
+    else_if = {
+        limit = { tag = BRB }
+        # BRB: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 3.07 }
+        set_variable = { docecon_trend = -3.31 }
+        set_variable = { docecon_cash = 1.18 }
+        set_variable = { docecon_debt = 8.85 }
+    }
+    else_if = {
+        limit = { tag = BRD }
+        # BDI: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 7 }
+        set_variable = { docecon_trend = 3.5 }
+        set_variable = { docecon_cash = 1.12 }
+        set_variable = { docecon_debt = 5.21 }
+    }
+    else_if = {
+        limit = { tag = BRM }
+        # MMR: GDP scenario, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 17.63 }
+        set_variable = { docecon_trend = 2.82 }
+        set_variable = { docecon_cash = 4.1 }
+        set_variable = { docecon_debt = 27.14 }
+    }
+    else_if = {
+        limit = { tag = BRN }
+        # BRN: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 2.14 }
+        set_variable = { docecon_trend = 2.64 }
+        set_variable = { docecon_cash = 2.05 }
+        set_variable = { docecon_debt = 28.99 }
+    }
+    else_if = {
+        limit = { tag = BUL }
+        # BGR: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 23.8 }
+        set_variable = { docecon_trend = -9.12 }
+        set_variable = { docecon_cash = 11.4 }
+        set_variable = { docecon_debt = 80.84 }
+    }
+    else_if = {
+        limit = { tag = CAM }
+        # KHM: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 1.16 }
+        set_variable = { docecon_cash = 0.77 }
+        set_variable = { docecon_debt = 6.45 }
+    }
+    else_if = {
+        limit = { tag = CAN }
+        # CAN: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 40 }
+        set_variable = { docecon_expense_base = 45 }
+        set_variable = { docecon_inflation = 4.78 }
+        set_variable = { docecon_trend = 0.2 }
+        set_variable = { docecon_cash = 235.3 }
+        set_variable = { docecon_debt = 4410.96 }
+    }
+    else_if = {
+        limit = { tag = CAR }
+        # CAF: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = -0.01 }
+        set_variable = { docecon_trend = -2.15 }
+        set_variable = { docecon_cash = 1.23 }
+        set_variable = { docecon_debt = 6.63 }
+    }
+    else_if = {
+        limit = { tag = CHA }
+        # TCD: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = -0.74 }
+        set_variable = { docecon_trend = -4.18 }
+        set_variable = { docecon_cash = 1.32 }
+        set_variable = { docecon_debt = 8 }
+    }
+    else_if = {
+        limit = { tag = CHI }
+        # TWN: GDP scenario, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 4.1 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 56.44 }
+        set_variable = { docecon_debt = 796.8 }
+    }
+    else_if = {
+        limit = { tag = CHL }
+        # CHL: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 26.04 }
+        set_variable = { docecon_trend = 3.6 }
+        set_variable = { docecon_cash = 67.84 }
+        set_variable = { docecon_debt = 130.37 }
+    }
+    else_if = {
+        limit = { tag = CMR }
+        # CMR: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 1.1 }
+        set_variable = { docecon_trend = -6.11 }
+        set_variable = { docecon_cash = 0.37 }
+        set_variable = { docecon_debt = 43.92 }
+    }
+    else_if = {
+        limit = { tag = COG }
+        # COD: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 81.3 }
+        set_variable = { docecon_trend = -6.57 }
+        set_variable = { docecon_cash = 2.61 }
+        set_variable = { docecon_debt = 271 }
+    }
+    else_if = {
+        limit = { tag = COL }
+        # COL: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 29.15 }
+        set_variable = { docecon_trend = 4.28 }
+        set_variable = { docecon_cash = 48.69 }
+        set_variable = { docecon_debt = 220.08 }
+    }
+    else_if = {
+        limit = { tag = COM }
+        # COM: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 7.34 }
+        set_variable = { docecon_cash = 0.3 }
+        set_variable = { docecon_debt = 1.85 }
+    }
+    else_if = {
+        limit = { tag = COS }
+        # CRI: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 19.04 }
+        set_variable = { docecon_trend = 3.55 }
+        set_variable = { docecon_cash = 5.25 }
+        set_variable = { docecon_debt = 22.28 }
+    }
+    else_if = {
+        limit = { tag = CPV }
+        # CPV: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 10.65 }
+        set_variable = { docecon_trend = 0.69 }
+        set_variable = { docecon_cash = 0.77 }
+        set_variable = { docecon_debt = 1.41 }
+    }
+    else_if = {
+        limit = { tag = CUB }
+        # CUB: GDP scenario, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 7 }
+        set_variable = { docecon_trend = -2.95 }
+        set_variable = { docecon_cash = 15.95 }
+        set_variable = { docecon_debt = 113.1 }
+    }
+    else_if = {
+        limit = { tag = CYP }
+        # CYP: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 4.5 }
+        set_variable = { docecon_trend = 7.4 }
+        set_variable = { docecon_cash = 16.84 }
+        set_variable = { docecon_debt = 28.35 }
+    }
+    else_if = {
+        limit = { tag = CZE }
+        # CSK: GDP scenario, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 9.7 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 26.4 }
+        set_variable = { docecon_debt = 187.2 }
+    }
+    else_if = {
+        limit = { tag = DAH }
+        # BEN: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 8.98 }
+        set_variable = { docecon_cash = 1.08 }
+        set_variable = { docecon_debt = 9.02 }
+    }
+    else_if = {
+        limit = { tag = DEN }
+        # DNK: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 2.64 }
+        set_variable = { docecon_trend = 1.66 }
+        set_variable = { docecon_cash = 112.26 }
+        set_variable = { docecon_debt = 663.45 }
+    }
+    else_if = {
+        limit = { tag = DJI }
+        # DJI: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 0.94 }
+        set_variable = { docecon_debt = 2.08 }
+    }
+    else_if = {
+        limit = { tag = DOM }
+        # DOM: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 50.46 }
+        set_variable = { docecon_trend = -5.45 }
+        set_variable = { docecon_cash = 0.69 }
+        set_variable = { docecon_debt = 32.54 }
+    }
+    else_if = {
+        limit = { tag = ECU }
+        # ECU: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 48.52 }
+        set_variable = { docecon_trend = 3.68 }
+        set_variable = { docecon_cash = 10.09 }
+        set_variable = { docecon_debt = 70.1 }
+    }
+    else_if = {
+        limit = { tag = EGY }
+        # EGY: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 16.76 }
+        set_variable = { docecon_trend = 5.67 }
+        set_variable = { docecon_cash = 36.2 }
+        set_variable = { docecon_debt = 197.7 }
+    }
+    else_if = {
+        limit = { tag = ELS }
+        # SLV: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 24 }
+        set_variable = { docecon_trend = 4.83 }
+        set_variable = { docecon_cash = 5.95 }
+        set_variable = { docecon_debt = 22.16 }
+    }
+    else_if = {
+        limit = { tag = ENG }
+        # GBR: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 36 }
+        set_variable = { docecon_expense_base = 39 }
+        set_variable = { docecon_inflation = 8.06 }
+        set_variable = { docecon_trend = 0.78 }
+        set_variable = { docecon_cash = 431.46 }
+        set_variable = { docecon_debt = 3170.19 }
+    }
+    else_if = {
+        limit = { tag = EQG }
+        # GNQ: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 0.86 }
+        set_variable = { docecon_trend = -1.76 }
+        set_variable = { docecon_cash = 0.01 }
+        set_variable = { docecon_debt = 0.52 }
+    }
+    else_if = {
+        limit = { tag = EST }
+        # EST: GDP estimate, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 1.55 }
+        set_variable = { docecon_debt = 11.02 }
+    }
+    else_if = {
+        limit = { tag = ETH }
+        # ETH: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 5.15 }
+        set_variable = { docecon_trend = 2.73 }
+        set_variable = { docecon_cash = 0.55 }
+        set_variable = { docecon_debt = 58.88 }
+    }
+    else_if = {
+        limit = { tag = FIJ }
+        # FJI: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 8.19 }
+        set_variable = { docecon_trend = 5.8 }
+        set_variable = { docecon_cash = 2.61 }
+        set_variable = { docecon_debt = 5.21 }
+    }
+    else_if = {
+        limit = { tag = FIN }
+        # FIN: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 6.15 }
+        set_variable = { docecon_trend = 0.69 }
+        set_variable = { docecon_cash = 104.15 }
+        set_variable = { docecon_debt = 148.09 }
+    }
+    else_if = {
+        limit = { tag = FRA }
+        # FRA: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 43 }
+        set_variable = { docecon_expense_base = 46 }
+        set_variable = { docecon_inflation = 3.19 }
+        set_variable = { docecon_trend = 2.83 }
+        set_variable = { docecon_cash = 682.91 }
+        set_variable = { docecon_debt = 4401.77 }
+    }
+    else_if = {
+        limit = { tag = FSM }
+        # FSM: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 3.74 }
+        set_variable = { docecon_cash = 0.08 }
+        set_variable = { docecon_debt = 0.68 }
+    }
+    else_if = {
+        limit = { tag = GAB }
+        # GAB: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 7.73 }
+        set_variable = { docecon_trend = 5.19 }
+        set_variable = { docecon_cash = 2.79 }
+        set_variable = { docecon_debt = 26.19 }
+    }
+    else_if = {
+        limit = { tag = GAM }
+        # GMB: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 12.17 }
+        set_variable = { docecon_trend = 3.56 }
+        set_variable = { docecon_cash = 0.55 }
+        set_variable = { docecon_debt = 1.46 }
+    }
+    else_if = {
+        limit = { tag = GEO }
+        # GEO: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -12 }
+        set_variable = { docecon_cash = 4.25 }
+        set_variable = { docecon_debt = 30.17 }
+    }
+    else_if = {
+        limit = { tag = GER }
+        # DEU: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 43 }
+        set_variable = { docecon_expense_base = 45 }
+        set_variable = { docecon_inflation = 2.7 }
+        set_variable = { docecon_trend = 5.25 }
+        set_variable = { docecon_cash = 1045.47 }
+        set_variable = { docecon_debt = 7468.28 }
+    }
+    else_if = {
+        limit = { tag = GHA }
+        # GHA: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 13 }
+        set_variable = { docecon_expense_base = 15 }
+        set_variable = { docecon_inflation = 37.26 }
+        set_variable = { docecon_trend = 3.33 }
+        set_variable = { docecon_cash = 3.09 }
+        set_variable = { docecon_debt = 31.21 }
+    }
+    else_if = {
+        limit = { tag = GNA }
+        # GIN: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 4.32 }
+        set_variable = { docecon_cash = 2.14 }
+        set_variable = { docecon_debt = 17.88 }
+    }
+    else_if = {
+        limit = { tag = GNB }
+        # GNB: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 33 }
+        set_variable = { docecon_trend = 6.1 }
+        set_variable = { docecon_cash = 0.35 }
+        set_variable = { docecon_debt = 2.92 }
+    }
+    else_if = {
+        limit = { tag = GND }
+        # GRD: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 2.72 }
+        set_variable = { docecon_trend = 4.01 }
+        set_variable = { docecon_cash = 0.18 }
+        set_variable = { docecon_debt = 1.08 }
+    }
+    else_if = {
+        limit = { tag = GRE }
+        # GRC: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 20.43 }
+        set_variable = { docecon_trend = 0 }
+        set_variable = { docecon_cash = 47.21 }
+        set_variable = { docecon_debt = 424.73 }
+    }
+    else_if = {
+        limit = { tag = GUA }
+        # GTM: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 41.22 }
+        set_variable = { docecon_trend = 3.1 }
+        set_variable = { docecon_cash = 3.62 }
+        set_variable = { docecon_debt = 18.73 }
+    }
+    else_if = {
+        limit = { tag = GYA }
+        # GUY: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -3.07 }
+        set_variable = { docecon_cash = 0.29 }
+        set_variable = { docecon_debt = 1.83 }
+    }
+    else_if = {
+        limit = { tag = HAI }
+        # HTI: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 21.28 }
+        set_variable = { docecon_trend = 1.04 }
+        set_variable = { docecon_cash = 0.1 }
+        set_variable = { docecon_debt = 14.24 }
+    }
+    else_if = {
+        limit = { tag = HOL }
+        # NLD: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 2.45 }
+        set_variable = { docecon_trend = 4.18 }
+        set_variable = { docecon_cash = 344.01 }
+        set_variable = { docecon_debt = 1744.47 }
+    }
+    else_if = {
+        limit = { tag = HON }
+        # HND: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 23.32 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 0.47 }
+        set_variable = { docecon_debt = 17.18 }
+    }
+    else_if = {
+        limit = { tag = HUN }
+        # HUN: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 28.37 }
+        set_variable = { docecon_trend = -3.5 }
+        set_variable = { docecon_cash = 11.85 }
+        set_variable = { docecon_debt = 134.46 }
+    }
+    else_if = {
+        limit = { tag = ICE }
+        # ISL: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 15.51 }
+        set_variable = { docecon_trend = 1.17 }
+        set_variable = { docecon_cash = 4.55 }
+        set_variable = { docecon_debt = 19.35 }
+    }
+    else_if = {
+        limit = { tag = INS }
+        # IDN: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 7.82 }
+        set_variable = { docecon_trend = 7.24 }
+        set_variable = { docecon_cash = 86.57 }
+        set_variable = { docecon_debt = 485.49 }
+    }
+    else_if = {
+        limit = { tag = IRE }
+        # IRL: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 3.32 }
+        set_variable = { docecon_trend = 8.47 }
+        set_variable = { docecon_cash = 53.62 }
+        set_variable = { docecon_debt = 236.67 }
+    }
+    else_if = {
+        limit = { tag = IRQ }
+        # IRQ: GDP scenario, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 67.45 }
+        set_variable = { docecon_debt = 152.1 }
+    }
+    else_if = {
+        limit = { tag = ISR }
+        # ISR: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 43 }
+        set_variable = { docecon_expense_base = 49 }
+        set_variable = { docecon_inflation = 17.26 }
+        set_variable = { docecon_trend = 7.32 }
+        set_variable = { docecon_cash = 65.98 }
+        set_variable = { docecon_debt = 731.34 }
+    }
+    else_if = {
+        limit = { tag = ITA }
+        # ITA: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 40 }
+        set_variable = { docecon_expense_base = 51 }
+        set_variable = { docecon_inflation = 6.46 }
+        set_variable = { docecon_trend = 1.99 }
+        set_variable = { docecon_cash = 885.95 }
+        set_variable = { docecon_debt = 11129.08 }
+    }
+    else_if = {
+        limit = { tag = IVO }
+        # CIV: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = -0.81 }
+        set_variable = { docecon_trend = -1.1 }
+        set_variable = { docecon_cash = 5.94 }
+        set_variable = { docecon_debt = 49.66 }
+    }
+    else_if = {
+        limit = { tag = JAM }
+        # JAM: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 21.96 }
+        set_variable = { docecon_trend = 4.2 }
+        set_variable = { docecon_cash = 1.68 }
+        set_variable = { docecon_debt = 63.71 }
+    }
+    else_if = {
+        limit = { tag = JAP }
+        # JPN: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 31 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 3.08 }
+        set_variable = { docecon_trend = 4.89 }
+        set_variable = { docecon_cash = 878.28 }
+        set_variable = { docecon_debt = 20493.86 }
+    }
+    else_if = {
+        limit = { tag = JOR }
+        # JOR: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 16.19 }
+        set_variable = { docecon_trend = -0.28 }
+        set_variable = { docecon_cash = 11.39 }
+        set_variable = { docecon_debt = 53.58 }
+    }
+    else_if = {
+        limit = { tag = KAZ }
+        # KAZ: GDP WDI, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 25 }
+        set_variable = { docecon_expense_base = 28 }
+        set_variable = { docecon_inflation = 8 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 14.81 }
+        set_variable = { docecon_debt = 24.24 }
+    }
+    else_if = {
+        limit = { tag = KEN }
+        # KEN: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 17.78 }
+        set_variable = { docecon_trend = 4.19 }
+        set_variable = { docecon_cash = 2.36 }
+        set_variable = { docecon_debt = 39.43 }
+    }
+    else_if = {
+        limit = { tag = KIR }
+        # KIR: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -6.39 }
+        set_variable = { docecon_cash = 0.02 }
+        set_variable = { docecon_debt = 0.17 }
+    }
+    else_if = {
+        limit = { tag = KOR }
+        # KOR: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 8.57 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 149.16 }
+        set_variable = { docecon_debt = 210.87 }
+    }
+    else_if = {
+        limit = { tag = KUW }
+        # KWT: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 9.83 }
+        set_variable = { docecon_trend = -12 }
+        set_variable = { docecon_cash = 6.27 }
+        set_variable = { docecon_debt = 88.45 }
+    }
+    else_if = {
+        limit = { tag = KYR }
+        # KGZ: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 5.7 }
+        set_variable = { docecon_cash = 1.46 }
+        set_variable = { docecon_debt = 12.24 }
+    }
+    else_if = {
+        limit = { tag = LAO }
+        # LAO: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 35.64 }
+        set_variable = { docecon_trend = 6.7 }
+        set_variable = { docecon_cash = 0.08 }
+        set_variable = { docecon_debt = 3.98 }
+    }
+    else_if = {
+        limit = { tag = LAT }
+        # LVA: GDP estimate, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 2.64 }
+        set_variable = { docecon_debt = 18.7 }
+    }
+    else_if = {
+        limit = { tag = LBA }
+        # LBY: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 8.45 }
+        set_variable = { docecon_trend = 3.72 }
+        set_variable = { docecon_cash = 72.25 }
+        set_variable = { docecon_debt = 127.18 }
+    }
+    else_if = {
+        limit = { tag = LEB }
+        # LBN: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 42.1 }
+        set_variable = { docecon_debt = 13.05 }
+    }
+    else_if = {
+        limit = { tag = LIB }
+        # LBR: GDP scenario, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -12 }
+        set_variable = { docecon_cash = 0.23 }
+        set_variable = { docecon_debt = 1.93 }
+    }
+    else_if = {
+        limit = { tag = LIT }
+        # LTU: GDP estimate, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 3.66 }
+        set_variable = { docecon_debt = 25.96 }
+    }
+    else_if = {
+        limit = { tag = LUX }
+        # LUX: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 3.25 }
+        set_variable = { docecon_trend = 5.32 }
+        set_variable = { docecon_cash = 2.13 }
+        set_variable = { docecon_debt = 3.22 }
+    }
+    else_if = {
+        limit = { tag = MAD }
+        # MDG: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 11.78 }
+        set_variable = { docecon_trend = 3.13 }
+        set_variable = { docecon_cash = 0.92 }
+        set_variable = { docecon_debt = 18.08 }
+    }
+    else_if = {
+        limit = { tag = MAL }
+        # MYS: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 2.62 }
+        set_variable = { docecon_trend = 9.01 }
+        set_variable = { docecon_cash = 106.59 }
+        set_variable = { docecon_debt = 350.17 }
+    }
+    else_if = {
+        limit = { tag = MEX }
+        # MEX: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 26.65 }
+        set_variable = { docecon_trend = 5.25 }
+        set_variable = { docecon_cash = 102.17 }
+        set_variable = { docecon_debt = 1218.23 }
+    }
+    else_if = {
+        limit = { tag = MHL }
+        # MHL: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2.68 }
+        set_variable = { docecon_cash = 0.04 }
+        set_variable = { docecon_debt = 0.3 }
+    }
+    else_if = {
+        limit = { tag = MLD }
+        # MDV: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 3.65 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 0.24 }
+        set_variable = { docecon_debt = 0.66 }
+    }
+    else_if = {
+        limit = { tag = MLI }
+        # MLI: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 0.61 }
+        set_variable = { docecon_trend = -5.29 }
+        set_variable = { docecon_cash = 1.79 }
+        set_variable = { docecon_debt = 14.94 }
+    }
+    else_if = {
+        limit = { tag = MLT }
+        # MLT: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 2.98 }
+        set_variable = { docecon_trend = 6.29 }
+        set_variable = { docecon_cash = 14.92 }
+        set_variable = { docecon_debt = 5.13 }
+    }
+    else_if = {
+        limit = { tag = MLW }
+        # MWI: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 11.82 }
+        set_variable = { docecon_trend = 5.69 }
+        set_variable = { docecon_cash = 1.42 }
+        set_variable = { docecon_debt = 12.59 }
+    }
+    else_if = {
+        limit = { tag = MOL }
+        # MDA: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 1.98 }
+        set_variable = { docecon_debt = 16.53 }
+    }
+    else_if = {
+        limit = { tag = MON }
+        # MNG: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -3.18 }
+        set_variable = { docecon_cash = 1.41 }
+        set_variable = { docecon_debt = 11.78 }
+    }
+    else_if = {
+        limit = { tag = MOR }
+        # MAR: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6.78 }
+        set_variable = { docecon_trend = 3.41 }
+        set_variable = { docecon_cash = 23.38 }
+        set_variable = { docecon_debt = 263.17 }
+    }
+    else_if = {
+        limit = { tag = MRT }
+        # MRT: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6.6 }
+        set_variable = { docecon_trend = -1.77 }
+        set_variable = { docecon_cash = 0.59 }
+        set_variable = { docecon_debt = 6.93 }
+    }
+    else_if = {
+        limit = { tag = MUS }
+        # MUS: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 13.49 }
+        set_variable = { docecon_trend = 7.19 }
+        set_variable = { docecon_cash = 7.61 }
+        set_variable = { docecon_debt = 10.52 }
+    }
+    else_if = {
+        limit = { tag = MZB }
+        # MOZ: GDP estimate, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 1 }
+        set_variable = { docecon_cash = 2.32 }
+        set_variable = { docecon_debt = 39.15 }
+    }
+    else_if = {
+        limit = { tag = NAM }
+        # NAM: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2.05 }
+        set_variable = { docecon_cash = 1.53 }
+        set_variable = { docecon_debt = 10.88 }
+    }
+    else_if = {
+        limit = { tag = NAU }
+        # NRU: GDP scenario, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -2.82 }
+        set_variable = { docecon_cash = 0.06 }
+        set_variable = { docecon_debt = 0.86 }
+    }
+    else_if = {
+        limit = { tag = NEP }
+        # NPL: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 8.24 }
+        set_variable = { docecon_trend = 4.63 }
+        set_variable = { docecon_cash = 3.54 }
+        set_variable = { docecon_debt = 19.09 }
+    }
+    else_if = {
+        limit = { tag = NGA }
+        # NGA: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 19 }
+        set_variable = { docecon_expense_base = 22 }
+        set_variable = { docecon_inflation = 7.36 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 41.29 }
+        set_variable = { docecon_debt = 372.85 }
+    }
+    else_if = {
+        limit = { tag = NGR }
+        # NER: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = -0.78 }
+        set_variable = { docecon_trend = -1.31 }
+        set_variable = { docecon_cash = 1.93 }
+        set_variable = { docecon_debt = 16.16 }
+    }
+    else_if = {
+        limit = { tag = NIC }
+        # NIC: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -0.05 }
+        set_variable = { docecon_cash = 1.66 }
+        set_variable = { docecon_debt = 4.64 }
+    }
+    else_if = {
+        limit = { tag = NOR }
+        # NOR: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 4.13 }
+        set_variable = { docecon_trend = 1.96 }
+        set_variable = { docecon_cash = 157.88 }
+        set_variable = { docecon_debt = 237.73 }
+    }
+    else_if = {
+        limit = { tag = NZL }
+        # NZL: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 6.1 }
+        set_variable = { docecon_trend = 0.14 }
+        set_variable = { docecon_cash = 41.29 }
+        set_variable = { docecon_debt = 218.38 }
+    }
+    else_if = {
+        limit = { tag = OMA }
+        # OMN: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -0.13 }
+        set_variable = { docecon_cash = 17.84 }
+        set_variable = { docecon_debt = 58.56 }
+    }
+    else_if = {
+        limit = { tag = PAK }
+        # PAK: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 9.05 }
+        set_variable = { docecon_trend = 4.46 }
+        set_variable = { docecon_cash = 10.46 }
+        set_variable = { docecon_debt = 315.16 }
+    }
+    else_if = {
+        limit = { tag = PAN }
+        # PAN: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 0.77 }
+        set_variable = { docecon_trend = 8.1 }
+        set_variable = { docecon_cash = 3.44 }
+        set_variable = { docecon_debt = 25.09 }
+    }
+    else_if = {
+        limit = { tag = PAR }
+        # PRY: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 37.26 }
+        set_variable = { docecon_trend = 4.12 }
+        set_variable = { docecon_cash = 6.75 }
+        set_variable = { docecon_debt = 26.74 }
+    }
+    else_if = {
+        limit = { tag = PER }
+        # IRN: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 7.63 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 68.65 }
+        set_variable = { docecon_debt = 486.77 }
+    }
+    else_if = {
+        limit = { tag = PHI }
+        # PHL: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 12.18 }
+        set_variable = { docecon_trend = 3.08 }
+        set_variable = { docecon_cash = 20.36 }
+        set_variable = { docecon_debt = 227.34 }
+    }
+    else_if = {
+        limit = { tag = PNG }
+        # PNG: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6.95 }
+        set_variable = { docecon_trend = -3.01 }
+        set_variable = { docecon_cash = 4.27 }
+        set_variable = { docecon_debt = 15.76 }
+    }
+    else_if = {
+        limit = { tag = POL }
+        # POL: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 567.88 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 46.74 }
+        set_variable = { docecon_debt = 257.31 }
+    }
+    else_if = {
+        limit = { tag = POR }
+        # PRT: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 13.63 }
+        set_variable = { docecon_trend = 3.95 }
+        set_variable = { docecon_cash = 205.79 }
+        set_variable = { docecon_debt = 346.34 }
+    }
+    else_if = {
+        limit = { tag = PRC }
+        # CHN: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 16 }
+        set_variable = { docecon_expense_base = 18 }
+        set_variable = { docecon_inflation = 3.05 }
+        set_variable = { docecon_trend = 3.92 }
+        set_variable = { docecon_cash = 344.76 }
+        set_variable = { docecon_debt = 542.34 }
+    }
+    else_if = {
+        limit = { tag = PRK }
+        # PRK: GDP scenario, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 4 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 12.65 }
+        set_variable = { docecon_debt = 105.8 }
+    }
+    else_if = {
+        limit = { tag = PRU }
+        # PER: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 7481.66 }
+        set_variable = { docecon_trend = -4.98 }
+        set_variable = { docecon_cash = 18.91 }
+        set_variable = { docecon_debt = 499.81 }
+    }
+    else_if = {
+        limit = { tag = QAT }
+        # QAT: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 3 }
+        set_variable = { docecon_trend = 3.41 }
+        set_variable = { docecon_cash = 9.52 }
+        set_variable = { docecon_debt = 35.33 }
+    }
+    else_if = {
+        limit = { tag = RAJ }
+        # IND: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 25 }
+        set_variable = { docecon_inflation = 8.97 }
+        set_variable = { docecon_trend = 5.53 }
+        set_variable = { docecon_cash = 56.37 }
+        set_variable = { docecon_debt = 2311.05 }
+    }
+    else_if = {
+        limit = { tag = RCG }
+        # COG: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 2.89 }
+        set_variable = { docecon_trend = 1 }
+        set_variable = { docecon_cash = 0.1 }
+        set_variable = { docecon_debt = 12.88 }
+    }
+    else_if = {
+        limit = { tag = ROM }
+        # ROU: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 13.74 }
+        set_variable = { docecon_debt = 149.17 }
+    }
+    else_if = {
+        limit = { tag = RSR }
+        # RUS: GDP scenario, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 25 }
+        set_variable = { docecon_expense_base = 28 }
+        set_variable = { docecon_inflation = 7 }
+        set_variable = { docecon_trend = -2 }
+        set_variable = { docecon_cash = 40 }
+        set_variable = { docecon_debt = 1020 }
+    }
+    else_if = {
+        limit = { tag = RWA }
+        # RWA: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 4.19 }
+        set_variable = { docecon_trend = -2.4 }
+        set_variable = { docecon_cash = 0.45 }
+        set_variable = { docecon_debt = 12.7 }
+    }
+    else_if = {
+        limit = { tag = SAF }
+        # ZAF: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 14.32 }
+        set_variable = { docecon_trend = -0.32 }
+        set_variable = { docecon_cash = 25.83 }
+        set_variable = { docecon_debt = 408.4 }
+    }
+    else_if = {
+        limit = { tag = SAM }
+        # WSM: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 15.24 }
+        set_variable = { docecon_trend = -4.42 }
+        set_variable = { docecon_cash = 0.69 }
+        set_variable = { docecon_debt = 0.58 }
+    }
+    else_if = {
+        limit = { tag = SAU }
+        # SAU: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 27 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 2.08 }
+        set_variable = { docecon_trend = 9.43 }
+        set_variable = { docecon_cash = 134.37 }
+        set_variable = { docecon_debt = 529.33 }
+    }
+    else_if = {
+        limit = { tag = SEN }
+        # SEN: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 0.33 }
+        set_variable = { docecon_trend = -0.75 }
+        set_variable = { docecon_cash = 4.07 }
+        set_variable = { docecon_debt = 34 }
+    }
+    else_if = {
+        limit = { tag = SEY }
+        # SYC: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 3.89 }
+        set_variable = { docecon_trend = 7.45 }
+        set_variable = { docecon_cash = 0.17 }
+        set_variable = { docecon_debt = 1.72 }
+    }
+    else_if = {
+        limit = { tag = SIA }
+        # THA: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 5.86 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 142.58 }
+        set_variable = { docecon_debt = 157.46 }
+    }
+    else_if = {
+        limit = { tag = SIE }
+        # SLE: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 3.35 }
+        set_variable = { docecon_cash = 0.05 }
+        set_variable = { docecon_debt = 2.99 }
+    }
+    else_if = {
+        limit = { tag = SLC }
+        # LCA: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 4.27 }
+        set_variable = { docecon_trend = 9.89 }
+        set_variable = { docecon_cash = 0.45 }
+        set_variable = { docecon_debt = 2.55 }
+    }
+    else_if = {
+        limit = { tag = SNG }
+        # SGP: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 3.46 }
+        set_variable = { docecon_trend = 9.82 }
+        set_variable = { docecon_cash = 277.9 }
+        set_variable = { docecon_debt = 281.42 }
+    }
+    else_if = {
+        limit = { tag = SOL }
+        # SLB: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 8.74 }
+        set_variable = { docecon_trend = 2.2 }
+        set_variable = { docecon_cash = 0.18 }
+        set_variable = { docecon_debt = 0.99 }
+    }
+    else_if = {
+        limit = { tag = SOM }
+        # SOM: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2.33 }
+        set_variable = { docecon_cash = 0.57 }
+        set_variable = { docecon_debt = 4.74 }
+    }
+    else_if = {
+        limit = { tag = SOV }
+        # SUN: GDP scenario, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 29 }
+        set_variable = { docecon_inflation = 10 }
+        set_variable = { docecon_trend = -3 }
+        set_variable = { docecon_cash = 25 }
+        set_variable = { docecon_debt = 495 }
+    }
+    else_if = {
+        limit = { tag = SPR }
+        # ESP: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 6.72 }
+        set_variable = { docecon_trend = 3.78 }
+        set_variable = { docecon_cash = 572.38 }
+        set_variable = { docecon_debt = 1885.19 }
+    }
+    else_if = {
+        limit = { tag = SRL }
+        # LKA: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 21.5 }
+        set_variable = { docecon_trend = 6.4 }
+        set_variable = { docecon_cash = 4.47 }
+        set_variable = { docecon_debt = 77.58 }
+    }
+    else_if = {
+        limit = { tag = STP }
+        # STP: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -2.15 }
+        set_variable = { docecon_cash = 0.07 }
+        set_variable = { docecon_debt = 0.55 }
+    }
+    else_if = {
+        limit = { tag = SUD }
+        # SDN: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 65.16 }
+        set_variable = { docecon_trend = -5.47 }
+        set_variable = { docecon_cash = 0.11 }
+        set_variable = { docecon_debt = 131.2 }
+    }
+    else_if = {
+        limit = { tag = SUR }
+        # SUR: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 21.74 }
+        set_variable = { docecon_trend = -4.5 }
+        set_variable = { docecon_cash = 0.42 }
+        set_variable = { docecon_debt = 1.78 }
+    }
+    else_if = {
+        limit = { tag = SWE }
+        # SWE: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 53 }
+        set_variable = { docecon_expense_base = 56 }
+        set_variable = { docecon_inflation = 10.36 }
+        set_variable = { docecon_trend = 0.75 }
+        set_variable = { docecon_cash = 203.24 }
+        set_variable = { docecon_debt = 1098.16 }
+    }
+    else_if = {
+        limit = { tag = SWI }
+        # CHE: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 5.4 }
+        set_variable = { docecon_trend = 0.75 }
+        set_variable = { docecon_cash = 612.84 }
+        set_variable = { docecon_debt = 327.5 }
+    }
+    else_if = {
+        limit = { tag = SYR }
+        # SYR: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 19.4 }
+        set_variable = { docecon_trend = 3.74 }
+        set_variable = { docecon_cash = 4.47 }
+        set_variable = { docecon_debt = 56.62 }
+    }
+    else_if = {
+        limit = { tag = TAJ }
+        # TJK: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = -0.6 }
+        set_variable = { docecon_cash = 1.45 }
+        set_variable = { docecon_debt = 12.09 }
+    }
+    else_if = {
+        limit = { tag = TMS }
+        # TKM: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 1.75 }
+        set_variable = { docecon_debt = 14.67 }
+    }
+    else_if = {
+        limit = { tag = TOG }
+        # TGO: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 1.02 }
+        set_variable = { docecon_trend = -0.24 }
+        set_variable = { docecon_cash = 1.27 }
+        set_variable = { docecon_debt = 10.58 }
+    }
+    else_if = {
+        limit = { tag = TRI }
+        # TTO: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 11.06 }
+        set_variable = { docecon_trend = 1.51 }
+        set_variable = { docecon_cash = 5.13 }
+        set_variable = { docecon_debt = 19.77 }
+    }
+    else_if = {
+        limit = { tag = TUN }
+        # TUN: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6.55 }
+        set_variable = { docecon_trend = 7.95 }
+        set_variable = { docecon_cash = 8.67 }
+        set_variable = { docecon_debt = 67.32 }
+    }
+    else_if = {
+        limit = { tag = TUR }
+        # TUR: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 60.3 }
+        set_variable = { docecon_trend = 9.27 }
+        set_variable = { docecon_cash = 76.26 }
+        set_variable = { docecon_debt = 455.73 }
+    }
+    else_if = {
+        limit = { tag = TUV }
+        # TUV: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 0.01 }
+        set_variable = { docecon_debt = 0.07 }
+    }
+    else_if = {
+        limit = { tag = TZN }
+        # TZA: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 35.83 }
+        set_variable = { docecon_trend = 7.05 }
+        set_variable = { docecon_cash = 1.93 }
+        set_variable = { docecon_debt = 28.45 }
+    }
+    else_if = {
+        limit = { tag = UAE }
+        # ARE: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 35 }
+        set_variable = { docecon_expense_base = 38 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 48.91 }
+        set_variable = { docecon_debt = 243.36 }
+    }
+    else_if = {
+        limit = { tag = UGA }
+        # UGA: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 6.47 }
+        set_variable = { docecon_cash = 0.44 }
+        set_variable = { docecon_debt = 19.8 }
+    }
+    else_if = {
+        limit = { tag = UKR }
+        # UKR: GDP WDI, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 25 }
+        set_variable = { docecon_expense_base = 29 }
+        set_variable = { docecon_inflation = 8 }
+        set_variable = { docecon_trend = -6.35 }
+        set_variable = { docecon_cash = 44.77 }
+        set_variable = { docecon_debt = 97.67 }
+    }
+    else_if = {
+        limit = { tag = URG }
+        # URY: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 112.53 }
+        set_variable = { docecon_trend = 0.3 }
+        set_variable = { docecon_cash = 14.46 }
+        set_variable = { docecon_debt = 29.38 }
+    }
+    else_if = {
+        limit = { tag = USA }
+        # USA: GDP WDI, CPI WDI, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 31 }
+        set_variable = { docecon_expense_base = 35 }
+        set_variable = { docecon_inflation = 5.4 }
+        set_variable = { docecon_trend = 1.89 }
+        set_variable = { docecon_cash = 1730.94 }
+        set_variable = { docecon_debt = 34586.24 }
+    }
+    else_if = {
+        limit = { tag = UZB }
+        # UZB: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 1.6 }
+        set_variable = { docecon_cash = 7.35 }
+        set_variable = { docecon_debt = 61.47 }
+    }
+    else_if = {
+        limit = { tag = VAN }
+        # VUT: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 4.76 }
+        set_variable = { docecon_trend = 10 }
+        set_variable = { docecon_cash = 0.38 }
+        set_variable = { docecon_debt = 0.4 }
+    }
+    else_if = {
+        limit = { tag = VCT }
+        # VCT: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 7.61 }
+        set_variable = { docecon_trend = 4.15 }
+        set_variable = { docecon_cash = 0.26 }
+        set_variable = { docecon_debt = 0.76 }
+    }
+    else_if = {
+        limit = { tag = VEN }
+        # VEN: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 23 }
+        set_variable = { docecon_expense_base = 27 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 6.71 }
+        set_variable = { docecon_cash = 127.33 }
+        set_variable = { docecon_debt = 189.57 }
+    }
+    else_if = {
+        limit = { tag = VIN }
+        # VNM: GDP WDI, CPI estimate, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 5.1 }
+        set_variable = { docecon_cash = 3.56 }
+        set_variable = { docecon_debt = 29.77 }
+    }
+    else_if = {
+        limit = { tag = VOL }
+        # BFA: GDP WDI, CPI WDI, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = -0.5 }
+        set_variable = { docecon_trend = -0.6 }
+        set_variable = { docecon_cash = 1.71 }
+        set_variable = { docecon_debt = 14.26 }
+    }
+    else_if = {
+        limit = { tag = YEM }
+        # YEM: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 4.41 }
+        set_variable = { docecon_debt = 58.16 }
+    }
+    else_if = {
+        limit = { tag = YUG }
+        # YUG: GDP scenario, CPI scenario, debt estimate, reserves estimate.
+        set_variable = { docecon_gdp_source = 0 }
+        set_variable = { docecon_revenue_base = 28 }
+        set_variable = { docecon_expense_base = 32 }
+        set_variable = { docecon_inflation = 550 }
+        set_variable = { docecon_trend = 2 }
+        set_variable = { docecon_cash = 61.6 }
+        set_variable = { docecon_debt = 492.8 }
+    }
+    else_if = {
+        limit = { tag = ZAM }
+        # ZMB: GDP WDI, CPI WDI, debt WDI, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 107.02 }
+        set_variable = { docecon_trend = -0.48 }
+        set_variable = { docecon_cash = 2.01 }
+        set_variable = { docecon_debt = 80.35 }
+    }
+    else_if = {
+        limit = { tag = ZIM }
+        # ZWE: GDP WDI, CPI estimate, debt estimate, reserves WDI proxy.
+        set_variable = { docecon_gdp_source = 1 }
+        set_variable = { docecon_revenue_base = 17 }
+        set_variable = { docecon_expense_base = 21 }
+        set_variable = { docecon_inflation = 6 }
+        set_variable = { docecon_trend = 6.99 }
+        set_variable = { docecon_cash = 2.95 }
+        set_variable = { docecon_debt = 40.42 }
+    }
+}
