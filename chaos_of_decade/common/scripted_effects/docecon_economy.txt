@@ -2,20 +2,28 @@
 # Rates and budget shares are percentage points; HOI4 modifiers are fractions.
 
 docecon_bootstrap = {
-    set_global_flag = docecon_world_initialized
-    docecon_seed_states = yes
-    every_country = {
-        limit = { exists = yes }
-        docecon_initialize = yes
-        docecon_measure_output = yes
-        docecon_policy = yes
-    }
-    docecon_transfers = yes
-    every_country = {
-        limit = { exists = yes }
-        docecon_budget = yes
-        docecon_report_values = yes
-        docecon_apply_modifiers = yes
+    if = {
+        limit = { NOT = { has_global_flag = docecon_world_initialized } }
+
+        # A save from the first economy build can have this flag with no seeded ledgers.
+        clr_global_flag = docecon_started
+        docecon_seed_states = yes
+        every_country = {
+            limit = { exists = yes }
+            docecon_initialize = yes
+            docecon_measure_output = yes
+            docecon_policy = yes
+        }
+        docecon_transfers = yes
+        every_country = {
+            limit = { exists = yes }
+            docecon_budget = yes
+            docecon_report_values = yes
+            docecon_apply_modifiers = yes
+        }
+        set_global_flag = docecon_world_initialized
+        set_global_flag = docecon_started
+        set_global_flag = { flag = docecon_cycle days = 25 }
     }
 }
 

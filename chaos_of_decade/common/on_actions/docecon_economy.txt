@@ -1,28 +1,43 @@
 on_actions = {
     on_startup = {
         effect = {
+            # The engine dispatches startup without a country scope.
             if = {
                 limit = { NOT = { has_global_flag = docecon_world_initialized } }
-                docecon_bootstrap = yes
-                set_global_flag = docecon_started
-                set_global_flag = { flag = docecon_cycle days = 25 }
+                every_country = {
+                    limit = { exists = yes }
+                    docecon_bootstrap = yes
+                }
+            }
+        }
+    }
+    on_daily = {
+        effect = {
+            # Existing saves can bootstrap on the next day without a new campaign.
+            if = {
+                limit = { NOT = { has_global_flag = docecon_world_initialized } }
+                every_country = {
+                    limit = { exists = yes }
+                    docecon_bootstrap = yes
+                }
             }
         }
     }
     on_monthly = {
         effect = {
-            # This on-action can fire for each country. The whole world settles once,
-            # after contributions have been collected from all republics.
+            # Monthly hooks can be called more than once. Settle the whole world once.
             if = {
-                limit = { NOT = { has_global_flag = docecon_cycle } }
-                set_global_flag = { flag = docecon_cycle days = 25 }
-                if = {
-                    limit = { has_global_flag = docecon_world_initialized }
-                    docecon_month = yes
+                limit = {
+                    has_global_flag = docecon_world_initialized
+                    NOT = { has_global_flag = docecon_cycle }
                 }
-                else = {
-                    docecon_bootstrap = yes
-                    set_global_flag = docecon_started
+                every_country = {
+                    limit = { exists = yes }
+                    if = {
+                        limit = { NOT = { has_global_flag = docecon_cycle } }
+                        set_global_flag = { flag = docecon_cycle days = 25 }
+                        docecon_month = yes
+                    }
                 }
             }
         }
