@@ -1,0 +1,11 @@
+ideas = {
+    country = {
+        # Yanaev's bargain with regional leaders: support today, obligations tomorrow.
+        DOC133_regional_obligations = {
+            picture = DOC130_idea_party
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { political_power_factor = -0.10 stability_factor = 0.03 }
+        }
+    }
+}

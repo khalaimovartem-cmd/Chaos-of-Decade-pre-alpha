@@ -19,6 +19,9 @@ guiTypes = {
         size = { width = 960 height = 700 }
         moveable = yes
         background = { name = "plate" spriteType = "GFX_DOC132_panel" }
+        # >>> docopp plate (generated)
+        iconType = { name = "docopp_plate" position = { x = 0 y = 0 } spriteType = "GFX_docopp_panel" alwaystransparent = yes }
+        # <<< docopp plate
         instantTextBoxType = {
             name = "title"
             position = { x = 24 y = 14 }
@@ -1491,5 +1494,156 @@ guiTypes = {
             maxWidth = 296 maxHeight = 290
             alwaystransparent = yes
         }
+        # >>> docopp view (generated)
+        buttonType = { name = "tab_opp" position = { x = 650 y = 320 } spriteType = "GFX_DOC132_tab" buttonText = "DOC133_tab_opp" buttonFont = "hoi_18mbs" clicksound = click_default pdx_tooltip = "DOC133_tab_opp_tt" }
+        buttonType = { name = "otab_rsr" position = { x = 20 y = 66 } spriteType = "GFX_DOC132_tab" buttonText = "DOC132_tab_rsr" buttonFont = "hoi_18mbs" clicksound = click_default pdx_tooltip = "DOC133_tab_back_tt" }
+        buttonType = { name = "otab_rep" position = { x = 230 y = 66 } spriteType = "GFX_DOC132_tab" buttonText = "DOC132_tab_rep" buttonFont = "hoi_18mbs" clicksound = click_default pdx_tooltip = "DOC133_tab_back_tt" }
+        buttonType = { name = "otab_com" position = { x = 440 y = 66 } spriteType = "GFX_DOC132_tab" buttonText = "DOC132_tab_com" buttonFont = "hoi_18mbs" clicksound = click_default pdx_tooltip = "DOC133_tab_back_tt" }
+        buttonType = { name = "otab_opp" position = { x = 650 y = 66 } spriteType = "GFX_DOC132_tab" buttonText = "DOC133_tab_opp" buttonFont = "hoi_18mbs" clicksound = click_default pdx_tooltip = "DOC133_tab_opp_tt" }
+        iconType = { name = "otab_opp_on" position = { x = 650 y = 66 } spriteType = "GFX_DOC132_tab_on" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sum_ctrl" position = { x = 28 y = 108 } font = "hoi_16mbs" text = "DOC133_sum_ctrl" format = left maxWidth = 210 maxHeight = 20 alwaystransparent = yes }
+        iconType = { name = "docopp_sum_ctrl_bar" position = { x = 28 y = 134 } spriteType = "GFX_DOC132_bar" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sum_opp" position = { x = 258 y = 108 } font = "hoi_16mbs" text = "DOC133_sum_opp" format = left maxWidth = 210 maxHeight = 20 alwaystransparent = yes }
+        iconType = { name = "docopp_sum_opp_bar" position = { x = 258 y = 134 } spriteType = "GFX_DOC132_bar" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sum_pp" position = { x = 488 y = 108 } font = "hoi_16mbs" text = "DOC133_sum_pp" format = left maxWidth = 200 maxHeight = 20 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sum_active" position = { x = 488 y = 130 } font = "hoi_16mbs" text = "DOC133_sum_active" format = left maxWidth = 200 maxHeight = 20 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sum_stage" position = { x = 708 y = 108 } font = "hoi_16mbs" text = "DOC133_sum_stage" format = left maxWidth = 230 maxHeight = 20 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sum_progress" position = { x = 708 y = 130 } font = "hoi_16mbs" text = "DOC133_sum_progress" format = left maxWidth = 230 maxHeight = 20 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sum_wait" position = { x = 28 y = 116 } font = "hoi_16mbs" text = "DOC133_sum_wait" format = left maxWidth = 900 maxHeight = 20 alwaystransparent = yes }
+        iconType = { name = "docopp_map_bg" position = { x = 18 y = 162 } spriteType = "GFX_docopp_map_bg" alwaystransparent = yes }
+        buttonType = { name = "docopp_reg_1" position = { x = 20 y = 162 } spriteType = "GFX_docopp_r1_c3" clicksound = click_default pdx_tooltip = "docopp_tt_r1" }
+        buttonType = { name = "docopp_reg_2" position = { x = 60 y = 274 } spriteType = "GFX_docopp_r2_c3" clicksound = click_default pdx_tooltip = "docopp_tt_r2" }
+        buttonType = { name = "docopp_reg_3" position = { x = 100 y = 259 } spriteType = "GFX_docopp_r3_c3" clicksound = click_default pdx_tooltip = "docopp_tt_r3" }
+        buttonType = { name = "docopp_reg_4" position = { x = 82 y = 332 } spriteType = "GFX_docopp_r4_c3" clicksound = click_default pdx_tooltip = "docopp_tt_r4" }
+        buttonType = { name = "docopp_reg_5" position = { x = 97 y = 365 } spriteType = "GFX_docopp_r5_c3" clicksound = click_default pdx_tooltip = "docopp_tt_r5" }
+        buttonType = { name = "docopp_reg_6" position = { x = 133 y = 162 } spriteType = "GFX_docopp_r6_c3" clicksound = click_default pdx_tooltip = "docopp_tt_r6" }
+        buttonType = { name = "docopp_reg_7" position = { x = 207 y = 162 } spriteType = "GFX_docopp_r7_c3" clicksound = click_default pdx_tooltip = "docopp_tt_r7" }
+        buttonType = { name = "docopp_reg_8" position = { x = 354 y = 162 } spriteType = "GFX_docopp_r8_c3" clicksound = click_default pdx_tooltip = "docopp_tt_r8" }
+        iconType = { name = "docopp_selmark_1" position = { x = 20 y = 162 } spriteType = "GFX_docopp_r1_sel" alwaystransparent = yes }
+        iconType = { name = "docopp_selmark_2" position = { x = 60 y = 274 } spriteType = "GFX_docopp_r2_sel" alwaystransparent = yes }
+        iconType = { name = "docopp_selmark_3" position = { x = 100 y = 259 } spriteType = "GFX_docopp_r3_sel" alwaystransparent = yes }
+        iconType = { name = "docopp_selmark_4" position = { x = 82 y = 332 } spriteType = "GFX_docopp_r4_sel" alwaystransparent = yes }
+        iconType = { name = "docopp_selmark_5" position = { x = 97 y = 365 } spriteType = "GFX_docopp_r5_sel" alwaystransparent = yes }
+        iconType = { name = "docopp_selmark_6" position = { x = 133 y = 162 } spriteType = "GFX_docopp_r6_sel" alwaystransparent = yes }
+        iconType = { name = "docopp_selmark_7" position = { x = 207 y = 162 } spriteType = "GFX_docopp_r7_sel" alwaystransparent = yes }
+        iconType = { name = "docopp_selmark_8" position = { x = 354 y = 162 } spriteType = "GFX_docopp_r8_sel" alwaystransparent = yes }
+        iconType = { name = "docopp_mark_1" position = { x = 88 y = 236 } spriteType = "GFX_docopp_marker" alwaystransparent = yes }
+        iconType = { name = "docopp_mark_2" position = { x = 64 y = 311 } spriteType = "GFX_docopp_marker" alwaystransparent = yes }
+        iconType = { name = "docopp_mark_3" position = { x = 102 y = 303 } spriteType = "GFX_docopp_marker" alwaystransparent = yes }
+        iconType = { name = "docopp_mark_4" position = { x = 84 y = 361 } spriteType = "GFX_docopp_marker" alwaystransparent = yes }
+        iconType = { name = "docopp_mark_5" position = { x = 92 y = 383 } spriteType = "GFX_docopp_marker" alwaystransparent = yes }
+        iconType = { name = "docopp_mark_6" position = { x = 178 y = 252 } spriteType = "GFX_docopp_marker" alwaystransparent = yes }
+        iconType = { name = "docopp_mark_7" position = { x = 288 y = 261 } spriteType = "GFX_docopp_marker" alwaystransparent = yes }
+        iconType = { name = "docopp_mark_8" position = { x = 451 y = 237 } spriteType = "GFX_docopp_marker" alwaystransparent = yes }
+        iconType = { name = "docopp_warn_1" position = { x = 112 y = 235 } spriteType = "GFX_docopp_warning" alwaystransparent = yes }
+        iconType = { name = "docopp_warn_2" position = { x = 88 y = 310 } spriteType = "GFX_docopp_warning" alwaystransparent = yes }
+        iconType = { name = "docopp_warn_3" position = { x = 126 y = 302 } spriteType = "GFX_docopp_warning" alwaystransparent = yes }
+        iconType = { name = "docopp_warn_4" position = { x = 108 y = 360 } spriteType = "GFX_docopp_warning" alwaystransparent = yes }
+        iconType = { name = "docopp_warn_5" position = { x = 116 y = 382 } spriteType = "GFX_docopp_warning" alwaystransparent = yes }
+        iconType = { name = "docopp_warn_6" position = { x = 202 y = 251 } spriteType = "GFX_docopp_warning" alwaystransparent = yes }
+        iconType = { name = "docopp_warn_7" position = { x = 312 y = 260 } spriteType = "GFX_docopp_warning" alwaystransparent = yes }
+        iconType = { name = "docopp_warn_8" position = { x = 475 y = 236 } spriteType = "GFX_docopp_warning" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_lbl_1" position = { x = 63 y = 216 } font = "hoi_16mbs" text = "docopp_lbl_1" format = left maxWidth = 130 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_lbl_2" position = { x = 62 y = 293 } font = "hoi_16mbs" text = "docopp_lbl_2" format = left maxWidth = 130 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_lbl_3" position = { x = 96 y = 275 } font = "hoi_16mbs" text = "docopp_lbl_3" format = left maxWidth = 130 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_lbl_4" position = { x = 94 y = 345 } font = "hoi_16mbs" text = "docopp_lbl_4" format = left maxWidth = 130 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_lbl_5" position = { x = 130 y = 369 } font = "hoi_16mbs" text = "docopp_lbl_5" format = left maxWidth = 130 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_lbl_6" position = { x = 182 y = 238 } font = "hoi_16mbs" text = "docopp_lbl_6" format = left maxWidth = 130 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_lbl_7" position = { x = 286 y = 247 } font = "hoi_16mbs" text = "docopp_lbl_7" format = left maxWidth = 130 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_lbl_8" position = { x = 421 y = 223 } font = "hoi_16mbs" text = "docopp_lbl_8" format = left maxWidth = 130 maxHeight = 18 alwaystransparent = yes }
+        iconType = { name = "docopp_legend_1" position = { x = 24 y = 406 } spriteType = "GFX_docopp_swatch" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_legend_t1" position = { x = 42 y = 405 } font = "hoi_16mbs" text = "DOC133_legend_1" format = left maxWidth = 100 maxHeight = 18 alwaystransparent = yes }
+        iconType = { name = "docopp_legend_2" position = { x = 148 y = 406 } spriteType = "GFX_docopp_swatch" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_legend_t2" position = { x = 166 y = 405 } font = "hoi_16mbs" text = "DOC133_legend_2" format = left maxWidth = 100 maxHeight = 18 alwaystransparent = yes }
+        iconType = { name = "docopp_legend_3" position = { x = 272 y = 406 } spriteType = "GFX_docopp_swatch" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_legend_t3" position = { x = 290 y = 405 } font = "hoi_16mbs" text = "DOC133_legend_3" format = left maxWidth = 100 maxHeight = 18 alwaystransparent = yes }
+        iconType = { name = "docopp_legend_4" position = { x = 396 y = 406 } spriteType = "GFX_docopp_swatch" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_legend_t4" position = { x = 414 y = 405 } font = "hoi_16mbs" text = "DOC133_legend_4" format = left maxWidth = 100 maxHeight = 18 alwaystransparent = yes }
+        iconType = { name = "docopp_legend_5" position = { x = 520 y = 406 } spriteType = "GFX_docopp_swatch" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_legend_t5" position = { x = 538 y = 405 } font = "hoi_16mbs" text = "DOC133_legend_5" format = left maxWidth = 100 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_th_name" position = { x = 28 y = 432 } font = "hoi_16mbs" text = "DOC133_th_name" format = left maxWidth = 200 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_th_c" position = { x = 220 y = 432 } font = "hoi_16mbs" text = "DOC133_th_c" format = left maxWidth = 80 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_th_o" position = { x = 300 y = 432 } font = "hoi_16mbs" text = "DOC133_th_o" format = left maxWidth = 90 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_th_m" position = { x = 396 y = 432 } font = "hoi_16mbs" text = "DOC133_th_m" format = left maxWidth = 236 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_n_1" position = { x = 28 y = 453 } font = "hoi_16mbs" text = "docopp_rname_1" format = left maxWidth = 190 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_c_1" position = { x = 220 y = 453 } font = "hoi_16mbs" text = "docopp_rowc_1" format = left maxWidth = 70 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_o_1" position = { x = 300 y = 453 } font = "hoi_16mbs" text = "docopp_rowo_1" format = left maxWidth = 80 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_m_1" position = { x = 396 y = 453 } font = "hoi_16mbs" text = "docopp_rowm_1" format = left maxWidth = 236 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_n_2" position = { x = 28 y = 474 } font = "hoi_16mbs" text = "docopp_rname_2" format = left maxWidth = 190 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_c_2" position = { x = 220 y = 474 } font = "hoi_16mbs" text = "docopp_rowc_2" format = left maxWidth = 70 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_o_2" position = { x = 300 y = 474 } font = "hoi_16mbs" text = "docopp_rowo_2" format = left maxWidth = 80 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_m_2" position = { x = 396 y = 474 } font = "hoi_16mbs" text = "docopp_rowm_2" format = left maxWidth = 236 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_n_3" position = { x = 28 y = 495 } font = "hoi_16mbs" text = "docopp_rname_3" format = left maxWidth = 190 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_c_3" position = { x = 220 y = 495 } font = "hoi_16mbs" text = "docopp_rowc_3" format = left maxWidth = 70 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_o_3" position = { x = 300 y = 495 } font = "hoi_16mbs" text = "docopp_rowo_3" format = left maxWidth = 80 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_m_3" position = { x = 396 y = 495 } font = "hoi_16mbs" text = "docopp_rowm_3" format = left maxWidth = 236 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_n_4" position = { x = 28 y = 516 } font = "hoi_16mbs" text = "docopp_rname_4" format = left maxWidth = 190 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_c_4" position = { x = 220 y = 516 } font = "hoi_16mbs" text = "docopp_rowc_4" format = left maxWidth = 70 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_o_4" position = { x = 300 y = 516 } font = "hoi_16mbs" text = "docopp_rowo_4" format = left maxWidth = 80 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_m_4" position = { x = 396 y = 516 } font = "hoi_16mbs" text = "docopp_rowm_4" format = left maxWidth = 236 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_n_5" position = { x = 28 y = 537 } font = "hoi_16mbs" text = "docopp_rname_5" format = left maxWidth = 190 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_c_5" position = { x = 220 y = 537 } font = "hoi_16mbs" text = "docopp_rowc_5" format = left maxWidth = 70 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_o_5" position = { x = 300 y = 537 } font = "hoi_16mbs" text = "docopp_rowo_5" format = left maxWidth = 80 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_m_5" position = { x = 396 y = 537 } font = "hoi_16mbs" text = "docopp_rowm_5" format = left maxWidth = 236 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_n_6" position = { x = 28 y = 558 } font = "hoi_16mbs" text = "docopp_rname_6" format = left maxWidth = 190 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_c_6" position = { x = 220 y = 558 } font = "hoi_16mbs" text = "docopp_rowc_6" format = left maxWidth = 70 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_o_6" position = { x = 300 y = 558 } font = "hoi_16mbs" text = "docopp_rowo_6" format = left maxWidth = 80 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_m_6" position = { x = 396 y = 558 } font = "hoi_16mbs" text = "docopp_rowm_6" format = left maxWidth = 236 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_n_7" position = { x = 28 y = 579 } font = "hoi_16mbs" text = "docopp_rname_7" format = left maxWidth = 190 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_c_7" position = { x = 220 y = 579 } font = "hoi_16mbs" text = "docopp_rowc_7" format = left maxWidth = 70 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_o_7" position = { x = 300 y = 579 } font = "hoi_16mbs" text = "docopp_rowo_7" format = left maxWidth = 80 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_m_7" position = { x = 396 y = 579 } font = "hoi_16mbs" text = "docopp_rowm_7" format = left maxWidth = 236 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_n_8" position = { x = 28 y = 600 } font = "hoi_16mbs" text = "docopp_rname_8" format = left maxWidth = 190 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_c_8" position = { x = 220 y = 600 } font = "hoi_16mbs" text = "docopp_rowc_8" format = left maxWidth = 70 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_o_8" position = { x = 300 y = 600 } font = "hoi_16mbs" text = "docopp_rowo_8" format = left maxWidth = 80 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_row_m_8" position = { x = 396 y = 600 } font = "hoi_16mbs" text = "docopp_rowm_8" format = left maxWidth = 236 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_last" position = { x = 28 y = 632 } font = "hoi_16mbs" text = "DOC133_last" format = left maxWidth = 604 maxHeight = 20 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_stage_desc" position = { x = 28 y = 654 } font = "hoi_16mbs" text = "DOC133_stage_desc" format = left maxWidth = 604 maxHeight = 34 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_name" position = { x = 662 y = 166 } font = "hoi_24header" text = "DOC133_sel_name" format = left maxWidth = 276 maxHeight = 28 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_hint" position = { x = 662 y = 200 } font = "hoi_16mbs" text = "DOC133_sel_hint" format = left maxWidth = 276 maxHeight = 60 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_status" position = { x = 662 y = 196 } font = "hoi_16mbs" text = "DOC133_sel_status" format = left maxWidth = 276 maxHeight = 20 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_c" position = { x = 662 y = 216 } font = "hoi_16mbs" text = "DOC133_sel_c" format = left maxWidth = 276 maxHeight = 20 alwaystransparent = yes }
+        iconType = { name = "docopp_sel_cbar" position = { x = 654 y = 236 } spriteType = "GFX_DOC132_bar_wide" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_o" position = { x = 662 y = 248 } font = "hoi_16mbs" text = "DOC133_sel_o" format = left maxWidth = 276 maxHeight = 20 alwaystransparent = yes }
+        iconType = { name = "docopp_sel_obar" position = { x = 654 y = 268 } spriteType = "GFX_DOC132_bar_wide" alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_crisis" position = { x = 662 y = 280 } font = "hoi_16mbs" text = "DOC133_sel_crisis" format = left maxWidth = 276 maxHeight = 20 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_measure" position = { x = 662 y = 300 } font = "hoi_16mbs" text = "DOC133_sel_measure" format = left maxWidth = 276 maxHeight = 20 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_week" position = { x = 662 y = 328 } font = "hoi_16mbs" text = "DOC133_sel_week" format = left maxWidth = 276 maxHeight = 20 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_cause_1" position = { x = 662 y = 348 } font = "hoi_16mbs" text = "DOC133_sel_cause_1" format = left maxWidth = 276 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_cause_2" position = { x = 662 y = 366 } font = "hoi_16mbs" text = "DOC133_sel_cause_2" format = left maxWidth = 276 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_sel_cause_3" position = { x = 662 y = 384 } font = "hoi_16mbs" text = "DOC133_sel_cause_3" format = left maxWidth = 276 maxHeight = 18 alwaystransparent = yes }
+        instantTextBoxType = { name = "docopp_meas_head" position = { x = 662 y = 408 } font = "hoi_18mbs" text = "DOC133_meas_head" format = left maxWidth = 276 maxHeight = 22 alwaystransparent = yes }
+        buttonType = { name = "docopp_b1_1" position = { x = 648 y = 430 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_7" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_7" }
+        buttonType = { name = "docopp_b1_2" position = { x = 648 y = 462 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_1" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_1" }
+        buttonType = { name = "docopp_b1_3" position = { x = 648 y = 494 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_4" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_4" }
+        buttonType = { name = "docopp_b1_4" position = { x = 648 y = 526 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_2" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_2" }
+        buttonType = { name = "docopp_b1_5" position = { x = 648 y = 558 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_5" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_5" }
+        buttonType = { name = "docopp_b1_6" position = { x = 648 y = 590 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_3" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_3" }
+        buttonType = { name = "docopp_b1_7" position = { x = 648 y = 622 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_8" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_8" }
+        buttonType = { name = "docopp_b2_1" position = { x = 648 y = 430 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_1" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_1" }
+        buttonType = { name = "docopp_b2_2" position = { x = 648 y = 462 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_7" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_7" }
+        buttonType = { name = "docopp_b2_3" position = { x = 648 y = 494 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_4" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_4" }
+        buttonType = { name = "docopp_b2_4" position = { x = 648 y = 526 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_9" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_9" }
+        buttonType = { name = "docopp_b2_5" position = { x = 648 y = 558 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_6" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_6" }
+        buttonType = { name = "docopp_b2_6" position = { x = 648 y = 590 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_10" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_10" }
+        buttonType = { name = "docopp_b2_7" position = { x = 648 y = 622 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_2" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_2" }
+        buttonType = { name = "docopp_b2_8" position = { x = 648 y = 654 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_8" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_8" }
+        buttonType = { name = "docopp_b3_1" position = { x = 648 y = 430 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_1" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_1" }
+        buttonType = { name = "docopp_b3_2" position = { x = 648 y = 462 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_7" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_7" }
+        buttonType = { name = "docopp_b3_3" position = { x = 648 y = 494 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_11" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_11" }
+        buttonType = { name = "docopp_b3_4" position = { x = 648 y = 526 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_4" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_4" }
+        buttonType = { name = "docopp_b3_5" position = { x = 648 y = 558 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_12" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_12" }
+        buttonType = { name = "docopp_b3_6" position = { x = 648 y = 590 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_5" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_5" }
+        buttonType = { name = "docopp_b3_7" position = { x = 648 y = 622 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_3" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_3" }
+        buttonType = { name = "docopp_b3_8" position = { x = 648 y = 654 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_8" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_8" }
+        buttonType = { name = "docopp_b4_1" position = { x = 648 y = 430 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_1" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_1" }
+        buttonType = { name = "docopp_b4_2" position = { x = 648 y = 462 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_7" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_7" }
+        buttonType = { name = "docopp_b4_3" position = { x = 648 y = 494 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_13" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_13" }
+        buttonType = { name = "docopp_b4_4" position = { x = 648 y = 526 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_14" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_14" }
+        buttonType = { name = "docopp_b4_5" position = { x = 648 y = 558 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_2" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_2" }
+        buttonType = { name = "docopp_b4_6" position = { x = 648 y = 590 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_5" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_5" }
+        buttonType = { name = "docopp_b4_7" position = { x = 648 y = 622 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_4" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_4" }
+        buttonType = { name = "docopp_b4_8" position = { x = 648 y = 654 } spriteType = "GFX_DOC132_btn" buttonText = "docopp_btn_8" buttonFont = "hoi_16mbs" clicksound = click_default pdx_tooltip = "docopp_btt_8" }
+        # <<< docopp view
     }
 }

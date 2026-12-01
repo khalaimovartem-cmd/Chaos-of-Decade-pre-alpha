@@ -35,19 +35,38 @@ scripted_gui = {
             rbar_TMS = { frame = TMS.doc132_bar }
             rbar_MOL = { frame = MOL.doc132_bar }
             rbar_ARM = { frame = ARM.doc132_bar }
+            # >>> docopp properties (generated)
+            docopp_reg_1 = { image = "[GetDocoppImageR1]" }
+            docopp_reg_2 = { image = "[GetDocoppImageR2]" }
+            docopp_reg_3 = { image = "[GetDocoppImageR3]" }
+            docopp_reg_4 = { image = "[GetDocoppImageR4]" }
+            docopp_reg_5 = { image = "[GetDocoppImageR5]" }
+            docopp_reg_6 = { image = "[GetDocoppImageR6]" }
+            docopp_reg_7 = { image = "[GetDocoppImageR7]" }
+            docopp_reg_8 = { image = "[GetDocoppImageR8]" }
+            docopp_sum_ctrl_bar = { frame = docopp_ctrl_frame }
+            docopp_sum_opp_bar = { frame = docopp_opp_frame }
+            docopp_sel_cbar = { frame = docopp_sel_cframe }
+            docopp_sel_obar = { frame = docopp_sel_oframe }
+            docopp_legend_1 = { frame = 1 }
+            docopp_legend_2 = { frame = 2 }
+            docopp_legend_3 = { frame = 3 }
+            docopp_legend_4 = { frame = 4 }
+            docopp_legend_5 = { frame = 5 }
+            # <<< docopp properties
         }
         triggers = {
-            leadmark_yanaev_visible = { doc132_is_top_yanaev = yes }
-            leadmark_yazov_visible = { doc132_is_top_yazov = yes }
-            leadmark_kryuchkov_visible = { doc132_is_top_kryuchkov = yes }
-            leadmark_pugo_visible = { doc132_is_top_pugo = yes }
-            tab_rsr_on_visible = { check_variable = { doc132_tab = 1 } }
-            tab_rep_on_visible = { check_variable = { doc132_tab = 2 } }
-            tab_com_on_visible = { check_variable = { doc132_tab = 3 } }
-            s_yanaev_click_enabled = { has_political_power > 29 NOT = { has_country_flag = doc132_cd_support } }
-            s_yazov_click_enabled = { has_political_power > 29 NOT = { has_country_flag = doc132_cd_support } }
-            s_kryuchkov_click_enabled = { has_political_power > 29 NOT = { has_country_flag = doc132_cd_support } }
-            s_pugo_click_enabled = { has_political_power > 29 NOT = { has_country_flag = doc132_cd_support } }
+            leadmark_yanaev_visible = { doc132_is_top_yanaev = yes NOT = { check_variable = { doc132_tab = 4 } } }
+            leadmark_yazov_visible = { doc132_is_top_yazov = yes NOT = { check_variable = { doc132_tab = 4 } } }
+            leadmark_kryuchkov_visible = { doc132_is_top_kryuchkov = yes NOT = { check_variable = { doc132_tab = 4 } } }
+            leadmark_pugo_visible = { doc132_is_top_pugo = yes NOT = { check_variable = { doc132_tab = 4 } } }
+            tab_rsr_on_visible = { check_variable = { doc132_tab = 1 } NOT = { check_variable = { doc132_tab = 4 } } }
+            tab_rep_on_visible = { check_variable = { doc132_tab = 2 } NOT = { check_variable = { doc132_tab = 4 } } }
+            tab_com_on_visible = { check_variable = { doc132_tab = 3 } NOT = { check_variable = { doc132_tab = 4 } } }
+            s_yanaev_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 29 NOT = { has_country_flag = doc132_cd_support } }
+            s_yazov_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 29 NOT = { has_country_flag = doc132_cd_support } }
+            s_kryuchkov_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 29 NOT = { has_country_flag = doc132_cd_support } }
+            s_pugo_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 29 NOT = { has_country_flag = doc132_cd_support } }
             r_moscow_click_enabled = { has_political_power > 39 has_completed_focus = DOC132_moscow NOT = { has_country_flag = doc132_done_r_moscow } }
             r_moscow_visible = { check_variable = { doc132_tab = 1 } check_variable = { doc132_stage = 0 } }
             r_martial_click_enabled = { has_political_power > 49 has_completed_focus = DOC132_moscow NOT = { has_country_flag = doc132_done_r_martial } }
@@ -173,24 +192,24 @@ scripted_gui = {
             a_mvd_visible = { check_variable = { doc132_tab = 2 } }
             a_compromise_visible = { check_variable = { doc132_tab = 2 } }
             rep_foot_visible = { check_variable = { doc132_tab = 2 } }
-            y_session_click_enabled = { has_political_power > 19 NOT = { has_country_flag = doc132_cd_y_session } }
-            y_reconcile_click_enabled = { has_political_power > 34 NOT = { has_country_flag = doc132_cd_y_reconcile } }
-            y_presidency_click_enabled = { has_political_power > 49 NOT = { has_country_flag = doc132_cd_y_presidency } }
-            y_redistribute_click_enabled = { has_political_power > 29 NOT = { has_country_flag = doc132_cd_y_redistribute } }
-            y_army_click_enabled = { has_political_power > 14 check_variable = { doc132_inf_yanaev > 3 } NOT = { has_country_flag = doc132_cd_y_army } }
-            y_kgb_click_enabled = { has_political_power > 14 check_variable = { doc132_inf_yanaev > 3 } NOT = { has_country_flag = doc132_cd_y_kgb } }
-            y_mvd_click_enabled = { has_political_power > 14 check_variable = { doc132_inf_yanaev > 3 } NOT = { has_country_flag = doc132_cd_y_mvd } }
-            z_emergency_click_enabled = { has_political_power > 34 check_variable = { doc132_inf_yazov > 40 } NOT = { has_country_flag = doc132_cd_z_emergency } }
-            k_organs_click_enabled = { has_political_power > 29 check_variable = { doc132_inf_kryuchkov > 40 } NOT = { has_country_flag = doc132_cd_k_organs } }
-            k_apparatus_click_enabled = { has_political_power > 39 check_variable = { doc132_inf_kryuchkov > 40 } NOT = { has_country_flag = doc132_cd_k_apparatus } }
-            k_loyalty_click_enabled = { has_political_power > 29 check_variable = { doc132_inf_kryuchkov > 40 } NOT = { has_country_flag = doc132_cd_k_loyalty } }
-            p_order_click_enabled = { has_political_power > 29 check_variable = { doc132_inf_pugo > 40 } NOT = { has_country_flag = doc132_cd_p_order } }
-            p_institutions_click_enabled = { has_political_power > 29 check_variable = { doc132_inf_pugo > 40 } NOT = { has_country_flag = doc132_cd_p_institutions } }
-            p_tension_click_enabled = { has_political_power > 24 check_variable = { doc132_inf_pugo > 40 } NOT = { has_country_flag = doc132_cd_p_tension } }
-            p_vertical_click_enabled = { has_political_power > 39 check_variable = { doc132_inf_pugo > 40 } NOT = { has_country_flag = doc132_cd_p_vertical } }
-            c_guarantees_click_enabled = { has_political_power > 24 check_variable = { doc132_inf_yanaev > 3 } NOT = { has_country_flag = doc132_cd_c_guarantees } }
+            y_session_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 19 NOT = { has_country_flag = doc132_cd_y_session } }
+            y_reconcile_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 34 NOT = { has_country_flag = doc132_cd_y_reconcile } }
+            y_presidency_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 49 NOT = { has_country_flag = doc132_cd_y_presidency } }
+            y_redistribute_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 29 NOT = { has_country_flag = doc132_cd_y_redistribute } }
+            y_army_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 14 check_variable = { doc132_inf_yanaev > 3 } NOT = { has_country_flag = doc132_cd_y_army } }
+            y_kgb_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 14 check_variable = { doc132_inf_yanaev > 3 } NOT = { has_country_flag = doc132_cd_y_kgb } }
+            y_mvd_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 14 check_variable = { doc132_inf_yanaev > 3 } NOT = { has_country_flag = doc132_cd_y_mvd } }
+            z_emergency_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 34 check_variable = { doc132_inf_yazov > 40 } NOT = { has_country_flag = doc132_cd_z_emergency } }
+            k_organs_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 29 check_variable = { doc132_inf_kryuchkov > 40 } NOT = { has_country_flag = doc132_cd_k_organs } }
+            k_apparatus_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 39 check_variable = { doc132_inf_kryuchkov > 40 } NOT = { has_country_flag = doc132_cd_k_apparatus } }
+            k_loyalty_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 29 check_variable = { doc132_inf_kryuchkov > 40 } NOT = { has_country_flag = doc132_cd_k_loyalty } }
+            p_order_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 29 check_variable = { doc132_inf_pugo > 40 } NOT = { has_country_flag = doc132_cd_p_order } }
+            p_institutions_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 29 check_variable = { doc132_inf_pugo > 40 } NOT = { has_country_flag = doc132_cd_p_institutions } }
+            p_tension_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 24 check_variable = { doc132_inf_pugo > 40 } NOT = { has_country_flag = doc132_cd_p_tension } }
+            p_vertical_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 39 check_variable = { doc132_inf_pugo > 40 } NOT = { has_country_flag = doc132_cd_p_vertical } }
+            c_guarantees_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } has_political_power > 24 check_variable = { doc132_inf_yanaev > 3 } NOT = { has_country_flag = doc132_cd_c_guarantees } }
             c_guarantees_visible = { check_variable = { doc132_tab = 3 } has_country_flag = doc132_catastrophe }
-            c_statement_click_enabled = { NOT = { has_country_flag = doc132_done_c_statement } }
+            c_statement_click_enabled = { NOT = { has_country_flag = doc133_collective_ended } NOT = { has_country_flag = doc132_done_c_statement } }
             c_statement_visible = { check_variable = { doc132_tab = 3 } has_country_flag = doc132_catastrophe }
             com_head_l_visible = { check_variable = { doc132_tab = 3 } }
             com_head_r_visible = { check_variable = { doc132_tab = 3 } }
@@ -210,6 +229,231 @@ scripted_gui = {
             p_tension_visible = { check_variable = { doc132_tab = 3 } }
             p_vertical_visible = { check_variable = { doc132_tab = 3 } }
             com_info_visible = { check_variable = { doc132_tab = 3 } }
+            # >>> docopp triggers (generated)
+            portrait_yanaev_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            name_yanaev_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            post_yanaev_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            inf_yanaev_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            bar_yanaev_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            s_yanaev_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            portrait_yazov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            name_yazov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            post_yazov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            inf_yazov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            bar_yazov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            s_yazov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            portrait_kryuchkov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            name_kryuchkov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            post_kryuchkov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            inf_kryuchkov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            bar_kryuchkov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            s_kryuchkov_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            portrait_pugo_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            name_pugo_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            post_pugo_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            inf_pugo_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            bar_pugo_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            s_pugo_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            state_head_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_unity_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_unity_v_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_unity_bar_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_stab_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_stab_v_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_stab_bar_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_control_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_control_v_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_control_bar_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_viab_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_viab_v_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            ind_viab_bar_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            top_line_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            tab_rsr_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            tab_rep_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            tab_com_visible = { NOT = { check_variable = { doc132_tab = 4 } } }
+            tab_hint_visible = { NOT = { has_country_flag = doc133_consolidated } }
+            tab_opp_visible = { has_country_flag = doc133_consolidated NOT = { check_variable = { doc132_tab = 4 } } }
+            docopp_plate_visible = { check_variable = { doc132_tab = 4 } }
+            otab_rsr_visible = { check_variable = { doc132_tab = 4 } }
+            otab_rep_visible = { check_variable = { doc132_tab = 4 } }
+            otab_com_visible = { check_variable = { doc132_tab = 4 } }
+            otab_opp_visible = { check_variable = { doc132_tab = 4 } }
+            otab_opp_on_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sum_ctrl_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sum_ctrl_bar_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sum_opp_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sum_opp_bar_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sum_pp_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sum_active_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sum_stage_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sum_progress_visible = { check_variable = { doc132_tab = 4 } NOT = { check_variable = { docopp_leader = 1 } } }
+            docopp_sum_wait_visible = { check_variable = { doc132_tab = 4 } NOT = { has_country_flag = doc133_opp_active } }
+            docopp_map_bg_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_reg_1_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_reg_2_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_reg_3_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_reg_4_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_reg_5_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_reg_6_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_reg_7_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_reg_8_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_selmark_1_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel = 1 } }
+            docopp_selmark_2_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel = 2 } }
+            docopp_selmark_3_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel = 3 } }
+            docopp_selmark_4_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel = 4 } }
+            docopp_selmark_5_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel = 5 } }
+            docopp_selmark_6_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel = 6 } }
+            docopp_selmark_7_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel = 7 } }
+            docopp_selmark_8_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel = 8 } }
+            docopp_mark_1_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_m_1 > 0 } }
+            docopp_mark_2_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_m_2 > 0 } }
+            docopp_mark_3_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_m_3 > 0 } }
+            docopp_mark_4_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_m_4 > 0 } }
+            docopp_mark_5_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_m_5 > 0 } }
+            docopp_mark_6_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_m_6 > 0 } }
+            docopp_mark_7_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_m_7 > 0 } }
+            docopp_mark_8_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_m_8 > 0 } }
+            docopp_warn_1_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_c_1 < 35 } }
+            docopp_warn_2_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_c_2 < 35 } }
+            docopp_warn_3_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_c_3 < 35 } }
+            docopp_warn_4_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_c_4 < 35 } }
+            docopp_warn_5_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_c_5 < 35 } }
+            docopp_warn_6_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_c_6 < 35 } }
+            docopp_warn_7_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_c_7 < 35 } }
+            docopp_warn_8_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_c_8 < 35 } }
+            docopp_lbl_1_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_lbl_2_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_lbl_3_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_lbl_4_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_lbl_5_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_lbl_6_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_lbl_7_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_lbl_8_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_1_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_t1_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_2_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_t2_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_3_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_t3_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_4_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_t4_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_5_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_legend_t5_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_th_name_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_th_c_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_th_o_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_th_m_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_n_1_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_c_1_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_o_1_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_m_1_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_n_2_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_c_2_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_o_2_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_m_2_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_n_3_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_c_3_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_o_3_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_m_3_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_n_4_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_c_4_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_o_4_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_m_4_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_n_5_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_c_5_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_o_5_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_m_5_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_n_6_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_c_6_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_o_6_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_m_6_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_n_7_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_c_7_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_o_7_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_m_7_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_n_8_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_c_8_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_o_8_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_row_m_8_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_last_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_last_m > 0 } }
+            docopp_stage_desc_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sel_name_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_sel_hint_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel = 0 } }
+            docopp_sel_status_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } }
+            docopp_sel_c_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } }
+            docopp_sel_cbar_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } }
+            docopp_sel_o_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } }
+            docopp_sel_obar_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } }
+            docopp_sel_crisis_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } check_variable = { docopp_sel_crisis > 0 } }
+            docopp_sel_measure_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } }
+            docopp_sel_week_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } has_country_flag = doc133_opp_active }
+            docopp_sel_cause_1_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } has_country_flag = doc133_opp_active NOT = { check_variable = { docopp_cause_1 = 0 } } }
+            docopp_sel_cause_2_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } has_country_flag = doc133_opp_active NOT = { check_variable = { docopp_cause_2 = 0 } } }
+            docopp_sel_cause_3_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_sel > 0 } has_country_flag = doc133_opp_active NOT = { check_variable = { docopp_cause_3 = 0 } } }
+            docopp_meas_head_visible = { check_variable = { doc132_tab = 4 } }
+            docopp_b1_1_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 1 } has_country_flag = docopp_u_7 }
+            docopp_b1_2_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 1 } has_country_flag = docopp_u_1 }
+            docopp_b1_3_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 1 } has_country_flag = docopp_u_4 }
+            docopp_b1_4_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 1 } has_country_flag = docopp_u_2 }
+            docopp_b1_5_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 1 } has_country_flag = docopp_u_5 }
+            docopp_b1_6_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 1 } has_country_flag = docopp_u_3 }
+            docopp_b1_7_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 1 } has_country_flag = docopp_u_8 }
+            docopp_b2_1_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 2 } has_country_flag = docopp_u_1 }
+            docopp_b2_2_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 2 } has_country_flag = docopp_u_7 }
+            docopp_b2_3_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 2 } has_country_flag = docopp_u_4 }
+            docopp_b2_4_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 2 } has_country_flag = docopp_u_9 }
+            docopp_b2_5_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 2 } has_country_flag = docopp_u_6 }
+            docopp_b2_6_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 2 } has_country_flag = docopp_u_10 }
+            docopp_b2_7_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 2 } has_country_flag = docopp_u_2 }
+            docopp_b2_8_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 2 } has_country_flag = docopp_u_8 }
+            docopp_b3_1_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 3 } has_country_flag = docopp_u_1 }
+            docopp_b3_2_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 3 } has_country_flag = docopp_u_7 }
+            docopp_b3_3_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 3 } has_country_flag = docopp_u_11 }
+            docopp_b3_4_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 3 } has_country_flag = docopp_u_4 }
+            docopp_b3_5_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 3 } has_country_flag = docopp_u_12 }
+            docopp_b3_6_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 3 } has_country_flag = docopp_u_5 }
+            docopp_b3_7_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 3 } has_country_flag = docopp_u_3 }
+            docopp_b3_8_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 3 } has_country_flag = docopp_u_8 }
+            docopp_b4_1_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 4 } has_country_flag = docopp_u_1 }
+            docopp_b4_2_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 4 } has_country_flag = docopp_u_7 }
+            docopp_b4_3_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 4 } has_country_flag = docopp_u_13 }
+            docopp_b4_4_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 4 } has_country_flag = docopp_u_14 }
+            docopp_b4_5_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 4 } has_country_flag = docopp_u_2 }
+            docopp_b4_6_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 4 } has_country_flag = docopp_u_5 }
+            docopp_b4_7_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 4 } has_country_flag = docopp_u_4 }
+            docopp_b4_8_visible = { check_variable = { doc132_tab = 4 } check_variable = { docopp_leader = 4 } has_country_flag = docopp_u_8 }
+            docopp_b1_1_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_7 < 1 } NOT = { check_variable = { political_power < docopp_cost_7 } } }
+            docopp_b1_2_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_1 < 1 } NOT = { check_variable = { political_power < docopp_cost_1 } } }
+            docopp_b1_3_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_4 < 1 } NOT = { check_variable = { political_power < docopp_cost_4 } } }
+            docopp_b1_4_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_2 < 1 } NOT = { check_variable = { political_power < docopp_cost_2 } } }
+            docopp_b1_5_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_5 < 1 } NOT = { check_variable = { political_power < docopp_cost_5 } } }
+            docopp_b1_6_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_3 < 1 } NOT = { check_variable = { political_power < docopp_cost_3 } } }
+            docopp_b1_7_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_8 < 1 } NOT = { check_variable = { political_power < docopp_cost_8 } } }
+            docopp_b2_1_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_1 < 1 } NOT = { check_variable = { political_power < docopp_cost_1 } } }
+            docopp_b2_2_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_7 < 1 } NOT = { check_variable = { political_power < docopp_cost_7 } } }
+            docopp_b2_3_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_4 < 1 } NOT = { check_variable = { political_power < docopp_cost_4 } } }
+            docopp_b2_4_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_9 < 1 } NOT = { check_variable = { political_power < docopp_cost_9 } } }
+            docopp_b2_5_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_6 < 1 } NOT = { check_variable = { political_power < docopp_cost_6 } } }
+            docopp_b2_6_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_10 < 1 } NOT = { check_variable = { political_power < docopp_cost_10 } } }
+            docopp_b2_7_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_2 < 1 } NOT = { check_variable = { political_power < docopp_cost_2 } } }
+            docopp_b2_8_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_8 < 1 } NOT = { check_variable = { political_power < docopp_cost_8 } } }
+            docopp_b3_1_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_1 < 1 } NOT = { check_variable = { political_power < docopp_cost_1 } } }
+            docopp_b3_2_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_7 < 1 } NOT = { check_variable = { political_power < docopp_cost_7 } } }
+            docopp_b3_3_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_11 < 1 } NOT = { check_variable = { political_power < docopp_cost_11 } } }
+            docopp_b3_4_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_4 < 1 } NOT = { check_variable = { political_power < docopp_cost_4 } } }
+            docopp_b3_5_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_12 < 1 } NOT = { check_variable = { political_power < docopp_cost_12 } } }
+            docopp_b3_6_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_5 < 1 } NOT = { check_variable = { political_power < docopp_cost_5 } } }
+            docopp_b3_7_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_3 < 1 } NOT = { check_variable = { political_power < docopp_cost_3 } } }
+            docopp_b3_8_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_8 < 1 } NOT = { check_variable = { political_power < docopp_cost_8 } } }
+            docopp_b4_1_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_1 < 1 } NOT = { check_variable = { political_power < docopp_cost_1 } } }
+            docopp_b4_2_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_7 < 1 } NOT = { check_variable = { political_power < docopp_cost_7 } } }
+            docopp_b4_3_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_13 < 1 } NOT = { check_variable = { political_power < docopp_cost_13 } } }
+            docopp_b4_4_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_14 < 1 } NOT = { check_variable = { political_power < docopp_cost_14 } } }
+            docopp_b4_5_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_2 < 1 } NOT = { check_variable = { political_power < docopp_cost_2 } } }
+            docopp_b4_6_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_5 < 1 } NOT = { check_variable = { political_power < docopp_cost_5 } } }
+            docopp_b4_7_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_4 < 1 } NOT = { check_variable = { political_power < docopp_cost_4 } } }
+            docopp_b4_8_click_enabled = { docopp_can_start = yes check_variable = { docopp_sel_cd_8 < 1 } NOT = { check_variable = { political_power < docopp_cost_8 } } }
+            # <<< docopp triggers
         }
         effects = {
             doc132_close_click = {
@@ -586,6 +830,52 @@ scripted_gui = {
                 set_country_flag = doc132_done_c_statement
                 doc132_bound = yes
             }
+            # >>> docopp effects (generated)
+            tab_opp_click = { set_variable = { doc132_tab = 4 } docopp_ui_update = yes }
+            otab_opp_click = { docopp_ui_update = yes }
+            otab_rsr_click = { set_variable = { doc132_tab = 1 } }
+            otab_rep_click = { set_variable = { doc132_tab = 2 } }
+            otab_com_click = { set_variable = { doc132_tab = 3 } }
+            docopp_reg_1_click = { set_variable = { docopp_sel = 1 } docopp_ui_update = yes }
+            docopp_reg_2_click = { set_variable = { docopp_sel = 2 } docopp_ui_update = yes }
+            docopp_reg_3_click = { set_variable = { docopp_sel = 3 } docopp_ui_update = yes }
+            docopp_reg_4_click = { set_variable = { docopp_sel = 4 } docopp_ui_update = yes }
+            docopp_reg_5_click = { set_variable = { docopp_sel = 5 } docopp_ui_update = yes }
+            docopp_reg_6_click = { set_variable = { docopp_sel = 6 } docopp_ui_update = yes }
+            docopp_reg_7_click = { set_variable = { docopp_sel = 7 } docopp_ui_update = yes }
+            docopp_reg_8_click = { set_variable = { docopp_sel = 8 } docopp_ui_update = yes }
+            docopp_b1_1_click = { docopp_start_7 = yes }
+            docopp_b1_2_click = { docopp_start_1 = yes }
+            docopp_b1_3_click = { docopp_start_4 = yes }
+            docopp_b1_4_click = { docopp_start_2 = yes }
+            docopp_b1_5_click = { docopp_start_5 = yes }
+            docopp_b1_6_click = { docopp_start_3 = yes }
+            docopp_b1_7_click = { docopp_start_8 = yes }
+            docopp_b2_1_click = { docopp_start_1 = yes }
+            docopp_b2_2_click = { docopp_start_7 = yes }
+            docopp_b2_3_click = { docopp_start_4 = yes }
+            docopp_b2_4_click = { docopp_start_9 = yes }
+            docopp_b2_5_click = { docopp_start_6 = yes }
+            docopp_b2_6_click = { docopp_start_10 = yes }
+            docopp_b2_7_click = { docopp_start_2 = yes }
+            docopp_b2_8_click = { docopp_start_8 = yes }
+            docopp_b3_1_click = { docopp_start_1 = yes }
+            docopp_b3_2_click = { docopp_start_7 = yes }
+            docopp_b3_3_click = { docopp_start_11 = yes }
+            docopp_b3_4_click = { docopp_start_4 = yes }
+            docopp_b3_5_click = { docopp_start_12 = yes }
+            docopp_b3_6_click = { docopp_start_5 = yes }
+            docopp_b3_7_click = { docopp_start_3 = yes }
+            docopp_b3_8_click = { docopp_start_8 = yes }
+            docopp_b4_1_click = { docopp_start_1 = yes }
+            docopp_b4_2_click = { docopp_start_7 = yes }
+            docopp_b4_3_click = { docopp_start_13 = yes }
+            docopp_b4_4_click = { docopp_start_14 = yes }
+            docopp_b4_5_click = { docopp_start_2 = yes }
+            docopp_b4_6_click = { docopp_start_5 = yes }
+            docopp_b4_7_click = { docopp_start_4 = yes }
+            docopp_b4_8_click = { docopp_start_8 = yes }
+            # <<< docopp effects
         }
         ai_enabled = { always = no }
     }

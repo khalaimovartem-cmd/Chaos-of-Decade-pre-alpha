@@ -142,6 +142,7 @@ docdebug_category = {
         visible = {
             doc132_regime = yes
             NOT = { has_global_flag = doc132_leningrad_won }
+            has_global_flag = doc133_opp_won
             SOV = {
                 has_country_flag = doc132_ruler_set
                 NOT = { has_country_flag = doc132_ruler_yanaev }
@@ -249,6 +250,166 @@ docdebug_category = {
         icon = GFX_decision_generic_research
         cost = 0
         complete_effect = { add_political_power = 200 }
+        ai_will_do = { factor = 0 }
+    }
+
+    # ---------- Stages III-V: consolidation and the Russian opposition ----------
+
+    docdebug_unity_high = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        complete_effect = { SOV = { set_variable = { doc132_unity = 80 } doc132_bound = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_unity_low = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        complete_effect = { SOV = { set_variable = { doc132_unity = 30 } doc132_bound = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_skip_consolidation = {
+        icon = GFX_decision_generic_form_nation
+        cost = 0
+        visible = { doc132_regime = yes SOV = { has_country_flag = doc132_ruler_set NOT = { has_country_flag = doc133_consolidated } } }
+        complete_effect = {
+            SOV = {
+                if = {
+                    limit = { has_country_flag = doc132_ruler_yanaev }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_Y_first } } complete_national_focus = DOC132_Y_first }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_Y_reconcile } } complete_national_focus = DOC132_Y_reconcile }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_Y_above } } complete_national_focus = DOC132_Y_above }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_Y_outplayed } } complete_national_focus = DOC132_Y_outplayed }
+                }
+                if = {
+                    limit = { has_country_flag = doc132_ruler_yazov }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_Z_responsibility } } complete_national_focus = DOC132_Z_responsibility }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_Z_command } } complete_national_focus = DOC132_Z_command }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_Z_generals } } complete_national_focus = DOC132_Z_generals }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_Z_protected } } complete_national_focus = DOC132_Z_protected }
+                }
+                if = {
+                    limit = { has_country_flag = doc132_ruler_kryuchkov }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_K_necessity } } complete_national_focus = DOC132_K_necessity }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_K_information } } complete_national_focus = DOC132_K_information }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_K_closed_doors } } complete_national_focus = DOC132_K_closed_doors }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_K_state_first } } complete_national_focus = DOC132_K_state_first }
+                }
+                if = {
+                    limit = { has_country_flag = doc132_ruler_pugo }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_P_order } } complete_national_focus = DOC132_P_order }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_P_legality } } complete_national_focus = DOC132_P_legality }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_P_mvd } } complete_national_focus = DOC132_P_mvd }
+                    if = { limit = { NOT = { has_completed_focus = DOC132_P_union_lives } } complete_national_focus = DOC132_P_union_lives }
+                }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_opp_activate = {
+        icon = GFX_decision_generic_operation
+        cost = 0
+        visible = { doc132_regime = yes SOV = { has_country_flag = doc133_consolidated NOT = { has_country_flag = doc133_opp_active } NOT = { has_country_flag = doc133_opp_finished } } }
+        complete_effect = { SOV = { doc133_opp_activate = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_opp_week = {
+        icon = GFX_decision_generic_operation
+        cost = 0
+        visible = { doc132_regime = yes SOV = { doc133_opp_running = yes } }
+        complete_effect = { SOV = { doc133_weekly = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_region_ctrl_up = {
+        icon = GFX_decision_generic_construction
+        cost = 0
+        visible = { doc132_regime = yes SOV = { doc133_opp_running = yes check_variable = { docopp_sel > 0 } } }
+        complete_effect = { SOV = { set_temp_variable = { docopp_add_c = 20 } set_temp_variable = { docopp_add_o = 0 } docopp_debug_sel = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_region_ctrl_down = {
+        icon = GFX_decision_generic_construction
+        cost = 0
+        visible = { doc132_regime = yes SOV = { doc133_opp_running = yes check_variable = { docopp_sel > 0 } } }
+        complete_effect = { SOV = { set_temp_variable = { docopp_add_c = -20 } set_temp_variable = { docopp_add_o = 0 } docopp_debug_sel = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_region_opp_up = {
+        icon = GFX_decision_generic_civil_support
+        cost = 0
+        visible = { doc132_regime = yes SOV = { doc133_opp_running = yes check_variable = { docopp_sel > 0 } } }
+        complete_effect = { SOV = { set_temp_variable = { docopp_add_c = 0 } set_temp_variable = { docopp_add_o = 20 } docopp_debug_sel = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_region_opp_down = {
+        icon = GFX_decision_generic_civil_support
+        cost = 0
+        visible = { doc132_regime = yes SOV = { doc133_opp_running = yes check_variable = { docopp_sel > 0 } } }
+        complete_effect = { SOV = { set_temp_variable = { docopp_add_c = 0 } set_temp_variable = { docopp_add_o = -20 } docopp_debug_sel = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_region_crisis = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 0
+        visible = { doc132_regime = yes SOV = { doc133_opp_running = yes check_variable = { docopp_sel > 0 } } }
+        complete_effect = {
+            SOV = {
+                set_temp_variable = { docopp_add_c = -100 } set_temp_variable = { docopp_add_o = -100 } docopp_debug_sel = yes
+                set_temp_variable = { docopp_add_c = 20 } set_temp_variable = { docopp_add_o = 70 } docopp_debug_sel = yes
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_paralysis_up = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 0
+        visible = { doc132_regime = yes SOV = { doc133_opp_running = yes } }
+        complete_effect = { SOV = { add_to_variable = { doc132_paralysis = 20 } doc132_bound = yes docopp_ui_update = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_opp_win_test = {
+        icon = GFX_decision_generic_form_nation
+        cost = 0
+        visible = { doc132_regime = yes SOV = { doc133_opp_running = yes NOT = { has_country_flag = doc132_ruler_yanaev } } }
+        complete_effect = {
+            SOV = {
+                set_temp_variable = { docopp_add_c = 90 } set_temp_variable = { docopp_add_o = 10 } docopp_debug_set_all = yes
+                set_variable = { docopp_hold_weeks = 2 }
+                doc133_weekly = yes
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_opp_lose_test = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 0
+        visible = { doc132_regime = yes SOV = { doc133_opp_running = yes } }
+        complete_effect = {
+            SOV = {
+                if = {
+                    limit = { has_country_flag = doc132_ruler_yanaev }
+                    set_variable = { doc132_paralysis = 99 }
+                }
+                else = {
+                    set_temp_variable = { docopp_add_c = 15 } set_temp_variable = { docopp_add_o = 70 } docopp_debug_set_all = yes
+                    set_variable = { docopp_crit_weeks = 3 }
+                }
+                doc133_weekly = yes
+            }
+        }
         ai_will_do = { factor = 0 }
     }
 }

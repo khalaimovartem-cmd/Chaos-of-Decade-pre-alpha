@@ -1923,7 +1923,7 @@ doc132_weekly = {
     if = { limit = { check_variable = { doc132_unity < 35 } } add_to_variable = { doc132_control = -1 } }
     # Yanaev's hidden paralysis: grows when he leads and the committee only bargains
     if = {
-        limit = { doc132_yanaev_leads = yes }
+        limit = { doc132_yanaev_leads = yes NOT = { has_country_flag = doc133_opp_active } }
         add_to_variable = { doc132_paralysis = 1 }
     }
     if = {
@@ -1957,6 +1957,7 @@ doc132_weekly = {
     doc112_count_members = yes
     doc132_signs = yes
     doc132_ai_week = yes
+    doc133_weekly = yes
     doc132_bound = yes
 }
 
@@ -1993,17 +1994,17 @@ doc132_ai_week = {
 
 doc132_signs = {
     if = {
-        limit = { has_country_flag = doc132_ruler_yanaev check_variable = { doc132_paralysis > 39 } NOT = { has_country_flag = doc132_sign_1 } }
+        limit = { has_country_flag = doc132_ruler_yanaev check_variable = { doc132_paralysis > 34 } NOT = { has_country_flag = doc132_sign_1 } }
         set_country_flag = doc132_sign_1
         country_event = { id = doc132.60 days = 2 }
     }
     if = {
-        limit = { has_country_flag = doc132_ruler_yanaev check_variable = { doc132_paralysis > 59 } NOT = { has_country_flag = doc132_sign_2 } has_country_flag = doc132_sign_1 }
+        limit = { has_country_flag = doc132_ruler_yanaev check_variable = { doc132_paralysis > 54 } NOT = { has_country_flag = doc132_sign_2 } has_country_flag = doc132_sign_1 }
         set_country_flag = doc132_sign_2
         country_event = { id = doc132.61 days = 3 }
     }
     if = {
-        limit = { has_country_flag = doc132_ruler_yanaev check_variable = { doc132_paralysis > 74 } NOT = { has_country_flag = doc132_sign_3 } has_country_flag = doc132_sign_2 }
+        limit = { has_country_flag = doc132_ruler_yanaev check_variable = { doc132_paralysis > 81 } NOT = { has_country_flag = doc132_sign_3 } has_country_flag = doc132_sign_2 }
         set_country_flag = doc132_sign_3
         country_event = { id = doc132.62 days = 4 }
     }
@@ -2013,6 +2014,7 @@ doc132_signs = {
             has_country_flag = doc132_ruler_set
             NOT = { has_global_flag = doc132_leningrad_won }
             doc132_only_rsr_left = yes
+            has_global_flag = doc133_opp_won
             NOT = { has_country_flag = doc132_end_offered }
         }
         set_country_flag = doc132_end_offered
@@ -2046,6 +2048,7 @@ doc132_conflicts = {
 }
 
 doc132_daily = {
+    if = { limit = { has_country_flag = doc133_opp_active } docopp_daily = yes }
     if = {
         limit = { NOT = { has_country_flag = doc132_week } }
         set_country_flag = { flag = doc132_week days = 7 value = 1 }
@@ -2165,6 +2168,7 @@ doc132_install_yazov = {
     set_country_flag = doc132_ruler_set
     set_country_flag = doc132_ruler_yazov
     set_global_flag = doc132_ruler_yazov
+    doc133_on_ruler_installed = yes
     news_event = { id = doc132.94 hours = 6 }
     if = { limit = { NOT = { has_character = DOC132_yazov } } recruit_character = DOC132_yazov }
     promote_character = { character = DOC132_yazov ideology = marxism }
@@ -2178,6 +2182,7 @@ doc132_install_kryuchkov = {
     set_country_flag = doc132_ruler_set
     set_country_flag = doc132_ruler_kryuchkov
     set_global_flag = doc132_ruler_kryuchkov
+    doc133_on_ruler_installed = yes
     if = { limit = { NOT = { has_character = DOC132_kryuchkov } } recruit_character = DOC132_kryuchkov }
     promote_character = { character = DOC132_kryuchkov ideology = marxism }
     remove_ideas = DOC132_committee
@@ -2190,6 +2195,7 @@ doc132_install_pugo = {
     set_country_flag = doc132_ruler_set
     set_country_flag = doc132_ruler_pugo
     set_global_flag = doc132_ruler_pugo
+    doc133_on_ruler_installed = yes
     if = { limit = { NOT = { has_character = DOC132_pugo } } recruit_character = DOC132_pugo }
     promote_character = { character = DOC132_pugo ideology = marxism }
     remove_ideas = DOC132_committee
@@ -2202,6 +2208,7 @@ doc132_install_yanaev = {
     set_country_flag = doc132_ruler_set
     set_country_flag = doc132_ruler_yanaev
     set_global_flag = doc132_ruler_yanaev
+    doc133_on_ruler_installed = yes
     DOC130_yanaev = { add_country_leader_trait = DOC132_first_among_equals }
     remove_ideas = DOC132_committee
     add_ideas = DOC132_collective
@@ -2352,7 +2359,17 @@ doc132_rsr_inherits = {
         }
         set_global_flag = doc112_dissolved
         set_global_flag = doc132_union_inherited
+        set_global_flag = doc133_outcome_rsr
+        clr_global_flag = doc133_outcome_union
         doc130_end_dual_power = yes
+        doc133_copy_to_rsr = yes
+        # Armed forces, stockpiles, unit leaders, research and political power go to Russia.
+        transfer_units_fraction = { target = RSR size = 1 }
+        RSR = {
+            inherit_technology = SOV
+            set_variable = { doc133_inherited_pp = SOV.political_power }
+            add_political_power = doc133_inherited_pp
+        }
         every_country = {
             limit = { OR = { has_country_flag = doc112_board_open has_country_flag = doc132_ui_open } }
             clr_country_flag = doc112_board_open
@@ -2378,6 +2395,9 @@ doc132_rsr_inherits = {
             if = { limit = { SOV = { has_idea = DOC132_army_rule } } add_ideas = DOC132_army_rule }
             if = { limit = { SOV = { has_idea = DOC132_chekist_state } } add_ideas = DOC132_chekist_state }
             if = { limit = { SOV = { has_idea = DOC132_order_first } } add_ideas = DOC132_order_first }
+            if = { limit = { SOV = { has_idea = DOC132_unified_command } } add_ideas = DOC132_unified_command }
+            if = { limit = { SOV = { has_idea = DOC132_invisible_vertical } } add_ideas = DOC132_invisible_vertical }
+            if = { limit = { SOV = { has_idea = DOC132_unified_mvd } } add_ideas = DOC132_unified_mvd }
             set_politics = { ruling_party = communism elections_allowed = no }
         }
         if = {

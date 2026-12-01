@@ -1,0 +1,436 @@
+# Stages III-V of the GKChP alternative: consolidation of personal power, the fate of
+# the former committee members, the Russian opposition and the final outcome.
+# The regional half of the opposition mechanic is generated: docopp_generated.txt.
+#
+# Status of a former committee member (global.doc133_status_<yanaev|yazov|kryuchkov|pugo>):
+#   0 in his former post        1 in power                  2 secondary post
+#   3 honourable retirement     4 emigration (expelled)     5 internal exile
+#   6 under arrest              7 imprisoned after a trial  8 removed from politics
+# Yeltsin (global.doc133_status_yeltsin):
+#   9 free, at the head of the opposition   10 isolated, under surveillance
+#   11 stripped of office, a private citizen
+# Outcome flags (global): doc133_outcome_union, doc133_outcome_rsr, doc133_outcome_collapse.
+
+# Collective leadership ends when a ruler is chosen: committee unity is frozen here and
+# decides the fate of the losers later, whatever happens to unity afterwards.
+doc133_on_ruler_installed = {
+    if = {
+        limit = { NOT = { has_global_flag = doc133_unity_frozen } }
+        set_global_flag = doc133_unity_frozen
+        set_variable = { global.doc133_unity_saved = doc132_unity }
+        set_variable = { global.doc133_status_yanaev = 0 }
+        set_variable = { global.doc133_status_yazov = 0 }
+        set_variable = { global.doc133_status_kryuchkov = 0 }
+        set_variable = { global.doc133_status_pugo = 0 }
+        if = { limit = { has_country_flag = doc132_ruler_yanaev } set_variable = { global.doc133_status_yanaev = 1 } }
+        if = { limit = { has_country_flag = doc132_ruler_yazov } set_variable = { global.doc133_status_yazov = 1 } }
+        if = { limit = { has_country_flag = doc132_ruler_kryuchkov } set_variable = { global.doc133_status_kryuchkov = 1 } }
+        if = { limit = { has_country_flag = doc132_ruler_pugo } set_variable = { global.doc133_status_pugo = 1 } }
+        # How the Leningrad group was beaten decides where Yeltsin stands now.
+        set_variable = { global.doc133_status_yeltsin = 9 }
+        if = { limit = { has_country_flag = doc132_path_isolation } set_variable = { global.doc133_status_yeltsin = 10 } }
+        else_if = { limit = { has_country_flag = doc132_path_parliament } set_variable = { global.doc133_status_yeltsin = 11 } }
+    }
+}
+
+# Third consolidation focus: the committee ceases to exist and the losers learn their fate.
+doc133_end_collective = {
+    if = {
+        limit = { NOT = { has_country_flag = doc133_collective_ended } }
+        set_country_flag = doc133_collective_ended
+        if = { limit = { has_idea = DOC132_committee } remove_ideas = DOC132_committee }
+        if = {
+            limit = { has_country_flag = doc132_ruler_yanaev }
+            if = { limit = { check_variable = { global.doc133_unity_saved > 59 } } country_event = { id = doc133.10 days = 1 } }
+            else = { country_event = { id = doc133.11 days = 1 } }
+        }
+        else_if = {
+            limit = { has_country_flag = doc132_ruler_yazov }
+            if = { limit = { check_variable = { global.doc133_unity_saved > 59 } } country_event = { id = doc133.12 days = 1 } }
+            else = { country_event = { id = doc133.13 days = 1 } }
+        }
+        else_if = {
+            limit = { has_country_flag = doc132_ruler_kryuchkov }
+            if = { limit = { check_variable = { global.doc133_unity_saved > 59 } } country_event = { id = doc133.14 days = 1 } }
+            else = { country_event = { id = doc133.15 days = 1 } }
+        }
+        else_if = {
+            limit = { has_country_flag = doc132_ruler_pugo }
+            if = { limit = { check_variable = { global.doc133_unity_saved > 59 } } country_event = { id = doc133.16 days = 1 } }
+            else = { country_event = { id = doc133.17 days = 1 } }
+        }
+    }
+}
+
+# Final consolidation focus: the Russian opposition tab opens. The mechanic itself starts
+# with the first focus of the opposition branch, or on its own three weeks later.
+doc133_consolidate = {
+    if = {
+        limit = { NOT = { has_country_flag = doc133_consolidated } }
+        set_country_flag = doc133_consolidated
+        set_variable = { doc133_consolidated_day = global.num_days }
+        # Baseline figures, so the map in the new tab is meaningful before the struggle starts.
+        docopp_init_regions = yes
+        docopp_aggregate = yes
+        doc133_end_collective = yes
+    }
+}
+
+doc133_opp_activate = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = doc133_opp_active }
+            NOT = { has_country_flag = doc133_opp_finished }
+        }
+        set_country_flag = doc133_opp_active
+        set_global_flag = doc133_opp_started
+        set_variable = { docopp_leader = 1 }
+        if = { limit = { has_country_flag = doc132_ruler_yazov } set_variable = { docopp_leader = 2 } }
+        if = { limit = { has_country_flag = doc132_ruler_kryuchkov } set_variable = { docopp_leader = 3 } }
+        if = { limit = { has_country_flag = doc132_ruler_pugo } set_variable = { docopp_leader = 4 } }
+        # Effectiveness of administrative, political and force measures for each leader.
+        if = { limit = { check_variable = { docopp_leader = 1 } } set_variable = { docopp_eff_1 = 100 } set_variable = { docopp_eff_2 = 120 } set_variable = { docopp_eff_3 = 70 } }
+        if = { limit = { check_variable = { docopp_leader = 2 } } set_variable = { docopp_eff_1 = 90 } set_variable = { docopp_eff_2 = 70 } set_variable = { docopp_eff_3 = 130 } }
+        if = { limit = { check_variable = { docopp_leader = 3 } } set_variable = { docopp_eff_1 = 120 } set_variable = { docopp_eff_2 = 80 } set_variable = { docopp_eff_3 = 110 } }
+        if = { limit = { check_variable = { docopp_leader = 4 } } set_variable = { docopp_eff_1 = 100 } set_variable = { docopp_eff_2 = 100 } set_variable = { docopp_eff_3 = 115 } }
+        set_variable = { docopp_max = 3 }
+        set_variable = { docopp_spread = -0.5 }
+        set_variable = { docopp_bonus_dc = 0 }
+        set_variable = { docopp_bonus_do = 0 }
+        set_variable = { docopp_active_n = 0 }
+        set_variable = { docopp_sel = 0 }
+        set_variable = { docopp_hold_weeks = 0 }
+        set_variable = { docopp_crit_weeks = 0 }
+        set_variable = { docopp_last_m = 0 }
+        set_variable = { doc133_failed_measures = 0 }
+        set_variable = { doc133_militarisation = 0 }
+        set_variable = { doc133_kgb_overreach = 0 }
+        set_variable = { doc133_laworder_uses = 0 }
+        docopp_init_regions = yes
+        doc133_opp_initial_adjustments = yes
+        set_country_flag = docopp_u_7
+        if = { limit = { NOT = { check_variable = { docopp_leader = 1 } } } set_country_flag = docopp_u_1 }
+        docopp_aggregate = yes
+        docopp_ui_update = yes
+        country_event = { id = doc133.20 }
+    }
+}
+
+# The table in the spec is a baseline; the earlier stages shift it.
+doc133_opp_initial_adjustments = {
+    set_temp_variable = { docopp_add_c = 0 }
+    set_temp_variable = { docopp_add_o = 0 }
+    # Leader
+    if = { limit = { check_variable = { docopp_leader = 2 } } set_temp_variable = { docopp_target = 2 } set_temp_variable = { docopp_add_c = 5 } docopp_add_target = yes set_temp_variable = { docopp_target = 1 } set_temp_variable = { docopp_add_c = 3 } docopp_add_target = yes set_temp_variable = { docopp_add_c = 0 } }
+    if = { limit = { check_variable = { docopp_leader = 3 } } set_temp_variable = { docopp_add_o = -3 } docopp_add_all = yes set_temp_variable = { docopp_add_o = 0 } }
+    if = { limit = { check_variable = { docopp_leader = 4 } } set_temp_variable = { docopp_add_c = 2 } set_temp_variable = { docopp_add_o = -2 } docopp_add_all = yes set_temp_variable = { docopp_add_c = 0 } set_temp_variable = { docopp_add_o = 0 } }
+    # How the Leningrad group was beaten
+    if = {
+        limit = { has_country_flag = doc132_path_isolation }
+        set_temp_variable = { docopp_add_o = -5 } docopp_add_all = yes
+        set_temp_variable = { docopp_target = 1 } set_temp_variable = { docopp_add_o = 5 } docopp_add_target = yes
+        set_temp_variable = { docopp_add_o = 0 }
+    }
+    if = { limit = { has_country_flag = doc132_path_parliament } set_temp_variable = { docopp_add_o = -3 } docopp_add_all = yes set_temp_variable = { docopp_add_o = 0 } }
+    if = { limit = { has_country_flag = doc132_path_admin } set_temp_variable = { docopp_add_c = 5 } docopp_add_all = yes set_temp_variable = { docopp_add_c = 0 } }
+    # Stability of the USSR: -10 .. +10 control
+    set_temp_variable = { docopp_add_c = stability }
+    add_to_temp_variable = { docopp_add_c = -0.5 }
+    multiply_temp_variable = { docopp_add_c = 20 }
+    docopp_add_all = yes
+    # Governability reached by the committee: -5 .. +5 control
+    set_temp_variable = { docopp_add_c = doc132_control }
+    add_to_temp_variable = { docopp_add_c = -50 }
+    multiply_temp_variable = { docopp_add_c = 0.1 }
+    docopp_add_all = yes
+    set_temp_variable = { docopp_add_c = 0 }
+    # Unity of the former committee
+    if = { limit = { doc133_unity_high = yes } set_temp_variable = { docopp_add_c = 3 } docopp_add_all = yes set_temp_variable = { docopp_add_c = 0 } }
+    else = { set_temp_variable = { docopp_add_o = 5 } docopp_add_all = yes set_temp_variable = { docopp_add_o = 0 } }
+    if = { limit = { check_variable = { SOV_union_viability < 30 } } set_temp_variable = { docopp_add_o = 3 } docopp_add_all = yes set_temp_variable = { docopp_add_o = 0 } }
+    # Yeltsin at large keeps Leningrad and Moscow restless; in isolation he matters less.
+    if = {
+        limit = { check_variable = { global.doc133_status_yeltsin = 9 } }
+        set_temp_variable = { docopp_target = 1 } set_temp_variable = { docopp_add_o = 5 } docopp_add_target = yes
+        set_temp_variable = { docopp_target = 2 } set_temp_variable = { docopp_add_o = 3 } docopp_add_target = yes
+    }
+    if = {
+        limit = { check_variable = { global.doc133_status_yeltsin = 10 } }
+        set_temp_variable = { docopp_target = 1 } set_temp_variable = { docopp_add_o = -5 } docopp_add_target = yes
+    }
+}
+
+# Called from doc132_weekly.
+doc133_weekly = {
+    if = {
+        limit = {
+            has_country_flag = doc133_consolidated
+            NOT = { has_country_flag = doc133_opp_active }
+            NOT = { has_country_flag = doc133_opp_finished }
+        }
+        set_temp_variable = { doc133_t = global.num_days }
+        subtract_from_temp_variable = { doc133_t = doc133_consolidated_day }
+        if = { limit = { check_variable = { doc133_t > 20 } } doc133_opp_activate = yes }
+    }
+    if = {
+        limit = { has_country_flag = doc133_opp_active NOT = { has_country_flag = doc133_opp_finished } }
+        docopp_week_regions = yes
+        doc133_paralysis_week = yes
+        doc133_union_link = yes
+        doc133_region_events = yes
+        doc133_yanaev_chain = yes
+        doc133_check_outcome = yes
+        docopp_ai_week = yes
+        docopp_ui_update = yes
+    }
+}
+
+# Hidden administrative disintegration (doc132_paralysis, 0-100). Irreversible for Yanaev.
+doc133_paralysis_week = {
+    if = {
+        limit = { check_variable = { docopp_leader = 1 } }
+        set_temp_variable = { doc133_inc = 2 }
+        if = { limit = { NOT = { doc133_unity_high = yes } } add_to_temp_variable = { doc133_inc = 0.5 } }
+        if = { limit = { check_variable = { docopp_gf_eco = 1 } } add_to_temp_variable = { doc133_inc = 0.5 } }
+        if = { limit = { doc132_any_exit = yes } add_to_temp_variable = { doc133_inc = 0.5 } }
+        if = { limit = { check_variable = { docopp_opp > 50 } } add_to_temp_variable = { doc133_inc = 0.5 } }
+        set_temp_variable = { doc133_t = docopp_crisis_n }
+        multiply_temp_variable = { doc133_t = 0.25 }
+        add_to_temp_variable = { doc133_inc = doc133_t }
+        set_temp_variable = { doc133_t = docopp_drift_n }
+        multiply_temp_variable = { doc133_t = 0.1 }
+        add_to_temp_variable = { doc133_inc = doc133_t }
+        set_temp_variable = { doc133_t = doc133_failed_measures }
+        multiply_temp_variable = { doc133_t = 0.3 }
+        add_to_temp_variable = { doc133_inc = doc133_t }
+        set_variable = { doc133_failed_measures = 0 }
+        # Good play slows the decay, but never below the floor.
+        if = { limit = { check_variable = { docopp_active_n > 0 } } add_to_temp_variable = { doc133_inc = -0.6 } }
+        set_temp_variable = { doc133_t = docopp_high_n }
+        multiply_temp_variable = { doc133_t = 0.1 }
+        subtract_from_temp_variable = { doc133_inc = doc133_t }
+        clamp_temp_variable = { var = doc133_inc min = 1.75 max = 6 }
+        add_to_variable = { doc132_paralysis = doc133_inc }
+    }
+    else = {
+        set_temp_variable = { doc133_inc = docopp_crisis_n }
+        multiply_temp_variable = { doc133_inc = 0.25 }
+        set_temp_variable = { doc133_t = docopp_drift_n }
+        multiply_temp_variable = { doc133_t = 0.1 }
+        add_to_temp_variable = { doc133_inc = doc133_t }
+        if = { limit = { check_variable = { docopp_gf_eco = 1 } } add_to_temp_variable = { doc133_inc = 0.5 } }
+        set_temp_variable = { doc133_t = docopp_high_n }
+        multiply_temp_variable = { doc133_t = 0.3 }
+        subtract_from_temp_variable = { doc133_inc = doc133_t }
+        add_to_variable = { doc132_paralysis = doc133_inc }
+    }
+    clamp_variable = { var = doc132_paralysis min = 0 max = 100 }
+}
+
+# Success in Russia helps the union centre a little; failure feeds the republics
+# through the existing sovereignty rules, which read doc132_control.
+doc133_union_link = {
+    if = {
+        limit = { check_variable = { docopp_ctrl > 69 } }
+        set_temp_variable = { doc121_delta = 1 }
+        set_temp_variable = { doc121_reason = 23 }
+        doc130_apply_viability = yes
+    }
+}
+
+doc133_region_events = {
+    if = {
+        limit = { NOT = { has_country_flag = doc133_ev_letter } check_variable = { docopp_o_1 > 69 } }
+        set_country_flag = doc133_ev_letter
+        country_event = { id = doc133.21 days = 2 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = doc133_ev_not_ours } check_variable = { docopp_min_c < 40 } }
+        set_country_flag = doc133_ev_not_ours
+        set_temp_variable = { docopp_need_free = 0 }
+        docopp_pick_lowest = yes
+        set_variable = { doc133_ev_region = docopp_target }
+        country_event = { id = doc133.23 days = 3 }
+    }
+    else_if = {
+        limit = { NOT = { has_country_flag = doc133_ev_budget } check_variable = { docopp_min_c < 35 } check_variable = { docopp_gf_eco = 1 } }
+        set_country_flag = doc133_ev_budget
+        set_temp_variable = { docopp_need_free = 0 }
+        docopp_pick_lowest = yes
+        set_variable = { doc133_ev_region = docopp_target }
+        country_event = { id = doc133.24 days = 3 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = doc133_ev_not_yeltsin } }
+        docopp_pick_paralysed = yes
+        if = {
+            limit = { check_variable = { docopp_target > 0 } }
+            set_country_flag = doc133_ev_not_yeltsin
+            set_variable = { doc133_ev_region = docopp_target }
+            country_event = { id = doc133.25 days = 4 }
+        }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = doc133_ev_army } check_variable = { doc133_militarisation > 3 } }
+        set_country_flag = doc133_ev_army
+        country_event = { id = doc133.60 days = 2 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = doc133_ev_trust } check_variable = { doc133_kgb_overreach > 3 } }
+        set_country_flag = doc133_ev_trust
+        country_event = { id = doc133.61 days = 2 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = doc133_ev_militia } check_variable = { doc133_laworder_uses > 2 } NOT = { has_country_flag = doc133_arbitrariness_curbed } }
+        set_country_flag = doc133_ev_militia
+        country_event = { id = doc133.62 days = 2 }
+    }
+}
+
+# Yanaev's crisis advances with the hidden disintegration, whatever focuses the player takes.
+doc133_yanaev_chain = {
+    if = {
+        limit = { check_variable = { docopp_leader = 1 } }
+        if = {
+            limit = { NOT = { has_country_flag = doc133_y_ev_paper } check_variable = { doc132_paralysis > 49 } }
+            set_country_flag = doc133_y_ev_paper
+            country_event = { id = doc132.70 days = 1 }
+        }
+        if = {
+            limit = { NOT = { has_country_flag = doc133_y_ev_silence } check_variable = { doc132_paralysis > 57 } }
+            set_country_flag = doc133_y_ev_silence
+            if = { limit = { doc133_republics_remain = yes } country_event = { id = doc132.71 days = 1 } }
+        }
+        if = {
+            limit = { NOT = { has_country_flag = doc133_y_ev_gorbachev } check_variable = { doc132_paralysis > 64 } has_country_flag = doc133_y_ev_paper }
+            set_country_flag = doc133_y_ev_gorbachev
+            country_event = { id = doc133.30 days = 1 }
+        }
+        if = {
+            limit = { NOT = { has_country_flag = doc133_y_ev_everyone } check_variable = { doc132_paralysis > 74 } has_country_flag = doc133_y_ev_gorbachev }
+            set_country_flag = doc133_y_ev_everyone
+            country_event = { id = doc132.72 days = 1 }
+        }
+        if = {
+            limit = { NOT = { has_country_flag = doc133_y_ev_nogov } check_variable = { doc132_paralysis > 87 } has_country_flag = doc133_y_ev_everyone }
+            set_country_flag = doc133_y_ev_nogov
+            set_variable = { doc133_nogov_day = global.num_days }
+            country_event = { id = doc132.73 days = 1 }
+        }
+        if = {
+            limit = { NOT = { has_country_flag = doc133_y_ev_gone } check_variable = { doc132_paralysis > 99 } has_country_flag = doc133_y_ev_nogov }
+            set_temp_variable = { doc133_t = global.num_days }
+            subtract_from_temp_variable = { doc133_t = doc133_nogov_day }
+            if = {
+                limit = { check_variable = { doc133_t > 13 } }
+                set_country_flag = doc133_y_ev_gone
+                set_country_flag = doc133_opp_lost
+                country_event = { id = doc132.74 days = 1 }
+            }
+        }
+    }
+}
+
+doc133_check_outcome = {
+    if = {
+        limit = { NOT = { check_variable = { docopp_leader = 1 } } NOT = { has_country_flag = doc133_opp_lost } }
+        # Victory: the conditions must hold for three weekly checks (21 days).
+        if = {
+            limit = {
+                check_variable = { docopp_ctrl > 74 }
+                check_variable = { docopp_opp < 21 }
+                check_variable = { docopp_c_2 > 74 }
+                check_variable = { docopp_c_1 > 64 }
+                check_variable = { docopp_min_c > 49 }
+                check_variable = { docopp_crisis_n = 0 }
+            }
+            add_to_variable = { docopp_hold_weeks = 1 }
+        }
+        else = { set_variable = { docopp_hold_weeks = 0 } }
+        if = { limit = { check_variable = { docopp_hold_weeks > 2 } } doc133_opp_victory = yes }
+        # Defeat: a lasting collapse of control, or irreversible disintegration.
+        if = {
+            limit = { check_variable = { docopp_ctrl < 25 } check_variable = { docopp_crisis_n > 3 } }
+            add_to_variable = { docopp_crit_weeks = 1 }
+        }
+        else = { set_variable = { docopp_crit_weeks = 0 } }
+        if = {
+            limit = {
+                NOT = { has_country_flag = doc133_opp_finished }
+                OR = { check_variable = { docopp_crit_weeks > 3 } check_variable = { doc132_paralysis > 99 } }
+            }
+            doc133_defeat_start = yes
+        }
+    }
+}
+
+doc133_opp_victory = {
+    if = {
+        limit = { NOT = { has_country_flag = doc133_opp_finished } }
+        set_country_flag = doc133_opp_finished
+        set_country_flag = doc133_opp_won
+        set_global_flag = doc133_opp_won
+        set_global_flag = doc133_outcome_union
+        clr_country_flag = doc133_opp_active
+        set_temp_variable = { doc121_delta = 5 }
+        set_temp_variable = { doc121_reason = 23 }
+        doc130_apply_viability = yes
+        country_event = { id = doc133.50 days = 1 }
+        # Every republic may already have gone: the RSFSR then takes over at once.
+        if = {
+            limit = { doc132_only_rsr_left = yes NOT = { has_country_flag = doc132_end_offered } }
+            set_country_flag = doc132_end_offered
+            country_event = { id = doc132.65 days = 3 }
+        }
+    }
+}
+
+# Defeat of a leader other than Yanaev: the general chain of state disintegration.
+doc133_defeat_start = {
+    if = {
+        limit = { NOT = { has_country_flag = doc133_opp_finished } }
+        set_country_flag = doc133_opp_finished
+        set_country_flag = doc133_opp_lost
+        clr_country_flag = doc133_opp_active
+        country_event = { id = doc133.40 days = 1 }
+    }
+}
+
+# Placeholder for the future content of total disintegration. No territory changes hands yet.
+doc133_collapse = {
+    if = {
+        limit = { NOT = { has_global_flag = doc133_outcome_collapse } }
+        set_global_flag = doc133_outcome_collapse
+        clr_global_flag = doc133_outcome_union
+        set_country_flag = doc133_opp_finished
+        set_country_flag = doc133_opp_lost
+        clr_country_flag = doc133_opp_active
+        if = { limit = { has_idea = DOC132_paper_orders } remove_ideas = DOC132_paper_orders }
+        if = { limit = { has_idea = DOC132_collective } remove_ideas = DOC132_collective }
+        if = { limit = { NOT = { has_idea = DOC132_breakdown } } add_ideas = DOC132_breakdown }
+        news_event = { id = doc132.81 days = 1 }
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+# Final state of the regions for the RSFSR after it absorbs the union centre.
+doc133_copy_to_rsr = {
+    RSR = {
+        set_variable = { docopp_ctrl = SOV.docopp_ctrl }
+        set_variable = { docopp_opp = SOV.docopp_opp }
+        set_variable = { docopp_c_1 = SOV.docopp_c_1 } set_variable = { docopp_o_1 = SOV.docopp_o_1 }
+        set_variable = { docopp_c_2 = SOV.docopp_c_2 } set_variable = { docopp_o_2 = SOV.docopp_o_2 }
+        set_variable = { docopp_c_3 = SOV.docopp_c_3 } set_variable = { docopp_o_3 = SOV.docopp_o_3 }
+        set_variable = { docopp_c_4 = SOV.docopp_c_4 } set_variable = { docopp_o_4 = SOV.docopp_o_4 }
+        set_variable = { docopp_c_5 = SOV.docopp_c_5 } set_variable = { docopp_o_5 = SOV.docopp_o_5 }
+        set_variable = { docopp_c_6 = SOV.docopp_c_6 } set_variable = { docopp_o_6 = SOV.docopp_o_6 }
+        set_variable = { docopp_c_7 = SOV.docopp_c_7 } set_variable = { docopp_o_7 = SOV.docopp_o_7 }
+        set_variable = { docopp_c_8 = SOV.docopp_c_8 } set_variable = { docopp_o_8 = SOV.docopp_o_8 }
+        set_variable = { docopp_leader = SOV.docopp_leader }
+        set_variable = { doc132_paralysis = SOV.doc132_paralysis }
+        set_country_flag = doc133_collective_ended
+        set_country_flag = doc133_consolidated
+        set_country_flag = doc133_opp_finished
+        set_country_flag = doc133_opp_won
+    }
+}

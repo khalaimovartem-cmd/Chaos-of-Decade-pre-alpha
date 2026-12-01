@@ -15,7 +15,7 @@ ideas = {
         DOC132_unified_command = {
             picture = DOC130_idea_emergency
             removal_cost = -1
-            allowed = { original_tag = SOV }
+            allowed = { OR = { original_tag = SOV original_tag = RSR } }
             modifier = { army_org_factor = 0.05 planning_speed = 0.10 }
         }
         DOC132_chekist_state = {
@@ -27,7 +27,7 @@ ideas = {
         DOC132_invisible_vertical = {
             picture = DOC130_idea_transition
             removal_cost = -1
-            allowed = { original_tag = SOV }
+            allowed = { OR = { original_tag = SOV original_tag = RSR } }
             modifier = { political_power_factor = 0.05 stability_factor = -0.02 }
         }
         DOC132_order_first = {
@@ -39,7 +39,7 @@ ideas = {
         DOC132_unified_mvd = {
             picture = DOC130_idea_vertical
             removal_cost = -1
-            allowed = { original_tag = SOV }
+            allowed = { OR = { original_tag = SOV original_tag = RSR } }
             modifier = { stability_factor = 0.03 production_speed_buildings_factor = 0.05 }
         }
         DOC132_collective = {

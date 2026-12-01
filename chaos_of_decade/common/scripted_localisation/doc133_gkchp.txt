@@ -1,0 +1,98 @@
+# Texts of the Russian opposition view and of the committee members' fate.
+
+defined_text = {
+    name = GetDocoppStage
+    # Yanaev's stage follows the hidden disintegration; the number itself stays hidden.
+    text = { trigger = { check_variable = { docopp_leader = 1 } check_variable = { doc132_paralysis > 99 } } localization_key = DOC133_stage_y5 }
+    text = { trigger = { check_variable = { docopp_leader = 1 } check_variable = { doc132_paralysis > 74 } } localization_key = DOC133_stage_y4 }
+    text = { trigger = { check_variable = { docopp_leader = 1 } check_variable = { doc132_paralysis > 49 } } localization_key = DOC133_stage_y3 }
+    text = { trigger = { check_variable = { docopp_leader = 1 } check_variable = { doc132_paralysis > 24 } } localization_key = DOC133_stage_y2 }
+    text = { trigger = { check_variable = { docopp_leader = 1 } } localization_key = DOC133_stage_y1 }
+    text = { trigger = { has_country_flag = doc133_opp_won } localization_key = DOC133_stage_won }
+    text = { trigger = { has_country_flag = doc133_opp_lost } localization_key = DOC133_stage_lost }
+    text = { trigger = { check_variable = { docopp_stage = 4 } } localization_key = DOC133_stage_4 }
+    text = { trigger = { check_variable = { docopp_stage = 3 } } localization_key = DOC133_stage_3 }
+    text = { trigger = { check_variable = { docopp_stage = 2 } } localization_key = DOC133_stage_2 }
+    text = { localization_key = DOC133_stage_1 }
+}
+
+defined_text = {
+    name = GetDocoppStageDesc
+    text = { trigger = { has_country_flag = doc133_opp_won } localization_key = DOC133_stage_desc_won }
+    text = { trigger = { has_country_flag = doc133_opp_lost } localization_key = DOC133_stage_desc_lost }
+    text = { trigger = { NOT = { has_country_flag = doc133_opp_active } } localization_key = DOC133_stage_desc_wait }
+    text = { trigger = { check_variable = { docopp_leader = 1 } check_variable = { doc132_paralysis > 74 } } localization_key = DOC133_stage_desc_y4 }
+    text = { trigger = { check_variable = { docopp_leader = 1 } check_variable = { doc132_paralysis > 49 } } localization_key = DOC133_stage_desc_y3 }
+    text = { trigger = { check_variable = { docopp_leader = 1 } check_variable = { doc132_paralysis > 24 } } localization_key = DOC133_stage_desc_y2 }
+    text = { trigger = { check_variable = { docopp_leader = 1 } } localization_key = DOC133_stage_desc_y1 }
+    text = { localization_key = DOC133_stage_desc_win }
+}
+
+defined_text = {
+    name = GetDocoppSelStatus
+    text = { trigger = { check_variable = { docopp_sel_status = 1 } } localization_key = docopp_status_1 }
+    text = { trigger = { check_variable = { docopp_sel_status = 3 } } localization_key = docopp_status_3 }
+    text = { trigger = { check_variable = { docopp_sel_status = 4 } } localization_key = docopp_status_4 }
+    text = { trigger = { check_variable = { docopp_sel_status = 5 } } localization_key = docopp_status_5 }
+    text = { localization_key = docopp_status_2 }
+}
+
+defined_text = {
+    name = GetDocoppSelCrisis
+    text = { trigger = { check_variable = { docopp_sel_crisis = 2 } } localization_key = DOC133_crisis_political }
+    text = { localization_key = DOC133_crisis_admin }
+}
+
+# Caption under each portrait: the post until the committee is dissolved, then the fate.
+defined_text = {
+    name = GetDoc133PostYanaev
+    text = { trigger = { NOT = { has_global_flag = doc133_unity_frozen } } localization_key = DOC132_post_yanaev_orig }
+    text = { trigger = { check_variable = { global.doc133_status_yanaev = 0 } } localization_key = DOC132_post_yanaev_orig }
+    text = { trigger = { check_variable = { global.doc133_status_yanaev = 1 } } localization_key = DOC133_status_1 }
+    text = { trigger = { check_variable = { global.doc133_status_yanaev = 2 } } localization_key = DOC133_status_2 }
+    text = { trigger = { check_variable = { global.doc133_status_yanaev = 3 } } localization_key = DOC133_status_3 }
+    text = { trigger = { check_variable = { global.doc133_status_yanaev = 4 } } localization_key = DOC133_status_4 }
+    text = { trigger = { check_variable = { global.doc133_status_yanaev = 5 } } localization_key = DOC133_status_5 }
+    text = { trigger = { check_variable = { global.doc133_status_yanaev = 6 } } localization_key = DOC133_status_6 }
+    text = { trigger = { check_variable = { global.doc133_status_yanaev = 7 } } localization_key = DOC133_status_7 }
+    text = { localization_key = DOC133_status_8 }
+}
+defined_text = {
+    name = GetDoc133PostYazov
+    text = { trigger = { NOT = { has_global_flag = doc133_unity_frozen } } localization_key = DOC132_post_yazov_orig }
+    text = { trigger = { check_variable = { global.doc133_status_yazov = 0 } } localization_key = DOC132_post_yazov_orig }
+    text = { trigger = { check_variable = { global.doc133_status_yazov = 1 } } localization_key = DOC133_status_1 }
+    text = { trigger = { check_variable = { global.doc133_status_yazov = 2 } } localization_key = DOC133_status_2 }
+    text = { trigger = { check_variable = { global.doc133_status_yazov = 3 } } localization_key = DOC133_status_3 }
+    text = { trigger = { check_variable = { global.doc133_status_yazov = 4 } } localization_key = DOC133_status_4 }
+    text = { trigger = { check_variable = { global.doc133_status_yazov = 5 } } localization_key = DOC133_status_5 }
+    text = { trigger = { check_variable = { global.doc133_status_yazov = 6 } } localization_key = DOC133_status_6 }
+    text = { trigger = { check_variable = { global.doc133_status_yazov = 7 } } localization_key = DOC133_status_7 }
+    text = { localization_key = DOC133_status_8 }
+}
+defined_text = {
+    name = GetDoc133PostKryuchkov
+    text = { trigger = { NOT = { has_global_flag = doc133_unity_frozen } } localization_key = DOC132_post_kryuchkov_orig }
+    text = { trigger = { check_variable = { global.doc133_status_kryuchkov = 0 } } localization_key = DOC132_post_kryuchkov_orig }
+    text = { trigger = { check_variable = { global.doc133_status_kryuchkov = 1 } } localization_key = DOC133_status_1 }
+    text = { trigger = { check_variable = { global.doc133_status_kryuchkov = 2 } } localization_key = DOC133_status_2 }
+    text = { trigger = { check_variable = { global.doc133_status_kryuchkov = 3 } } localization_key = DOC133_status_3 }
+    text = { trigger = { check_variable = { global.doc133_status_kryuchkov = 4 } } localization_key = DOC133_status_4 }
+    text = { trigger = { check_variable = { global.doc133_status_kryuchkov = 5 } } localization_key = DOC133_status_5 }
+    text = { trigger = { check_variable = { global.doc133_status_kryuchkov = 6 } } localization_key = DOC133_status_6 }
+    text = { trigger = { check_variable = { global.doc133_status_kryuchkov = 7 } } localization_key = DOC133_status_7 }
+    text = { localization_key = DOC133_status_8 }
+}
+defined_text = {
+    name = GetDoc133PostPugo
+    text = { trigger = { NOT = { has_global_flag = doc133_unity_frozen } } localization_key = DOC132_post_pugo_orig }
+    text = { trigger = { check_variable = { global.doc133_status_pugo = 0 } } localization_key = DOC132_post_pugo_orig }
+    text = { trigger = { check_variable = { global.doc133_status_pugo = 1 } } localization_key = DOC133_status_1 }
+    text = { trigger = { check_variable = { global.doc133_status_pugo = 2 } } localization_key = DOC133_status_2 }
+    text = { trigger = { check_variable = { global.doc133_status_pugo = 3 } } localization_key = DOC133_status_3 }
+    text = { trigger = { check_variable = { global.doc133_status_pugo = 4 } } localization_key = DOC133_status_4 }
+    text = { trigger = { check_variable = { global.doc133_status_pugo = 5 } } localization_key = DOC133_status_5 }
+    text = { trigger = { check_variable = { global.doc133_status_pugo = 6 } } localization_key = DOC133_status_6 }
+    text = { trigger = { check_variable = { global.doc133_status_pugo = 7 } } localization_key = DOC133_status_7 }
+    text = { localization_key = DOC133_status_8 }
+}

@@ -1027,6 +1027,7 @@ country_event = {
         has_country_flag = doc132_ruler_set
         NOT = { has_country_flag = doc132_ruler_yanaev }
         doc132_only_rsr_left = yes
+        has_global_flag = doc133_opp_won
     }
     option = {
         name = doc132.65.a
@@ -1046,13 +1047,12 @@ country_event = {
     option = {
         name = doc132.93.a
         ai_chance = { base = 1 }
-        hidden_effect = {
-            set_country_flag = doc132_catastrophe_armed country_event = { id = doc132.70 days = 14 }
-            doc132_bound = yes
-        }
+        custom_effect_tooltip = DOC133_consolidated_tt
     }
 }
 
+# Yanaev's crisis. These events fire from doc133_yanaev_chain as the hidden
+# disintegration grows; the matching focuses only soften the consequences.
 country_event = {
     id = doc132.70
     title = doc132.70.t
@@ -1065,9 +1065,11 @@ country_event = {
         ai_chance = { base = 1 }
         custom_effect_tooltip = doc132.70.a.tt
         hidden_effect = {
-            add_to_variable = { doc132_control = -10 }
-            set_country_flag = doc132_cat_1 set_country_flag = doc132_catastrophe set_country_flag = doc132_collapse_growth swap_ideas = { remove_idea = DOC132_collective add_idea = DOC132_paper_orders } mark_focus_tree_layout_dirty = yes country_event = { id = doc132.71 days = 21 }
-            doc132_bound = yes
+            add_to_variable = { docopp_eff_1 = -10 }
+            add_to_variable = { doc132_paralysis = 2 }
+            if = { limit = { has_idea = DOC132_collective } swap_ideas = { remove_idea = DOC132_collective add_idea = DOC132_paper_orders } }
+            mark_focus_tree_layout_dirty = yes
+            docopp_ui_update = yes
         }
     }
 }
@@ -1076,17 +1078,14 @@ country_event = {
     id = doc132.71
     title = doc132.71.t
     desc = doc132.71.d
-    picture = GFX_DOC132_picture_empty
+    picture = GFX_DOC130_picture_alma
     is_triggered_only = yes
-    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev doc133_republics_remain = yes }
     option = {
         name = doc132.71.a
         ai_chance = { base = 1 }
         custom_effect_tooltip = doc132.71.a.tt
-        hidden_effect = {
-            set_country_flag = doc132_cat_2 mark_focus_tree_layout_dirty = yes doc132_mass_exit = yes country_event = { id = doc132.72 days = 21 }
-            doc132_bound = yes
-        }
+        hidden_effect = { doc132_all_republics_plus_3 = yes mark_focus_tree_layout_dirty = yes }
     }
 }
 
@@ -1094,19 +1093,26 @@ country_event = {
     id = doc132.72
     title = doc132.72.t
     desc = doc132.72.d
-    picture = GFX_DOC132_picture_empty
+    picture = GFX_DOC130_picture_december
     is_triggered_only = yes
     trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
     option = {
         name = doc132.72.a
         ai_chance = { base = 1 }
-        add_stability = -0.1
         custom_effect_tooltip = doc132.72.a.tt
         hidden_effect = {
-            add_to_variable = { doc132_unity = -30 }
-            set_temp_variable = { doc121_delta = -10 } set_temp_variable = { doc121_reason = 23 } doc130_apply_viability = yes
-            set_country_flag = doc132_cat_3 mark_focus_tree_layout_dirty = yes country_event = { id = doc132.73 days = 21 }
-            doc132_bound = yes
+            add_to_variable = { doc132_paralysis = 5 }
+            if = { limit = { check_variable = { docopp_c_1 < 50 } } add_to_variable = { docopp_c_1 = -4 } }
+            if = { limit = { check_variable = { docopp_c_2 < 50 } } add_to_variable = { docopp_c_2 = -4 } }
+            if = { limit = { check_variable = { docopp_c_3 < 50 } } add_to_variable = { docopp_c_3 = -4 } }
+            if = { limit = { check_variable = { docopp_c_4 < 50 } } add_to_variable = { docopp_c_4 = -4 } }
+            if = { limit = { check_variable = { docopp_c_5 < 50 } } add_to_variable = { docopp_c_5 = -4 } }
+            if = { limit = { check_variable = { docopp_c_6 < 50 } } add_to_variable = { docopp_c_6 = -4 } }
+            if = { limit = { check_variable = { docopp_c_7 < 50 } } add_to_variable = { docopp_c_7 = -4 } }
+            if = { limit = { check_variable = { docopp_c_8 < 50 } } add_to_variable = { docopp_c_8 = -4 } }
+            docopp_clamp = yes
+            docopp_aggregate = yes docopp_ui_update = yes
+            mark_focus_tree_layout_dirty = yes
         }
     }
 }
@@ -1115,7 +1121,7 @@ country_event = {
     id = doc132.73
     title = doc132.73.t
     desc = doc132.73.d
-    picture = GFX_DOC132_picture_empty
+    picture = GFX_DOC130_picture_parliament
     is_triggered_only = yes
     trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev }
     option = {
@@ -1123,9 +1129,10 @@ country_event = {
         ai_chance = { base = 1 }
         custom_effect_tooltip = doc132.73.a.tt
         hidden_effect = {
-            add_to_variable = { doc132_control = -20 }
-            set_country_flag = doc132_cat_4 mark_focus_tree_layout_dirty = yes country_event = { id = doc132.74 days = 30 }
-            doc132_bound = yes
+            add_to_variable = { doc132_paralysis = 3 }
+            set_temp_variable = { docopp_add_c = -2 } set_temp_variable = { docopp_add_o = 0 } docopp_add_all = yes
+            docopp_aggregate = yes docopp_ui_update = yes
+            mark_focus_tree_layout_dirty = yes
         }
     }
 }
@@ -1136,15 +1143,12 @@ country_event = {
     desc = doc132.74.d
     picture = GFX_DOC132_picture_empty
     is_triggered_only = yes
-    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev NOT = { has_country_flag = doc132_disintegrated } }
+    trigger = { tag = SOV has_country_flag = doc132_ruler_yanaev NOT = { has_global_flag = doc133_outcome_collapse } }
     option = {
         name = doc132.74.a
         ai_chance = { base = 1 }
         custom_effect_tooltip = doc132.74.a.tt
-        hidden_effect = {
-            doc132_disintegrate = yes country_event = { id = doc132.75 days = 7 }
-            doc132_bound = yes
-        }
+        hidden_effect = { doc133_collapse = yes }
     }
 }
 

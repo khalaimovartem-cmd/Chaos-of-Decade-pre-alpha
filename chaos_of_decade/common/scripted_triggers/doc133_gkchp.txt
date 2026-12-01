@@ -1,0 +1,27 @@
+# Triggers of stages III-V of the GKChP alternative.
+
+# Committee unity frozen when the ruler was chosen was high.
+doc133_unity_high = { check_variable = { global.doc133_unity_saved > 59 } }
+
+# At least one republic other than the RSFSR is still in the Union.
+doc133_republics_remain = {
+    OR = {
+        UKR = { is_subject_of = SOV }
+        BLR = { is_subject_of = SOV }
+        KAZ = { is_subject_of = SOV }
+        UZB = { is_subject_of = SOV }
+        AZR = { is_subject_of = SOV }
+        KYR = { is_subject_of = SOV }
+        TAJ = { is_subject_of = SOV }
+        TMS = { is_subject_of = SOV }
+        MOL = { is_subject_of = SOV }
+        ARM = { is_subject_of = SOV }
+        GEO = { is_subject_of = SOV }
+        LIT = { is_subject_of = SOV }
+        LAT = { is_subject_of = SOV }
+        EST = { is_subject_of = SOV }
+    }
+}
+
+# The Russian opposition tab and mechanic belong to a ruler other than the committee.
+doc133_opp_running = { has_country_flag = doc133_opp_active NOT = { has_country_flag = doc133_opp_finished } }
