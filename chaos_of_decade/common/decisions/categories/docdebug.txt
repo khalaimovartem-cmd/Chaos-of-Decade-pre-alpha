@@ -1,0 +1,6 @@
+docdebug_category = {
+    icon = GFX_decision_category_generic
+    visible = { is_debug = yes is_ai = no }
+    visible_when_empty = yes
+    priority = 200
+}

@@ -1326,3 +1326,20 @@ country_event = {
         }
     }
 }
+
+news_event = {
+    id = doc132.94
+    title = doc132.94.t
+    desc = doc132.94.d
+    picture = GFX_DOC132_picture_yazov_news
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = doc132.94.a
+        trigger = { tag = SOV }
+    }
+    option = {
+        name = doc132.94.b
+        trigger = { NOT = { tag = SOV } }
+    }
+}

@@ -2117,6 +2117,7 @@ doc132_install_yazov = {
     set_country_flag = doc132_ruler_set
     set_country_flag = doc132_ruler_yazov
     set_global_flag = doc132_ruler_yazov
+    news_event = { id = doc132.94 hours = 6 }
     if = { limit = { NOT = { has_character = DOC132_yazov } } recruit_character = DOC132_yazov }
     promote_character = { character = DOC132_yazov ideology = marxism }
     remove_ideas = DOC132_committee

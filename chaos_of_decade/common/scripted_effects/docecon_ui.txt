@@ -1,0 +1,260 @@
+# Display state for the economy window. Frames are 1-based: a 41-frame bar shows (frame - 1) / 40 filled.
+
+# Shift the monthly GDP change into a 12-month history; slot 11 is the latest month.
+docecon_push_history = {
+    set_variable = { docecon_hist_0 = docecon_hist_1 }
+    set_variable = { docecon_hist_1 = docecon_hist_2 }
+    set_variable = { docecon_hist_2 = docecon_hist_3 }
+    set_variable = { docecon_hist_3 = docecon_hist_4 }
+    set_variable = { docecon_hist_4 = docecon_hist_5 }
+    set_variable = { docecon_hist_5 = docecon_hist_6 }
+    set_variable = { docecon_hist_6 = docecon_hist_7 }
+    set_variable = { docecon_hist_7 = docecon_hist_8 }
+    set_variable = { docecon_hist_8 = docecon_hist_9 }
+    set_variable = { docecon_hist_9 = docecon_hist_10 }
+    set_variable = { docecon_hist_10 = docecon_hist_11 }
+    set_variable = { docecon_hist_11 = docecon_growth }
+    set_variable = { docecon_growth_year = 0 }
+    add_to_variable = { docecon_growth_year = docecon_hist_0 }
+    add_to_variable = { docecon_growth_year = docecon_hist_1 }
+    add_to_variable = { docecon_growth_year = docecon_hist_2 }
+    add_to_variable = { docecon_growth_year = docecon_hist_3 }
+    add_to_variable = { docecon_growth_year = docecon_hist_4 }
+    add_to_variable = { docecon_growth_year = docecon_hist_5 }
+    add_to_variable = { docecon_growth_year = docecon_hist_6 }
+    add_to_variable = { docecon_growth_year = docecon_hist_7 }
+    add_to_variable = { docecon_growth_year = docecon_hist_8 }
+    add_to_variable = { docecon_growth_year = docecon_hist_9 }
+    add_to_variable = { docecon_growth_year = docecon_hist_10 }
+    add_to_variable = { docecon_growth_year = docecon_hist_11 }
+}
+
+docecon_ui_update = {
+    # Revenue and expenses share one scale, so the longer bar is always full.
+    set_temp_variable = { docecon_ui_max = docecon_revenue }
+    if = {
+        limit = { check_variable = { docecon_expenses > docecon_ui_max } }
+        set_temp_variable = { docecon_ui_max = docecon_expenses }
+    }
+    set_variable = { docecon_ui_rev = 1 }
+    set_variable = { docecon_ui_exp = 1 }
+    if = {
+        limit = { check_variable = { docecon_ui_max > 0 } }
+        set_variable = { docecon_ui_rev = docecon_revenue }
+        divide_variable = { docecon_ui_rev = docecon_ui_max }
+        set_variable = { docecon_ui_exp = docecon_expenses }
+        divide_variable = { docecon_ui_exp = docecon_ui_max }
+    }
+    # Reserves against the target stock.
+    set_variable = { docecon_ui_cash = 1 }
+    if = {
+        limit = { check_variable = { docecon_cash_goal > 0 } }
+        set_variable = { docecon_ui_cash = docecon_cash }
+        divide_variable = { docecon_ui_cash = docecon_cash_goal }
+    }
+    # Debt against the borrowing ceiling of 140% of GDP.
+    set_variable = { docecon_credit_limit = docecon_gdp }
+    multiply_variable = { docecon_credit_limit = 14 }
+    set_variable = { docecon_ui_credit = 1 }
+    if = {
+        limit = { check_variable = { docecon_credit_limit > 0 } }
+        set_variable = { docecon_ui_credit = docecon_debt }
+        divide_variable = { docecon_ui_credit = docecon_credit_limit }
+    }
+    # Gauges: inflation is full at 50% a year, debt at 150% of GDP.
+    set_variable = { docecon_ui_infl = docecon_inflation }
+    divide_variable = { docecon_ui_infl = 50 }
+    set_variable = { docecon_ui_debt = docecon_debt_ratio }
+    divide_variable = { docecon_ui_debt = 150 }
+    clamp_variable = { var = docecon_ui_rev min = 0 max = 1 }
+    multiply_variable = { docecon_ui_rev = 40 }
+    round_variable = docecon_ui_rev
+    add_to_variable = { docecon_ui_rev = 1 }
+    clamp_variable = { var = docecon_ui_exp min = 0 max = 1 }
+    multiply_variable = { docecon_ui_exp = 40 }
+    round_variable = docecon_ui_exp
+    add_to_variable = { docecon_ui_exp = 1 }
+    clamp_variable = { var = docecon_ui_cash min = 0 max = 1 }
+    multiply_variable = { docecon_ui_cash = 40 }
+    round_variable = docecon_ui_cash
+    add_to_variable = { docecon_ui_cash = 1 }
+    clamp_variable = { var = docecon_ui_credit min = 0 max = 1 }
+    multiply_variable = { docecon_ui_credit = 40 }
+    round_variable = docecon_ui_credit
+    add_to_variable = { docecon_ui_credit = 1 }
+    clamp_variable = { var = docecon_ui_infl min = 0 max = 1 }
+    multiply_variable = { docecon_ui_infl = 40 }
+    round_variable = docecon_ui_infl
+    add_to_variable = { docecon_ui_infl = 1 }
+    clamp_variable = { var = docecon_ui_debt min = 0 max = 1 }
+    multiply_variable = { docecon_ui_debt = 40 }
+    round_variable = docecon_ui_debt
+    add_to_variable = { docecon_ui_debt = 1 }
+    set_temp_variable = { docecon_report_factor_ui = 0.1 }
+    if = {
+        limit = { check_variable = { docecon_gdp < 10 } }
+        set_temp_variable = { docecon_report_factor_ui = 100 }
+    }
+    set_variable = { docecon_report_cash_goal = docecon_cash_goal }
+    multiply_variable = { docecon_report_cash_goal = docecon_report_factor_ui }
+    set_variable = { docecon_report_credit_limit = docecon_credit_limit }
+    multiply_variable = { docecon_report_credit_limit = docecon_report_factor_ui }
+
+    # Policy positions -2..+2 map to frames 1..5; the effect is shown in points of GDP.
+    set_variable = { docecon_ui_tax = docecon_tax }
+    add_to_variable = { docecon_ui_tax = 3 }
+    set_variable = { docecon_ui_tax_pp = docecon_tax }
+    multiply_variable = { docecon_ui_tax_pp = 1.5 }
+    set_variable = { docecon_ui_social = docecon_social }
+    add_to_variable = { docecon_ui_social = 3 }
+    set_variable = { docecon_ui_social_pp = docecon_social }
+    multiply_variable = { docecon_ui_social_pp = 1.25 }
+    set_variable = { docecon_ui_investment = docecon_investment }
+    add_to_variable = { docecon_ui_investment = 3 }
+    set_variable = { docecon_ui_investment_pp = docecon_investment }
+    multiply_variable = { docecon_ui_investment_pp = 0.75 }
+    set_variable = { docecon_ui_defence = docecon_defence }
+    add_to_variable = { docecon_ui_defence = 3 }
+    set_variable = { docecon_ui_defence_pp = docecon_defence }
+    multiply_variable = { docecon_ui_defence_pp = 1 }
+    set_variable = { docecon_ui_fin_reserves = 1 }
+    set_variable = { docecon_ui_fin_loans = 1 }
+    set_variable = { docecon_ui_fin_print = 1 }
+    if = { limit = { check_variable = { docecon_financing = 0 } } set_variable = { docecon_ui_fin_reserves = 2 } }
+    if = { limit = { check_variable = { docecon_financing = 1 } } set_variable = { docecon_ui_fin_loans = 2 } }
+    if = { limit = { check_variable = { docecon_financing = 2 } } set_variable = { docecon_ui_fin_print = 2 } }
+
+    # Columns: 1 is zero, 2..11 growth and 12..21 decline, one step per 0.05% a month.
+    set_temp_variable = { docecon_ui_step = docecon_hist_0 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_0 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_0 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_0 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_0 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_1 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_1 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_1 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_1 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_1 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_2 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_2 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_2 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_2 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_2 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_3 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_3 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_3 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_3 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_3 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_4 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_4 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_4 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_4 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_4 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_5 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_5 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_5 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_5 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_5 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_6 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_6 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_6 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_6 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_6 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_7 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_7 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_7 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_7 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_7 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_8 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_8 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_8 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_8 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_8 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_9 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_9 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_9 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_9 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_9 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_10 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_10 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_10 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_10 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_10 = 10 }
+    }
+    set_temp_variable = { docecon_ui_step = docecon_hist_11 }
+    if = { limit = { check_variable = { docecon_ui_step < 0 } } multiply_temp_variable = { docecon_ui_step = -1 } }
+    divide_temp_variable = { docecon_ui_step = 0.05 }
+    round_temp_variable = docecon_ui_step
+    clamp_temp_variable = { var = docecon_ui_step min = 0 max = 10 }
+    set_variable = { docecon_ui_col_11 = docecon_ui_step }
+    add_to_variable = { docecon_ui_col_11 = 1 }
+    if = {
+        limit = { check_variable = { docecon_hist_11 < 0 } check_variable = { docecon_ui_step > 0 } }
+        add_to_variable = { docecon_ui_col_11 = 10 }
+    }
+}

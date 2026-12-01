@@ -19,6 +19,7 @@ spriteTypes = {
     spriteType = { name = "GFX_DOC132_picture_committee" texturefile = "gfx/interface/DOC132/event_committee.dds" }
     spriteType = { name = "GFX_DOC132_picture_leningrad" texturefile = "gfx/interface/DOC132/event_leningrad.dds" }
     spriteType = { name = "GFX_DOC132_picture_empty" texturefile = "gfx/interface/DOC132/event_empty.dds" }
+    spriteType = { name = "GFX_DOC132_picture_yazov_news" texturefile = "gfx/interface/DOC132/news_yazov.dds" }
     spriteType = { name = "GFX_goal_DOC132_power" texturefile = "gfx/interface/goals/DOC132/DOC132_power.dds" }
     spriteType = {
         name = "GFX_goal_DOC132_power_shine"

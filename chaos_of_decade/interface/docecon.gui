@@ -1,0 +1,678 @@
+guiTypes = {
+    containerWindowType = {
+        name = "docecon_topbar_window"
+        orientation = center_up
+        position = { x = 24 y = 5 }
+        size = { width = 196 height = 30 }
+        buttonType = {
+            name = "docecon_topbar_button"
+            position = { x = 0 y = 0 }
+            spriteType = "GFX_docecon_topbutton"
+            buttonText = "DOCECON_topbar"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_topbar_tt"
+        }
+    }
+
+    containerWindowType = {
+        name = "docecon_window"
+        orientation = center
+        position = { x = -450 y = -320 }
+        size = { width = 900 height = 640 }
+        moveable = yes
+        background = { name = "background" spriteType = "GFX_docecon_panel" }
+        instantTextBoxType = {
+            name = "title"
+            position = { x = 26 y = 12 }
+            font = "hoi_24header"
+            text = "DOCECON_title"
+            format = left
+            maxWidth = 700 maxHeight = 28
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "subtitle"
+            position = { x = 26 y = 40 }
+            font = "hoi_16mbs"
+            text = "DOCECON_subtitle"
+            format = left
+            maxWidth = 760 maxHeight = 20
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_close"
+            position = { x = 858 y = 20 }
+            spriteType = "GFX_DOC112_close"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_close_tt"
+        }
+        instantTextBoxType = {
+            name = "kpi_gdp_label"
+            position = { x = 24 y = 80 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_gdp_label"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_gdp_value"
+            position = { x = 24 y = 100 }
+            font = "hoi_24header"
+            text = "DOCECON_kpi_gdp_value"
+            format = left
+            maxWidth = 190 maxHeight = 30
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_gdp_sub"
+            position = { x = 24 y = 132 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_gdp_sub"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_infl_label"
+            position = { x = 244 y = 80 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_infl_label"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_infl_value"
+            position = { x = 244 y = 100 }
+            font = "hoi_24header"
+            text = "DOCECON_kpi_infl_value"
+            format = left
+            maxWidth = 190 maxHeight = 30
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_infl_sub"
+            position = { x = 244 y = 132 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_infl_sub"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_balance_label"
+            position = { x = 464 y = 80 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_balance_label"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_balance_value"
+            position = { x = 464 y = 100 }
+            font = "hoi_24header"
+            text = "DOCECON_kpi_balance_value"
+            format = left
+            maxWidth = 190 maxHeight = 30
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_balance_sub"
+            position = { x = 464 y = 132 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_balance_sub"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_debt_label"
+            position = { x = 684 y = 80 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_debt_label"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_debt_value"
+            position = { x = 684 y = 100 }
+            font = "hoi_24header"
+            text = "DOCECON_kpi_debt_value"
+            format = left
+            maxWidth = 190 maxHeight = 30
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_debt_sub"
+            position = { x = 684 y = 132 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_debt_sub"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_gdp_year"
+            position = { x = 24 y = 152 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_gdp_year"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "gauge_infl"
+            position = { x = 244 y = 156 }
+            spriteType = "GFX_docecon_gauge"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "kpi_balance_extra"
+            position = { x = 464 y = 152 }
+            font = "hoi_16mbs"
+            text = "DOCECON_kpi_balance_extra"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "gauge_debt"
+            position = { x = 684 y = 156 }
+            spriteType = "GFX_docecon_gauge"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "budget_head"
+            position = { x = 24 y = 192 }
+            font = "hoi_18mbs"
+            text = "DOCECON_budget_head"
+            format = left
+            maxWidth = 408 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rev_label"
+            position = { x = 24 y = 222 }
+            font = "hoi_16mbs"
+            text = "DOCECON_rev_label"
+            format = left
+            maxWidth = 300 maxHeight = 20
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bar_rev"
+            position = { x = 24 y = 242 }
+            spriteType = "GFX_docecon_bar_green"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "rev_value"
+            position = { x = 330 y = 238 }
+            font = "hoi_16mbs"
+            text = "DOCECON_rev_value"
+            format = right
+            maxWidth = 102 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "exp_label"
+            position = { x = 24 y = 264 }
+            font = "hoi_16mbs"
+            text = "DOCECON_exp_label"
+            format = left
+            maxWidth = 300 maxHeight = 20
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bar_exp"
+            position = { x = 24 y = 284 }
+            spriteType = "GFX_docecon_bar_red"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "exp_value"
+            position = { x = 330 y = 280 }
+            font = "hoi_16mbs"
+            text = "DOCECON_exp_value"
+            format = right
+            maxWidth = 102 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "cash_label"
+            position = { x = 24 y = 310 }
+            font = "hoi_16mbs"
+            text = "DOCECON_cash_label"
+            format = left
+            maxWidth = 300 maxHeight = 20
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bar_cash"
+            position = { x = 24 y = 330 }
+            spriteType = "GFX_docecon_bar_gold"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "cash_value"
+            position = { x = 330 y = 326 }
+            font = "hoi_16mbs"
+            text = "DOCECON_cash_value"
+            format = right
+            maxWidth = 102 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "credit_label"
+            position = { x = 24 y = 352 }
+            font = "hoi_16mbs"
+            text = "DOCECON_credit_label"
+            format = left
+            maxWidth = 300 maxHeight = 20
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bar_credit"
+            position = { x = 24 y = 372 }
+            spriteType = "GFX_docecon_bar_blue"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "credit_value"
+            position = { x = 330 y = 368 }
+            font = "hoi_16mbs"
+            text = "DOCECON_credit_value"
+            format = right
+            maxWidth = 102 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "budget_foot"
+            position = { x = 24 y = 396 }
+            font = "hoi_16mbs"
+            text = "DOCECON_budget_foot"
+            format = left
+            maxWidth = 408 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "dyn_head"
+            position = { x = 468 y = 192 }
+            font = "hoi_18mbs"
+            text = "DOCECON_dyn_head"
+            format = left
+            maxWidth = 408 maxHeight = 22
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_0"
+            position = { x = 480 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_1"
+            position = { x = 512 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_2"
+            position = { x = 544 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_3"
+            position = { x = 576 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_4"
+            position = { x = 608 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_5"
+            position = { x = 640 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_6"
+            position = { x = 672 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_7"
+            position = { x = 704 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_8"
+            position = { x = 736 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_9"
+            position = { x = 768 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_10"
+            position = { x = 800 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "col_11"
+            position = { x = 832 y = 224 }
+            spriteType = "GFX_docecon_column"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "axis_left"
+            position = { x = 476 y = 330 }
+            font = "hoi_16mbs"
+            text = "DOCECON_axis_left"
+            format = left
+            maxWidth = 150 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "axis_right"
+            position = { x = 718 y = 330 }
+            font = "hoi_16mbs"
+            text = "DOCECON_axis_right"
+            format = right
+            maxWidth = 150 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "dyn_line_1"
+            position = { x = 468 y = 354 }
+            font = "hoi_16mbs"
+            text = "DOCECON_dyn_line_1"
+            format = left
+            maxWidth = 408 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "dyn_line_2"
+            position = { x = 468 y = 376 }
+            font = "hoi_16mbs"
+            text = "DOCECON_dyn_line_2"
+            format = left
+            maxWidth = 408 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "dyn_line_3"
+            position = { x = 468 y = 398 }
+            font = "hoi_16mbs"
+            text = "DOCECON_dyn_line_3"
+            format = left
+            maxWidth = 408 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "policy_head"
+            position = { x = 24 y = 438 }
+            font = "hoi_18mbs"
+            text = "DOCECON_policy_head"
+            format = left
+            maxWidth = 400 maxHeight = 22
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "policy_note"
+            position = { x = 420 y = 440 }
+            font = "hoi_16mbs"
+            text = "DOCECON_policy_note"
+            format = right
+            maxWidth = 456 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "tax_label"
+            position = { x = 24 y = 479 }
+            font = "hoi_16mbs"
+            text = "DOCECON_tax_label"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_tax_down"
+            position = { x = 220 y = 476 }
+            spriteType = "GFX_docecon_btn_small"
+            buttonText = "DOCECON_minus"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_tax_down_tt"
+        }
+        iconType = {
+            name = "tax_pips"
+            position = { x = 252 y = 480 }
+            spriteType = "GFX_docecon_pips"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_tax_up"
+            position = { x = 378 y = 476 }
+            spriteType = "GFX_docecon_btn_small"
+            buttonText = "DOCECON_plus"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_tax_up_tt"
+        }
+        instantTextBoxType = {
+            name = "tax_effect"
+            position = { x = 412 y = 479 }
+            font = "hoi_16mbs"
+            text = "DOCECON_tax_effect"
+            format = left
+            maxWidth = 140 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "social_label"
+            position = { x = 24 y = 515 }
+            font = "hoi_16mbs"
+            text = "DOCECON_social_label"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_social_down"
+            position = { x = 220 y = 512 }
+            spriteType = "GFX_docecon_btn_small"
+            buttonText = "DOCECON_minus"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_social_down_tt"
+        }
+        iconType = {
+            name = "social_pips"
+            position = { x = 252 y = 516 }
+            spriteType = "GFX_docecon_pips"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_social_up"
+            position = { x = 378 y = 512 }
+            spriteType = "GFX_docecon_btn_small"
+            buttonText = "DOCECON_plus"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_social_up_tt"
+        }
+        instantTextBoxType = {
+            name = "social_effect"
+            position = { x = 412 y = 515 }
+            font = "hoi_16mbs"
+            text = "DOCECON_social_effect"
+            format = left
+            maxWidth = 140 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "investment_label"
+            position = { x = 24 y = 551 }
+            font = "hoi_16mbs"
+            text = "DOCECON_investment_label"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_investment_down"
+            position = { x = 220 y = 548 }
+            spriteType = "GFX_docecon_btn_small"
+            buttonText = "DOCECON_minus"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_investment_down_tt"
+        }
+        iconType = {
+            name = "investment_pips"
+            position = { x = 252 y = 552 }
+            spriteType = "GFX_docecon_pips"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_investment_up"
+            position = { x = 378 y = 548 }
+            spriteType = "GFX_docecon_btn_small"
+            buttonText = "DOCECON_plus"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_investment_up_tt"
+        }
+        instantTextBoxType = {
+            name = "investment_effect"
+            position = { x = 412 y = 551 }
+            font = "hoi_16mbs"
+            text = "DOCECON_investment_effect"
+            format = left
+            maxWidth = 140 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "defence_label"
+            position = { x = 24 y = 587 }
+            font = "hoi_16mbs"
+            text = "DOCECON_defence_label"
+            format = left
+            maxWidth = 190 maxHeight = 20
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_defence_down"
+            position = { x = 220 y = 584 }
+            spriteType = "GFX_docecon_btn_small"
+            buttonText = "DOCECON_minus"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_defence_down_tt"
+        }
+        iconType = {
+            name = "defence_pips"
+            position = { x = 252 y = 588 }
+            spriteType = "GFX_docecon_pips"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_defence_up"
+            position = { x = 378 y = 584 }
+            spriteType = "GFX_docecon_btn_small"
+            buttonText = "DOCECON_plus"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_defence_up_tt"
+        }
+        instantTextBoxType = {
+            name = "defence_effect"
+            position = { x = 412 y = 587 }
+            font = "hoi_16mbs"
+            text = "DOCECON_defence_effect"
+            format = left
+            maxWidth = 140 maxHeight = 20
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "fin_head"
+            position = { x = 576 y = 476 }
+            font = "hoi_16mbs"
+            text = "DOCECON_fin_head"
+            format = left
+            maxWidth = 300 maxHeight = 20
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "fin_reserves_mark"
+            position = { x = 578 y = 508 }
+            spriteType = "GFX_docecon_radio"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_fin_reserves"
+            position = { x = 600 y = 502 }
+            spriteType = "GFX_docecon_btn_wide"
+            buttonText = "DOCECON_fin_reserves"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_fin_reserves_tt"
+        }
+        iconType = {
+            name = "fin_loans_mark"
+            position = { x = 578 y = 542 }
+            spriteType = "GFX_docecon_radio"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_fin_loans"
+            position = { x = 600 y = 536 }
+            spriteType = "GFX_docecon_btn_wide"
+            buttonText = "DOCECON_fin_loans"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_fin_loans_tt"
+        }
+        iconType = {
+            name = "fin_print_mark"
+            position = { x = 578 y = 576 }
+            spriteType = "GFX_docecon_radio"
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docecon_fin_print"
+            position = { x = 600 y = 570 }
+            spriteType = "GFX_docecon_btn_wide"
+            buttonText = "DOCECON_fin_print"
+            buttonFont = "hoi_16mbs"
+            clicksound = click_default
+            pdx_tooltip = "DOCECON_fin_print_tt"
+        }
+        instantTextBoxType = {
+            name = "fin_note"
+            position = { x = 576 y = 604 }
+            font = "hoi_16mbs"
+            text = "DOCECON_fin_note"
+            format = left
+            maxWidth = 300 maxHeight = 20
+            alwaystransparent = yes
+        }
+    }
+}

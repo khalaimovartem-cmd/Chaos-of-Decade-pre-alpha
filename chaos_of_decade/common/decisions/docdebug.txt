@@ -1,0 +1,203 @@
+docdebug_category = {
+
+    # ---------- August 1991 ----------
+
+    docdebug_coup_start = {
+        icon = GFX_decision_generic_operation
+        cost = 0
+        visible = {
+            country_exists = SOV
+            NOT = { has_global_flag = doc112_day_coup }
+            NOT = { has_global_flag = doc112_renewed }
+        }
+        complete_effect = { docdebug_start_coup = yes }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_coup_victory = {
+        icon = GFX_decision_generic_army_support
+        cost = 0
+        visible = {
+            country_exists = SOV
+            NOT = { has_global_flag = doc112_coup_won }
+            NOT = { has_global_flag = doc112_coup_failed }
+            NOT = { has_global_flag = doc112_renewed }
+        }
+        complete_effect = {
+            docdebug_start_coup = yes
+            docdebug_close_broadcast = yes
+            SOV = { doc121_coup_victory = yes }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_coup_failure = {
+        icon = GFX_decision_generic_civil_support
+        cost = 0
+        visible = {
+            country_exists = SOV
+            NOT = { has_global_flag = doc112_coup_won }
+            NOT = { has_global_flag = doc112_coup_failed }
+            NOT = { has_global_flag = doc112_renewed }
+        }
+        complete_effect = {
+            docdebug_start_coup = yes
+            docdebug_close_broadcast = yes
+            SOV = { doc121_coup_failure = yes }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    # ---------- Union treaty ----------
+
+    docdebug_treaty = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = {
+            country_exists = SOV
+            NOT = { has_global_flag = doc112_renewed }
+            NOT = { has_global_flag = DOC18_august_done }
+            NOT = { has_global_flag = doc112_belavezha }
+        }
+        available = {
+            RSR = { is_subject_of = SOV }
+            UKR = { is_subject_of = SOV }
+            BLR = { is_subject_of = SOV }
+            KAZ = { is_subject_of = SOV }
+        }
+        complete_effect = {
+            SOV = {
+                set_country_flag = DOC18_signatures
+                country_event = { id = doc121_union.1 }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    # ---------- After the GKChP wins ----------
+
+    docdebug_rsr_resolved = {
+        icon = GFX_decision_generic_form_nation
+        cost = 0
+        visible = {
+            doc132_regime = yes
+            SOV = { NOT = { has_country_flag = doc132_rsr_resolved } }
+        }
+        complete_effect = {
+            SOV = {
+                doc132_rsr_victory = yes
+                RSR = { country_event = { id = doc132.45 days = 1 } }
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_ruler_yazov = {
+        icon = GFX_decision_generic_army_support
+        cost = 0
+        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        complete_effect = { SOV = { country_event = { id = doc132.30 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_ruler_kryuchkov = {
+        icon = GFX_decision_generic_intelligence_operation
+        cost = 0
+        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        complete_effect = { SOV = { country_event = { id = doc132.31 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_ruler_pugo = {
+        icon = GFX_decision_generic_civil_support
+        cost = 0
+        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        complete_effect = { SOV = { country_event = { id = doc132.32 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_ruler_yanaev = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { doc132_regime = yes SOV = { NOT = { has_country_flag = doc132_ruler_set } } }
+        complete_effect = { SOV = { country_event = { id = doc132.33 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_union_without_republics = {
+        icon = GFX_decision_generic_independence
+        cost = 0
+        visible = {
+            doc132_regime = yes
+            SOV = { NOT = { has_country_flag = doc132_ruler_yanaev } }
+        }
+        complete_effect = { SOV = { country_event = { id = doc132.65 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_yanaev_collapse = {
+        icon = GFX_decision_generic_independence
+        cost = 0
+        visible = {
+            doc132_regime = yes
+            SOV = {
+                has_country_flag = doc132_ruler_yanaev
+                NOT = { has_country_flag = doc132_disintegrated }
+            }
+        }
+        complete_effect = { SOV = { country_event = { id = doc132.74 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    # ---------- After the GKChP fails ----------
+
+    docdebug_belavezha = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 0
+        visible = {
+            doc112_historical_aftermath = yes
+            NOT = { has_global_flag = doc112_belavezha }
+        }
+        complete_effect = {
+            set_global_flag = doc112_day_forest
+            SOV = { doc112_belavezha_act = yes }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_dissolve = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 0
+        visible = {
+            country_exists = SOV
+            country_exists = RSR
+            OR = { has_global_flag = doc112_belavezha has_global_flag = doc132_alternate_dissolution }
+            NOT = { has_global_flag = doc112_dissolved }
+        }
+        complete_effect = { SOV = { doc130_finish_history = yes } }
+        ai_will_do = { factor = 0 }
+    }
+
+    # ---------- Economy ----------
+
+    docdebug_economy_month = {
+        icon = GFX_decision_generic_industry
+        cost = 0
+        visible = { has_global_flag = docecon_world_initialized }
+        complete_effect = {
+            docecon_month = yes
+            every_country = {
+                limit = { is_ai = no }
+                docecon_ui_update = yes
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_political_power = {
+        icon = GFX_decision_generic_research
+        cost = 0
+        complete_effect = { add_political_power = 200 }
+        ai_will_do = { factor = 0 }
+    }
+}

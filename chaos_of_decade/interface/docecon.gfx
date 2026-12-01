@@ -1,0 +1,14 @@
+spriteTypes = {
+    spriteType = { name = "GFX_docecon_panel" texturefile = "gfx/interface/docecon/panel.dds" }
+    spriteType = { name = "GFX_docecon_topbutton" texturefile = "gfx/interface/docecon/topbutton.dds" effectFile = "gfx/FX/buttonstate.lua" }
+    spriteType = { name = "GFX_docecon_btn_small" texturefile = "gfx/interface/docecon/btn_small.dds" effectFile = "gfx/FX/buttonstate.lua" }
+    spriteType = { name = "GFX_docecon_btn_wide" texturefile = "gfx/interface/docecon/btn_wide.dds" effectFile = "gfx/FX/buttonstate.lua" }
+    spriteType = { name = "GFX_docecon_bar_green" texturefile = "gfx/interface/docecon/bar_green.dds" noOfFrames = 41 }
+    spriteType = { name = "GFX_docecon_bar_red" texturefile = "gfx/interface/docecon/bar_red.dds" noOfFrames = 41 }
+    spriteType = { name = "GFX_docecon_bar_gold" texturefile = "gfx/interface/docecon/bar_gold.dds" noOfFrames = 41 }
+    spriteType = { name = "GFX_docecon_bar_blue" texturefile = "gfx/interface/docecon/bar_blue.dds" noOfFrames = 41 }
+    spriteType = { name = "GFX_docecon_gauge" texturefile = "gfx/interface/docecon/gauge.dds" noOfFrames = 41 }
+    spriteType = { name = "GFX_docecon_column" texturefile = "gfx/interface/docecon/column.dds" noOfFrames = 21 }
+    spriteType = { name = "GFX_docecon_pips" texturefile = "gfx/interface/docecon/pips.dds" noOfFrames = 5 }
+    spriteType = { name = "GFX_docecon_radio" texturefile = "gfx/interface/docecon/radio.dds" noOfFrames = 2 }
+}

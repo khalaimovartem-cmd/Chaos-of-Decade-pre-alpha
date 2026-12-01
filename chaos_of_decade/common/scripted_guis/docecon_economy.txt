@@ -1,0 +1,82 @@
+scripted_gui = {
+    docecon_topbar = {
+        context_type = player_context
+        window_name = "docecon_topbar_window"
+        visible = { has_country_flag = docecon_initialized }
+        effects = {
+            docecon_topbar_button_click = {
+                if = {
+                    limit = { has_country_flag = docecon_panel_open }
+                    clr_country_flag = docecon_panel_open
+                }
+                else = {
+                    docecon_ui_update = yes
+                    set_country_flag = docecon_panel_open
+                }
+            }
+        }
+        ai_enabled = { always = no }
+    }
+
+    docecon_panel = {
+        context_type = player_context
+        window_name = "docecon_window"
+        visible = { has_country_flag = docecon_initialized has_country_flag = docecon_panel_open }
+        ai_enabled = { always = no }
+        properties = {
+            gauge_infl = { frame = docecon_ui_infl }
+            gauge_debt = { frame = docecon_ui_debt }
+            bar_rev = { frame = docecon_ui_rev }
+            bar_exp = { frame = docecon_ui_exp }
+            bar_cash = { frame = docecon_ui_cash }
+            bar_credit = { frame = docecon_ui_credit }
+            col_0 = { frame = docecon_ui_col_0 }
+            col_1 = { frame = docecon_ui_col_1 }
+            col_2 = { frame = docecon_ui_col_2 }
+            col_3 = { frame = docecon_ui_col_3 }
+            col_4 = { frame = docecon_ui_col_4 }
+            col_5 = { frame = docecon_ui_col_5 }
+            col_6 = { frame = docecon_ui_col_6 }
+            col_7 = { frame = docecon_ui_col_7 }
+            col_8 = { frame = docecon_ui_col_8 }
+            col_9 = { frame = docecon_ui_col_9 }
+            col_10 = { frame = docecon_ui_col_10 }
+            col_11 = { frame = docecon_ui_col_11 }
+            tax_pips = { frame = docecon_ui_tax }
+            social_pips = { frame = docecon_ui_social }
+            investment_pips = { frame = docecon_ui_investment }
+            defence_pips = { frame = docecon_ui_defence }
+            fin_reserves_mark = { frame = docecon_ui_fin_reserves }
+            fin_loans_mark = { frame = docecon_ui_fin_loans }
+            fin_print_mark = { frame = docecon_ui_fin_print }
+        }
+        triggers = {
+            docecon_tax_up_click_enabled = { check_variable = { docecon_tax < 2 } has_political_power > 9 NOT = { has_country_flag = docecon_tax_adjusted } }
+            docecon_tax_down_click_enabled = { check_variable = { docecon_tax > -2 } has_political_power > 9 NOT = { has_country_flag = docecon_tax_adjusted } }
+            docecon_social_up_click_enabled = { check_variable = { docecon_social < 2 } has_political_power > 9 NOT = { has_country_flag = docecon_social_adjusted } }
+            docecon_social_down_click_enabled = { check_variable = { docecon_social > -2 } has_political_power > 9 NOT = { has_country_flag = docecon_social_adjusted } }
+            docecon_investment_up_click_enabled = { check_variable = { docecon_investment < 2 } has_political_power > 9 NOT = { has_country_flag = docecon_investment_adjusted } }
+            docecon_investment_down_click_enabled = { check_variable = { docecon_investment > -2 } has_political_power > 9 NOT = { has_country_flag = docecon_investment_adjusted } }
+            docecon_defence_up_click_enabled = { check_variable = { docecon_defence < 2 } has_political_power > 9 NOT = { has_country_flag = docecon_defence_adjusted } }
+            docecon_defence_down_click_enabled = { check_variable = { docecon_defence > -2 } has_political_power > 9 NOT = { has_country_flag = docecon_defence_adjusted } }
+            docecon_fin_reserves_click_enabled = { NOT = { check_variable = { docecon_financing = 0 } } has_political_power > 9 NOT = { has_country_flag = docecon_financing_adjusted } }
+            docecon_fin_loans_click_enabled = { NOT = { check_variable = { docecon_financing = 1 } } has_political_power > 9 NOT = { has_country_flag = docecon_financing_adjusted } }
+            docecon_fin_print_click_enabled = { NOT = { check_variable = { docecon_financing = 2 } } has_political_power > 9 NOT = { has_country_flag = docecon_financing_adjusted } docecon_can_emit = yes }
+            fin_note_visible = { docecon_can_emit = no }
+        }
+        effects = {
+            docecon_close_click = { clr_country_flag = docecon_panel_open }
+            docecon_tax_up_click = { add_to_variable = { docecon_tax = 1 } add_political_power = -10 set_country_flag = { flag = docecon_tax_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_tax_down_click = { add_to_variable = { docecon_tax = -1 } add_political_power = -10 set_country_flag = { flag = docecon_tax_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_social_up_click = { add_to_variable = { docecon_social = 1 } add_political_power = -10 set_country_flag = { flag = docecon_social_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_social_down_click = { add_to_variable = { docecon_social = -1 } add_political_power = -10 set_country_flag = { flag = docecon_social_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_investment_up_click = { add_to_variable = { docecon_investment = 1 } add_political_power = -10 set_country_flag = { flag = docecon_investment_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_investment_down_click = { add_to_variable = { docecon_investment = -1 } add_political_power = -10 set_country_flag = { flag = docecon_investment_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_defence_up_click = { add_to_variable = { docecon_defence = 1 } add_political_power = -10 set_country_flag = { flag = docecon_defence_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_defence_down_click = { add_to_variable = { docecon_defence = -1 } add_political_power = -10 set_country_flag = { flag = docecon_defence_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_fin_reserves_click = { set_variable = { docecon_financing = 0 } add_political_power = -10 set_country_flag = { flag = docecon_financing_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_fin_loans_click = { set_variable = { docecon_financing = 1 } add_political_power = -10 set_country_flag = { flag = docecon_financing_adjusted days = 25 } docecon_ui_update = yes }
+            docecon_fin_print_click = { set_variable = { docecon_financing = 2 } add_political_power = -10 set_country_flag = { flag = docecon_financing_adjusted days = 25 } docecon_ui_update = yes }
+        }
+    }
+}

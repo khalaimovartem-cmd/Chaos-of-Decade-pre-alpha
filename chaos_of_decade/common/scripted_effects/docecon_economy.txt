@@ -426,6 +426,11 @@ docecon_month = {
         docecon_update_prices = yes
         docecon_report_values = yes
         docecon_apply_modifiers = yes
+        docecon_push_history = yes
+        if = {
+            limit = { is_ai = no }
+            docecon_ui_update = yes
+        }
     }
 }
 
@@ -434,8 +439,28 @@ docecon_release = {
     if = {
         limit = {
             has_global_flag = docecon_started
-            NOT = { has_country_flag = docecon_initialized }
             FROM = { has_country_flag = docecon_initialized }
+        }
+        # A tag that existed earlier, was annexed and is now released again still
+        # carries its old ledger. Keep its rates, but start the accounts afresh.
+        if = {
+            limit = { has_country_flag = docecon_initialized }
+            set_variable = { docecon_cash = 0 }
+            set_variable = { docecon_debt = 0 }
+            set_variable = { docecon_arrears = 0 }
+            set_variable = { docecon_emission = 0 }
+            set_variable = { docecon_growth = 0 }
+            set_variable = { docecon_tax = 0 }
+            set_variable = { docecon_social = 0 }
+            set_variable = { docecon_investment = 0 }
+            set_variable = { docecon_defence = 0 }
+            set_variable = { docecon_financing = 0 }
+            set_variable = { docecon_industry_previous = num_of_factories }
+            set_variable = { docecon_hist_0 = 0 } set_variable = { docecon_hist_1 = 0 } set_variable = { docecon_hist_2 = 0 }
+            set_variable = { docecon_hist_3 = 0 } set_variable = { docecon_hist_4 = 0 } set_variable = { docecon_hist_5 = 0 }
+            set_variable = { docecon_hist_6 = 0 } set_variable = { docecon_hist_7 = 0 } set_variable = { docecon_hist_8 = 0 }
+            set_variable = { docecon_hist_9 = 0 } set_variable = { docecon_hist_10 = 0 } set_variable = { docecon_hist_11 = 0 }
+            set_variable = { docecon_growth_year = 0 }
         }
         docecon_initialize = yes
         docecon_measure_output = yes

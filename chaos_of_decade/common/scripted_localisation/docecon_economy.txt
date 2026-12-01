@@ -28,3 +28,38 @@ defined_text = {
     }
     text = { localization_key = docecon_unit_billions }
 }
+
+defined_text = {
+    name = GetDoceconInflationValue
+    text = {
+        trigger = { check_variable = { docecon_inflation < 10 } }
+        localization_key = docecon_inflation_low
+    }
+    text = {
+        trigger = { check_variable = { docecon_inflation < 30 } }
+        localization_key = docecon_inflation_mid
+    }
+    text = { localization_key = docecon_inflation_high }
+}
+
+defined_text = {
+    name = GetDoceconDebtValue
+    text = {
+        trigger = { check_variable = { docecon_debt_ratio < 60 } }
+        localization_key = docecon_debt_low
+    }
+    text = {
+        trigger = { check_variable = { docecon_debt_ratio < 100 } }
+        localization_key = docecon_debt_mid
+    }
+    text = { localization_key = docecon_debt_high }
+}
+
+defined_text = {
+    name = GetDoceconArrears
+    text = {
+        trigger = { check_variable = { docecon_arrears > 0 } }
+        localization_key = docecon_arrears_some
+    }
+    text = { localization_key = docecon_arrears_none }
+}

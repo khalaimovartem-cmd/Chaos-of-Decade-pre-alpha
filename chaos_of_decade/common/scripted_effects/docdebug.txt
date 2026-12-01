@@ -1,0 +1,30 @@
+# Debug jumps between scenario branches. Each one reuses the effect or event the
+# normal game uses, so the branch starts with the same state it would have in play.
+
+# Same as the 19 August block in on_daily_SOV, without the date check.
+docdebug_start_coup = {
+    if = {
+        limit = { NOT = { has_global_flag = doc112_day_coup } }
+        set_global_flag = doc112_day_coup
+        set_global_flag = DOC18_august_done
+        set_global_flag = doc112_coup_active
+        every_country = {
+            limit = { is_ai = no }
+            set_country_flag = DOC18_august_on_air
+        }
+        SOV = {
+            set_temp_variable = { doc121_delta = -10 }
+            set_temp_variable = { doc121_reason = 12 }
+            doc112_change = yes
+        }
+    }
+}
+
+# Resolve the coup now instead of waiting for the 21 August event.
+docdebug_close_broadcast = {
+    set_global_flag = doc130_outcome_offered
+    every_country = {
+        limit = { is_ai = no }
+        clr_country_flag = DOC18_august_on_air
+    }
+}
