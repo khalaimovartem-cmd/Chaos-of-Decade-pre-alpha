@@ -21,3 +21,10 @@ NDefines.NGraphics.BORDER_COLOR_SELECTION_STATE_R = 0.27
 NDefines.NGraphics.BORDER_COLOR_SELECTION_STATE_G = 0.85
 NDefines.NGraphics.BORDER_COLOR_SELECTION_STATE_B = 0.89
 NDefines.NMapMode.SELECTED_COUNTRY_HIGHLIGHT_THICKNESS_MULT = 1.5
+
+-- Paper-map style (shader side: DOC_* constants in gfx/FX/constants.fxh).
+-- Countries keep a solid fill at every zoom level, as on a printed map (vanilla 0.0 = fill only when zoomed out).
+NDefines.NGraphics.GRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_COUNTRY = 0.01
+-- No 3D trees on top of the flat fill (vanilla 250 / 350).
+NDefines.NGraphics.TREE_FADE_NEAR = 0.0
+NDefines.NGraphics.TREE_FADE_FAR = 1.0
