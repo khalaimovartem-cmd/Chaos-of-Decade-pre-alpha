@@ -1,0 +1,111 @@
+# Deadline of the collective GKChP (stage II). The committee has a limited time to break
+# the Leningrad group and take the country. Strengthening its power and unity pushes the
+# deadline back; mistakes bring it closer. If time runs out, Yanaev is killed and the
+# committee falls into chaos (placeholder for future content).
+#
+# SOV variables: doc134_days (days left), doc134_unity_prev, doc134_control_prev.
+# Global flags: doc134_gkchp_took_power (Leningrad group broken in time),
+#               doc134_committee_chaos (time ran out).
+# global.doc133_status_yanaev = 12 means Yanaev was killed.
+
+doc134_deadline_start = {
+    if = {
+        limit = { NOT = { has_country_flag = doc134_deadline_set } }
+        set_country_flag = doc134_deadline_set
+        set_country_flag = doc134_deadline_running
+        set_variable = { doc134_days = 90 }
+        set_variable = { doc134_unity_prev = doc132_unity }
+        set_variable = { doc134_control_prev = doc132_control }
+    }
+}
+
+doc134_deadline_stop = {
+    clr_country_flag = doc134_deadline_running
+}
+
+# Temp doc134_amt days are added (negative values bring the end closer).
+doc134_deadline_add = {
+    if = {
+        limit = { has_country_flag = doc134_deadline_running }
+        add_to_variable = { doc134_days = doc134_amt }
+        clamp_variable = { var = doc134_days min = 1 max = 240 }
+    }
+}
+
+doc134_deadline_daily = {
+    if = {
+        limit = { has_country_flag = doc134_deadline_running }
+        add_to_variable = { doc134_days = -1 }
+        if = {
+            limit = { check_variable = { doc134_days < 1 } }
+            doc134_deadline_expire = yes
+        }
+    }
+}
+
+# Every gain or loss of committee unity and governability moves the deadline,
+# whatever caused it: focuses, events, decisions or actions in the window.
+doc134_deadline_weekly = {
+    if = {
+        limit = { has_country_flag = doc134_deadline_running }
+        set_temp_variable = { doc134_amt = doc132_unity }
+        subtract_from_temp_variable = { doc134_amt = doc134_unity_prev }
+        multiply_temp_variable = { doc134_amt = 0.5 }
+        set_temp_variable = { doc134_t = doc132_control }
+        subtract_from_temp_variable = { doc134_t = doc134_control_prev }
+        multiply_temp_variable = { doc134_t = 0.3 }
+        add_to_temp_variable = { doc134_amt = doc134_t }
+        # A divided committee loses time on its own.
+        if = { limit = { check_variable = { doc132_unity < 35 } } add_to_temp_variable = { doc134_amt = -2 } }
+        if = { limit = { check_variable = { doc132_unity > 64 } } add_to_temp_variable = { doc134_amt = 1 } }
+        doc134_deadline_add = yes
+        set_variable = { doc134_unity_prev = doc132_unity }
+        set_variable = { doc134_control_prev = doc132_control }
+        if = {
+            limit = { check_variable = { doc134_days < 31 } NOT = { has_country_flag = doc134_warned } }
+            set_country_flag = doc134_warned
+            country_event = { id = doc134.1 days = 1 }
+        }
+    }
+}
+
+# The Leningrad group is broken in time: the committee has taken the country.
+doc134_deadline_won = {
+    if = {
+        limit = { has_country_flag = doc134_deadline_running }
+        doc134_deadline_stop = yes
+        set_global_flag = doc134_gkchp_took_power
+    }
+}
+
+doc134_deadline_expire = {
+    if = {
+        limit = { NOT = { has_global_flag = doc134_committee_chaos } }
+        doc134_deadline_stop = yes
+        set_global_flag = doc134_committee_chaos
+        set_country_flag = doc134_committee_chaos
+        set_variable = { global.doc133_status_yanaev = 12 }
+        if = { limit = { has_character = DOC130_yanaev } retire_character = DOC130_yanaev }
+        doc132_interim_government = yes
+        if = { limit = { has_idea = DOC132_committee } remove_ideas = DOC132_committee }
+        add_ideas = DOC134_committee_chaos
+        add_stability = -0.10
+        country_event = { id = doc134.2 }
+        news_event = { id = doc134.3 hours = 12 }
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+# Focus rewards that move the deadline; the tooltip shows the player the shift.
+doc134_focus_plus_small = {
+    custom_effect_tooltip = DOC134_plus_3_tt
+    hidden_effect = { set_temp_variable = { doc134_amt = 3 } doc134_deadline_add = yes }
+}
+doc134_focus_plus_big = {
+    custom_effect_tooltip = DOC134_plus_7_tt
+    hidden_effect = { set_temp_variable = { doc134_amt = 7 } doc134_deadline_add = yes }
+}
+doc134_focus_minus = {
+    custom_effect_tooltip = DOC134_minus_5_tt
+    hidden_effect = { set_temp_variable = { doc134_amt = -5 } doc134_deadline_add = yes }
+}

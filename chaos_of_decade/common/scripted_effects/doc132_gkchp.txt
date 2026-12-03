@@ -1780,6 +1780,7 @@ doc132_sel_deal = {
 doc132_rsr_check = {
     if = {
         limit = {
+            NOT = { has_global_flag = doc134_committee_chaos }
             check_variable = { doc132_stage = 0 }
             has_country_flag = doc132_moscow_full
             check_variable = { doc132_center > 59 }
@@ -1794,6 +1795,7 @@ doc132_rsr_check = {
     }
     if = {
         limit = {
+            NOT = { has_global_flag = doc134_committee_chaos }
             check_variable = { doc132_stage = 1 }
             check_variable = { doc132_center > 89 }
             NOT = { has_country_flag = doc132_final_pending }
@@ -1805,6 +1807,7 @@ doc132_rsr_check = {
     # The centre has lost the struggle for Russia.
     if = {
         limit = {
+            NOT = { has_global_flag = doc134_committee_chaos }
             check_variable = { doc132_stage < 2 }
             has_variable = doc132_center
             doc132_regime = yes
@@ -1821,6 +1824,7 @@ doc132_rsr_check = {
 # (the centre's influence falls to zero) or through a treaty with it. The Union then
 # falls apart along the historical line: Belovezha now, the last act of the Union later.
 doc132_leningrad_prevails = {
+    doc134_deadline_stop = yes
     if = {
         limit = { NOT = { has_global_flag = doc132_leningrad_won } }
         set_global_flag = doc132_leningrad_won
@@ -1852,6 +1856,7 @@ doc132_leningrad_prevails = {
 }
 
 doc132_rsr_victory = {
+    doc134_deadline_won = yes
     set_variable = { doc132_stage = 2 }
     set_variable = { doc132_center = 100 }
     set_country_flag = doc132_rsr_resolved
@@ -1957,6 +1962,7 @@ doc132_weekly = {
     doc112_count_members = yes
     doc132_signs = yes
     doc132_ai_week = yes
+    doc134_deadline_weekly = yes
     doc133_weekly = yes
     doc132_bound = yes
 }
@@ -2049,6 +2055,7 @@ doc132_conflicts = {
 
 doc132_daily = {
     if = { limit = { has_country_flag = doc133_opp_active } docopp_daily = yes }
+    doc134_deadline_daily = yes
     if = {
         limit = { NOT = { has_country_flag = doc132_week } }
         set_country_flag = { flag = doc132_week days = 7 value = 1 }
@@ -2098,6 +2105,7 @@ doc132_initialize = {
         add_ideas = DOC132_committee
         add_dynamic_modifier = { modifier = DOC132_pressure }
         doc132_republics_init = yes
+        doc134_deadline_start = yes
         set_temp_variable = { doc132_amt = 0 }
         doc132_after_influence = yes
         doc132_bound = yes

@@ -61,3 +61,7 @@
  docdebug_opp_win_test_desc:0 "Sets control 90 and opposition 10 everywhere, counts two weeks of stabilisation and runs the weekly update. Any leader but Yanaev wins."
  docdebug_opp_lose_test:0 "Russian opposition: test defeat"
  docdebug_opp_lose_test_desc:0 "For Yanaev sets disintegration to 99, so the crisis chain runs to its end within weeks. For other leaders sets control 15 and opposition 70 everywhere and counts three weeks of critical state."
+ docdebug_deadline_short:0 "GKChP: the deadline expires in 3 days"
+ docdebug_deadline_short_desc:0 "Leaves the committee 3 days. If the Leningrad group is not broken by then, Yanaev is killed and the committee falls into chaos."
+ docdebug_deadline_more:0 "GKChP: deadline +30 days"
+ docdebug_deadline_more_desc:0 "Gives the committee 30 more days."

@@ -1,0 +1,34 @@
+add_namespace = doc134
+
+# Thirty days left.
+country_event = {
+    id = doc134.1
+    title = doc134.1.t
+    desc = doc134.1.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    trigger = { tag = SOV has_country_flag = doc134_deadline_running }
+    option = { name = doc134.1.a ai_chance = { base = 1 } custom_effect_tooltip = doc134.1.a.tt }
+}
+
+# Time has run out.
+country_event = {
+    id = doc134.2
+    title = doc134.2.t
+    desc = doc134.2.d
+    picture = GFX_DOC132_picture_empty
+    is_triggered_only = yes
+    trigger = { tag = SOV }
+    option = { name = doc134.2.a ai_chance = { base = 1 } custom_effect_tooltip = doc134.2.a.tt }
+}
+
+news_event = {
+    id = doc134.3
+    title = doc134.3.t
+    desc = doc134.3.d
+    picture = GFX_DOC112_news_august
+    is_triggered_only = yes
+    major = yes
+    option = { name = doc134.3.a trigger = { NOT = { tag = SOV } } }
+    option = { name = doc134.3.b trigger = { tag = SOV } }
+}

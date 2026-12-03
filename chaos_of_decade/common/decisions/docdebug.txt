@@ -412,4 +412,20 @@ docdebug_category = {
         }
         ai_will_do = { factor = 0 }
     }
+
+    docdebug_deadline_short = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 0
+        visible = { doc132_regime = yes SOV = { has_country_flag = doc134_deadline_running } }
+        complete_effect = { SOV = { set_variable = { doc134_days = 3 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_deadline_more = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { doc132_regime = yes SOV = { has_country_flag = doc134_deadline_running } }
+        complete_effect = { SOV = { set_temp_variable = { doc134_amt = 30 } doc134_deadline_add = yes } }
+        ai_will_do = { factor = 0 }
+    }
 }

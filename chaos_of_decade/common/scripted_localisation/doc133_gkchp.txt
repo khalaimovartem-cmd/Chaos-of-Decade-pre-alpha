@@ -55,6 +55,7 @@ defined_text = {
     text = { trigger = { check_variable = { global.doc133_status_yanaev = 5 } } localization_key = DOC133_status_5 }
     text = { trigger = { check_variable = { global.doc133_status_yanaev = 6 } } localization_key = DOC133_status_6 }
     text = { trigger = { check_variable = { global.doc133_status_yanaev = 7 } } localization_key = DOC133_status_7 }
+    text = { trigger = { check_variable = { global.doc133_status_yanaev = 12 } } localization_key = DOC133_status_12 }
     text = { localization_key = DOC133_status_8 }
 }
 defined_text = {
@@ -95,4 +96,12 @@ defined_text = {
     text = { trigger = { check_variable = { global.doc133_status_pugo = 6 } } localization_key = DOC133_status_6 }
     text = { trigger = { check_variable = { global.doc133_status_pugo = 7 } } localization_key = DOC133_status_7 }
     text = { localization_key = DOC133_status_8 }
+}
+
+# Text to the right of the GKChP tabs: political power, and the committee's deadline while it runs.
+defined_text = {
+    name = GetDoc134Hint
+    text = { trigger = { has_country_flag = doc134_deadline_running } localization_key = DOC134_hint_running }
+    text = { trigger = { has_country_flag = doc134_committee_chaos } localization_key = DOC134_hint_chaos }
+    text = { localization_key = DOC132_tab_hint_orig }
 }

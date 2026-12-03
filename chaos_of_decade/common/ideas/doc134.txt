@@ -1,0 +1,11 @@
+ideas = {
+    country = {
+        # The committee after Yanaev's death: nobody can give binding orders.
+        DOC134_committee_chaos = {
+            picture = DOC130_idea_paralysis
+            removal_cost = -1
+            allowed = { original_tag = SOV }
+            modifier = { stability_factor = -0.15 political_power_factor = -0.30 }
+        }
+    }
+}
