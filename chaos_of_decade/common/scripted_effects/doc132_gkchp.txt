@@ -2414,6 +2414,7 @@ doc132_rsr_inherits = {
         }
         RSR = {
             annex_country = { target = SOV transfer_troops = yes }
+            set_capital = { state = 219 }
             if = {
                 limit = { has_country_flag = doc132_ruler_yazov }
                 recruit_character = DOC132_yazov_rsr

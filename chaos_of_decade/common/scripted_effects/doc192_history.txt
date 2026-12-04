@@ -1,0 +1,534 @@
+# Russia after the failed August coup, August 1991 - December 1992.
+# Economy: GDP in billions, fiscal amounts in hundreds of millions of 1990 dollars,
+# inflation as a modelled annual rate (see docecon_economy.txt).
+
+# ---------- President and Congress ----------
+
+# RSR scope. The conflict with the Congress replaces the dual power with the Kremlin.
+doc192_start_politics = {
+    if = {
+        limit = {
+            has_global_flag = doc112_coup_failed
+            NOT = { has_power_balance = { id = DOC192_power } }
+        }
+        set_power_balance = { id = DOC192_power left_side = DOC192_president_side right_side = DOC192_congress_side set_value = -0.25 }
+        # Shifts earned before the balance existed are applied now.
+        while_loop_effect = {
+            limit = { check_variable = { doc192_pending < -0.019 } }
+            add_power_balance_value = { id = DOC192_power value = -0.02 }
+            add_to_variable = { doc192_pending = 0.02 }
+        }
+        while_loop_effect = {
+            limit = { check_variable = { doc192_pending > 0.019 } }
+            add_power_balance_value = { id = DOC192_power value = 0.02 }
+            subtract_from_variable = { doc192_pending = 0.02 }
+        }
+        set_variable = { doc192_pending = 0 }
+        set_country_flag = doc192_politics_started
+    }
+}
+
+doc192_on_dissolution = {
+    if = {
+        limit = { has_global_flag = doc112_coup_failed }
+        doc192_start_politics = yes
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+# Shifts of the balance; negative values strengthen the President, positive ones the Congress.
+doc192_president_small = {
+    if = { limit = { has_power_balance = { id = DOC192_power } } add_power_balance_value = { id = DOC192_power value = -0.03 } }
+    else = { custom_effect_tooltip = DOC192_pending_president_tt hidden_effect = { subtract_from_variable = { doc192_pending = 0.03 } } }
+}
+doc192_president = {
+    if = { limit = { has_power_balance = { id = DOC192_power } } add_power_balance_value = { id = DOC192_power value = -0.06 } }
+    else = { custom_effect_tooltip = DOC192_pending_president_tt hidden_effect = { subtract_from_variable = { doc192_pending = 0.06 } } }
+}
+doc192_president_large = {
+    if = { limit = { has_power_balance = { id = DOC192_power } } add_power_balance_value = { id = DOC192_power value = -0.10 } }
+    else = { custom_effect_tooltip = DOC192_pending_president_tt hidden_effect = { subtract_from_variable = { doc192_pending = 0.10 } } }
+}
+doc192_congress_small = {
+    if = { limit = { has_power_balance = { id = DOC192_power } } add_power_balance_value = { id = DOC192_power value = 0.03 } }
+    else = { custom_effect_tooltip = DOC192_pending_congress_tt hidden_effect = { add_to_variable = { doc192_pending = 0.03 } } }
+}
+doc192_congress = {
+    if = { limit = { has_power_balance = { id = DOC192_power } } add_power_balance_value = { id = DOC192_power value = 0.06 } }
+    else = { custom_effect_tooltip = DOC192_pending_congress_tt hidden_effect = { add_to_variable = { doc192_pending = 0.06 } } }
+}
+doc192_congress_large = {
+    if = { limit = { has_power_balance = { id = DOC192_power } } add_power_balance_value = { id = DOC192_power value = 0.10 } }
+    else = { custom_effect_tooltip = DOC192_pending_congress_tt hidden_effect = { add_to_variable = { doc192_pending = 0.10 } } }
+}
+
+# ---------- Economy ----------
+
+# 2 January 1992. Prices are freed at once; the shortage ends and the savings melt.
+doc192_liberalize_prices = {
+    custom_effect_tooltip = DOC192_prices_tt
+    hidden_effect = {
+        set_variable = { docecon_inflation = 1500 }
+        set_variable = { docecon_price_anchor = 1200 }
+        set_variable = { docecon_trend = -15 }
+        # The ruble zone imports the shock: the other republics still use the same money.
+        every_country = {
+            limit = { doc192_ruble_republic = yes }
+            add_to_variable = { docecon_inflation = 500 }
+            add_to_variable = { docecon_price_anchor = 400 }
+        }
+    }
+    if = {
+        limit = { has_idea = DOC19_legacy }
+        swap_ideas = { remove_idea = DOC19_legacy add_idea = DOC192_market }
+    }
+    else = { add_ideas = DOC192_market }
+    add_timed_idea = { idea = DOC192_price_shock days = 240 }
+    add_stability = -0.05
+}
+
+# The gradual path keeps the main prices under control for another year.
+doc192_gradual_prices = {
+    custom_effect_tooltip = DOC192_gradual_prices_tt
+    hidden_effect = {
+        set_variable = { docecon_inflation = 400 }
+        set_variable = { docecon_price_anchor = 300 }
+        set_variable = { docecon_trend = -9 }
+        every_country = {
+            limit = { doc192_ruble_republic = yes }
+            add_to_variable = { docecon_inflation = 150 }
+            add_to_variable = { docecon_price_anchor = 120 }
+        }
+    }
+    add_timed_idea = { idea = DOC192_price_rise days = 180 }
+    add_stability = -0.02
+}
+
+doc192_budget_cuts = {
+    custom_effect_tooltip = DOC192_budget_cuts_tt
+    hidden_effect = {
+        subtract_from_variable = { docecon_expense_base = 3 }
+        clamp_variable = { var = docecon_expense_base min = 10 }
+    }
+}
+
+doc192_imf_loan = {
+    custom_effect_tooltip = DOC192_imf_loan_tt
+    hidden_effect = {
+        add_to_variable = { docecon_cash = 10 }
+        add_to_variable = { docecon_debt = 10 }
+    }
+}
+
+doc192_small_loan = {
+    custom_effect_tooltip = DOC192_small_loan_tt
+    hidden_effect = {
+        add_to_variable = { docecon_cash = 5 }
+        add_to_variable = { docecon_debt = 5 }
+    }
+}
+
+# The Central Bank credits industry: output holds up, prices run again.
+doc192_credit_emission = {
+    custom_effect_tooltip = DOC192_credit_emission_tt
+    hidden_effect = {
+        add_to_variable = { docecon_price_anchor = 500 }
+        add_to_variable = { docecon_trend = 2 }
+    }
+}
+
+doc192_industry_credits = {
+    custom_effect_tooltip = DOC192_industry_credits_tt
+    hidden_effect = {
+        add_to_variable = { docecon_price_anchor = 300 }
+        add_to_variable = { docecon_trend = 2 }
+    }
+}
+
+doc192_stabilize = {
+    custom_effect_tooltip = DOC192_stabilize_tt
+    hidden_effect = {
+        multiply_variable = { docecon_price_anchor = 0.6 }
+        subtract_from_variable = { docecon_expense_base = 1 }
+        clamp_variable = { var = docecon_expense_base min = 10 }
+    }
+}
+
+doc192_privatize = {
+    custom_effect_tooltip = DOC192_privatize_tt
+    hidden_effect = {
+        add_to_variable = { docecon_trend = 1 }
+        add_to_variable = { docecon_revenue_base = 0.5 }
+    }
+}
+
+# July 1992: Russia separates the non-cash rubles of the other republics.
+doc192_ruble_split = {
+    custom_effect_tooltip = DOC192_ruble_split_tt
+    hidden_effect = {
+        subtract_from_variable = { docecon_price_anchor = 200 }
+        clamp_variable = { var = docecon_price_anchor min = 4 }
+        every_country = {
+            limit = { doc192_ruble_republic = yes }
+            add_to_variable = { docecon_price_anchor = 150 }
+            add_stability = -0.02
+        }
+    }
+}
+
+doc192_ruble_common = {
+    custom_effect_tooltip = DOC192_ruble_common_tt
+    hidden_effect = {
+        add_to_variable = { docecon_price_anchor = 150 }
+        every_country = {
+            limit = { doc192_ruble_republic = yes }
+            add_stability = 0.01
+        }
+    }
+}
+
+# The ministries of the Union pass to Russia while the Union still exists.
+doc192_take_ministries = {
+    if = {
+        limit = { country_exists = SOV NOT = { has_global_flag = doc112_dissolved } }
+        custom_effect_tooltip = DOC192_union_weaker_tt
+        hidden_effect = {
+            SOV = {
+                set_temp_variable = { doc121_delta = -3 }
+                set_temp_variable = { doc121_reason = 22 }
+                doc130_apply_viability = yes
+            }
+        }
+    }
+    custom_effect_tooltip = DOC192_revenue_tt
+    hidden_effect = { add_to_variable = { docecon_revenue_base = 1 } }
+}
+
+# ---------- Collective security ----------
+
+doc192_collective_security = {
+    if = {
+        limit = { NOT = { is_faction_leader = yes } }
+        create_faction = DOC192_cst
+    }
+    custom_effect_tooltip = DOC192_cst_tt
+    hidden_effect = {
+        every_country = {
+            limit = {
+                OR = { tag = KAZ tag = UZB tag = KYR tag = TAJ tag = ARM }
+                doc192_free_republic = yes
+                is_in_faction = no
+            }
+            country_event = { id = doc192.60 }
+        }
+    }
+}
+
+# ---------- Weekly politics ----------
+
+doc192_weekly = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = doc192_week_cooldown }
+            has_power_balance = { id = DOC192_power }
+        }
+        set_country_flag = { flag = doc192_week_cooldown days = 7 }
+        # High inflation and a weak government feed the Congress opposition.
+        if = {
+            limit = { check_variable = { docecon_inflation > 300 } }
+            add_power_balance_value = { id = DOC192_power value = 0.01 }
+        }
+        if = {
+            limit = { has_stability < 0.35 }
+            add_power_balance_value = { id = DOC192_power value = 0.01 }
+        }
+        if = {
+            limit = { has_idea = DOC192_extra_powers check_variable = { docecon_inflation < 300 } }
+            add_power_balance_value = { id = DOC192_power value = -0.005 }
+        }
+    }
+}
+
+doc192_daily = {
+    doc192_republics_tick = yes
+    if = {
+        limit = { has_global_flag = doc112_dissolved }
+        doc192_russia_calendar = yes
+        doc192_weekly = yes
+    }
+}
+
+# ---------- Russian calendar of 1992 ----------
+
+doc192_russia_calendar = {
+    if = {
+        limit = { NOT = { date < 1992.2.23 } NOT = { has_global_flag = doc192_day_february } }
+        set_global_flag = doc192_day_february
+        country_event = { id = doc192.10 }
+    }
+    if = {
+        limit = { NOT = { date < 1992.3.31 } NOT = { has_global_flag = doc192_day_federation } }
+        set_global_flag = doc192_day_federation
+        country_event = { id = doc192.11 }
+    }
+    if = {
+        limit = { NOT = { date < 1992.4.6 } NOT = { has_global_flag = doc192_day_sixth } }
+        set_global_flag = doc192_day_sixth
+        country_event = { id = doc192.40 }
+    }
+    if = {
+        limit = { NOT = { date < 1992.7.17 } NOT = { has_global_flag = doc192_day_bank } has_country_flag = doc192_course_gaidar }
+        set_global_flag = doc192_day_bank
+        country_event = { id = doc192.45 }
+    }
+    if = {
+        limit = { NOT = { date < 1992.8.14 } NOT = { has_global_flag = doc192_day_abkhazia } }
+        set_global_flag = doc192_day_abkhazia
+        country_event = { id = doc192.46 }
+        every_country = {
+            limit = { is_ai = no NOT = { tag = RSR } }
+            news_event = { id = doc192_world.14 }
+        }
+        if = {
+            limit = { country_exists = GEO GEO = { doc192_free_republic = yes } }
+            GEO = { if = { limit = { NOT = { has_idea = DOC192_georgia_strife } } add_ideas = DOC192_georgia_strife } }
+        }
+    }
+    if = {
+        limit = { NOT = { date < 1992.10.31 } NOT = { has_global_flag = doc192_day_prigorodny } }
+        set_global_flag = doc192_day_prigorodny
+        country_event = { id = doc192.47 }
+    }
+    if = {
+        limit = { NOT = { date < 1992.11.30 } NOT = { has_global_flag = doc192_day_court } has_country_flag = doc192_cpsu_banned }
+        set_global_flag = doc192_day_court
+        country_event = { id = doc192.48 }
+    }
+    if = {
+        limit = { NOT = { date < 1992.12.1 } NOT = { has_global_flag = doc192_day_seventh } }
+        set_global_flag = doc192_day_seventh
+        country_event = { id = doc192.70 }
+    }
+}
+
+# ---------- The former republics, 1991-1992 ----------
+
+doc192_republics_tick = {
+    # 23 September 1991: Rakhmon Nabiyev returns to the head of Tajikistan.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_nabiyev } OR = { NOT = { date < 1991.9.23 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_nabiyev
+        if = {
+            limit = { country_exists = TAJ }
+            TAJ = {
+                recruit_character = DOC192_nabiyev
+                promote_character = { character = DOC192_nabiyev ideology = marxism }
+                if = { limit = { has_character = DOC_TAJ_leader } retire_character = DOC_TAJ_leader }
+            }
+        }
+    }
+    # 29 December 1991: Islam Karimov wins the first presidential election of Uzbekistan.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_karimov } OR = { NOT = { date < 1991.12.29 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_karimov
+        if = {
+            limit = { country_exists = UZB UZB = { doc192_free_republic = yes } }
+            UZB = { if = { limit = { has_character = DOC_UZB_leader } DOC_UZB_leader = { add_country_leader_trait = DOC19_elected } } }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.1 } }
+        }
+    }
+    # 6 January 1992: Zviad Gamsakhurdia leaves Tbilisi; the Military Council takes power.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_tbilisi } OR = { NOT = { date < 1992.1.6 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_tbilisi
+        if = {
+            limit = { country_exists = GEO GEO = { doc192_free_republic = yes } }
+            GEO = {
+                recruit_character = DOC192_georgia_council
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_popularities = { democratic = 45 neutrality = 50 communism = 5 }
+                promote_character = { character = DOC192_georgia_council ideology = despotism }
+                if = { limit = { has_character = DOC_GEO_leader } retire_character = DOC_GEO_leader }
+                add_ideas = DOC192_georgia_strife
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.2 } }
+        }
+    }
+    # 19 February 1992: the new flag of Turkmenistan.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_ashgabat_flag } OR = { NOT = { date < 1992.2.19 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_ashgabat_flag
+        if = { limit = { country_exists = TMS TMS = { doc192_free_republic = yes } } TMS = { set_cosmetic_tag = TMS_DOC192 } }
+    }
+    # 2 March 1992: fighting on the Dniester.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_dniester } OR = { NOT = { date < 1992.3.2 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_dniester
+        if = { limit = { country_exists = MOL MOL = { doc192_free_republic = yes } } MOL = { add_ideas = DOC192_dniester_war } }
+    }
+    # 3 March 1992: the new flag of Kyrgyzstan.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_bishkek_flag } OR = { NOT = { date < 1992.3.3 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_bishkek_flag
+        if = { limit = { country_exists = KYR KYR = { doc192_free_republic = yes } } KYR = { set_cosmetic_tag = KYR_DOC192 } }
+    }
+    # 6 March 1992: Ayaz Mutalibov resigns after Khojaly; Yagub Mammadov acts as head of state.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_mutalibov } OR = { NOT = { date < 1992.3.6 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_mutalibov
+        if = {
+            limit = { country_exists = AZR AZR = { doc192_free_republic = yes } }
+            AZR = {
+                recruit_character = DOC192_mammadov
+                promote_character = { character = DOC192_mammadov ideology = marxism }
+                if = { limit = { has_character = DOC_AZR_leader } retire_character = DOC_AZR_leader }
+                if = { limit = { NOT = { has_idea = DOC192_karabakh_war } } add_ideas = DOC192_karabakh_war }
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.3 } }
+        }
+    }
+    # 10 March 1992: Eduard Shevardnadze heads the State Council of Georgia.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_shevardnadze } OR = { NOT = { date < 1992.3.10 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_shevardnadze
+        if = {
+            limit = { country_exists = GEO GEO = { doc192_free_republic = yes } }
+            GEO = {
+                recruit_character = DOC192_shevardnadze
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 60 neutrality = 35 communism = 5 }
+                promote_character = { character = DOC192_shevardnadze ideology = liberalism }
+                if = { limit = { has_character = DOC192_georgia_council } retire_character = DOC192_georgia_council }
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.4 } }
+        }
+    }
+    # 5 May 1992: the confrontation in Dushanbe turns into a civil war.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_dushanbe_war } OR = { NOT = { date < 1992.5.5 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_dushanbe_war
+        if = {
+            limit = { country_exists = TAJ TAJ = { doc192_free_republic = yes } }
+            TAJ = { add_ideas = DOC192_tajik_war }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.5 } }
+        }
+    }
+    # 4 June 1992: the new flag of Kazakhstan.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_almaty_flag } OR = { NOT = { date < 1992.6.4 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_almaty_flag
+        if = { limit = { country_exists = KAZ KAZ = { doc192_free_republic = yes } } KAZ = { set_cosmetic_tag = KAZ_DOC192 } }
+    }
+    # 16 June 1992: Abulfaz Elchibey, elected on 7 June, takes office in Baku.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_elchibey } OR = { NOT = { date < 1992.6.16 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_elchibey
+        if = {
+            limit = { country_exists = AZR AZR = { doc192_free_republic = yes } }
+            AZR = {
+                recruit_character = DOC192_elchibey
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 55 communism = 25 neutrality = 20 }
+                promote_character = { character = DOC192_elchibey ideology = conservatism }
+                DOC192_elchibey = { add_country_leader_trait = DOC19_elected }
+                if = { limit = { has_character = DOC192_mammadov } retire_character = DOC192_mammadov }
+                if = { limit = { has_character = DOC_AZR_leader } retire_character = DOC_AZR_leader }
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.6 } }
+        }
+    }
+    # 21 June 1992: Saparmurat Niyazov is elected unopposed.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_niyazov } OR = { NOT = { date < 1992.6.21 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_niyazov
+        if = {
+            limit = { country_exists = TMS TMS = { doc192_free_republic = yes } }
+            TMS = { if = { limit = { has_character = DOC_TMS_leader } DOC_TMS_leader = { add_country_leader_trait = DOC19_elected } } }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.7 } }
+        }
+    }
+    # 21 July 1992: the ceasefire on the Dniester.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_dniester_peace } OR = { NOT = { date < 1992.7.21 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_dniester_peace
+        if = {
+            limit = { country_exists = MOL MOL = { has_idea = DOC192_dniester_war } }
+            MOL = { swap_ideas = { remove_idea = DOC192_dniester_war add_idea = DOC192_dniester_frozen } }
+        }
+    }
+    # 7 September 1992: Rakhmon Nabiyev is forced to resign at Dushanbe airport.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_iskandarov } OR = { NOT = { date < 1992.9.7 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_iskandarov
+        if = {
+            limit = { country_exists = TAJ TAJ = { doc192_free_republic = yes } }
+            TAJ = {
+                recruit_character = DOC192_iskandarov
+                promote_character = { character = DOC192_iskandarov ideology = marxism }
+                if = { limit = { has_character = DOC192_nabiyev } retire_character = DOC192_nabiyev }
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.8 } }
+        }
+    }
+    # 6 October 1992: Lennart Meri becomes President of Estonia.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_meri } OR = { NOT = { date < 1992.10.6 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_meri
+        if = {
+            limit = { country_exists = EST EST = { doc192_free_republic = yes } }
+            EST = {
+                recruit_character = DOC192_meri
+                promote_character = { character = DOC192_meri ideology = conservatism }
+                DOC192_meri = { add_country_leader_trait = DOC19_elected }
+                if = { limit = { has_character = DOC_EST_leader } retire_character = DOC_EST_leader }
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.9 } }
+        }
+    }
+    # 11 October 1992: Shevardnadze is elected Chairman of the Parliament of Georgia.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_tbilisi_vote } OR = { NOT = { date < 1992.10.11 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_tbilisi_vote
+        if = {
+            limit = { country_exists = GEO GEO = { doc192_free_republic = yes has_character = DOC192_shevardnadze } }
+            GEO = { DOC192_shevardnadze = { add_country_leader_trait = DOC19_elected } }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.10 } }
+        }
+    }
+    # 19 November 1992: Emomali Rahmonov is elected in Khujand.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_rahmonov } OR = { NOT = { date < 1992.11.19 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_rahmonov
+        if = {
+            limit = { country_exists = TAJ TAJ = { doc192_free_republic = yes } }
+            TAJ = {
+                recruit_character = DOC192_rahmonov
+                promote_character = { character = DOC192_rahmonov ideology = marxism }
+                if = { limit = { has_character = DOC192_iskandarov } retire_character = DOC192_iskandarov }
+                if = { limit = { has_character = DOC192_nabiyev } retire_character = DOC192_nabiyev }
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.11 } }
+        }
+    }
+    # 24 November 1992: the new flag of Tajikistan.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_dushanbe_flag } OR = { NOT = { date < 1992.11.24 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_dushanbe_flag
+        if = { limit = { country_exists = TAJ TAJ = { doc192_free_republic = yes } } TAJ = { set_cosmetic_tag = TAJ_DOC192 } }
+    }
+    # 25 November 1992: Algirdas Brazauskas heads Lithuania after the Seimas election.
+    if = {
+        limit = { NOT = { has_global_flag = doc192_day_brazauskas } OR = { NOT = { date < 1992.11.25 } doc192_calendar_forced = yes } }
+        set_global_flag = doc192_day_brazauskas
+        if = {
+            limit = { country_exists = LIT LIT = { doc192_free_republic = yes } }
+            LIT = {
+                recruit_character = DOC192_brazauskas
+                promote_character = { character = DOC192_brazauskas ideology = socialism }
+                if = { limit = { has_character = DOC_LIT_leader } retire_character = DOC_LIT_leader }
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc192_world.12 } }
+        }
+    }
+    clr_global_flag = doc192_debug_calendar
+}

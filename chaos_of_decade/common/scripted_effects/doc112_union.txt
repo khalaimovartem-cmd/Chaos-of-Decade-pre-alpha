@@ -775,6 +775,11 @@ doc112_final_transfer = {
                 RSR = { change_tag_from = SOV }
             }
             RSR = { annex_country = { target = SOV transfer_troops = yes } }
+            # Moscow passes to Russia with the rest of the Union and becomes its capital again.
+            RSR = {
+                set_capital = { state = 219 }
+                doc192_on_dissolution = yes
+            }
         }
 
     }
@@ -840,6 +845,8 @@ doc130_end_dual_power = {
                     limit = { has_power_balance = { id = DOC19_rsr_balance } }
                     remove_power_balance = { id = DOC19_rsr_balance }
                 }
+                # After August the dual power with the Kremlin turns into the conflict with the Congress.
+                doc192_start_politics = yes
             }
         }
     }
@@ -1087,6 +1094,8 @@ doc121_coup_failure = {
             add_stability = 0.05
             add_political_power = 30
             country_event = { id = doc130_august.22 }
+            # The old RSFSR branch gives way to the branch of the post-August Russia.
+            mark_focus_tree_layout_dirty = yes
         }
         UKR = { set_variable = { doc112_stance = 5 } }
         BLR = { set_variable = { doc112_stance = 7 } }
@@ -1335,6 +1344,7 @@ doc112_calendar_tick = {
             }
             RSR = {
                 set_cosmetic_tag = RSR_DOC112_AUG
+                set_portraits = { character = DOC_RSR_leader civilian = { large = "gfx/leaders/DOC/DOC192_yeltsin_federation.dds" } }
             }
         }
     }

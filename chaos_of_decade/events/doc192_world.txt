@@ -1,0 +1,131 @@
+add_namespace = doc192_world
+
+news_event = {
+    id = doc192_world.1
+    title = doc192_world.1.t
+    desc = doc192_world.1.d
+    picture = GFX_DOC192_news_1
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.1.a }
+}
+
+news_event = {
+    id = doc192_world.2
+    title = doc192_world.2.t
+    desc = doc192_world.2.d
+    picture = GFX_DOC192_news_2
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.2.a }
+}
+
+news_event = {
+    id = doc192_world.3
+    title = doc192_world.3.t
+    desc = doc192_world.3.d
+    picture = GFX_DOC192_news_3
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.3.a }
+}
+
+news_event = {
+    id = doc192_world.4
+    title = doc192_world.4.t
+    desc = doc192_world.4.d
+    picture = GFX_DOC192_news_4
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.4.a }
+}
+
+news_event = {
+    id = doc192_world.5
+    title = doc192_world.5.t
+    desc = doc192_world.5.d
+    picture = GFX_DOC192_news_5
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.5.a }
+}
+
+news_event = {
+    id = doc192_world.6
+    title = doc192_world.6.t
+    desc = doc192_world.6.d
+    picture = GFX_DOC192_news_6
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.6.a }
+}
+
+news_event = {
+    id = doc192_world.7
+    title = doc192_world.7.t
+    desc = doc192_world.7.d
+    picture = GFX_DOC192_news_7
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.7.a }
+}
+
+news_event = {
+    id = doc192_world.8
+    title = doc192_world.8.t
+    desc = doc192_world.8.d
+    picture = GFX_DOC192_news_8
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.8.a }
+}
+
+news_event = {
+    id = doc192_world.9
+    title = doc192_world.9.t
+    desc = doc192_world.9.d
+    picture = GFX_DOC192_news_9
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.9.a }
+}
+
+news_event = {
+    id = doc192_world.10
+    title = doc192_world.10.t
+    desc = doc192_world.10.d
+    picture = GFX_DOC192_news_10
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.10.a }
+}
+
+news_event = {
+    id = doc192_world.11
+    title = doc192_world.11.t
+    desc = doc192_world.11.d
+    picture = GFX_DOC192_news_11
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.11.a }
+}
+
+news_event = {
+    id = doc192_world.12
+    title = doc192_world.12.t
+    desc = doc192_world.12.d
+    picture = GFX_DOC192_news_12
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.12.a }
+}
+
+news_event = {
+    id = doc192_world.14
+    title = doc192_world.14.t
+    desc = doc192_world.14.d
+    picture = GFX_DOC192_news_14
+    is_triggered_only = yes
+    major = no
+    option = { name = doc192_world.14.a }
+}
