@@ -1,0 +1,57 @@
+DOC192_power = {
+    initial_value = -0.25
+    left_side = DOC192_president_side
+    right_side = DOC192_congress_side
+    decision_category = DOC192_branches
+    range = {
+        id = DOC192_range_balance
+        min = -0.2
+        max = 0.2
+        modifier = {
+            political_power_factor = -0.03
+        }
+    }
+    side = {
+        id = DOC192_president_side
+        icon = GFX_DOC17_kremlin
+        range = {
+            id = DOC192_range_decrees
+            min = -1
+            max = -0.6
+            modifier = {
+                political_power_factor = 0.15
+                stability_factor = -0.05
+            }
+        }
+        range = {
+            id = DOC192_range_initiative
+            min = -0.6
+            max = -0.2
+            modifier = {
+                political_power_factor = 0.08
+            }
+        }
+    }
+    side = {
+        id = DOC192_congress_side
+        icon = GFX_DOC17_whitehouse
+        range = {
+            id = DOC192_range_soviet
+            min = 0.2
+            max = 0.6
+            modifier = {
+                political_power_factor = -0.10
+                stability_factor = 0.03
+            }
+        }
+        range = {
+            id = DOC192_range_congress
+            min = 0.6
+            max = 1
+            modifier = {
+                political_power_factor = -0.20
+                stability_factor = 0.02
+            }
+        }
+    }
+}

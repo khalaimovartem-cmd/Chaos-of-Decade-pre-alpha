@@ -1,0 +1,29 @@
+# Russia after the failed August coup: the historical branch from August 1991 to the end of 1992.
+
+doc192_history = {
+    has_global_flag = doc112_coup_failed
+}
+
+doc192_after_union = {
+    has_global_flag = doc112_coup_failed
+    has_global_flag = doc112_dissolved
+}
+
+# A former republic acts on its own once it is no longer anyone's subject.
+doc192_free_republic = {
+    exists = yes
+    is_subject = no
+}
+
+# The debug decision runs the republic calendar of 1992 at once.
+doc192_calendar_forced = {
+    has_global_flag = doc192_debug_calendar
+}
+
+# A former republic that still pays with the ruble in 1992.
+doc192_ruble_republic = {
+    OR = { tag = UKR tag = BLR tag = KAZ tag = UZB tag = KYR tag = TAJ tag = TMS tag = MOL tag = ARM tag = AZR tag = GEO }
+    exists = yes
+    is_subject = no
+    has_country_flag = docecon_initialized
+}

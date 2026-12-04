@@ -2028,3 +2028,23 @@ TMS_DOC112_FREE = {
     color = rgb { 101 142 116 }
     color_ui = rgb { 91 130 100 }
 }
+
+KAZ_DOC192 = {
+    color = rgb { 90 147 158 }
+    color_ui = rgb { 88 134 141 }
+}
+
+KYR_DOC192 = {
+    color = rgb { 164 110 111 }
+    color_ui = rgb { 153 103 87 }
+}
+
+TMS_DOC192 = {
+    color = rgb { 101 142 116 }
+    color_ui = rgb { 91 130 100 }
+}
+
+TAJ_DOC192 = {
+    color = rgb { 148 125 103 }
+    color_ui = rgb { 131 113 86 }
+}

@@ -213,6 +213,43 @@ docdebug_category = {
         ai_will_do = { factor = 0 }
     }
 
+    # ---------- Russia, 1992 ----------
+
+    docdebug_h92_republics = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { has_global_flag = doc112_coup_failed NOT = { has_global_flag = doc192_day_brazauskas } }
+        complete_effect = {
+            set_global_flag = doc192_debug_calendar
+            RSR = { doc192_republics_tick = yes }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_h92_sixth = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { doc192_after_union = yes country_exists = RSR }
+        complete_effect = { RSR = { country_event = { id = doc192.40 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_h92_bank = {
+        icon = GFX_decision_generic_industry
+        cost = 0
+        visible = { doc192_after_union = yes country_exists = RSR }
+        complete_effect = { RSR = { country_event = { id = doc192.45 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_h92_seventh = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { doc192_after_union = yes country_exists = RSR }
+        complete_effect = { RSR = { country_event = { id = doc192.70 } } }
+        ai_will_do = { factor = 0 }
+    }
+
     # ---------- Economy ----------
 
     docdebug_economy_month = {

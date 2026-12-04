@@ -2,7 +2,7 @@ focus_tree = {
  id = DOC19_rsr_tree
  country = { factor = 0 modifier = { add = 100 original_tag = RSR } }
  default = no
- initial_show_position = { x = 3 y = 0 }
+ initial_show_position = { x = 5 y = 0 }
 
  focus = {
   id = DOC19_year
@@ -10,6 +10,8 @@ focus_tree = {
   x = 3
   y = 0
   cost = 1
+  # After the coup fails the pre-August branch gives way to the branch of 1991-1992.
+  allow_branch = { NOT = { has_global_flag = doc112_coup_failed } }
   
   
   ai_will_do = { factor = 1 }
@@ -339,5 +341,655 @@ hidden_effect = {
   completion_reward = { add_stability = 0.04
    add_political_power = 25
    country_event = { id = doc19_rsr.17 } }
+ }
+
+ ############################################################
+ # Russia after August: August 1991 - December 1992.
+ # Opens when the coup fails; the pre-August branch above is hidden then.
+ ############################################################
+
+ focus = {
+  id = DOC192_victory
+  icon = GFX_goal_DOC192_victory
+  x = 5
+  y = 0
+  cost = 1
+  allow_branch = { has_global_flag = doc112_coup_failed }
+  available = { NOT = { date < 1991.8.22 } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 50 }
+  completion_reward = {
+   add_political_power = 30
+   add_stability = 0.03
+   add_popularity = { ideology = democratic popularity = 0.05 }
+   country_event = { id = doc192.1 }
+  }
+ }
+
+ focus = {
+  id = DOC192_party
+  icon = GFX_goal_DOC192_party
+  x = 5
+  y = 1
+  cost = 2
+  prerequisite = { focus = DOC192_victory }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 50 }
+  completion_reward = {
+   country_event = { id = doc192.2 }
+  }
+ }
+
+ focus = {
+  id = DOC192_ministries
+  icon = GFX_goal_DOC192_ministries
+  x = 3
+  y = 2
+  cost = 3
+  prerequisite = { focus = DOC192_party }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 40 }
+  completion_reward = {
+   add_political_power = 25
+   doc192_take_ministries = yes
+   country_event = { id = doc192.3 }
+  }
+ }
+
+ focus = {
+  id = DOC192_kgb
+  icon = GFX_goal_DOC192_kgb
+  x = 7
+  y = 2
+  cost = 3
+  prerequisite = { focus = DOC192_party }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   country_event = { id = doc192.4 }
+  }
+ }
+
+ focus = {
+  id = DOC192_powers
+  icon = GFX_goal_DOC192_powers
+  x = 5
+  y = 3
+  cost = 2
+  prerequisite = { focus = DOC192_ministries focus = DOC192_kgb }
+  available = { NOT = { date < 1991.11.1 } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 50 }
+  completion_reward = {
+   add_ideas = DOC192_extra_powers
+   set_country_flag = doc192_extra_powers
+   doc192_president_large = yes
+   country_event = { id = doc192.5 }
+  }
+ }
+
+ focus = {
+  id = DOC192_course
+  icon = GFX_goal_DOC192_course
+  x = 5
+  y = 4
+  cost = 2
+  prerequisite = { focus = DOC192_powers }
+  available = { NOT = { date < 1991.11.6 } }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 50 }
+  completion_reward = {
+   custom_effect_tooltip = DOC192_course_tt
+   country_event = { id = doc192.6 }
+  }
+ }
+
+ focus = {
+  id = DOC192_chechnya
+  icon = GFX_goal_DOC192_chechnya
+  x = 3
+  y = 4
+  cost = 2
+  prerequisite = { focus = DOC192_ministries }
+  available = { NOT = { date < 1991.11.8 } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   country_event = { id = doc192.7 }
+  }
+ }
+
+ focus = {
+  id = DOC192_belavezha
+  icon = GFX_goal_DOC192_belavezha
+  x = 5
+  y = 5
+  cost = 1
+  prerequisite = { focus = DOC192_course }
+  available = { has_global_flag = doc112_belavezha }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 50 }
+  completion_reward = {
+   add_political_power = 30
+   add_stability = 0.02
+   country_event = { id = doc192.8 }
+  }
+ }
+
+ focus = {
+  id = DOC192_heir
+  icon = GFX_goal_DOC192_heir
+  x = 5
+  y = 6
+  cost = 2
+  prerequisite = { focus = DOC192_belavezha }
+  available = { has_global_flag = doc112_dissolved }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 50 }
+  completion_reward = {
+   add_ideas = DOC192_un_seat
+   country_event = { id = doc192.9 }
+  }
+ }
+
+ ### Shock therapy (hidden if the gradual course was chosen) ###
+
+ focus = {
+  id = DOC192_prices
+  icon = GFX_goal_DOC192_prices
+  x = 2
+  y = 7
+  cost = 1
+  prerequisite = { focus = DOC192_heir }
+  allow_branch = { NOT = { has_country_flag = doc192_course_gradual } }
+  available = { NOT = { date < 1992.1.2 } }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 60 }
+  completion_reward = {
+   doc192_liberalize_prices = yes
+   country_event = { id = doc192.20 }
+  }
+ }
+
+ focus = {
+  id = DOC192_trade
+  icon = GFX_goal_DOC192_trade
+  x = 1
+  y = 8
+  cost = 2
+  prerequisite = { focus = DOC192_prices }
+  available = { NOT = { date < 1992.1.29 } }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   add_stability = 0.02
+   custom_effect_tooltip = DOC192_trade_tt
+   hidden_effect = { add_to_variable = { docecon_trend = 1 } }
+   country_event = { id = doc192.21 }
+  }
+ }
+
+ focus = {
+  id = DOC192_budget
+  icon = GFX_goal_DOC192_budget
+  x = 3
+  y = 8
+  cost = 3
+  prerequisite = { focus = DOC192_prices }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   doc192_budget_cuts = yes
+   country_event = { id = doc192.22 }
+  }
+ }
+
+ focus = {
+  id = DOC192_imf
+  icon = GFX_goal_DOC192_imf
+  x = 2
+  y = 9
+  cost = 3
+  prerequisite = { focus = DOC192_trade }
+  prerequisite = { focus = DOC192_budget }
+  available = { NOT = { date < 1992.6.1 } }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   doc192_imf_loan = yes
+   country_event = { id = doc192.23 }
+  }
+ }
+
+ focus = {
+  id = DOC192_privatization
+  icon = GFX_goal_DOC192_privatization
+  x = 1
+  y = 10
+  cost = 3
+  prerequisite = { focus = DOC192_trade }
+  available = { NOT = { date < 1992.6.11 } }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   doc192_privatize = yes
+   doc192_congress_small = yes
+   country_event = { id = doc192.24 }
+  }
+ }
+
+ focus = {
+  id = DOC192_ruble_zone
+  icon = GFX_goal_DOC192_ruble_zone
+  x = 3
+  y = 10
+  cost = 3
+  prerequisite = { focus = DOC192_budget }
+  available = { NOT = { date < 1992.7.1 } }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   country_event = { id = doc192.25 }
+  }
+ }
+
+ focus = {
+  id = DOC192_vouchers
+  icon = GFX_goal_DOC192_vouchers
+  x = 1
+  y = 11
+  cost = 2
+  prerequisite = { focus = DOC192_privatization }
+  available = { NOT = { date < 1992.10.1 } }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 40 }
+  completion_reward = {
+   add_ideas = DOC192_vouchers
+   country_event = { id = doc192.26 }
+  }
+ }
+
+ focus = {
+  id = DOC192_stabilization
+  icon = GFX_goal_DOC192_stabilization
+  x = 3
+  y = 11
+  cost = 4
+  prerequisite = { focus = DOC192_ruble_zone }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 20 }
+  completion_reward = {
+   doc192_stabilize = yes
+   add_stability = -0.02
+   country_event = { id = doc192.27 }
+  }
+ }
+
+ ### The gradual course (shown only if it was chosen) ###
+
+ focus = {
+  id = DOC192_G_prices
+  icon = GFX_goal_DOC192_G_prices
+  x = 2
+  y = 7
+  cost = 1
+  prerequisite = { focus = DOC192_heir }
+  allow_branch = { has_country_flag = doc192_course_gradual }
+  available = { NOT = { date < 1992.1.2 } }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 60 }
+  completion_reward = {
+   doc192_gradual_prices = yes
+   country_event = { id = doc192.30 }
+  }
+ }
+
+ focus = {
+  id = DOC192_G_directors
+  icon = GFX_goal_DOC192_G_directors
+  x = 1
+  y = 8
+  cost = 3
+  prerequisite = { focus = DOC192_G_prices }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   add_stability = 0.03
+   doc192_congress_small = yes
+   custom_effect_tooltip = DOC192_trade_tt
+   hidden_effect = { add_to_variable = { docecon_trend = 1 } }
+   country_event = { id = doc192.31 }
+  }
+ }
+
+ focus = {
+  id = DOC192_G_union
+  icon = GFX_goal_DOC192_G_union
+  x = 3
+  y = 8
+  cost = 3
+  prerequisite = { focus = DOC192_G_prices }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   doc192_ruble_common = yes
+   country_event = { id = doc192.32 }
+  }
+ }
+
+ focus = {
+  id = DOC192_G_credits
+  icon = GFX_goal_DOC192_G_credits
+  x = 2
+  y = 9
+  cost = 3
+  prerequisite = { focus = DOC192_G_directors focus = DOC192_G_union }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   doc192_industry_credits = yes
+   add_stability = 0.02
+  }
+ }
+
+ focus = {
+  id = DOC192_G_leasing
+  icon = GFX_goal_DOC192_G_leasing
+  x = 1
+  y = 10
+  cost = 3
+  prerequisite = { focus = DOC192_G_directors }
+  available = { NOT = { date < 1992.6.1 } }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   doc192_privatize = yes
+   country_event = { id = doc192.33 }
+  }
+ }
+
+ focus = {
+  id = DOC192_G_imf
+  icon = GFX_goal_DOC192_imf
+  x = 3
+  y = 10
+  cost = 3
+  prerequisite = { focus = DOC192_G_union }
+  available = { NOT = { date < 1992.6.1 } }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   doc192_small_loan = yes
+   country_event = { id = doc192.34 }
+  }
+ }
+
+ ### President and Congress ###
+
+ focus = {
+  id = DOC192_soviet
+  icon = GFX_goal_DOC192_soviet
+  x = 6
+  y = 7
+  cost = 2
+  prerequisite = { focus = DOC192_heir }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 40 }
+  completion_reward = {
+   add_political_power = 25
+   doc192_president_small = yes
+   country_event = { id = doc192.35 }
+  }
+ }
+
+ focus = {
+  id = DOC192_rutskoy
+  icon = GFX_goal_DOC192_rutskoy
+  x = 5
+  y = 8
+  cost = 2
+  prerequisite = { focus = DOC192_soviet }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   country_event = { id = doc192.36 }
+  }
+ }
+
+ focus = {
+  id = DOC192_deputies
+  icon = GFX_goal_DOC19_congress
+  x = 7
+  y = 8
+  cost = 2
+  prerequisite = { focus = DOC192_soviet }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   add_political_power = 15
+   doc192_president = yes
+  }
+ }
+
+ focus = {
+  id = DOC192_industrialists
+  icon = GFX_goal_DOC192_industrialists
+  x = 6
+  y = 9
+  cost = 3
+  prerequisite = { focus = DOC192_rutskoy focus = DOC192_deputies }
+  available = { NOT = { date < 1992.5.1 } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   country_event = { id = doc192.37 }
+  }
+ }
+
+ focus = {
+  id = DOC192_civic_union
+  icon = GFX_goal_DOC192_civic_union
+  x = 5
+  y = 10
+  cost = 2
+  prerequisite = { focus = DOC192_industrialists }
+  available = { NOT = { date < 1992.6.21 } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 25 }
+  completion_reward = {
+   country_event = { id = doc192.39 }
+  }
+ }
+
+ focus = {
+  id = DOC192_constitution
+  icon = GFX_goal_DOC192_constitution
+  x = 7
+  y = 10
+  cost = 3
+  prerequisite = { focus = DOC192_industrialists }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 25 }
+  completion_reward = {
+   country_event = { id = doc192.38 }
+  }
+ }
+
+ focus = {
+  id = DOC192_salvation
+  icon = GFX_goal_DOC192_salvation
+  x = 5
+  y = 11
+  cost = 2
+  prerequisite = { focus = DOC192_civic_union }
+  available = { NOT = { date < 1992.10.24 } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 25 }
+  completion_reward = {
+   country_event = { id = doc192.50 }
+  }
+ }
+
+ focus = {
+  id = DOC192_appeal
+  icon = GFX_goal_DOC192_appeal
+  x = 7
+  y = 11
+  cost = 2
+  prerequisite = { focus = DOC192_constitution }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 25 }
+  completion_reward = {
+   add_political_power = 20
+   doc192_president = yes
+   set_country_flag = doc192_appeal_ready
+   custom_effect_tooltip = DOC192_appeal_tt
+  }
+ }
+
+ focus = {
+  id = DOC192_year_end
+  icon = GFX_goal_DOC192_year_end
+  x = 6
+  y = 12
+  cost = 1
+  prerequisite = { focus = DOC192_salvation focus = DOC192_appeal }
+  available = { has_global_flag = doc192_vii_done }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  ai_will_do = { factor = 50 }
+  completion_reward = {
+   add_political_power = 40
+   add_stability = 0.03
+   country_event = { id = doc192.90 }
+  }
+ }
+
+ ### Army and the Commonwealth ###
+
+ focus = {
+  id = DOC192_cis_forces
+  icon = GFX_goal_DOC192_cis_forces
+  x = 10
+  y = 7
+  cost = 2
+  prerequisite = { focus = DOC192_heir }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   country_event = { id = doc192.51 }
+  }
+ }
+
+ focus = {
+  id = DOC192_black_sea
+  icon = GFX_goal_DOC192_black_sea
+  x = 9
+  y = 8
+  cost = 3
+  prerequisite = { focus = DOC192_cis_forces }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  ai_will_do = { factor = 25 }
+  completion_reward = {
+   custom_effect_tooltip = DOC192_fleet_tt
+   if = {
+    limit = { country_exists = UKR UKR = { doc192_free_republic = yes } }
+    UKR = { country_event = { id = doc192.52 } }
+   }
+   else = { add_political_power = 25 }
+  }
+ }
+
+ focus = {
+  id = DOC192_army
+  icon = GFX_goal_DOC192_army
+  x = 11
+  y = 8
+  cost = 3
+  prerequisite = { focus = DOC192_cis_forces }
+  available = { NOT = { date < 1992.5.7 } }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  ai_will_do = { factor = 40 }
+  completion_reward = {
+   if = {
+    limit = { has_idea = DOC110_army }
+    swap_ideas = { remove_idea = DOC110_army add_idea = DOC192_army_reform }
+   }
+   army_experience = 15
+   country_event = { id = doc192.53 }
+  }
+ }
+
+ focus = {
+  id = DOC192_withdrawal
+  icon = GFX_goal_DOC192_withdrawal
+  x = 9
+  y = 9
+  cost = 3
+  prerequisite = { focus = DOC192_black_sea }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  ai_will_do = { factor = 25 }
+  completion_reward = {
+   country_event = { id = doc192.54 }
+  }
+ }
+
+ focus = {
+  id = DOC192_tashkent
+  icon = GFX_goal_DOC192_tashkent
+  x = 11
+  y = 9
+  cost = 2
+  prerequisite = { focus = DOC192_army }
+  available = { NOT = { date < 1992.5.15 } }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  ai_will_do = { factor = 40 }
+  completion_reward = {
+   doc192_collective_security = yes
+  }
+ }
+
+ focus = {
+  id = DOC192_dniester
+  icon = GFX_goal_DOC192_dniester
+  x = 9
+  y = 10
+  cost = 2
+  prerequisite = { focus = DOC192_withdrawal }
+  available = { NOT = { date < 1992.6.19 } }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   country_event = { id = doc192.56 }
+  }
+ }
+
+ focus = {
+  id = DOC192_ossetia
+  icon = GFX_goal_DOC192_ossetia
+  x = 11
+  y = 10
+  cost = 2
+  prerequisite = { focus = DOC192_tashkent }
+  available = { NOT = { date < 1992.6.24 } }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   country_event = { id = doc192.57 }
+  }
+ }
+
+ focus = {
+  id = DOC192_caucasus
+  icon = GFX_goal_DOC192_caucasus
+  x = 10
+  y = 11
+  cost = 2
+  prerequisite = { focus = DOC192_dniester focus = DOC192_ossetia }
+  available = { has_country_flag = doc192_prigorodny }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  ai_will_do = { factor = 30 }
+  completion_reward = {
+   country_event = { id = doc192.58 }
+  }
  }
 }

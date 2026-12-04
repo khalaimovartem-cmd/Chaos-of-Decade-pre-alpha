@@ -1,0 +1,9 @@
+opinion_modifiers = {
+    DOC192_fleet_dispute = { value = -20 }
+    DOC192_fleet_accord = { value = 15 }
+    DOC192_troops_left = { value = 20 }
+    DOC192_dniester_army = { value = -30 }
+    DOC192_peace_mediator = { value = 15 }
+    DOC192_ruble_split = { value = -10 }
+    DOC192_cst_partner = { value = 25 }
+}
