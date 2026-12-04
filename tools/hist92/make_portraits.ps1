@@ -1,6 +1,6 @@
 ﻿# Leader portraits for 1992 (156x210, uncompressed DDS like the mod's other portraits).
-# A cut-out photo with transparency placed in tools\hist92\portraits\<file>.png is laid over the
-# flag background; without one the script draws a neutral silhouette as a placeholder.
+# Photos from tools\hist92\portraits are cropped (see $Crops) and fade into the flag of the
+# country; a leader without a usable photo gets a neutral silhouette as a placeholder.
 param([string]$Mod = (Join-Path $PSScriptRoot '..\..\chaos_of_decade'), [string]$Preview)
 . (Join-Path $PSScriptRoot '..\gkchp\ddsutil.ps1')
 . (Join-Path $PSScriptRoot 'tga.ps1')
@@ -34,16 +34,65 @@ function Draw-Silhouette($g) {
     $g.FillEllipse($skin, 48, 46, 60, 80)
 }
 
+# Crops of the photos in tools\hist92\portraits: file, x, y, width, height in source pixels.
+# Two crops are placed side by side (the Georgian Military Council). Sources and licences: portraits\selected\README.md.
+$Crops = @{
+    'DOC192_shevardnadze'    = @(, @('selected\shevardnadze-1988.jpg', 20, 30, 460, 620))
+    'DOC192_meri'            = @(, @('selected\meri.jpg', 0, 140, 780, 1050))
+    'DOC192_rahmonov'        = @(, @('selected\rahmonov.jpg', 50, 0, 735, 990))
+    'DOC192_brazauskas'      = @(, @('selected\brazauskas.jpg', 5, 0, 327, 440))
+    'DOC192_georgia_council' = @(@('selected\council-kitovani.jpg', 148, 0, 115, 310, 'gray'), @('council-ioseliani.png', 145, 0, 291, 783, 'gray'))
+}
+
+# The photo, cropped to the portrait.
+function Photo-Panel($crops) {
+    $bmp = New-Object Drawing.Bitmap $PW, $PH, ([Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $g = [Drawing.Graphics]::FromImage($bmp); $g.InterpolationMode = 'HighQualityBicubic'; $g.PixelOffsetMode = 'HighQuality'
+    $n = $crops.Count; $w = [int]($PW / $n)
+    for ($i = 0; $i -lt $n; $i++) {
+        $c = $crops[$i]
+        $img = [Drawing.Image]::FromFile((Join-Path $src $c[0]))
+        $dw = if ($i -eq $n - 1) { $PW - $w * $i } else { $w }
+        $attr = New-Object Drawing.Imaging.ImageAttributes
+        if ($c.Count -gt 5 -and $c[5] -eq 'gray') {
+            # A sixth field "gray" turns a colour photo black-and-white, to match its neighbour.
+            $m = New-Object Drawing.Imaging.ColorMatrix
+            foreach ($r in 0, 1, 2) { $m[0, $r] = 0.3; $m[1, $r] = 0.59; $m[2, $r] = 0.11 }
+            $attr.SetColorMatrix($m)
+        }
+        $g.DrawImage($img, (New-Object Drawing.Rectangle ($w * $i), 0, $dw, $PH), $c[1], $c[2], $c[3], $c[4], 'Pixel', $attr)
+        $img.Dispose()
+    }
+    if ($n -gt 1) { for ($i = 1; $i -lt $n; $i++) { $g.FillRectangle((New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(255, 30, 30, 30))), $w * $i - 1, 0, 2, $PH) } }
+    $g.Dispose(); return $bmp
+}
+
+# The photo fades into the flag towards the edges: face and shoulders stay sharp, the corners show the flag.
+function Blend-OnFlag($photo, $flag) {
+    $out = New-Object Drawing.Bitmap $PW, $PH, ([Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    for ($y = 0; $y -lt $PH; $y++) {
+        $ry = if ($y -lt 95) { 125.0 } else { 200.0 }
+        $dy = ($y - 95) / $ry
+        for ($x = 0; $x -lt $PW; $x++) {
+            $dx = ($x - 78) / 80.0
+            $a = (1.05 - [Math]::Sqrt($dx * $dx + $dy * $dy)) / 0.3
+            if ($a -gt 1) { $a = 1 } elseif ($a -lt 0) { $a = 0 }
+            $p = $photo.GetPixel($x, $y); $f = $flag.GetPixel($x, $y)
+            $out.SetPixel($x, $y, [Drawing.Color]::FromArgb(255,
+                [int]($p.R * $a + $f.R * (1 - $a)), [int]($p.G * $a + $f.G * (1 - $a)), [int]($p.B * $a + $f.B * (1 - $a))))
+        }
+    }
+    return $out
+}
+
 function Save-Portrait([string]$name, [string]$flag) {
     $bmp = Flag-Background $flag
-    $g = [Drawing.Graphics]::FromImage($bmp)
-    $photo = Join-Path $src "$name.png"
-    if (Test-Path $photo) {
-        $p = New-Object Drawing.Bitmap $photo
-        $g.InterpolationMode = 'HighQualityBicubic'
-        $g.DrawImage($p, (New-Object Drawing.Rectangle 0, 0, $PW, $PH))
-    } else { Draw-Silhouette $g }
-    $g.Dispose()
+    if ($Crops.ContainsKey($name)) {
+        $bmp = Blend-OnFlag (Photo-Panel $Crops[$name]) $bmp
+    } else {
+        # No usable photo yet: a neutral silhouette on the flag.
+        $g = [Drawing.Graphics]::FromImage($bmp); Draw-Silhouette $g; $g.Dispose()
+    }
     Save-Dds $bmp (Join-Path $out "$name.dds")
     return $bmp
 }
