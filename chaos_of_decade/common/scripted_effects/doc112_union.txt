@@ -774,7 +774,9 @@ doc112_final_transfer = {
                 limit = { is_ai = no RSR = { is_ai = yes } }
                 RSR = { change_tag_from = SOV }
             }
-            RSR = { annex_country = { target = SOV transfer_troops = yes } }
+            # The Soviet Army is not inherited whole: Russia and the other successors take the divisions on their soil.
+            RSR = { annex_country = { target = SOV transfer_troops = no } }
+            RSR = { doc_vpk_divide_army = yes }
             # Moscow passes to Russia with the rest of the Union and becomes its capital again.
             RSR = {
                 set_capital = { state = 219 }

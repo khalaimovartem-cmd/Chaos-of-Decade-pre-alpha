@@ -1,0 +1,665 @@
+# The VPK folder: the land technologies of the Soviet military-industrial complex, 1963-1991,
+# shared by every Soviet republic, and the national programmes of the successor states, 1992-1995.
+# Rows are years (two rows apart), columns are three slots apart. Four trees, each with its own
+# gridbox in interface/countrytechtreeview.gui: doc_vpk_akm_tree, doc_vpk_d30_tree, doc_vpk_zu23_tree, doc_vpk_comms_tree.
+# National branches are hidden for other countries with allow_branch.
+
+technologies = {
+
+	@1963 = 0
+	@1966 = 2
+	@1970 = 4
+	@1974 = 6
+	@1977 = 8
+	@1980 = 10
+	@1983 = 12
+	@1986 = 14
+	@1988 = 15
+	@1989 = 16
+	@1990 = 17
+	@1991 = 18
+	@1992 = 20
+	@1993 = 22
+	@1994 = 24
+	@1995 = 26
+
+	########## Small arms and special troops ##########
+
+	doc_vpk_akm = {
+		enable_equipments = { doc_akm_equipment }
+		enable_subunits = { recon engineer }
+		path = { leads_to_tech = doc_vpk_ak74 research_cost_coeff = 1 }
+		path = { leads_to_tech = doc_vpk_vdv research_cost_coeff = 1 }
+		path = { leads_to_tech = doc_vpk_bmp1 research_cost_coeff = 1 }
+		path = { leads_to_tech = doc_vpk_t64 research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1963
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1963 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_ak74 = {
+		enable_equipments = { doc_ak74_equipment }
+		category_light_infantry = { soft_attack = 0.05 }
+		path = { leads_to_tech = doc_vpk_ak74m research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1974
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1974 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_ak74m = {
+		enable_equipments = { doc_ak74m_equipment }
+		category_light_infantry = { soft_attack = 0.05 defense = 0.05 }
+		path = { leads_to_tech = doc_vpk_ru_peace research_cost_coeff = 1 }
+		path = { leads_to_tech = doc_vpk_ua_guard research_cost_coeff = 1 }
+		path = { leads_to_tech = doc_vpk_nat_army research_cost_coeff = 1 }
+		path = { leads_to_tech = doc_vpk_bl_defence research_cost_coeff = 1 }
+		research_cost = 1.75
+		start_year = 1991
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1991 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_vdv = {
+		enable_subunits = { paratrooper }
+		paratrooper = { soft_attack = 0.1 defense = 0.05 breakthrough = 0.05 }
+		path = { leads_to_tech = doc_vpk_marines research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1970
+		folder = { name = doc_vpk_folder position = { x = 3 y = @1970 } }
+		categories = { para_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_marines = {
+		enable_subunits = { marine }
+		marine = { soft_attack = 0.1 defense = 0.05 }
+		path = { leads_to_tech = doc_vpk_mountain research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1977
+		folder = { name = doc_vpk_folder position = { x = 3 y = @1977 } }
+		categories = { marine_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	# The Afghan war: mountain rifle units, raids and convoy escort.
+	doc_vpk_mountain = {
+		enable_subunits = { mountaineers }
+		mountaineers = { soft_attack = 0.1 defense = 0.1 }
+		army_org_factor = 0.03
+		path = { leads_to_tech = doc_vpk_mt_volunteers research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1983
+		folder = { name = doc_vpk_folder position = { x = 3 y = @1983 } }
+		categories = { mountaineers_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## Infantry fighting vehicles and trucks ##########
+
+	doc_vpk_bmp1 = {
+		enable_subunits = { mechanized }
+		enable_equipments = { doc_bmp1_equipment }
+		path = { leads_to_tech = doc_vpk_ural research_cost_coeff = 1 }
+		research_cost = 1.75
+		start_year = 1966
+		folder = { name = doc_vpk_folder position = { x = 6 y = @1966 } }
+		categories = { cat_mechanized_equipment }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_ural = {
+		enable_subunits = { motorized }
+		enable_equipments = { doc_ural_equipment }
+		motorized = { defense = 0.05 }
+		path = { leads_to_tech = doc_vpk_bmp2 research_cost_coeff = 1 }
+		research_cost = 1.25
+		start_year = 1977
+		folder = { name = doc_vpk_folder position = { x = 6 y = @1974 } }
+		categories = { motorized_equipment }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_bmp2 = {
+		enable_equipments = { doc_bmp2_equipment }
+		path = { leads_to_tech = doc_vpk_btr80 research_cost_coeff = 1 }
+		research_cost = 1.75
+		start_year = 1980
+		folder = { name = doc_vpk_folder position = { x = 6 y = @1980 } }
+		categories = { cat_mechanized_equipment }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_btr80 = {
+		enable_equipments = { doc_btr80_equipment }
+		path = { leads_to_tech = doc_vpk_bmp3 research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1986
+		folder = { name = doc_vpk_folder position = { x = 6 y = @1986 } }
+		categories = { cat_mechanized_equipment }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_bmp3 = {
+		enable_equipments = { doc_bmp3_equipment }
+		path = { leads_to_tech = doc_vpk_ua_btr94 research_cost_coeff = 1 }
+		path = { leads_to_tech = doc_vpk_by_mzkt research_cost_coeff = 1 }
+		research_cost = 2
+		start_year = 1990
+		folder = { name = doc_vpk_folder position = { x = 6 y = @1990 } }
+		categories = { cat_mechanized_equipment }
+		ai_will_do = { factor = 2 }
+	}
+
+	########## Tanks ##########
+
+	# The T-64 opens the main battle tank: the modern chassis and the modules of the Soviet tanks.
+	doc_vpk_t64 = {
+		enable_subunits = { modern_armor }
+		enable_equipments = { modern_tank_chassis_1 }
+		enable_equipment_modules = {
+			tank_modern_tank_turret
+			tank_heavy_cannon_3
+			tank_torsion_bar_suspension
+			tank_cast_armor
+			tank_welded_armor
+			tank_diesel_engine
+			auto_loader
+			stabilizer
+			smoke_launchers
+			sloped_armor
+			tank_radio_3
+		}
+		path = { leads_to_tech = doc_vpk_t72 research_cost_coeff = 1 }
+		research_cost = 2
+		start_year = 1967
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1966 } }
+		categories = { armor cat_heavy_armor }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_t72 = {
+		modern_armor = { reliability_factor = 0.05 }
+		production_factory_start_efficiency_factor = 0.05
+		path = { leads_to_tech = doc_vpk_t80 research_cost_coeff = 1 }
+		research_cost = 2
+		start_year = 1973
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1974 } }
+		categories = { armor cat_heavy_armor }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_t80 = {
+		enable_equipment_modules = { tank_gas_turbine_engine }
+		modern_armor = { maximum_speed = 0.05 }
+		path = { leads_to_tech = doc_vpk_kontakt research_cost_coeff = 1 }
+		research_cost = 2
+		start_year = 1976
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1977 } }
+		categories = { armor cat_heavy_armor }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Explosive reactive armour "Kontakt".
+	doc_vpk_kontakt = {
+		modern_armor = { defense = 0.10 breakthrough = 0.05 }
+		path = { leads_to_tech = doc_vpk_t80u research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1983
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1983 } }
+		categories = { armor }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_t80u = {
+		modern_armor = { hard_attack = 0.10 breakthrough = 0.05 }
+		path = { leads_to_tech = doc_vpk_ru_t90 research_cost_coeff = 1 }
+		path = { leads_to_tech = doc_vpk_ua_kharkiv research_cost_coeff = 1 }
+		path = { leads_to_tech = doc_vpk_by_repair research_cost_coeff = 1 }
+		research_cost = 2
+		start_year = 1985
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1986 } }
+		categories = { armor cat_heavy_armor }
+		ai_will_do = { factor = 2 }
+	}
+
+	########## Artillery ##########
+
+	doc_vpk_d30 = {
+		enable_subunits = { artillery_brigade artillery }
+		enable_equipments = { doc_d30_equipment }
+		path = { leads_to_tech = doc_vpk_grad research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1963
+		folder = { name = doc_vpk_folder position = { x = 0 y = 0 } }
+		categories = { artillery }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_grad = {
+		enable_subunits = { rocket_artillery_brigade }
+		enable_equipments = { doc_grad_equipment }
+		path = { leads_to_tech = doc_vpk_uragan research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1965
+		folder = { name = doc_vpk_folder position = { x = 0 y = 2 } }
+		categories = { artillery rocketry }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_uragan = {
+		rocket_artillery_brigade = { soft_attack = 0.10 }
+		path = { leads_to_tech = doc_vpk_smerch research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1975
+		folder = { name = doc_vpk_folder position = { x = 0 y = 8 } }
+		categories = { artillery rocketry }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_smerch = {
+		enable_equipments = { doc_smerch_equipment }
+		path = { leads_to_tech = doc_vpk_msta research_cost_coeff = 1 }
+		research_cost = 2
+		start_year = 1987
+		folder = { name = doc_vpk_folder position = { x = 0 y = 14 } }
+		categories = { artillery rocketry }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_msta = {
+		enable_equipments = { doc_msta_equipment }
+		artillery_brigade = { soft_attack = 0.05 }
+		path = { leads_to_tech = doc_vpk_ru_tos research_cost_coeff = 1 }
+		research_cost = 2
+		start_year = 1989
+		folder = { name = doc_vpk_folder position = { x = 0 y = 16 } }
+		categories = { artillery }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## Air defence and anti-tank ##########
+
+	doc_vpk_zu23 = {
+		enable_subunits = { anti_air_brigade anti_air }
+		enable_equipments = { doc_zu23_equipment }
+		path = { leads_to_tech = doc_vpk_fagot research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1963
+		folder = { name = doc_vpk_folder position = { x = 0 y = 0 } }
+		categories = { cat_anti_air }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_fagot = {
+		enable_subunits = { anti_tank_brigade anti_tank }
+		enable_equipments = { doc_konkurs_equipment }
+		path = { leads_to_tech = doc_vpk_tunguska research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1974
+		folder = { name = doc_vpk_folder position = { x = 0 y = 6 } }
+		categories = { cat_anti_tank }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_tunguska = {
+		enable_equipments = { doc_tunguska_equipment }
+		anti_air_brigade = { air_attack = 0.10 }
+		research_cost = 1.75
+		start_year = 1982
+		folder = { name = doc_vpk_folder position = { x = 0 y = 12 } }
+		categories = { cat_anti_air }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## Command and industry ##########
+
+	doc_vpk_comms = {
+		enable_subunits = { signal_company logistics_company }
+		path = { leads_to_tech = doc_vpk_asu research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1970
+		folder = { name = doc_vpk_folder position = { x = 0 y = 0 } }
+		categories = { electronics support_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	# The automated control system "Manyovr" of the front and the army.
+	doc_vpk_asu = {
+		enable_subunits = { maintenance_company field_hospital }
+		planning_speed = 0.10
+		max_planning = 0.05
+		path = { leads_to_tech = doc_vpk_conversion research_cost_coeff = 1 }
+		research_cost = 1.75
+		start_year = 1983
+		folder = { name = doc_vpk_folder position = { x = 0 y = 8 } }
+		categories = { electronics support_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Conversion: defence plants learn to make washing machines and tractors.
+	doc_vpk_conversion = {
+		production_factory_efficiency_gain_factor = 0.05
+		consumer_goods_factor = -0.02
+		industrial_capacity_dockyard = -0.05
+		path = { leads_to_tech = doc_vpk_kz_baikonur research_cost_coeff = 1 }
+		research_cost = 2
+		start_year = 1988
+		folder = { name = doc_vpk_folder position = { x = 0 y = 11 } }
+		categories = { industry }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## Russia (and the Union, if it survives) ##########
+
+	doc_vpk_ru_peace = {
+		allow_branch = { OR = { original_tag = RSR original_tag = SOV } }
+		allow = { OR = { original_tag = RSR original_tag = SOV } }
+		army_org_factor = 0.03
+		attrition = -0.05
+		path = { leads_to_tech = doc_vpk_ru_contract research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1992
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1992 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_ru_contract = {
+		allow = { OR = { original_tag = RSR original_tag = SOV } }
+		experience_gain_army_factor = 0.10
+		conscription_factor = -0.05
+		army_morale_factor = 0.05
+		path = { leads_to_tech = doc_vpk_ru_an94 research_cost_coeff = 1 }
+		research_cost = 1.75
+		start_year = 1993
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1993 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_ru_an94 = {
+		allow = { OR = { original_tag = RSR original_tag = SOV } }
+		enable_equipments = { doc_an94_equipment }
+		research_cost = 1.75
+		start_year = 1994
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1994 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_ru_t90 = {
+		allow_branch = { OR = { original_tag = RSR original_tag = SOV } }
+		allow = { OR = { original_tag = RSR original_tag = SOV } }
+		modern_armor = { hard_attack = 0.05 defense = 0.05 }
+		on_research_complete = {
+			create_equipment_variant = {
+				name = "T-90"
+				type = modern_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_cannon_3
+					turret_type_slot = tank_modern_tank_turret
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_cast_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = auto_loader
+					special_type_slot_2 = stabilizer
+					special_type_slot_3 = smoke_launchers
+					special_type_slot_4 = tank_radio_3
+				}
+				upgrades = { tank_nsb_engine_upgrade = 6 tank_nsb_armor_upgrade = 8 }
+				icon = "GFX_doc_vpk_ru_t90_medium"
+			}
+		}
+		research_cost = 2.25
+		start_year = 1992
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1992 } }
+		categories = { armor cat_heavy_armor }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_ru_tos = {
+		allow_branch = { OR = { original_tag = RSR original_tag = SOV } }
+		allow = { OR = { original_tag = RSR original_tag = SOV } }
+		enable_equipments = { doc_tos_equipment }
+		research_cost = 2
+		start_year = 1995
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1994 } }
+		categories = { artillery rocketry }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## Ukraine ##########
+
+	doc_vpk_ua_guard = {
+		allow_branch = { original_tag = UKR }
+		allow = { original_tag = UKR }
+		enable_subunits = { military_police }
+		army_org_factor = 0.03
+		stability_factor = 0.02
+		research_cost = 1.25
+		start_year = 1992
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1992 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	# The Morozov Design Bureau and the Malyshev plant in Kharkiv.
+	doc_vpk_ua_kharkiv = {
+		allow_branch = { original_tag = UKR }
+		allow = { original_tag = UKR }
+		production_factory_start_efficiency_factor = 0.05
+		modern_armor = { reliability_factor = 0.05 }
+		path = { leads_to_tech = doc_vpk_ua_t84 research_cost_coeff = 1 }
+		research_cost = 1.75
+		start_year = 1992
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1992 } }
+		categories = { armor }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_ua_t84 = {
+		allow = { original_tag = UKR }
+		modern_armor = { hard_attack = 0.05 maximum_speed = 0.05 }
+		on_research_complete = {
+			create_equipment_variant = {
+				name = "T-84"
+				type = modern_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_cannon_3
+					turret_type_slot = tank_modern_tank_turret
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = auto_loader
+					special_type_slot_2 = stabilizer
+					special_type_slot_3 = smoke_launchers
+					special_type_slot_4 = tank_radio_3
+				}
+				upgrades = { tank_nsb_engine_upgrade = 8 tank_nsb_armor_upgrade = 7 }
+				icon = "GFX_doc_vpk_ua_t84_medium"
+			}
+		}
+		research_cost = 2.25
+		start_year = 1994
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1994 } }
+		categories = { armor cat_heavy_armor }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_ua_btr94 = {
+		allow_branch = { original_tag = UKR }
+		allow = { original_tag = UKR }
+		enable_equipments = { doc_btr94_equipment }
+		research_cost = 1.75
+		start_year = 1994
+		folder = { name = doc_vpk_folder position = { x = 6 y = @1994 } }
+		categories = { cat_mechanized_equipment }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## Belarus ##########
+
+	# The Minsk wheeled tractor plant: chassis for missiles and heavy rocket launchers.
+	doc_vpk_by_mzkt = {
+		allow_branch = { original_tag = BLR }
+		allow = { original_tag = BLR }
+		rocket_artillery_brigade = { soft_attack = 0.05 maximum_speed = 0.10 }
+		motorized = { maximum_speed = 0.05 }
+		research_cost = 1.5
+		start_year = 1992
+		folder = { name = doc_vpk_folder position = { x = 6 y = @1992 } }
+		categories = { motorized_equipment }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Tank repair plants in Barysaw and Baranavichy.
+	doc_vpk_by_repair = {
+		allow_branch = { original_tag = BLR }
+		allow = { original_tag = BLR }
+		land_reinforce_rate = 0.02
+		equipment_conversion_speed = 0.20
+		path = { leads_to_tech = doc_vpk_by_peleng research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1992
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1992 } }
+		categories = { armor }
+		ai_will_do = { factor = 1 }
+	}
+
+	# Peleng: sights and fire control from Minsk.
+	doc_vpk_by_peleng = {
+		allow = { original_tag = BLR }
+		modern_armor = { hard_attack = 0.05 }
+		anti_tank_brigade = { hard_attack = 0.10 }
+		research_cost = 1.5
+		start_year = 1993
+		folder = { name = doc_vpk_folder position = { x = 9 y = @1993 } }
+		categories = { electronics }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## Kazakhstan ##########
+
+	doc_vpk_kz_baikonur = {
+		allow_branch = { original_tag = KAZ }
+		allow = { original_tag = KAZ }
+		research_speed_factor = 0.05
+		political_power_gain = 0.10
+		path = { leads_to_tech = doc_vpk_kz_steppe research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1992
+		folder = { name = doc_vpk_folder position = { x = 0 y = 16 } }
+		categories = { electronics rocketry }
+		ai_will_do = { factor = 1 }
+	}
+
+	# The ranges of Sary-Shagan and Emba.
+	doc_vpk_kz_steppe = {
+		allow = { original_tag = KAZ }
+		training_time_army_factor = -0.10
+		experience_gain_army_factor = 0.05
+		research_cost = 1.5
+		start_year = 1993
+		folder = { name = doc_vpk_folder position = { x = 0 y = 18 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## The national armies of the republics ##########
+
+	doc_vpk_nat_army = {
+		allow_branch = { NOT = { original_tag = RSR original_tag = SOV } }
+		allow = { NOT = { original_tag = RSR original_tag = SOV } }
+		army_org_factor = 0.03
+		conscription = 0.005
+		path = { leads_to_tech = doc_vpk_nat_officers research_cost_coeff = 1 }
+		research_cost = 1.25
+		start_year = 1992
+		folder = { name = doc_vpk_folder position = { x = 3 y = @1992 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 2 }
+	}
+
+	doc_vpk_nat_officers = {
+		allow = { NOT = { original_tag = RSR original_tag = SOV } }
+		experience_gain_army_factor = 0.10
+		training_time_army_factor = -0.05
+		path = { leads_to_tech = doc_vpk_nat_territorial research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1993
+		folder = { name = doc_vpk_folder position = { x = 3 y = @1993 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_nat_territorial = {
+		allow = { NOT = { original_tag = RSR original_tag = SOV } }
+		enable_subunits = { military_police }
+		conscription = 0.01
+		category_light_infantry = { defense = 0.05 }
+		research_cost = 1.5
+		start_year = 1994
+		folder = { name = doc_vpk_folder position = { x = 3 y = @1994 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## Mountain wars: the Caucasus and Central Asia ##########
+
+	doc_vpk_mt_volunteers = {
+		allow_branch = { OR = { original_tag = GEO original_tag = ARM original_tag = AZR original_tag = TAJ original_tag = KYR original_tag = UZB original_tag = TMS } }
+		allow = { OR = { original_tag = GEO original_tag = ARM original_tag = AZR original_tag = TAJ original_tag = KYR original_tag = UZB original_tag = TMS } }
+		conscription = 0.01
+		war_support_factor = 0.03
+		path = { leads_to_tech = doc_vpk_mt_war research_cost_coeff = 1 }
+		research_cost = 1.25
+		start_year = 1992
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1992 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_mt_war = {
+		allow = { OR = { original_tag = GEO original_tag = ARM original_tag = AZR original_tag = TAJ original_tag = KYR original_tag = UZB original_tag = TMS } }
+		mountaineers = { soft_attack = 0.10 }
+		category_light_infantry = { defense = 0.05 }
+		research_cost = 1.5
+		start_year = 1993
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1993 } }
+		categories = { mountaineers_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	########## The Baltic states ##########
+
+	doc_vpk_bl_defence = {
+		allow_branch = { OR = { original_tag = EST original_tag = LAT original_tag = LIT } }
+		allow = { OR = { original_tag = EST original_tag = LAT original_tag = LIT } }
+		category_light_infantry = { defense = 0.10 }
+		conscription = 0.005
+		path = { leads_to_tech = doc_vpk_bl_nato research_cost_coeff = 1 }
+		research_cost = 1.25
+		start_year = 1991
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1992 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 1 }
+	}
+
+	doc_vpk_bl_nato = {
+		allow = { OR = { original_tag = EST original_tag = LAT original_tag = LIT } }
+		experience_gain_army_factor = 0.05
+		army_org_factor = 0.03
+		research_cost = 1.75
+		start_year = 1994
+		folder = { name = doc_vpk_folder position = { x = 0 y = @1994 } }
+		categories = { infantry_tech }
+		ai_will_do = { factor = 1 }
+	}
+}

@@ -1,4 +1,4 @@
-capital = 219
+﻿capital = 219
 recruit_character = DOC_SOV_leader
 set_politics = { ruling_party = communism elections_allowed = no }
 set_popularities = { communism = 100 }
@@ -34,3 +34,85 @@ add_to_faction = TMS
 set_autonomy = { target = MOL autonomous_state = autonomy_puppet }
 add_to_faction = MOL
 set_power_balance = { id = DOC17_moscow left_side = DOC17_kremlin_side right_side = DOC17_whitehouse_side set_value = -0.30 }
+
+# The Soviet Army on 1 January 1991. At the division of the Union it is disbanded and the successors load DOC_<TAG>_1992.
+oob = "DOC_SOV_1991"
+
+# ---------- Chaos of Decade: the Soviet military-industrial complex (tools/vpk, common/technologies/doc_vpk.txt) ----------
+# Every republic shares the Soviet technologies up to 1986; the models of 1987-1991 are still being researched.
+set_technology = {
+	doc_vpk_akm = 1 doc_vpk_ak74 = 1 doc_vpk_vdv = 1 doc_vpk_marines = 1 doc_vpk_mountain = 1
+	doc_vpk_bmp1 = 1 doc_vpk_ural = 1 doc_vpk_bmp2 = 1 doc_vpk_btr80 = 1
+	doc_vpk_t64 = 1 doc_vpk_t72 = 1 doc_vpk_t80 = 1 doc_vpk_kontakt = 1 doc_vpk_t80u = 1
+	doc_vpk_d30 = 1 doc_vpk_grad = 1 doc_vpk_uragan = 1
+	doc_vpk_zu23 = 1 doc_vpk_fagot = 1 doc_vpk_tunguska = 1
+	doc_vpk_comms = 1 doc_vpk_asu = 1
+}create_equipment_variant = {
+	name = "Т-64БВ"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_cast_armor
+		engine_type_slot = tank_diesel_engine
+		special_type_slot_1 = auto_loader
+		special_type_slot_2 = stabilizer
+		special_type_slot_3 = smoke_launchers
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 4 tank_nsb_armor_upgrade = 5 }
+	icon = "GFX_doc_vpk_t64_medium"
+}create_equipment_variant = {
+	name = "Т-72Б"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_cast_armor
+		engine_type_slot = tank_diesel_engine
+		special_type_slot_1 = auto_loader
+		special_type_slot_2 = stabilizer
+		special_type_slot_3 = smoke_launchers
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 4 tank_nsb_armor_upgrade = 7 }
+	icon = "GFX_doc_vpk_t72_medium"
+}create_equipment_variant = {
+	name = "Т-80БВ"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_cast_armor
+		engine_type_slot = tank_gas_turbine_engine
+		special_type_slot_1 = auto_loader
+		special_type_slot_2 = stabilizer
+		special_type_slot_3 = smoke_launchers
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 7 tank_nsb_armor_upgrade = 6 }
+	icon = "GFX_doc_vpk_t80_medium"
+}create_equipment_variant = {
+	name = "Т-80У"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_cast_armor
+		engine_type_slot = tank_gas_turbine_engine
+		special_type_slot_1 = auto_loader
+		special_type_slot_2 = stabilizer
+		special_type_slot_3 = smoke_launchers
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 7 tank_nsb_armor_upgrade = 8 }
+	icon = "GFX_doc_vpk_t80u_medium"
+}

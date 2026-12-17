@@ -1,0 +1,51 @@
+﻿add_namespace = docw
+
+# World news of 1991-1993. They come from docw_world_tick (common/scripted_effects/docw_world.txt).
+
+news_event = { id = docw.1 title = docw.1.t desc = docw.1.d picture = GFX_DOCW_storm is_triggered_only = yes major = yes option = { name = docw.1.a } }
+news_event = { id = docw.2 title = docw.2.t desc = docw.2.d picture = GFX_DOCW_news_2 is_triggered_only = yes major = yes option = { name = docw.2.a } }
+news_event = { id = docw.3 title = docw.3.t desc = docw.3.d picture = GFX_DOCW_news_3 is_triggered_only = yes major = no option = { name = docw.3.a } }
+news_event = { id = docw.4 title = docw.4.t desc = docw.4.d picture = GFX_DOCW_news_4 is_triggered_only = yes major = no option = { name = docw.4.a } }
+news_event = { id = docw.5 title = docw.5.t desc = docw.5.d picture = GFX_DOCW_news_5 is_triggered_only = yes major = no option = { name = docw.5.a } }
+news_event = { id = docw.6 title = docw.6.t desc = docw.6.d picture = GFX_DOCW_news_6 is_triggered_only = yes major = no option = { name = docw.6.a } }
+news_event = { id = docw.7 title = docw.7.t desc = docw.7.d picture = GFX_DOCW_news_7 is_triggered_only = yes major = no option = { name = docw.7.a } }
+news_event = { id = docw.8 title = docw.8.t desc = docw.8.d picture = GFX_DOCW_news_8 is_triggered_only = yes major = no option = { name = docw.8.a } }
+news_event = { id = docw.9 title = docw.9.t desc = docw.9.d picture = GFX_DOCW_news_9 is_triggered_only = yes major = no option = { name = docw.9.a } }
+news_event = { id = docw.10 title = docw.10.t desc = docw.10.d picture = GFX_DOCW_news_10 is_triggered_only = yes major = no option = { name = docw.10.a } }
+news_event = { id = docw.11 title = docw.11.t desc = docw.11.d picture = GFX_DOCW_news_11 is_triggered_only = yes major = no option = { name = docw.11.a } }
+news_event = { id = docw.12 title = docw.12.t desc = docw.12.d picture = GFX_DOCW_news_12 is_triggered_only = yes major = yes option = { name = docw.12.a } }
+news_event = { id = docw.13 title = docw.13.t desc = docw.13.d picture = GFX_DOCW_news_13 is_triggered_only = yes major = no option = { name = docw.13.a } }
+news_event = { id = docw.14 title = docw.14.t desc = docw.14.d picture = GFX_DOCW_news_14 is_triggered_only = yes major = no option = { name = docw.14.a } }
+news_event = { id = docw.15 title = docw.15.t desc = docw.15.d picture = GFX_DOCW_news_15 is_triggered_only = yes major = no option = { name = docw.15.a } }
+news_event = { id = docw.16 title = docw.16.t desc = docw.16.d picture = GFX_DOCW_news_16 is_triggered_only = yes major = yes option = { name = docw.16.a } }
+news_event = { id = docw.17 title = docw.17.t desc = docw.17.d picture = GFX_DOCW_news_17 is_triggered_only = yes major = no option = { name = docw.17.a } }
+news_event = { id = docw.18 title = docw.18.t desc = docw.18.d picture = GFX_DOCW_news_18 is_triggered_only = yes major = yes option = { name = docw.18.a } }
+news_event = { id = docw.19 title = docw.19.t desc = docw.19.d picture = GFX_DOCW_news_19 is_triggered_only = yes major = no option = { name = docw.19.a } }
+news_event = { id = docw.20 title = docw.20.t desc = docw.20.d picture = GFX_DOCW_news_20 is_triggered_only = yes major = no option = { name = docw.20.a } }
+news_event = { id = docw.21 title = docw.21.t desc = docw.21.d picture = GFX_DOCW_news_21 is_triggered_only = yes major = no option = { name = docw.21.a } }
+news_event = { id = docw.22 title = docw.22.t desc = docw.22.d picture = GFX_DOCW_news_22 is_triggered_only = yes major = yes option = { name = docw.22.a } }
+news_event = { id = docw.23 title = docw.23.t desc = docw.23.d picture = GFX_DOCW_news_23 is_triggered_only = yes major = no option = { name = docw.23.a } }
+news_event = { id = docw.24 title = docw.24.t desc = docw.24.d picture = GFX_DOCW_news_24 is_triggered_only = yes major = no option = { name = docw.24.a } }
+news_event = { id = docw.25 title = docw.25.t desc = docw.25.d picture = GFX_DOCW_news_25 is_triggered_only = yes major = no option = { name = docw.25.a } }
+
+# February 1991: Moscow and the war in the Gulf. Yevgeny Primakov flies to Baghdad.
+country_event = {
+    id = docw.101
+    title = docw.101.t
+    desc = docw.101.d
+    picture = GFX_DOCW_storm_doc
+    is_triggered_only = yes
+    option = {
+        name = docw.101.a
+        ai_chance = { base = 60 }
+        add_political_power = -20
+        add_stability = 0.01
+        add_popularity = { ideology = communism popularity = 0.02 }
+    }
+    option = {
+        name = docw.101.b
+        ai_chance = { base = 40 }
+        add_political_power = 25
+        add_popularity = { ideology = democratic popularity = 0.02 }
+    }
+}

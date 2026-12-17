@@ -26,4 +26,6 @@ doc192_ruble_republic = {
     exists = yes
     is_subject = no
     has_country_flag = docecon_initialized
+    # A republic with its own currency no longer imports the Russian price shocks (1992-1993).
+    NOT = { has_country_flag = doc193_own_currency }
 }

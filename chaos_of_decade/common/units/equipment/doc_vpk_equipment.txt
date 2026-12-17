@@ -1,0 +1,276 @@
+# Soviet and post-Soviet land equipment of 1963-1995 (the VPK technology folder, common/technologies/doc_vpk.txt).
+# Every model is a variant of a vanilla archetype, so the usual battalions and companies use it.
+
+equipments = {
+
+	# ---------- Small arms ----------
+	doc_akm_equipment = {
+		year = 1963
+		archetype = infantry_equipment
+		parent = infantry_equipment_3
+		priority = 20
+		visual_level = 3
+		defense = 40
+		breakthrough = 6
+		soft_attack = 15
+		hard_attack = 3
+		ap_attack = 12
+		reliability = 0.95
+		build_cost_ic = 0.75
+		resources = { steel = 4 }
+	}
+	doc_ak74_equipment = {
+		year = 1974
+		archetype = infantry_equipment
+		parent = doc_akm_equipment
+		priority = 21
+		visual_level = 3
+		defense = 46
+		breakthrough = 7
+		soft_attack = 18
+		hard_attack = 4
+		ap_attack = 14
+		reliability = 0.95
+		build_cost_ic = 0.85
+		resources = { steel = 4 }
+	}
+	doc_ak74m_equipment = {
+		year = 1991
+		archetype = infantry_equipment
+		parent = doc_ak74_equipment
+		priority = 22
+		visual_level = 3
+		defense = 52
+		breakthrough = 8
+		soft_attack = 21
+		hard_attack = 5
+		ap_attack = 16
+		reliability = 0.95
+		build_cost_ic = 0.95
+		resources = { steel = 4 }
+	}
+	doc_an94_equipment = {
+		year = 1994
+		archetype = infantry_equipment
+		parent = doc_ak74m_equipment
+		priority = 23
+		visual_level = 3
+		defense = 54
+		breakthrough = 9
+		soft_attack = 23
+		hard_attack = 5
+		ap_attack = 17
+		reliability = 0.85
+		build_cost_ic = 1.15
+		resources = { steel = 4 }
+	}
+
+	# ---------- Trucks ----------
+	doc_ural_equipment = {
+		year = 1977
+		archetype = motorized_equipment
+		parent = motorized_equipment_1
+		priority = 20
+		visual_level = 1
+		maximum_speed = 14
+		reliability = 0.92
+		breakthrough = 2
+		build_cost_ic = 1.8
+	}
+
+	# ---------- Infantry fighting vehicles and armoured carriers ----------
+	doc_bmp1_equipment = {
+		year = 1966
+		archetype = mechanized_equipment
+		parent = mechanized_equipment_3
+		priority = 50
+		visual_level = 2
+		maximum_speed = 13
+		defense = 36
+		breakthrough = 12
+		hardness = 0.75
+		armor_value = 22
+		soft_attack = 8
+		hard_attack = 6
+		ap_attack = 40
+		build_cost_ic = 12
+		resources = { steel = 4 rubber = 1 }
+	}
+	doc_bmp2_equipment = {
+		year = 1980
+		archetype = mechanized_equipment
+		parent = doc_bmp1_equipment
+		priority = 51
+		visual_level = 2
+		maximum_speed = 13
+		defense = 40
+		breakthrough = 15
+		hardness = 0.75
+		armor_value = 25
+		soft_attack = 12
+		hard_attack = 8
+		ap_attack = 45
+		build_cost_ic = 13
+		resources = { steel = 4 rubber = 1 }
+	}
+	doc_btr80_equipment = {
+		year = 1986
+		archetype = mechanized_equipment
+		parent = doc_bmp2_equipment
+		priority = 49
+		visual_level = 2
+		maximum_speed = 16
+		defense = 36
+		breakthrough = 11
+		hardness = 0.65
+		armor_value = 18
+		soft_attack = 9
+		hard_attack = 4
+		ap_attack = 30
+		reliability = 0.9
+		build_cost_ic = 9
+		resources = { steel = 3 rubber = 2 }
+	}
+	doc_bmp3_equipment = {
+		year = 1990
+		archetype = mechanized_equipment
+		parent = doc_bmp2_equipment
+		priority = 52
+		visual_level = 2
+		maximum_speed = 14
+		defense = 44
+		breakthrough = 19
+		hardness = 0.8
+		armor_value = 28
+		soft_attack = 16
+		hard_attack = 10
+		ap_attack = 55
+		build_cost_ic = 15
+		resources = { steel = 5 rubber = 1 }
+	}
+	doc_btr94_equipment = {
+		year = 1994
+		archetype = mechanized_equipment
+		parent = doc_btr80_equipment
+		priority = 50
+		visual_level = 2
+		maximum_speed = 16
+		defense = 38
+		breakthrough = 14
+		hardness = 0.65
+		armor_value = 18
+		soft_attack = 13
+		hard_attack = 6
+		ap_attack = 35
+		reliability = 0.85
+		build_cost_ic = 10
+		resources = { steel = 3 rubber = 2 }
+	}
+
+	# ---------- Artillery ----------
+	doc_d30_equipment = {
+		year = 1963
+		archetype = artillery_equipment
+		parent = artillery_equipment_3
+		priority = 20
+		visual_level = 2
+		defense = 22
+		breakthrough = 18
+		soft_attack = 40
+		hard_attack = 5
+		ap_attack = 10
+		reliability = 0.9
+		build_cost_ic = 4.5
+	}
+	doc_msta_equipment = {
+		year = 1989
+		archetype = artillery_equipment
+		parent = doc_d30_equipment
+		priority = 21
+		visual_level = 2
+		defense = 26
+		breakthrough = 24
+		soft_attack = 52
+		hard_attack = 7
+		ap_attack = 12
+		reliability = 0.85
+		build_cost_ic = 6
+	}
+	doc_grad_equipment = {
+		year = 1965
+		archetype = rocket_artillery_equipment
+		parent = rocket_artillery_equipment_2
+		priority = 20
+		visual_level = 1
+		defense = 18
+		breakthrough = 24
+		soft_attack = 48
+		hard_attack = 2
+		ap_attack = 3
+		build_cost_ic = 5.5
+	}
+	doc_smerch_equipment = {
+		year = 1987
+		archetype = rocket_artillery_equipment
+		parent = doc_grad_equipment
+		priority = 21
+		visual_level = 1
+		defense = 20
+		breakthrough = 30
+		soft_attack = 62
+		hard_attack = 4
+		ap_attack = 5
+		build_cost_ic = 8
+	}
+	doc_tos_equipment = {
+		year = 1995
+		archetype = rocket_artillery_equipment
+		parent = doc_smerch_equipment
+		priority = 22
+		visual_level = 1
+		defense = 22
+		breakthrough = 36
+		soft_attack = 70
+		hard_attack = 4
+		ap_attack = 5
+		reliability = 0.8
+		build_cost_ic = 10
+	}
+
+	# ---------- Air defence and anti-tank ----------
+	doc_zu23_equipment = {
+		year = 1963
+		archetype = anti_air_equipment
+		parent = anti_air_equipment_3
+		priority = 20
+		visual_level = 2
+		soft_attack = 8
+		hard_attack = 14
+		ap_attack = 60
+		air_attack = 34
+		build_cost_ic = 5
+	}
+	doc_tunguska_equipment = {
+		year = 1982
+		archetype = anti_air_equipment
+		parent = doc_zu23_equipment
+		priority = 21
+		visual_level = 2
+		soft_attack = 10
+		hard_attack = 18
+		ap_attack = 70
+		air_attack = 52
+		build_cost_ic = 9
+	}
+	doc_konkurs_equipment = {
+		year = 1974
+		archetype = anti_tank_equipment
+		parent = anti_tank_equipment_3
+		priority = 20
+		visual_level = 2
+		soft_attack = 4
+		hard_attack = 38
+		ap_attack = 160
+		build_cost_ic = 6
+	}
+}

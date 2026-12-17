@@ -1,0 +1,43 @@
+# The Soviet Army and its division in December 1991 (orders of battle: history/units, tools/vpk/make_oob.ps1).
+
+# SOV scope, daily. A republic that has left the Union keeps the Soviet garrisons on its soil until the
+# army is divided: it gives the Union military access once.
+doc_vpk_union_access = {
+    every_country = {
+        limit = {
+            OR = {
+                tag = RSR tag = UKR tag = BLR tag = KAZ tag = UZB tag = TMS tag = KYR tag = TAJ
+                tag = AZR tag = ARM tag = GEO tag = MOL tag = LIT tag = LAT tag = EST
+            }
+            exists = yes
+            is_subject = no
+            NOT = { has_country_flag = doc_vpk_access_given }
+        }
+        set_country_flag = doc_vpk_access_given
+        give_military_access = SOV
+    }
+}
+
+# RSR scope, after Russia has annexed the Union without its troops. Each successor takes the divisions
+# stationed on its territory; the troops in the Baltic states, Transnistria and Tajikistan are withdrawn.
+doc_vpk_divide_army = {
+    if = {
+        limit = { NOT = { has_global_flag = doc_vpk_army_divided } }
+        set_global_flag = doc_vpk_army_divided
+        load_oob = "DOC_RSR_1992"
+        if = { limit = { country_exists = UKR UKR = { is_subject = no } } UKR = { load_oob = "DOC_UKR_1992" } }
+        if = { limit = { country_exists = BLR BLR = { is_subject = no } } BLR = { load_oob = "DOC_BLR_1992" } }
+        if = { limit = { country_exists = KAZ KAZ = { is_subject = no } } KAZ = { load_oob = "DOC_KAZ_1992" } }
+        if = { limit = { country_exists = UZB UZB = { is_subject = no } } UZB = { load_oob = "DOC_UZB_1992" } }
+        if = { limit = { country_exists = TMS TMS = { is_subject = no } } TMS = { load_oob = "DOC_TMS_1992" } }
+        if = { limit = { country_exists = KYR KYR = { is_subject = no } } KYR = { load_oob = "DOC_KYR_1992" } }
+        if = { limit = { country_exists = TAJ TAJ = { is_subject = no } } TAJ = { load_oob = "DOC_TAJ_1992" } }
+        if = { limit = { country_exists = AZR AZR = { is_subject = no } } AZR = { load_oob = "DOC_AZR_1992" } }
+        if = { limit = { country_exists = ARM ARM = { is_subject = no } } ARM = { load_oob = "DOC_ARM_1992" } }
+        if = { limit = { country_exists = GEO GEO = { is_subject = no } } GEO = { load_oob = "DOC_GEO_1992" } }
+        if = { limit = { country_exists = MOL MOL = { is_subject = no } } MOL = { load_oob = "DOC_MOL_1992" } }
+        if = { limit = { country_exists = LIT LIT = { is_subject = no } } LIT = { load_oob = "DOC_LIT_1992" } }
+        if = { limit = { country_exists = LAT LAT = { is_subject = no } } LAT = { load_oob = "DOC_LAT_1992" } }
+        if = { limit = { country_exists = EST EST = { is_subject = no } } EST = { load_oob = "DOC_EST_1992" } }
+    }
+}

@@ -250,6 +250,58 @@ docdebug_category = {
         ai_will_do = { factor = 0 }
     }
 
+    # ---------- Russia and the world, 1993 ----------
+
+    docdebug_h93_republics = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { has_global_flag = doc112_coup_failed NOT = { has_global_flag = doc193_day_gamsakhurdia } }
+        complete_effect = {
+            set_global_flag = doc193_debug_calendar
+            RSR = { doc193_republics_tick = yes }
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_h93_ninth = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { doc192_after_union = yes country_exists = RSR NOT = { has_global_flag = doc193_rutskoy_regime } }
+        complete_effect = { RSR = { country_event = { id = doc193.12 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_h93_referendum = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { doc192_after_union = yes country_exists = RSR }
+        complete_effect = { RSR = { set_country_flag = doc193_referendum_set country_event = { id = doc193.21 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_h93_decree = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 0
+        visible = { doc192_after_union = yes country_exists = RSR NOT = { has_global_flag = doc193_crisis_over } }
+        complete_effect = { RSR = { country_event = { id = doc193.40 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_h93_storm = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 0
+        visible = { doc192_after_union = yes country_exists = RSR RSR = { has_country_flag = doc193_siege } }
+        complete_effect = { RSR = { country_event = { id = doc193.43 } } }
+        ai_will_do = { factor = 0 }
+    }
+
+    docdebug_h93_elections = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { doc192_after_union = yes country_exists = RSR NOT = { has_global_flag = doc193_elections_done } }
+        complete_effect = { RSR = { set_country_flag = doc193_president_won country_event = { id = doc193.71 } } }
+        ai_will_do = { factor = 0 }
+    }
     # ---------- Economy ----------
 
     docdebug_economy_month = {

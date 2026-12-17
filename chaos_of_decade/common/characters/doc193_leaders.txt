@@ -1,0 +1,56 @@
+characters = {
+    # ---------- The former republics, 1993 ----------
+    DOC193_aliyev = {
+        name = DOC193_aliyev
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC193_aliyev.dds" } }
+        country_leader = { ideology = despotism expire = "2100.1.1.1" traits = { } }
+    }
+    DOC193_ulmanis = {
+        name = DOC193_ulmanis
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC193_ulmanis.dds" } }
+        country_leader = { ideology = conservatism expire = "2100.1.1.1" traits = { } }
+    }
+    # Russia, alternative: the Vice-President at the head of the state.
+    DOC193_rutskoy_president = {
+        name = DOC193_rutskoy_president
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC193_rutskoy_president.dds" } }
+        country_leader = { ideology = moderatism expire = "2100.1.1.1" traits = { } }
+    }
+
+    # ---------- The world, 1991-1993 ----------
+    DOCW_clinton = {
+        name = DOCW_clinton
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCW_clinton.dds" } }
+        country_leader = { ideology = socialism expire = "2100.1.1.1" traits = { } }
+    }
+    DOCW_kucan = {
+        name = DOCW_kucan
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCW_kucan.dds" } }
+        country_leader = { ideology = socialism expire = "2100.1.1.1" traits = { } }
+    }
+    DOCW_tudjman = {
+        name = DOCW_tudjman
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCW_tudjman.dds" } }
+        country_leader = { ideology = conservatism expire = "2100.1.1.1" traits = { } }
+    }
+    DOCW_izetbegovic = {
+        name = DOCW_izetbegovic
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCW_izetbegovic.dds" } }
+        country_leader = { ideology = conservatism expire = "2100.1.1.1" traits = { } }
+    }
+    DOCW_gligorov = {
+        name = DOCW_gligorov
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCW_gligorov.dds" } }
+        country_leader = { ideology = socialism expire = "2100.1.1.1" traits = { } }
+    }
+    DOCW_meciar = {
+        name = DOCW_meciar
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCW_meciar.dds" } }
+        country_leader = { ideology = conservatism expire = "2100.1.1.1" traits = { } }
+    }
+    DOCW_afwerki = {
+        name = DOCW_afwerki
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCW_afwerki.dds" } }
+        country_leader = { ideology = despotism expire = "2100.1.1.1" traits = { } }
+    }
+}

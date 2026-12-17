@@ -1,0 +1,15 @@
+on_actions = {
+    # Russia drives the calendar of 1993 in the post-Soviet space, as it does for 1992.
+    on_daily_RSR = {
+        effect = {
+            if = {
+                limit = { has_global_flag = doc112_coup_failed }
+                doc193_daily = yes
+            }
+        }
+    }
+    # World events of 1991-1993 run on every branch; the United States carries the calendar.
+    on_daily_USA = {
+        effect = { docw_world_tick = yes }
+    }
+}

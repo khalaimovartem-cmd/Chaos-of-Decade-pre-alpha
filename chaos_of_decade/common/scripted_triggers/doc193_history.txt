@@ -1,0 +1,24 @@
+# Russia and the former republics in 1993 (see HISTORY_1993.md).
+
+# Russia after the Seventh Congress: the year 1993 runs only on the historical branch.
+doc193_russia_line = {
+    original_tag = RSR
+    has_global_flag = doc112_coup_failed
+    has_global_flag = doc112_dissolved
+    has_global_flag = doc192_vii_done
+}
+
+# The Supreme Soviet has taken power and Alexander Rutskoy heads the state.
+doc193_rutskoy_regime = {
+    has_global_flag = doc193_rutskoy_regime
+}
+
+# The debug decision runs the calendars of 1993 at once.
+doc193_calendar_forced = {
+    has_global_flag = doc193_debug_calendar
+}
+
+# A former republic that still uses the ruble and is not bound to Russia.
+doc193_ruble_member = {
+    doc192_ruble_republic = yes
+}

@@ -1,0 +1,616 @@
+# Russia and the former republics in 1993 (see HISTORY_1993.md).
+# The balance DOC192_power runs from -1 (President) to +1 (Congress).
+
+# ---------- Reading the balance ----------
+
+# Sets the temporary variable doc193_bal to the balance rounded to a tenth.
+doc193_read_balance = {
+    set_temp_variable = { doc193_bal = -1 }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.95 } } set_temp_variable = { doc193_bal = -0.9 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.85 } } set_temp_variable = { doc193_bal = -0.8 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.75 } } set_temp_variable = { doc193_bal = -0.7 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.65 } } set_temp_variable = { doc193_bal = -0.6 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.55 } } set_temp_variable = { doc193_bal = -0.5 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.45 } } set_temp_variable = { doc193_bal = -0.4 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.35 } } set_temp_variable = { doc193_bal = -0.3 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.25 } } set_temp_variable = { doc193_bal = -0.2 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.15 } } set_temp_variable = { doc193_bal = -0.1 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > -0.05 } } set_temp_variable = { doc193_bal = 0 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.05 } } set_temp_variable = { doc193_bal = 0.1 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.15 } } set_temp_variable = { doc193_bal = 0.2 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.25 } } set_temp_variable = { doc193_bal = 0.3 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.35 } } set_temp_variable = { doc193_bal = 0.4 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.45 } } set_temp_variable = { doc193_bal = 0.5 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.55 } } set_temp_variable = { doc193_bal = 0.6 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.65 } } set_temp_variable = { doc193_bal = 0.7 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.75 } } set_temp_variable = { doc193_bal = 0.8 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.85 } } set_temp_variable = { doc193_bal = 0.9 } }
+    if = { limit = { power_balance_value = { id = DOC192_power value > 0.95 } } set_temp_variable = { doc193_bal = 1 } }
+}
+
+# Campaign points for the referendum and for the elections of 12 December.
+doc193_campaign_small = {
+    custom_effect_tooltip = DOC193_campaign_small_tt
+    hidden_effect = { add_to_variable = { doc193_campaign = 1 } }
+}
+doc193_campaign = {
+    custom_effect_tooltip = DOC193_campaign_tt
+    hidden_effect = { add_to_variable = { doc193_campaign = 2 } }
+}
+doc193_campaign_large = {
+    custom_effect_tooltip = DOC193_campaign_large_tt
+    hidden_effect = { add_to_variable = { doc193_campaign = 3 } }
+}
+
+# The loyalty of the army in a confrontation between the President and the Supreme Soviet.
+doc193_army_small = {
+    custom_effect_tooltip = DOC193_army_small_tt
+    hidden_effect = { add_to_variable = { doc193_army = 5 } }
+}
+doc193_army = {
+    custom_effect_tooltip = DOC193_army_tt
+    hidden_effect = { add_to_variable = { doc193_army = 10 } }
+}
+doc193_army_large = {
+    custom_effect_tooltip = DOC193_army_large_tt
+    hidden_effect = { add_to_variable = { doc193_army = 15 } }
+}
+
+# ---------- Impeachment at the Ninth Congress ----------
+
+# 26-28 March 1993. 689 of 1033 votes were needed; historically 617 deputies voted for.
+doc193_count_impeachment = {
+    doc193_read_balance = yes
+    set_variable = { doc193_imp_votes = doc193_bal }
+    multiply_variable = { doc193_imp_votes = 200 }
+    add_to_variable = { doc193_imp_votes = 597 }
+    if = { limit = { has_completed_focus = DOC193_deputies } subtract_from_variable = { doc193_imp_votes = 40 } }
+    if = { limit = { has_country_flag = doc193_special_order } add_to_variable = { doc193_imp_votes = 25 } }
+    set_temp_variable_to_random = { var = doc193_r min = -20 max = 21 integer = yes }
+    add_to_variable = { doc193_imp_votes = doc193_r }
+    clamp_variable = { var = doc193_imp_votes min = 300 max = 1033 }
+    round_variable = doc193_imp_votes
+}
+
+# ---------- The referendum of 25 April ----------
+
+# Historically: trust 58.7%, policy 53.0%, early presidential elections 49.5%, early elections of deputies 67.2%.
+doc193_count_referendum = {
+    doc193_read_balance = yes
+    set_variable = { doc193_ref_q1 = doc193_bal }
+    multiply_variable = { doc193_ref_q1 = -12 }
+    add_to_variable = { doc193_ref_q1 = 56 }
+    set_temp_variable = { doc193_t = doc193_campaign }
+    multiply_temp_variable = { doc193_t = 1.2 }
+    add_to_variable = { doc193_ref_q1 = doc193_t }
+    set_temp_variable = { doc193_t = stability }
+    subtract_from_temp_variable = { doc193_t = 0.4 }
+    multiply_temp_variable = { doc193_t = 25 }
+    add_to_variable = { doc193_ref_q1 = doc193_t }
+    if = { limit = { check_variable = { docecon_inflation > 1500 } } subtract_from_variable = { doc193_ref_q1 = 3 } }
+    if = { limit = { check_variable = { docecon_inflation < 400 } } add_to_variable = { doc193_ref_q1 = 2 } }
+    set_temp_variable_to_random = { var = doc193_r min = -2 max = 2 }
+    add_to_variable = { doc193_ref_q1 = doc193_r }
+    clamp_variable = { var = doc193_ref_q1 min = 32 max = 76 }
+    # The policy question follows trust a few points lower.
+    set_variable = { doc193_ref_q2 = doc193_ref_q1 }
+    subtract_from_variable = { doc193_ref_q2 = 5.7 }
+    if = { limit = { has_country_flag = doc192_course_gradual } add_to_variable = { doc193_ref_q2 = 2 } }
+    # Early elections: the more trust in the President, the fewer want to replace him and the more want new deputies.
+    set_temp_variable = { doc193_t = doc193_ref_q1 }
+    subtract_from_temp_variable = { doc193_t = 58.7 }
+    set_variable = { doc193_ref_q3 = doc193_t }
+    multiply_variable = { doc193_ref_q3 = -0.6 }
+    add_to_variable = { doc193_ref_q3 = 49.5 }
+    set_variable = { doc193_ref_q4 = doc193_t }
+    multiply_variable = { doc193_ref_q4 = 0.4 }
+    add_to_variable = { doc193_ref_q4 = 67.2 }
+    clamp_variable = { var = doc193_ref_q3 min = 20 max = 80 }
+    clamp_variable = { var = doc193_ref_q4 min = 40 max = 85 }
+    set_variable = { doc193_ref_turnout = 64.2 }
+}
+
+# ---------- The army in October ----------
+
+# Above 50 the troops obey the President; below, the commanders wait and the Supreme Soviet prevails.
+doc193_count_army = {
+    doc193_read_balance = yes
+    set_temp_variable = { doc193_t = doc193_bal }
+    multiply_temp_variable = { doc193_t = -30 }
+    add_to_temp_variable = { doc193_t = 50 }
+    add_to_temp_variable = { doc193_t = doc193_army }
+    if = { limit = { has_completed_focus = DOC192_army } add_to_temp_variable = { doc193_t = 5 } }
+    if = { limit = { has_country_flag = doc193_referendum_won } add_to_temp_variable = { doc193_t = 10 } }
+    if = { limit = { has_country_flag = doc193_referendum_lost } subtract_from_temp_variable = { doc193_t = 15 } }
+    if = { limit = { has_stability < 0.3 } subtract_from_temp_variable = { doc193_t = 5 } }
+    set_variable = { doc193_army_result = doc193_t }
+}
+
+# ---------- The elections of 12 December ----------
+
+# The State Duma by party lists and the constitution. Historical result: LDPR 22.9, Russia's Choice 15.5,
+# Communists 12.4, Women of Russia 8.1, Agrarians 8.0, Yabloko 7.9, PRES 6.7, DPR 5.5, the rest 13.0.
+doc193_count_duma = {
+    set_variable = { doc193_v_ldpr = 22.9 }
+    set_variable = { doc193_v_choice = 15.5 }
+    set_variable = { doc193_v_kprf = 12.4 }
+    set_variable = { doc193_v_women = 8.1 }
+    set_variable = { doc193_v_apr = 8.0 }
+    set_variable = { doc193_v_yabloko = 7.9 }
+    set_variable = { doc193_v_pres = 6.7 }
+    set_variable = { doc193_v_dpr = 5.5 }
+    set_variable = { doc193_v_other = 13.0 }
+    # The campaign of the government bloc.
+    set_temp_variable = { doc193_t = doc193_campaign }
+    subtract_from_temp_variable = { doc193_t = 4 }
+    multiply_temp_variable = { doc193_t = 0.8 }
+    add_to_variable = { doc193_v_choice = doc193_t }
+    subtract_from_variable = { doc193_v_ldpr = doc193_t }
+    # Prices: high inflation feeds the protest vote, a calmer year helps the reformers.
+    if = {
+        limit = { check_variable = { docecon_inflation > 800 } }
+        add_to_variable = { doc193_v_ldpr = 3 }
+        add_to_variable = { doc193_v_kprf = 1 }
+        subtract_from_variable = { doc193_v_choice = 2 }
+    }
+    else_if = {
+        limit = { check_variable = { docecon_inflation < 300 } }
+        subtract_from_variable = { doc193_v_ldpr = 3 }
+        add_to_variable = { doc193_v_choice = 3 }
+    }
+    # Without the shock therapy there is no single reformers' brand.
+    if = {
+        limit = { has_country_flag = doc192_course_gradual }
+        subtract_from_variable = { doc193_v_choice = 4 }
+        add_to_variable = { doc193_v_pres = 1.5 }
+        add_to_variable = { doc193_v_apr = 1.5 }
+        add_to_variable = { doc193_v_dpr = 1 }
+    }
+    if = { limit = { has_country_flag = doc193_referendum_won check_variable = { doc193_ref_q1 > 60 } } add_to_variable = { doc193_v_choice = 2 } subtract_from_variable = { doc193_v_other = 2 } }
+    # The shelling of the White House: part of the opposition vote goes to Zhirinovsky.
+    if = { limit = { has_country_flag = doc193_white_house_stormed } add_to_variable = { doc193_v_ldpr = 1.5 } subtract_from_variable = { doc193_v_other = 1.5 } }
+    # The peaceful way: no protest vote of October, the Communists keep their organisation.
+    if = { limit = { has_country_flag = doc193_zero_option } subtract_from_variable = { doc193_v_ldpr = 4 } add_to_variable = { doc193_v_kprf = 3 } add_to_variable = { doc193_v_yabloko = 1 } }
+    # A banned Communist Party: its voters scatter.
+    if = {
+        limit = { has_country_flag = doc193_kprf_banned }
+        set_temp_variable = { doc193_t = doc193_v_kprf }
+        multiply_temp_variable = { doc193_t = 0.4 }
+        add_to_variable = { doc193_v_apr = doc193_t }
+        add_to_variable = { doc193_v_ldpr = doc193_t }
+        multiply_temp_variable = { doc193_t = 0.5 }
+        add_to_variable = { doc193_v_other = doc193_t }
+        set_variable = { doc193_v_kprf = 0 }
+    }
+    set_temp_variable_to_random = { var = doc193_r min = -1.5 max = 1.5 }
+    add_to_variable = { doc193_v_ldpr = doc193_r }
+    subtract_from_variable = { doc193_v_choice = doc193_r }
+    clamp_variable = { var = doc193_v_ldpr min = 4 max = 40 }
+    clamp_variable = { var = doc193_v_choice min = 4 max = 40 }
+    # Shares are normalised to 100%.
+    set_temp_variable = { doc193_sum = doc193_v_ldpr }
+    add_to_temp_variable = { doc193_sum = doc193_v_choice }
+    add_to_temp_variable = { doc193_sum = doc193_v_kprf }
+    add_to_temp_variable = { doc193_sum = doc193_v_women }
+    add_to_temp_variable = { doc193_sum = doc193_v_apr }
+    add_to_temp_variable = { doc193_sum = doc193_v_yabloko }
+    add_to_temp_variable = { doc193_sum = doc193_v_pres }
+    add_to_temp_variable = { doc193_sum = doc193_v_dpr }
+    add_to_temp_variable = { doc193_sum = doc193_v_other }
+    set_temp_variable = { doc193_k = 100 }
+    divide_temp_variable = { doc193_k = doc193_sum }
+    multiply_variable = { doc193_v_ldpr = doc193_k }
+    multiply_variable = { doc193_v_choice = doc193_k }
+    multiply_variable = { doc193_v_kprf = doc193_k }
+    multiply_variable = { doc193_v_women = doc193_k }
+    multiply_variable = { doc193_v_apr = doc193_k }
+    multiply_variable = { doc193_v_yabloko = doc193_k }
+    multiply_variable = { doc193_v_pres = doc193_k }
+    multiply_variable = { doc193_v_dpr = doc193_k }
+    multiply_variable = { doc193_v_other = doc193_k }
+    # The constitution: 58.4% yes at a turnout of 54.8%.
+    set_variable = { doc193_v_const = doc193_ref_q1 }
+    subtract_from_variable = { doc193_v_const = 58.7 }
+    multiply_variable = { doc193_v_const = 0.5 }
+    add_to_variable = { doc193_v_const = 58.4 }
+    if = { limit = { has_completed_focus = DOC193_conference } add_to_variable = { doc193_v_const = 3 } }
+    if = { limit = { has_country_flag = doc193_presidential_draft } subtract_from_variable = { doc193_v_const = 2 } }
+    if = { limit = { has_country_flag = doc193_zero_option } subtract_from_variable = { doc193_v_const = 6 } }
+    set_temp_variable = { doc193_t = doc193_campaign }
+    multiply_temp_variable = { doc193_t = 0.5 }
+    add_to_variable = { doc193_v_const = doc193_t }
+    clamp_variable = { var = doc193_v_const min = 35 max = 80 }
+}
+
+# The vote shares become the popularities of the ideologies.
+doc193_apply_duma = {
+    set_temp_variable = { doc193_dem = doc193_v_choice }
+    add_to_temp_variable = { doc193_dem = doc193_v_yabloko }
+    add_to_temp_variable = { doc193_dem = doc193_v_pres }
+    add_to_temp_variable = { doc193_dem = doc193_v_dpr }
+    set_temp_variable = { doc193_com = doc193_v_kprf }
+    add_to_temp_variable = { doc193_com = doc193_v_apr }
+    set_temp_variable = { doc193_neu = doc193_v_women }
+    add_to_temp_variable = { doc193_neu = doc193_v_other }
+    set_temp_variable = { doc193_nat = doc193_v_ldpr }
+    # add_popularity rescales the other ideologies, so each share is added relative to those already set:
+    # communism within democratic + communism, neutrality within the three, the nationalists last.
+    set_popularities = { democratic = 100 communism = 0 neutrality = 0 fascism = 0 }
+    set_temp_variable = { doc193_s = doc193_dem }
+    add_to_temp_variable = { doc193_s = doc193_com }
+    set_temp_variable = { doc193_x = doc193_com }
+    divide_temp_variable = { doc193_x = doc193_s }
+    add_popularity = { ideology = communism popularity = doc193_x }
+    add_to_temp_variable = { doc193_s = doc193_neu }
+    set_temp_variable = { doc193_x = doc193_neu }
+    divide_temp_variable = { doc193_x = doc193_s }
+    add_popularity = { ideology = neutrality popularity = doc193_x }
+    set_temp_variable = { doc193_x = doc193_nat }
+    divide_temp_variable = { doc193_x = 100 }
+    add_popularity = { ideology = fascism popularity = doc193_x }
+    # The new Duma: who controls it decides how hard the next years are.
+    set_temp_variable = { doc193_t = doc193_v_choice }
+    add_to_temp_variable = { doc193_t = doc193_v_pres }
+    add_to_temp_variable = { doc193_t = doc193_v_yabloko }
+    set_temp_variable = { doc193_o = doc193_v_ldpr }
+    add_to_temp_variable = { doc193_o = doc193_v_kprf }
+    add_to_temp_variable = { doc193_o = doc193_v_apr }
+    if = {
+        limit = { check_variable = { doc193_t > doc193_o } }
+        add_ideas = DOC193_duma_loyal
+    }
+    else_if = {
+        limit = { check_variable = { doc193_o > 50 } }
+        add_ideas = DOC193_duma_hostile
+    }
+    else = { add_ideas = DOC193_duma_split }
+}
+
+# ---------- Who governs ----------
+
+# Alexander Rutskoy becomes the head of state: after the impeachment, after a lost October,
+# or after winning the early presidential election.
+doc193_rutskoy_takes_power = {
+    set_global_flag = doc193_rutskoy_regime
+    recruit_character = DOC193_rutskoy_president
+    if = { limit = { has_character = DOC_RSR_leader } retire_character = DOC_RSR_leader }
+    set_politics = { ruling_party = neutrality elections_allowed = no }
+    add_popularity = { ideology = neutrality popularity = 0.15 }
+    promote_character = { character = DOC193_rutskoy_president ideology = moderatism }
+    add_ideas = DOC193_soviet_power
+    if = { limit = { has_idea = DOC192_extra_powers } remove_ideas = DOC192_extra_powers }
+    if = { limit = { has_idea = DOC193_special_order_idea } remove_ideas = DOC193_special_order_idea }
+    if = { limit = { has_power_balance = { id = DOC192_power } } add_power_balance_value = { id = DOC192_power value = 0.4 } }
+    set_country_flag = doc193_tree_redraw
+    mark_focus_tree_layout_dirty = yes
+}
+
+# ---------- Russian calendar of 1993 ----------
+
+doc193_daily = {
+    if = { limit = { doc193_russia_line = yes } doc193_russia_calendar = yes }
+    doc193_republics_tick = yes
+}
+
+doc193_russia_calendar = {
+    if = {
+        limit = { NOT = { date < 1993.3.10 } NOT = { has_global_flag = doc193_day_eighth } NOT = { doc193_rutskoy_regime = yes } }
+        set_global_flag = doc193_day_eighth
+        country_event = { id = doc193.10 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.3.20 } NOT = { has_global_flag = doc193_day_address } NOT = { doc193_rutskoy_regime = yes } }
+        set_global_flag = doc193_day_address
+        country_event = { id = doc193.11 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.3.26 } NOT = { has_global_flag = doc193_day_ninth } NOT = { doc193_rutskoy_regime = yes } }
+        set_global_flag = doc193_day_ninth
+        country_event = { id = doc193.12 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.4.1 } NOT = { has_global_flag = doc193_day_campaign } has_country_flag = doc193_referendum_set }
+        set_global_flag = doc193_day_campaign
+        country_event = { id = doc193.20 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.4.25 } NOT = { has_global_flag = doc193_day_referendum } has_country_flag = doc193_referendum_set }
+        set_global_flag = doc193_day_referendum
+        country_event = { id = doc193.21 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.5.1 } NOT = { has_global_flag = doc193_day_may } NOT = { doc193_rutskoy_regime = yes } }
+        set_global_flag = doc193_day_may
+        country_event = { id = doc193.24 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.6.5 } NOT = { has_global_flag = doc193_day_conference } NOT = { doc193_rutskoy_regime = yes } }
+        set_global_flag = doc193_day_conference
+        country_event = { id = doc193.30 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.7.1 } NOT = { has_global_flag = doc193_day_urals } }
+        set_global_flag = doc193_day_urals
+        country_event = { id = doc193.31 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.7.24 } NOT = { has_global_flag = doc193_day_banknotes } }
+        set_global_flag = doc193_day_banknotes
+        country_event = { id = doc193.32 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.9.1 } NOT = { has_global_flag = doc193_day_vice } NOT = { doc193_rutskoy_regime = yes } }
+        set_global_flag = doc193_day_vice
+        country_event = { id = doc193.33 }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1993.9.21 }
+            NOT = { has_global_flag = doc193_day_decree }
+            NOT = { doc193_rutskoy_regime = yes }
+            NOT = { has_global_flag = doc193_crisis_over }
+        }
+        set_global_flag = doc193_day_decree
+        if = {
+            limit = { has_completed_focus = DOC193_zero_option }
+            country_event = { id = doc193.50 }
+        }
+        else = { country_event = { id = doc193.40 } }
+    }
+    if = {
+        limit = { NOT = { date < 1993.10.3 } NOT = { has_global_flag = doc193_day_ostankino } has_country_flag = doc193_siege }
+        set_global_flag = doc193_day_ostankino
+        country_event = { id = doc193.42 }
+    }
+    if = {
+        limit = { NOT = { date < 1993.10.4 } NOT = { has_global_flag = doc193_day_storm } has_country_flag = doc193_siege }
+        set_global_flag = doc193_day_storm
+        country_event = { id = doc193.43 }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1993.11.6 }
+            NOT = { has_global_flag = doc193_day_duma_campaign }
+            OR = { has_country_flag = doc193_president_won has_country_flag = doc193_zero_option }
+        }
+        set_global_flag = doc193_day_duma_campaign
+        country_event = { id = doc193.70 }
+    }
+    if = {
+        limit = {
+            NOT = { date < 1993.12.12 }
+            NOT = { has_global_flag = doc193_day_elections }
+            OR = { has_country_flag = doc193_president_won has_country_flag = doc193_zero_option }
+        }
+        set_global_flag = doc193_day_elections
+        country_event = { id = doc193.71 }
+    }
+    if = {
+        limit = { NOT = { date < 1994.6.12 } NOT = { has_global_flag = doc193_day_president_vote } has_country_flag = doc193_presidential_vote_due }
+        set_global_flag = doc193_day_president_vote
+        country_event = { id = doc193.80 }
+    }
+}
+
+# ---------- The republics in 1993 ----------
+
+# A republic introduces its own money; Russian price shocks no longer reach it.
+doc193_national_currency = {
+    set_country_flag = doc193_own_currency
+    custom_effect_tooltip = DOC193_currency_tt
+    hidden_effect = {
+        add_to_variable = { docecon_price_anchor = 150 }
+        add_to_variable = { docecon_trend = -1 }
+    }
+    if = { limit = { has_idea = DOC193_new_ruble_zone } remove_ideas = DOC193_new_ruble_zone }
+    add_timed_idea = { idea = DOC193_new_currency days = 270 }
+    add_political_power = 25
+}
+
+doc193_republics_tick = {
+    # 12 November 1992: the karbovanets becomes the only legal tender of Ukraine.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_karbovanets } OR = { NOT = { date < 1992.11.12 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_karbovanets
+        if = { limit = { country_exists = UKR UKR = { doc192_free_republic = yes } } UKR = { country_event = { id = doc193r.1 } } }
+    }
+    # 1 January 1993: Ukrainian prices run away; Armenia enters a winter without gas or light.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_new_year } OR = { NOT = { date < 1993.1.1 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_new_year
+        if = { limit = { country_exists = UKR UKR = { doc192_free_republic = yes } } UKR = { add_ideas = DOC193_hyperinflation } }
+        if = { limit = { country_exists = ARM ARM = { doc192_free_republic = yes } } ARM = { country_event = { id = doc193r.2 } } }
+    }
+    # 28 January 1993: the first constitution of independent Kazakhstan.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_kaz_constitution } OR = { NOT = { date < 1993.1.28 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_kaz_constitution
+        if = { limit = { country_exists = KAZ KAZ = { doc192_free_republic = yes } } KAZ = { country_event = { id = doc193r.3 } } }
+    }
+    # 14 February 1993: Algirdas Brazauskas wins the first presidential election of Lithuania.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_lit_president } OR = { NOT = { date < 1993.2.14 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_lit_president
+        if = {
+            limit = { country_exists = LIT LIT = { doc192_free_republic = yes has_character = DOC192_brazauskas } }
+            LIT = { DOC192_brazauskas = { add_country_leader_trait = DOC19_elected } add_stability = 0.03 }
+            every_country = { limit = { is_ai = no } news_event = { id = doc193_news.1 } }
+        }
+    }
+    # 2 April 1993: Kalbajar falls; the war reaches the districts beyond Karabakh.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_kalbajar } OR = { NOT = { date < 1993.4.2 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_kalbajar
+        if = { limit = { country_exists = AZR AZR = { doc192_free_republic = yes } } AZR = { country_event = { id = doc193r.10 } } }
+        every_country = { limit = { is_ai = no } news_event = { id = doc193_news.2 } }
+    }
+    # 6 April 1993: Tengizchevroil, the joint venture with Chevron.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_tengiz } OR = { NOT = { date < 1993.4.6 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_tengiz
+        if = { limit = { country_exists = KAZ KAZ = { doc192_free_republic = yes } } KAZ = { country_event = { id = doc193r.4 } } }
+    }
+    # 9 April 1993: the Supreme Council of Belarus votes to join the Collective Security Treaty.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_minsk_treaty } OR = { NOT = { date < 1993.4.9 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_minsk_treaty
+        if = { limit = { country_exists = BLR BLR = { doc192_free_republic = yes } } BLR = { country_event = { id = doc193r.5 } } }
+    }
+    # 10 May 1993: the som; Kyrgyzstan is the first in Central Asia to leave the ruble zone.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_som } OR = { NOT = { date < 1993.5.10 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_som
+        if = { limit = { country_exists = KYR KYR = { doc193_ruble_member = yes } } KYR = { country_event = { id = doc193r.20 } } }
+    }
+    # 4 June 1993: the mutiny of Surat Huseynov in Ganja.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_ganja } OR = { NOT = { date < 1993.6.4 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_ganja
+        if = { limit = { country_exists = AZR AZR = { doc192_free_republic = yes } } AZR = { country_event = { id = doc193r.11 } } }
+    }
+    # 6 June 1993: the elections to the Fifth Saeima of Latvia.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_saeima } OR = { NOT = { date < 1993.6.6 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_saeima
+        if = { limit = { country_exists = LAT LAT = { doc192_free_republic = yes } } LAT = { country_event = { id = doc193r.6 } } }
+    }
+    # 7 June 1993: the miners of Donbas strike.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_donbas } OR = { NOT = { date < 1993.6.7 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_donbas
+        if = { limit = { country_exists = UKR UKR = { doc192_free_republic = yes } } UKR = { country_event = { id = doc193r.7 } } }
+    }
+    # 15 June 1993: Heydar Aliyev is elected Chairman of the Supreme Council; on 24 June he takes over the powers of the President.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_aliyev } OR = { NOT = { date < 1993.6.24 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_aliyev
+        if = {
+            limit = { country_exists = AZR AZR = { doc192_free_republic = yes NOT = { has_country_flag = doc193_elchibey_holds } } }
+            AZR = {
+                recruit_character = DOC193_aliyev
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_popularities = { neutrality = 55 democratic = 30 communism = 15 }
+                promote_character = { character = DOC193_aliyev ideology = despotism }
+                if = { limit = { has_character = DOC192_elchibey } retire_character = DOC192_elchibey }
+                if = { limit = { has_character = DOC192_mammadov } retire_character = DOC192_mammadov }
+                if = { limit = { has_character = DOC_AZR_leader } retire_character = DOC_AZR_leader }
+                if = { limit = { has_idea = DOC193_ganja } remove_ideas = DOC193_ganja }
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc193_news.3 } }
+        }
+    }
+    # 7 July 1993: the Saeima elects Guntis Ulmanis President of Latvia.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_ulmanis } OR = { NOT = { date < 1993.7.7 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_ulmanis
+        if = {
+            limit = { country_exists = LAT LAT = { doc192_free_republic = yes } }
+            LAT = {
+                recruit_character = DOC193_ulmanis
+                promote_character = { character = DOC193_ulmanis ideology = conservatism }
+                DOC193_ulmanis = { add_country_leader_trait = DOC19_elected }
+                if = { limit = { has_character = DOC_LAT_leader } retire_character = DOC_LAT_leader }
+            }
+            every_country = { limit = { is_ai = no } news_event = { id = doc193_news.4 } }
+        }
+    }
+    # 13 July 1993: the twelfth outpost of the Moscow border detachment on the Panj.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_outpost } OR = { NOT = { date < 1993.7.13 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_outpost
+        if = { limit = { country_exists = RSR } RSR = { country_event = { id = doc193.56 } } }
+    }
+    # 16-17 July 1993: Narva and Sillamäe vote for autonomy.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_narva } OR = { NOT = { date < 1993.7.17 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_narva
+        if = { limit = { country_exists = EST EST = { doc192_free_republic = yes } } EST = { country_event = { id = doc193r.8 } } }
+    }
+    # 23 July 1993: Agdam falls.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_agdam } OR = { NOT = { date < 1993.7.23 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_agdam
+        if = {
+            limit = { country_exists = AZR AZR = { doc192_free_republic = yes } }
+            AZR = {
+                if = { limit = { has_idea = DOC192_karabakh_war } swap_ideas = { remove_idea = DOC192_karabakh_war add_idea = DOC193_lost_districts } }
+                else_if = { limit = { NOT = { has_idea = DOC193_lost_districts } } add_ideas = DOC193_lost_districts }
+            }
+        }
+        if = { limit = { country_exists = ARM ARM = { doc192_free_republic = yes } } ARM = { add_war_support = 0.05 add_stability = 0.02 } }
+    }
+    # 31 August 1993: the last Russian troops leave Lithuania.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_lit_withdrawal } OR = { NOT = { date < 1993.8.31 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_lit_withdrawal
+        if = {
+            limit = { country_exists = LIT LIT = { doc192_free_republic = yes } }
+            LIT = { add_stability = 0.03 add_political_power = 25 }
+            every_country = { limit = { is_ai = no } news_event = { id = doc193_news.5 } }
+        }
+    }
+    # 3 September 1993: the Massandra summit on the fleet and the warheads.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_massandra } OR = { NOT = { date < 1993.9.3 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_massandra
+        if = { limit = { country_exists = UKR UKR = { doc192_free_republic = yes } } UKR = { country_event = { id = doc193r.9 } } }
+    }
+    # 21 September 1993: Leonid Kuchma leaves the government of Ukraine.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_kuchma } OR = { NOT = { date < 1993.9.21 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_kuchma
+        if = { limit = { country_exists = UKR UKR = { doc192_free_republic = yes } } UKR = { country_event = { id = doc193r.12 } } }
+    }
+    # 24 September 1993: Zviad Gamsakhurdia returns to Zugdidi.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_zugdidi } OR = { NOT = { date < 1993.9.24 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_zugdidi
+        if = { limit = { country_exists = GEO GEO = { doc192_free_republic = yes } } GEO = { add_timed_idea = { idea = DOC193_mingrelia days = 75 } } }
+    }
+    # 27 September 1993: Sukhumi falls.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_sukhumi } OR = { NOT = { date < 1993.9.27 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_sukhumi
+        if = { limit = { country_exists = GEO GEO = { doc192_free_republic = yes } } GEO = { country_event = { id = doc193r.13 } } }
+        every_country = { limit = { is_ai = no } news_event = { id = doc193_news.6 } }
+    }
+    # 3 October 1993: Heydar Aliyev is elected President of Azerbaijan.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_aliyev_elected } OR = { NOT = { date < 1993.10.3 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_aliyev_elected
+        if = {
+            limit = { country_exists = AZR AZR = { doc192_free_republic = yes has_character = DOC193_aliyev } }
+            AZR = { DOC193_aliyev = { add_country_leader_trait = DOC19_elected } add_stability = 0.05 }
+        }
+    }
+    # 1, 15, 22 and 29 November 1993: the manat, the tenge, the sum-coupon, the dram and the leu.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_manat } OR = { NOT = { date < 1993.11.1 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_manat
+        if = { limit = { country_exists = TMS TMS = { doc193_ruble_member = yes } } TMS = { country_event = { id = doc193r.21 } } }
+    }
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_tenge } OR = { NOT = { date < 1993.11.15 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_tenge
+        if = { limit = { country_exists = KAZ KAZ = { doc193_ruble_member = yes } } KAZ = { country_event = { id = doc193r.22 } } }
+        if = { limit = { country_exists = UZB UZB = { doc193_ruble_member = yes } } UZB = { country_event = { id = doc193r.23 } } }
+        every_country = { limit = { is_ai = no } news_event = { id = doc193_news.7 } }
+    }
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_dram } OR = { NOT = { date < 1993.11.22 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_dram
+        if = { limit = { country_exists = ARM ARM = { doc193_ruble_member = yes } } ARM = { country_event = { id = doc193r.24 } } }
+    }
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_leu } OR = { NOT = { date < 1993.11.29 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_leu
+        if = { limit = { country_exists = MOL MOL = { doc193_ruble_member = yes } } MOL = { country_event = { id = doc193r.25 } } }
+    }
+    # 31 December 1993: Zviad Gamsakhurdia dies in western Georgia.
+    if = {
+        limit = { NOT = { has_global_flag = doc193_day_gamsakhurdia } OR = { NOT = { date < 1993.12.31 } doc193_calendar_forced = yes } }
+        set_global_flag = doc193_day_gamsakhurdia
+        if = { limit = { country_exists = GEO GEO = { doc192_free_republic = yes } } GEO = { add_stability = 0.03 } }
+    }
+    clr_global_flag = doc193_debug_calendar
+}

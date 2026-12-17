@@ -1,0 +1,6 @@
+on_actions = {
+    # Soviet garrisons stay in the republics that left the Union until the army is divided in December 1991.
+    on_daily_SOV = {
+        effect = { doc_vpk_union_access = yes }
+    }
+}
