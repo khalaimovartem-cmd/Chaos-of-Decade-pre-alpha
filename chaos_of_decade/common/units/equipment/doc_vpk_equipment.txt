@@ -71,7 +71,6 @@ equipments = {
 		archetype = motorized_equipment
 		parent = motorized_equipment_1
 		priority = 20
-		visual_level = 1
 		maximum_speed = 14
 		reliability = 0.92
 		breakthrough = 2

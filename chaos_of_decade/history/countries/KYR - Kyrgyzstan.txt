@@ -34,7 +34,6 @@ set_technology = {
 		special_type_slot_4 = tank_radio_3
 	}
 	upgrades = { tank_nsb_engine_upgrade = 4 tank_nsb_armor_upgrade = 5 }
-	icon = "GFX_doc_vpk_t64_medium"
 }create_equipment_variant = {
 	name = "Т-72Б"
 	type = modern_tank_chassis_1
@@ -51,7 +50,6 @@ set_technology = {
 		special_type_slot_4 = tank_radio_3
 	}
 	upgrades = { tank_nsb_engine_upgrade = 4 tank_nsb_armor_upgrade = 7 }
-	icon = "GFX_doc_vpk_t72_medium"
 }create_equipment_variant = {
 	name = "Т-80БВ"
 	type = modern_tank_chassis_1
@@ -68,7 +66,6 @@ set_technology = {
 		special_type_slot_4 = tank_radio_3
 	}
 	upgrades = { tank_nsb_engine_upgrade = 7 tank_nsb_armor_upgrade = 6 }
-	icon = "GFX_doc_vpk_t80_medium"
 }create_equipment_variant = {
 	name = "Т-80У"
 	type = modern_tank_chassis_1
@@ -85,5 +82,4 @@ set_technology = {
 		special_type_slot_4 = tank_radio_3
 	}
 	upgrades = { tank_nsb_engine_upgrade = 7 tank_nsb_armor_upgrade = 8 }
-	icon = "GFX_doc_vpk_t80u_medium"
 }
