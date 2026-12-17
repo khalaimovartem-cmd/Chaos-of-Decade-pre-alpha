@@ -32,4 +32,4 @@
 | 01.11.1993 | Европейский союз (`docw.24`) | — |
 | 08.12.1993 | НАФТА (`docw.25`) | — |
 
-Новые государства получают правительство начала 1990-х из своих файлов истории (`history/countries/SLV, CRO, BOS, MAC, SLO, ERI`) и лидеров из `common/characters/doc193_leaders.txt` (пока силуэты). Флаги 1990-х нарисованы скриптом `tools/world/make_flags.ps1`, картинки событий — `tools/world/make_pictures.ps1`. Фото «Бури в пустыне» — `tools/world/photos/desert_storm_1991.jpg`.
+Новые государства получают правительство начала 1990-х из своих файлов истории (`history/countries/SLV, CRO, BOS, MAC, SLO, ERI`) и лидеров из `common/characters/doc193_leaders.txt` с фотопортретами из `tools/hist92/make_portraits.ps1`. Флаги 1990-х нарисованы скриптом `tools/world/make_flags.ps1`, картинки событий — `tools/world/make_pictures.ps1`. Фото «Бури в пустыне» — `tools/world/photos/desert_storm_1991.jpg`.

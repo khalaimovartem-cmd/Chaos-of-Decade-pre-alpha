@@ -1,8 +1,6 @@
-﻿# Leader portraits for 1992-1993 (156x210, uncompressed DDS like the mod's other portraits).
-# A photo from tools\hist92\portraits is simply cropped and scaled (see $Crops), with no flag behind it.
-# A leader without a usable photo gets a neutral silhouette. The Georgian Military Council is a
-# drawn scene rather than a photo of its members.
+# Leader portraits for 1991-1993. See CREDITS.html for sources and licences.
 param([string]$Mod = (Join-Path $PSScriptRoot '..\..\chaos_of_decade'), [string]$Preview)
+$ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\gkchp\ddsutil.ps1')
 . (Join-Path $PSScriptRoot 'tga.ps1')
 $PW = 156; $PH = 210
@@ -20,14 +18,33 @@ function Flag-Background([string]$flag) {
 function Col([int]$r, [int]$g, [int]$b, [int]$a = 255) { [Drawing.Color]::FromArgb($a, $r, $g, $b) }
 function Brush($c) { New-Object Drawing.SolidBrush $c }
 
-# Crops of the photos: file, x, y, width, height in source pixels (the box keeps the 156:210 ratio).
-# Sources and licences: portraits\README.md and portraits\selected\README.md.
-$Crops = @{
+# Source, x, y, width, height in pixels (156:210), optional gamma.
+# See portraits/README.md and CREDITS.html.
+$Crops = [ordered]@{
     'DOC192_shevardnadze' = @('selected\shevardnadze-1988.jpg', 20, 30, 460, 620)
     'DOC192_meri'         = @('selected\meri.jpg', 0, 140, 780, 1050)
     'DOC192_rahmonov'     = @('selected\rahmonov.jpg', 50, 0, 735, 990)
     'DOC192_brazauskas'   = @('selected\brazauskas.jpg', 5, 0, 327, 440)
     'DOC192_nabiyev'      = @('nabiyev.jpg', 40, 0, 340, 458)
+    'DOC192_mammadov'     = @('leaders\mammadov.jpg', 8, 0, 133, 179)
+    'DOC192_elchibey'     = @('leaders\elchibey.jpg', 0, 0, 980, 1319)
+    'DOC192_iskandarov'   = @('leaders\iskandarov.jpg', 270, 0, 431, 580)
+    'DOC193_aliyev'       = @('leaders\aliyev.jpg', 80, 0, 2119, 2852)
+    'DOC193_ulmanis'      = @('leaders\ulmanis.jpg', 1350, 596, 289, 389)
+    'DOC193_rutskoy_president' = @('leaders\rutskoy.jpg', 0, 0, 350, 471)
+    'DOCW_clinton'        = @('leaders\clinton.jpg', 0, 0, 2184, 2940)
+    'DOCW_kucan'          = @('leaders\kucan.jpg', 0, 0, 884, 1190)
+    'DOCW_tudjman'        = @('leaders\tudjman.jpg', 0, 0, 773, 1041)
+    'DOCW_izetbegovic'    = @('leaders\izetbegovic.jpg', 0, 0, 755, 1016)
+    'DOCW_gligorov'       = @('leaders\gligorov.jpg', 199, 8, 511, 688)
+    'DOCW_meciar'         = @('leaders\meciar.png', 155, 32, 177, 238)
+    'DOCW_afwerki'        = @('leaders\afwerki.jpg', 1435, 120, 605, 814, 0.78)
+    'BAN'                 = @('leaders\BAN.jpg', 14, 6, 56, 75)
+    'CAM'                 = @('leaders\CAM.jpg', 10, 0, 500, 673)
+    'CHA'                 = @('leaders\CHA.jpg', 39, 7, 129, 174, 0.80)
+    'MRT'                 = @('leaders\MRT.jpg', 13, 0, 156, 210)
+    'PNG'                 = @('leaders\PNG.png', 20, 0, 422, 568, 0.92)
+    'TUV'                 = @('leaders\TUV.png', 217, 0, 256, 345, 0.91)
 }
 
 function Photo-Portrait($c) {
@@ -35,29 +52,11 @@ function Photo-Portrait($c) {
     $g = [Drawing.Graphics]::FromImage($bmp); $g.InterpolationMode = 'HighQualityBicubic'; $g.PixelOffsetMode = 'HighQuality'
     $img = [Drawing.Image]::FromFile((Join-Path $src $c[0]))
     $attr = New-Object Drawing.Imaging.ImageAttributes; $attr.SetWrapMode('TileFlipXY')
+    if ($c[1] + $c[3] -gt $img.Width -or $c[2] + $c[4] -gt $img.Height) { throw "Crop outside $($c[0])" }
+    if ($c.Count -gt 5) { $attr.SetGamma($c[5]) }
     $g.DrawImage($img, (New-Object Drawing.Rectangle 0, 0, $PW, $PH), $c[1], $c[2], $c[3], $c[4], 'Pixel', $attr)
-    $img.Dispose(); $g.Dispose()
+    $attr.Dispose(); $img.Dispose(); $g.Dispose()
     return $bmp
-}
-
-# No photo yet: a dark silhouette on a plain studio backdrop.
-function Silhouette-Portrait {
-    $bmp = New-Object Drawing.Bitmap $PW, $PH, ([Drawing.Imaging.PixelFormat]::Format32bppArgb)
-    $g = [Drawing.Graphics]::FromImage($bmp); $g.SmoothingMode = 'AntiAlias'
-    $bg = New-Object Drawing.Drawing2D.LinearGradientBrush (New-Object Drawing.Rectangle 0, 0, $PW, $PH), (Col 150 152 150), (Col 92 95 96), 90
-    $g.FillRectangle($bg, 0, 0, $PW, $PH)
-    $glow = New-Object Drawing.Drawing2D.GraphicsPath; $glow.AddEllipse(-10, 10, 176, 180)
-    $pg = New-Object Drawing.Drawing2D.PathGradientBrush $glow; $pg.CenterColor = (Col 176 178 175 160); $pg.SurroundColors = @((Col 176 178 175 0))
-    $g.FillPath($pg, $glow)
-    $suit = Brush (Col 46 49 54); $skin = Brush (Col 70 73 78)
-    $body = New-Object Drawing.Drawing2D.GraphicsPath
-    $body.AddBezier(4, 212, 8, 168, 30, 150, 78, 146); $body.AddBezier(78, 146, 126, 150, 148, 168, 152, 212); $body.CloseFigure()
-    $g.FillPath($suit, $body)
-    $g.FillPolygon((Brush (Col 168 170 172)), [Drawing.Point[]]@((New-Object Drawing.Point 64, 147), (New-Object Drawing.Point 92, 147), (New-Object Drawing.Point 78, 184)))
-    $g.FillPolygon((Brush (Col 58 40 44)), [Drawing.Point[]]@((New-Object Drawing.Point 75, 152), (New-Object Drawing.Point 81, 152), (New-Object Drawing.Point 83, 188), (New-Object Drawing.Point 78, 196), (New-Object Drawing.Point 73, 188)))
-    $g.FillRectangle($skin, 66, 118, 24, 32)
-    $g.FillEllipse($skin, 48, 46, 60, 80)
-    $g.Dispose(); return $bmp
 }
 
 # The Military Council of Georgia: Rustaveli Avenue in January 1992, the Government House in smoke,
@@ -149,8 +148,16 @@ function Council-Scene {
 $made = [ordered]@{}
 function Put([string]$name, $bmp) { Save-Dds $bmp (Join-Path $out "$name.dds"); $made[$name] = $bmp }
 Put 'DOC192_georgia_council' (Council-Scene)
-foreach ($n in 'DOC192_shevardnadze', 'DOC192_nabiyev', 'DOC192_rahmonov', 'DOC192_meri', 'DOC192_brazauskas') { Put $n (Photo-Portrait $Crops[$n]) }
-foreach ($n in 'DOC192_mammadov', 'DOC192_elchibey', 'DOC192_iskandarov', 'DOC193_aliyev', 'DOC193_ulmanis', 'DOC193_rutskoy_president', 'DOCW_clinton', 'DOCW_kucan', 'DOCW_tudjman', 'DOCW_izetbegovic', 'DOCW_gligorov', 'DOCW_meciar', 'DOCW_afwerki') { Put $n (Silhouette-Portrait) }
+# Keep the shipped game crop if an archive original is not distributed with the mod.
+$archiveOnly = 'DOC192_mammadov', 'DOC192_elchibey', 'DOC192_iskandarov'
+foreach ($n in $Crops.Keys) {
+    $crop = $Crops[$n]
+    if ($n -in $archiveOnly -and !(Test-Path -LiteralPath (Join-Path $src $crop[0]))) {
+        $made[$n] = Read-Dds (Join-Path $out "$n.dds")
+    } else {
+        Put $n (Photo-Portrait $crop)
+    }
+}
 
 # Yeltsin under the tricolour: the RSFSR flag behind him is replaced pixel by pixel.
 $y = Read-Dds (Join-Path $out 'RSR.dds')
@@ -194,8 +201,41 @@ for ($py = 0; $py -lt $PH; $py++) { for ($px = 0; $px -lt $PW; $px++) {
 Put 'DOC192_yeltsin_federation' $y
 
 if ($Preview) {
-    $sheet = New-Object Drawing.Bitmap (160 * $made.Count), 214
+    $labels = @{}
+    Get-ChildItem (Join-Path $Mod 'localisation\russian') -Filter '*.yml' | Select-String -Encoding UTF8 -Pattern '^\s*(DOC\w+):\d*\s+"([^"]+)"' | ForEach-Object {
+        $match = $_.Matches[0]
+        $labels[$match.Groups[1].Value] = $match.Groups[2].Value
+    }
+    $cols = 7
+    $rows = [int][Math]::Ceiling($made.Count / $cols)
+    $sheet = New-Object Drawing.Bitmap ($cols * 174 + 10), ($rows * 250 + 16)
     $g = [Drawing.Graphics]::FromImage($sheet)
-    $i = 0; foreach ($k in $made.Keys) { $g.DrawImage($made[$k], $i * 160, 0); $i++ }
-    $sheet.Save($Preview)
+    $g.Clear((Col 28 33 34))
+    $g.TextRenderingHint = 'AntiAliasGridFit'
+    $font = New-Object Drawing.Font 'Segoe UI', 10, ([Drawing.FontStyle]::Regular)
+    $format = New-Object Drawing.StringFormat
+    $format.Alignment = 'Center'
+    $i = 0
+    foreach ($n in $made.Keys) {
+        $x = 14 + 174 * ($i % $cols)
+        $y = 14 + 250 * [int][Math]::Floor($i / $cols)
+        $g.DrawImageUnscaled($made[$n], $x, $y)
+        $key = if ($n.Length -eq 3) { "DOC_$($n)_1991_NAME" } elseif ($n -eq 'DOC192_yeltsin_federation') { 'DOC_RSR_leader' } else { $n }
+        $label = $labels[$key]
+        if (!$label) { $label = $n }
+        $g.DrawString($label, $font, [Drawing.Brushes]::WhiteSmoke, (New-Object Drawing.RectangleF ($x - 7), ($y + 214), 170, 36), $format)
+        $i++
+    }
+    if (($made.Count % $cols) -eq ($cols - 2)) {
+        $heading = New-Object Drawing.Font 'Segoe UI', 22, ([Drawing.FontStyle]::Bold)
+        $gold = Brush (Col 215 179 106)
+        $g.FillRectangle($gold, ($x + 196), ($y + 70), 52, 3)
+        $g.DrawString('CHAOS OF DECADE', $heading, [Drawing.Brushes]::WhiteSmoke, ($x + 192), ($y + 85))
+        $g.DrawString('1991   /   1992   /   1993', $font, $gold, ($x + 194), ($y + 133))
+        $gold.Dispose(); $heading.Dispose()
+    }
+    $format.Dispose(); $font.Dispose(); $g.Dispose()
+    Save-Preview $sheet $Preview
+    $sheet.Dispose()
 }
+foreach ($bmp in $made.Values) { $bmp.Dispose() }
