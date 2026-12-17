@@ -143,18 +143,6 @@ technology_categories = {
 
 # If you update the folder order (=logical order), consider updating the .gui ordering (=visual order) to maintain consistency
 technology_folders = {
-	# Chaos of Decade: the Soviet military-industrial complex and its successors (common/technologies/doc_vpk.txt).
-	doc_vpk_folder = {
-		ledger = army
-		available = {
-			OR = {
-				original_tag = SOV original_tag = RSR original_tag = UKR original_tag = BLR
-				original_tag = KAZ original_tag = UZB original_tag = TMS original_tag = KYR
-				original_tag = TAJ original_tag = AZR original_tag = ARM original_tag = GEO
-				original_tag = MOL original_tag = LIT original_tag = LAT original_tag = EST
-			}
-		}
-	}
 	infantry_folder = {
 		ledger = army
 	}
@@ -211,6 +199,18 @@ technology_folders = {
 	}
 	industry_folder = {
 		ledger = civilian
+	}
+	# Chaos of Decade: the Soviet military-industrial complex and its successors (common/technologies/doc_vpk.txt).
+	doc_vpk_folder = {
+		ledger = army
+		available = {
+			OR = {
+				original_tag = SOV original_tag = RSR original_tag = UKR original_tag = BLR
+				original_tag = KAZ original_tag = UZB original_tag = TMS original_tag = KYR
+				original_tag = TAJ original_tag = AZR original_tag = ARM original_tag = GEO
+				original_tag = MOL original_tag = LIT original_tag = LAT original_tag = EST
+			}
+		}
 	}
 	land_doctrine_folder = {
 		ledger = army

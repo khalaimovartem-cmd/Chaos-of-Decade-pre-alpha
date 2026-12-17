@@ -595,6 +595,7 @@ hidden_effect = {
 
  focus = {
   id = DOC192_vouchers
+  text = DOC192_vouchers_focus
   icon = GFX_goal_DOC192_vouchers
   x = 1
   y = 11
@@ -1349,6 +1350,7 @@ hidden_effect = {
 
  focus = {
   id = DOC193_near_abroad
+  text = DOC193_near_abroad_focus
   icon = GFX_goal_DOC193_near_abroad
   x = 11
   y = 17
