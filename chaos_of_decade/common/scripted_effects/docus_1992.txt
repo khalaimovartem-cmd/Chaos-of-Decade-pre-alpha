@@ -1,0 +1,125 @@
+# Called only from docw_world_tick, in USA scope. _ticket is the confirmed choice.
+docus_calendar = {
+    if = {
+        limit = { NOT = { has_country_flag = docus_initialized } }
+        set_country_flag = docus_initialized
+        if = {
+            limit = { date < 1992.1.1 NOT = { has_completed_focus = DOCUS_jobs } }
+            add_ideas = DOCUS_slump
+        }
+    }
+    if = {
+        limit = { has_idea = DOCUS_slump NOT = { date < 1992.1.1 } }
+        remove_ideas = DOCUS_slump
+    }
+    if = {
+        limit = { docus_campaign_active = yes NOT = { has_country_flag = docus_invited } }
+        set_country_flag = docus_invited
+        docus_open_panel = yes
+    }
+    if = {
+        limit = {
+            docus_campaign_active = yes NOT = { date < 1992.10.11 }
+            NOT = { has_country_flag = docus_confirmed }
+            NOT = { has_country_flag = docus_reminded }
+        }
+        set_country_flag = docus_reminded
+        if = { limit = { NOT = { has_country_flag = docus_panel } } docus_open_panel = yes }
+    }
+    if = {
+        limit = { NOT = { date < 1992.11.3 } NOT = { has_global_flag = docw_day_clinton_vote } }
+        set_global_flag = docw_day_clinton_vote
+        clr_country_flag = docus_panel
+        if = { limit = { docus_ready = yes } set_country_flag = docus_mandate }
+        docus_count_votes = yes
+    }
+    if = {
+        limit = { NOT = { date < 1993.1.20 } NOT = { has_global_flag = docw_day_inauguration } }
+        set_global_flag = docw_day_inauguration
+        docus_inaugurate = yes
+    }
+}
+
+docus_open_panel = {
+    set_variable = { docus_draft = 0 }
+    if = { limit = { has_country_flag = docus_confirmed } set_variable = { docus_draft = docus_ticket } }
+    set_country_flag = docus_panel
+}
+
+docus_count_votes = {
+    if = {
+        limit = { has_country_flag = docus_confirmed check_variable = { docus_ticket = 1 } }
+        set_country_flag = docus_won_bush
+        every_country = { limit = { is_ai = no } news_event = { id = docus.1 } }
+    }
+    else_if = {
+        limit = { has_country_flag = docus_confirmed check_variable = { docus_ticket = 2 } }
+        set_country_flag = docus_won_buchanan
+        every_country = { limit = { is_ai = no } news_event = { id = docus.2 } }
+    }
+    else_if = {
+        limit = { has_country_flag = docus_confirmed check_variable = { docus_ticket = 4 } }
+        set_country_flag = docus_won_brown
+        every_country = { limit = { is_ai = no } news_event = { id = docus.4 } }
+    }
+    else_if = {
+        limit = { has_country_flag = docus_confirmed check_variable = { docus_ticket = 5 } }
+        set_country_flag = docus_won_perot
+        every_country = { limit = { is_ai = no } news_event = { id = docus.5 } }
+    }
+    # Historical default, including AI and no confirmed nomination.
+    else = {
+        set_country_flag = docus_won_clinton
+        every_country = { limit = { is_ai = no } news_event = { id = docw.16 } }
+    }
+}
+
+docus_inaugurate = {
+    set_politics = { ruling_party = democratic elections_allowed = no }
+    if = {
+        limit = { has_country_flag = docus_won_bush }
+        set_party_name = { ideology = democratic name = DOCUS_gop long_name = DOCUS_gop_long }
+        if = { limit = { NOT = { has_character = DOC_USA_1991 } } recruit_character = DOC_USA_1991 }
+        promote_character = { character = DOC_USA_1991 ideology = conservatism }
+        DOC_USA_1991 = { add_country_leader_trait = DOC19_elected }
+        add_ideas = DOCUS_term_bush
+    }
+    else_if = {
+        limit = { has_country_flag = docus_won_buchanan }
+        set_party_name = { ideology = democratic name = DOCUS_gop long_name = DOCUS_gop_long }
+        if = { limit = { NOT = { has_character = DOCUS_buchanan } } recruit_character = DOCUS_buchanan }
+        promote_character = { character = DOCUS_buchanan ideology = conservatism }
+        DOCUS_buchanan = { add_country_leader_trait = DOC19_elected }
+        if = { limit = { has_character = DOC_USA_1991 } retire_character = DOC_USA_1991 }
+        add_ideas = DOCUS_term_buchanan
+    }
+    else_if = {
+        limit = { has_country_flag = docus_won_clinton }
+        set_party_name = { ideology = democratic name = DOCUS_dem long_name = DOCUS_dem_long }
+        if = { limit = { NOT = { has_character = DOCW_clinton } } recruit_character = DOCW_clinton }
+        promote_character = { character = DOCW_clinton ideology = socialism }
+        DOCW_clinton = { add_country_leader_trait = DOC19_elected }
+        if = { limit = { has_character = DOC_USA_1991 } retire_character = DOC_USA_1991 }
+        add_ideas = DOCUS_term_clinton
+    }
+    else_if = {
+        limit = { has_country_flag = docus_won_brown }
+        set_party_name = { ideology = democratic name = DOCUS_dem long_name = DOCUS_dem_long }
+        if = { limit = { NOT = { has_character = DOCUS_brown } } recruit_character = DOCUS_brown }
+        promote_character = { character = DOCUS_brown ideology = liberalism }
+        DOCUS_brown = { add_country_leader_trait = DOC19_elected }
+        if = { limit = { has_character = DOC_USA_1991 } retire_character = DOC_USA_1991 }
+        add_ideas = DOCUS_term_brown
+    }
+    else_if = {
+        limit = { has_country_flag = docus_won_perot }
+        set_party_name = { ideology = democratic name = DOCUS_ind long_name = DOCUS_ind_long }
+        if = { limit = { NOT = { has_character = DOCUS_perot } } recruit_character = DOCUS_perot }
+        promote_character = { character = DOCUS_perot ideology = liberalism }
+        DOCUS_perot = { add_country_leader_trait = DOC19_elected }
+        if = { limit = { has_character = DOC_USA_1991 } retire_character = DOC_USA_1991 }
+        add_ideas = DOCUS_term_perot
+    }
+    if = { limit = { has_country_flag = docus_mandate } add_timed_idea = { idea = DOCUS_hundred days = 100 } }
+    country_event = { id = docus.10 }
+}

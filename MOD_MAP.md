@@ -15,6 +15,7 @@
 | `TECH.md` | дерево технологий 1960–2025: девять вкладок, три блока, флот, авиация, стартовые технологии |
 | `ARSENAL.md` | вкладки «Арсенал США» и «Экспортное вооружение», американское и экспортное снаряжение |
 | `ARMIES_1991.md` | составы армий СССР, республик, США, сил ООН и Ирака, раздел Советской армии |
+| [USA_1992.md](USA_1992.md) | США, пять кандидатов, выборы и президентские программы |
 | `GULF_WAR.md` | война в Персидском заливе 1991 года |
 | `CREDITS.html` | источники и лицензии фотографий и флагов |
 | `MOD_MAP.md` | этот файл |
@@ -50,7 +51,7 @@
 
 | Что | Где |
 |---|---|
-| Деревья фокусов | `common/national_focus/`: СССР — `cod_union.txt`; РСФСР и Россия 1991–1993 — `doc19_rsr.txt` (до августа `DOC19_`, после `DOC192_`, 1993 — `DOC193_` в конце файла); Украина, Беларусь, Казахстан — `doc112_ukr/blr/kaz.txt`; остальные — общее дерево `doc_prototype.txt` |
+| Деревья фокусов | `common/national_focus/`: СССР — `cod_union.txt`; РСФСР и Россия 1991–1993 — `doc19_rsr.txt` (до августа `DOC19_`, после `DOC192_`, 1993 — `DOC193_` в конце файла); Украина, Беларусь, Казахстан — `doc112_ukr/blr/kaz.txt`; США — `docus_1992.txt`; остальные — общее дерево `doc_prototype.txt` |
 | События | `events/`: файл = пространство имён (`doc192_russia.txt` → `doc192`, `doc193_russia.txt` → `doc193` и `doc193_news`, `doc193_republics.txt` → `doc193r`, `docw_world.txt` → `docw` и т. д.) |
 | Календари по датам | `common/scripted_effects/` (`doc192_history.txt`, `doc193_history.txt`, `docw_world.txt`, `doc112_union.txt`), запускаются из `common/on_actions/` (`on_daily_SOV`, `on_daily_RSR`, `on_daily_USA`) |
 | Национальные духи | `common/ideas/` (`doc192_history.txt`, `doc193_history.txt`, …) |

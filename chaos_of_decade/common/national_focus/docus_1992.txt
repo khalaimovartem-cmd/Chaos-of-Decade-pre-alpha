@@ -1,0 +1,815 @@
+focus_tree = {
+    id = DOCUS_tree
+    country = { factor = 0 modifier = { add = 100 original_tag = USA } }
+    default = no
+    initial_show_position = { x = 10 y = 0 }
+    continuous_focus_position = { x = 50 y = 1550 }
+
+    focus = {
+        id = DOCUS_union
+        icon = GFX_goal_DOCUS_union
+        x = 10
+        y = 0
+        cost = 2
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 40
+        }
+    }
+
+    focus = {
+        id = DOCUS_mandate
+        icon = GFX_goal_DOCUS_mandate
+        x = 4
+        y = 1
+        cost = 3
+        prerequisite = { focus = DOCUS_union }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_political_power = 20 add_war_support = 0.02
+        }
+    }
+
+    focus = {
+        id = DOCUS_desert
+        icon = GFX_goal_DOCUS_desert
+        x = 4
+        y = 2
+        cost = 5
+        prerequisite = { focus = DOCUS_mandate }
+        available = { date < 1993.1.20 OR = { has_global_flag = docgulf_over has_global_flag = docgulf_peace NOT = { date < 1991.9.2 } } }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            if = {
+                limit = { has_global_flag = docgulf_victory }
+                army_experience = 20 air_experience = 15
+            }
+            else_if = {
+                limit = { has_global_flag = docgulf_defeat }
+                army_experience = 25 add_war_support = 0.03
+            }
+            else = { add_political_power = 35 add_stability = 0.02 }
+        }
+    }
+
+    focus = {
+        id = DOCUS_return
+        icon = GFX_goal_DOCUS_return
+        x = 4
+        y = 3
+        cost = 4
+        prerequisite = { focus = DOCUS_desert }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.50 uses = 1 category = support_tech } navy_experience = 10
+        }
+    }
+
+    focus = {
+        id = DOCUS_veterans
+        icon = GFX_goal_DOCUS_veterans
+        x = 4
+        y = 4
+        cost = 5
+        prerequisite = { focus = DOCUS_return }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_stability = 0.02 add_manpower = 15000
+        }
+    }
+
+    focus = {
+        id = DOCUS_recession
+        icon = GFX_goal_DOCUS_recession
+        x = 8
+        y = 1
+        cost = 3
+        prerequisite = { focus = DOCUS_union }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 11 }
+        completion_reward = {
+            add_political_power = 35
+        }
+    }
+
+    focus = {
+        id = DOCUS_jobs
+        icon = GFX_goal_DOCUS_jobs
+        x = 8
+        y = 2
+        cost = 5
+        prerequisite = { focus = DOCUS_recession }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            if = { limit = { has_idea = DOCUS_slump } remove_ideas = DOCUS_slump } add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUS_bridges
+        icon = GFX_goal_DOCUS_bridges
+        x = 8
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUS_jobs }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.50 uses = 1 category = construction_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUS_homes
+        icon = GFX_goal_DOCUS_homes
+        x = 8
+        y = 4
+        cost = 5
+        prerequisite = { focus = DOCUS_bridges }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_stability = 0.025
+        }
+    }
+
+    focus = {
+        id = DOCUS_plant
+        icon = GFX_goal_DOCUS_plant
+        x = 8
+        y = 5
+        cost = 6
+        prerequisite = { focus = DOCUS_homes }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            if = { limit = { owns_state = 393 } 393 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 35 }
+        }
+    }
+
+    focus = {
+        id = DOCUS_summit
+        icon = GFX_goal_DOCUS_summit
+        x = 12
+        y = 1
+        cost = 4
+        prerequisite = { focus = DOCUS_union }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 30
+        }
+    }
+
+    focus = {
+        id = DOCUS_treaty
+        icon = GFX_goal_DOCUS_treaty
+        x = 12
+        y = 2
+        cost = 4
+        prerequisite = { focus = DOCUS_summit }
+        available = { date < 1993.1.20 NOT = { date < 1991.5.1 } }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 25 add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUS_threat
+        icon = GFX_goal_DOCUS_threat
+        x = 12
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUS_treaty }
+        available = { date < 1993.1.20 NOT = { date < 1991.9.1 } }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = -15 add_stability = 0.02 add_tech_bonus = { bonus = 0.35 uses = 1 category = decryption_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUS_space
+        icon = GFX_goal_DOCUS_space
+        x = 12
+        y = 4
+        cost = 6
+        prerequisite = { focus = DOCUS_threat }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.50 uses = 1 category = electronics } air_experience = 10
+        }
+    }
+
+    focus = {
+        id = DOCUS_order
+        icon = GFX_goal_DOCUS_order
+        x = 12
+        y = 5
+        cost = 6
+        prerequisite = { focus = DOCUS_space }
+        available = { date < 1993.1.20 NOT = { date < 1992.1.1 } }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            if = { limit = { has_global_flag = doc112_dissolved } add_political_power = 50 } else = { add_stability = 0.02 add_political_power = 20 }
+        }
+    }
+
+    focus = {
+        id = DOCUS_congress
+        icon = GFX_goal_DOCUS_congress
+        x = 16
+        y = 1
+        cost = 4
+        prerequisite = { focus = DOCUS_union }
+        available = { date < 1993.1.20 }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 45
+        }
+    }
+
+    focus = {
+        id = DOCUS_rights
+        icon = GFX_goal_DOCUS_rights
+        x = 16
+        y = 2
+        cost = 5
+        prerequisite = { focus = DOCUS_congress }
+        available = { date < 1993.1.20 NOT = { date < 1991.7.1 } }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_stability = 0.025 add_political_power = -10
+        }
+    }
+
+    focus = {
+        id = DOCUS_tv
+        icon = GFX_goal_DOCUS_tv
+        x = 14
+        y = 3
+        cost = 4
+        prerequisite = { focus = DOCUS_rights }
+        available = { date < 1992.11.3 NOT = { date < 1992.2.18 } }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 15 }
+        completion_reward = {
+            add_political_power = 30
+            custom_effect_tooltip = DOCUS_staff_tt
+        }
+    }
+
+    focus = {
+        id = DOCUS_debate
+        icon = GFX_goal_DOCUS_debate
+        x = 16
+        y = 3
+        cost = 5
+        prerequisite = { focus = DOCUS_rights }
+        available = { date < 1992.11.3 NOT = { date < 1992.6.1 } }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 15 }
+        completion_reward = {
+            add_stability = 0.015
+            custom_effect_tooltip = DOCUS_staff_tt
+        }
+    }
+
+    focus = {
+        id = DOCUS_ballot
+        icon = GFX_goal_DOCUS_ballot
+        x = 18
+        y = 3
+        cost = 4
+        prerequisite = { focus = DOCUS_rights }
+        available = { date < 1992.11.3 NOT = { date < 1992.8.15 } }
+        cancel_if_invalid = no
+        continue_if_invalid = yes
+        ai_will_do = { factor = 15 }
+        completion_reward = {
+            add_political_power = 40
+            custom_effect_tooltip = DOCUS_staff_tt
+        }
+    }
+
+    focus = {
+        id = DOCUS_oath
+        icon = GFX_goal_DOCUS_oath
+        x = 10
+        y = 7
+        cost = 2
+        available = { custom_trigger_tooltip = { tooltip = DOCUS_inaug_tt has_global_flag = docw_day_inauguration } }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 35
+        }
+    }
+
+    focus = {
+        id = DOCUS_second
+        icon = GFX_goal_DOCUS_second
+        x = 2
+        y = 8
+        cost = 3
+        prerequisite = { focus = DOCUS_oath }
+        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_bush has_country_flag = docus_won_bush } }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 55
+        }
+    }
+
+    focus = {
+        id = DOCUS_capital
+        icon = GFX_goal_DOCUS_capital
+        x = 1
+        y = 9
+        cost = 6
+        prerequisite = { focus = DOCUS_second }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.50 uses = 1 category = industry }
+        }
+    }
+
+    focus = {
+        id = DOCUS_exports
+        icon = GFX_goal_DOCUS_exports
+        x = 1
+        y = 10
+        cost = 7
+        prerequisite = { focus = DOCUS_capital }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            if = { limit = { owns_state = 366 } 366 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { add_political_power = 35 }
+        }
+    }
+
+    focus = {
+        id = DOCUS_schools
+        icon = GFX_goal_DOCUS_schools
+        x = 3
+        y = 9
+        cost = 5
+        prerequisite = { focus = DOCUS_second }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.50 uses = 1 category = computing_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUS_nato
+        icon = GFX_goal_DOCUS_nato
+        x = 3
+        y = 10
+        cost = 6
+        prerequisite = { focus = DOCUS_schools }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            army_experience = 15 navy_experience = 15
+        }
+    }
+
+    focus = {
+        id = DOCUS_wings
+        icon = GFX_goal_DOCUS_wings
+        x = 3
+        y = 11
+        cost = 6
+        prerequisite = { focus = DOCUS_nato }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.50 uses = 1 category = light_fighter } air_experience = 20
+        }
+    }
+
+    focus = {
+        id = DOCUS_partners
+        icon = GFX_goal_DOCUS_partners
+        x = 2
+        y = 12
+        cost = 7
+        prerequisite = { focus = DOCUS_exports }
+        prerequisite = { focus = DOCUS_wings }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_stability = 0.025 add_war_support = 0.02
+        }
+    }
+
+    focus = {
+        id = DOCUS_bell
+        icon = GFX_goal_DOCUS_bell
+        x = 6
+        y = 8
+        cost = 3
+        prerequisite = { focus = DOCUS_oath }
+        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_buchanan has_country_flag = docus_won_buchanan } }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 45 add_war_support = 0.02
+        }
+    }
+
+    focus = {
+        id = DOCUS_iron
+        icon = GFX_goal_DOCUS_iron
+        x = 5
+        y = 9
+        cost = 6
+        prerequisite = { focus = DOCUS_bell }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            if = { limit = { owns_state = 360 } 360 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { add_political_power = 35 }
+        }
+    }
+
+    focus = {
+        id = DOCUS_farm
+        icon = GFX_goal_DOCUS_farm
+        x = 5
+        y = 10
+        cost = 7
+        prerequisite = { focus = DOCUS_iron }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = -15 add_stability = 0.03
+        }
+    }
+
+    focus = {
+        id = DOCUS_judges
+        icon = GFX_goal_DOCUS_judges
+        x = 7
+        y = 9
+        cost = 5
+        prerequisite = { focus = DOCUS_bell }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 55
+        }
+    }
+
+    focus = {
+        id = DOCUS_counties
+        icon = GFX_goal_DOCUS_counties
+        x = 7
+        y = 10
+        cost = 6
+        prerequisite = { focus = DOCUS_judges }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_stability = 0.02
+        }
+    }
+
+    focus = {
+        id = DOCUS_ports
+        icon = GFX_goal_DOCUS_ports
+        x = 7
+        y = 11
+        cost = 6
+        prerequisite = { focus = DOCUS_counties }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.50 uses = 1 category = computing_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUS_beacon
+        icon = GFX_goal_DOCUS_beacon
+        x = 6
+        y = 12
+        cost = 7
+        prerequisite = { focus = DOCUS_farm }
+        prerequisite = { focus = DOCUS_ports }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            if = { limit = { owns_state = 362 } 362 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { add_political_power = 35 } navy_experience = 20
+        }
+    }
+
+    focus = {
+        id = DOCUS_rock
+        icon = GFX_goal_DOCUS_rock
+        x = 10
+        y = 8
+        cost = 3
+        prerequisite = { focus = DOCUS_oath }
+        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_clinton has_country_flag = docus_won_clinton } }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 55
+        }
+    }
+
+    focus = {
+        id = DOCUS_budget
+        icon = GFX_goal_DOCUS_budget
+        x = 9
+        y = 9
+        cost = 6
+        prerequisite = { focus = DOCUS_rock }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 35 add_tech_bonus = { bonus = 0.35 uses = 1 category = industry }
+        }
+    }
+
+    focus = {
+        id = DOCUS_health
+        icon = GFX_goal_DOCUS_health
+        x = 9
+        y = 10
+        cost = 7
+        prerequisite = { focus = DOCUS_budget }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = -25 add_stability = 0.04
+        }
+    }
+
+    focus = {
+        id = DOCUS_leave
+        icon = GFX_goal_DOCUS_leave
+        x = 11
+        y = 9
+        cost = 5
+        prerequisite = { focus = DOCUS_rock }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_stability = 0.025
+        }
+    }
+
+    focus = {
+        id = DOCUS_cities
+        icon = GFX_goal_DOCUS_cities
+        x = 11
+        y = 10
+        cost = 6
+        prerequisite = { focus = DOCUS_leave }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            if = { limit = { owns_state = 361 } 361 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 35 }
+        }
+    }
+
+    focus = {
+        id = DOCUS_net
+        icon = GFX_goal_DOCUS_net
+        x = 11
+        y = 11
+        cost = 6
+        prerequisite = { focus = DOCUS_cities }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.75 uses = 1 category = computing_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUS_service
+        icon = GFX_goal_DOCUS_service
+        x = 10
+        y = 12
+        cost = 7
+        prerequisite = { focus = DOCUS_health }
+        prerequisite = { focus = DOCUS_net }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_manpower = 20000 add_stability = 0.02
+        }
+    }
+
+    focus = {
+        id = DOCUS_bear
+        icon = GFX_goal_DOCUS_bear
+        x = 14
+        y = 8
+        cost = 3
+        prerequisite = { focus = DOCUS_oath }
+        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_brown has_country_flag = docus_won_brown } }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 40 add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUS_donors
+        icon = GFX_goal_DOCUS_donors
+        x = 13
+        y = 9
+        cost = 6
+        prerequisite = { focus = DOCUS_bear }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = -15 add_stability = 0.03
+        }
+    }
+
+    focus = {
+        id = DOCUS_hotline
+        icon = GFX_goal_DOCUS_hotline
+        x = 13
+        y = 10
+        cost = 7
+        prerequisite = { focus = DOCUS_donors }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 45
+        }
+    }
+
+    focus = {
+        id = DOCUS_solar
+        icon = GFX_goal_DOCUS_solar
+        x = 15
+        y = 9
+        cost = 5
+        prerequisite = { focus = DOCUS_bear }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.50 uses = 1 category = electronics }
+        }
+    }
+
+    focus = {
+        id = DOCUS_forests
+        icon = GFX_goal_DOCUS_forests
+        x = 15
+        y = 10
+        cost = 6
+        prerequisite = { focus = DOCUS_solar }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_stability = 0.015 add_tech_bonus = { bonus = 0.35 uses = 1 category = construction_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUS_local
+        icon = GFX_goal_DOCUS_local
+        x = 15
+        y = 11
+        cost = 6
+        prerequisite = { focus = DOCUS_forests }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 40 add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUS_wind
+        icon = GFX_goal_DOCUS_wind
+        x = 14
+        y = 12
+        cost = 7
+        prerequisite = { focus = DOCUS_hotline }
+        prerequisite = { focus = DOCUS_local }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            if = { limit = { owns_state = 378 } 378 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 35 }
+        }
+    }
+
+    focus = {
+        id = DOCUS_texas
+        icon = GFX_goal_DOCUS_texas
+        x = 18
+        y = 8
+        cost = 3
+        prerequisite = { focus = DOCUS_oath }
+        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_perot has_country_flag = docus_won_perot } }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 65
+        }
+    }
+
+    focus = {
+        id = DOCUS_audit
+        icon = GFX_goal_DOCUS_audit
+        x = 17
+        y = 9
+        cost = 6
+        prerequisite = { focus = DOCUS_texas }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_political_power = 35 add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUS_growth
+        icon = GFX_goal_DOCUS_growth
+        x = 17
+        y = 10
+        cost = 7
+        prerequisite = { focus = DOCUS_audit }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.75 uses = 1 category = industry }
+        }
+    }
+
+    focus = {
+        id = DOCUS_trucks
+        icon = GFX_goal_DOCUS_trucks
+        x = 19
+        y = 9
+        cost = 5
+        prerequisite = { focus = DOCUS_texas }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.50 uses = 1 category = motorized_equipment } add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUS_forum
+        icon = GFX_goal_DOCUS_forum
+        x = 19
+        y = 10
+        cost = 6
+        prerequisite = { focus = DOCUS_trucks }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_stability = 0.025
+        }
+    }
+
+    focus = {
+        id = DOCUS_chip
+        icon = GFX_goal_DOCUS_chip
+        x = 19
+        y = 11
+        cost = 6
+        prerequisite = { focus = DOCUS_forum }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.75 uses = 1 category = computing_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUS_vault
+        icon = GFX_goal_DOCUS_vault
+        x = 18
+        y = 12
+        cost = 7
+        prerequisite = { focus = DOCUS_growth }
+        prerequisite = { focus = DOCUS_chip }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            if = { limit = { owns_state = 375 } 375 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 35 } add_political_power = 20
+        }
+    }
+}

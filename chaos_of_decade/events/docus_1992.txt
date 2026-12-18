@@ -1,0 +1,70 @@
+add_namespace = docus
+
+news_event = {
+    id = docus.1
+    title = docus.1.t
+    desc = docus.1.d
+    picture = GFX_DOCUS_bulletin
+    is_triggered_only = yes
+    major = no
+    option = { name = docus.1.a }
+}
+
+news_event = {
+    id = docus.2
+    title = docus.2.t
+    desc = docus.2.d
+    picture = GFX_DOCUS_bulletin
+    is_triggered_only = yes
+    major = no
+    option = { name = docus.2.a }
+}
+
+news_event = {
+    id = docus.4
+    title = docus.4.t
+    desc = docus.4.d
+    picture = GFX_DOCUS_bulletin
+    is_triggered_only = yes
+    major = no
+    option = { name = docus.4.a }
+}
+
+news_event = {
+    id = docus.5
+    title = docus.5.t
+    desc = docus.5.d
+    picture = GFX_DOCUS_bulletin
+    is_triggered_only = yes
+    major = no
+    option = { name = docus.5.a }
+}
+
+news_event = {
+    id = docus.6
+    title = docus.6.t
+    desc = docus.6.d
+    picture = GFX_DOCUS_bulletin
+    is_triggered_only = yes
+    major = no
+    option = { name = docus.6.a }
+}
+
+news_event = {
+    id = docus.7
+    title = docus.7.t
+    desc = docus.7.d
+    picture = GFX_DOCUS_bulletin
+    is_triggered_only = yes
+    major = no
+    option = { name = docus.7.a }
+}
+
+country_event = {
+    id = docus.10
+    title = docus.10.t
+    desc = docus.10.d
+    picture = GFX_DOCUS_inauguration
+    is_triggered_only = yes
+    option = { name = docus.10.a }
+}
