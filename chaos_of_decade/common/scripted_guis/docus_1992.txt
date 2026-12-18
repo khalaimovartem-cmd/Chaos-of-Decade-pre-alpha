@@ -1,0 +1,32 @@
+scripted_gui = {
+    docus_election = {
+        context_type = player_context
+        window_name = "docus_election_window"
+        visible = { docus_campaign_active = yes has_country_flag = docus_panel }
+        ai_enabled = { always = no }
+        triggers = {
+            docus_confirm_click_enabled = { docus_valid_draft = yes }
+            docus_mark_bush_visible = { check_variable = { docus_draft = 1 } }
+            docus_mark_buchanan_visible = { check_variable = { docus_draft = 2 } }
+            docus_mark_clinton_visible = { check_variable = { docus_draft = 3 } }
+            docus_mark_brown_visible = { check_variable = { docus_draft = 4 } }
+            docus_mark_perot_visible = { check_variable = { docus_draft = 5 } }
+        }
+        effects = {
+            docus_close_click = { clr_country_flag = docus_panel }
+            docus_pick_bush_click = { set_variable = { docus_draft = 1 } }
+            docus_pick_buchanan_click = { set_variable = { docus_draft = 2 } }
+            docus_pick_clinton_click = { set_variable = { docus_draft = 3 } }
+            docus_pick_brown_click = { set_variable = { docus_draft = 4 } }
+            docus_pick_perot_click = { set_variable = { docus_draft = 5 } }
+            docus_confirm_click = {
+                if = {
+                    limit = { docus_campaign_active = yes docus_valid_draft = yes }
+                    set_variable = { docus_ticket = docus_draft }
+                    set_country_flag = docus_confirmed
+                    clr_country_flag = docus_panel
+                }
+            }
+        }
+    }
+}

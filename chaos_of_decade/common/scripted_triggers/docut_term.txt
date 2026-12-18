@@ -1,0 +1,161 @@
+docut_floor_two = {
+    OR = {
+        AND = {
+            has_country_flag = docut_admin_bush
+            OR = {
+                AND = { has_completed_focus = DOCUT_bush_jobs_2 has_completed_focus = DOCUT_bush_world_2 }
+                AND = { has_completed_focus = DOCUT_bush_jobs_2 has_completed_focus = DOCUT_bush_defense_2 }
+                AND = { has_completed_focus = DOCUT_bush_jobs_2 has_completed_focus = DOCUT_bush_home_2 }
+                AND = { has_completed_focus = DOCUT_bush_world_2 has_completed_focus = DOCUT_bush_defense_2 }
+                AND = { has_completed_focus = DOCUT_bush_world_2 has_completed_focus = DOCUT_bush_home_2 }
+                AND = { has_completed_focus = DOCUT_bush_defense_2 has_completed_focus = DOCUT_bush_home_2 }
+            }
+        }
+        AND = {
+            has_country_flag = docut_admin_buchanan
+            OR = {
+                AND = { has_completed_focus = DOCUT_buchanan_jobs_2 has_completed_focus = DOCUT_buchanan_world_2 }
+                AND = { has_completed_focus = DOCUT_buchanan_jobs_2 has_completed_focus = DOCUT_buchanan_defense_2 }
+                AND = { has_completed_focus = DOCUT_buchanan_jobs_2 has_completed_focus = DOCUT_buchanan_home_2 }
+                AND = { has_completed_focus = DOCUT_buchanan_world_2 has_completed_focus = DOCUT_buchanan_defense_2 }
+                AND = { has_completed_focus = DOCUT_buchanan_world_2 has_completed_focus = DOCUT_buchanan_home_2 }
+                AND = { has_completed_focus = DOCUT_buchanan_defense_2 has_completed_focus = DOCUT_buchanan_home_2 }
+            }
+        }
+        AND = {
+            has_country_flag = docut_admin_clinton
+            OR = {
+                AND = { has_completed_focus = DOCUT_clinton_jobs_2 has_completed_focus = DOCUT_clinton_world_2 }
+                AND = { has_completed_focus = DOCUT_clinton_jobs_2 has_completed_focus = DOCUT_clinton_defense_2 }
+                AND = { has_completed_focus = DOCUT_clinton_jobs_2 has_completed_focus = DOCUT_clinton_home_2 }
+                AND = { has_completed_focus = DOCUT_clinton_world_2 has_completed_focus = DOCUT_clinton_defense_2 }
+                AND = { has_completed_focus = DOCUT_clinton_world_2 has_completed_focus = DOCUT_clinton_home_2 }
+                AND = { has_completed_focus = DOCUT_clinton_defense_2 has_completed_focus = DOCUT_clinton_home_2 }
+            }
+        }
+        AND = {
+            has_country_flag = docut_admin_brown
+            OR = {
+                AND = { has_completed_focus = DOCUT_brown_jobs_2 has_completed_focus = DOCUT_brown_world_2 }
+                AND = { has_completed_focus = DOCUT_brown_jobs_2 has_completed_focus = DOCUT_brown_defense_2 }
+                AND = { has_completed_focus = DOCUT_brown_jobs_2 has_completed_focus = DOCUT_brown_home_2 }
+                AND = { has_completed_focus = DOCUT_brown_world_2 has_completed_focus = DOCUT_brown_defense_2 }
+                AND = { has_completed_focus = DOCUT_brown_world_2 has_completed_focus = DOCUT_brown_home_2 }
+                AND = { has_completed_focus = DOCUT_brown_defense_2 has_completed_focus = DOCUT_brown_home_2 }
+            }
+        }
+        AND = {
+            has_country_flag = docut_admin_perot
+            OR = {
+                AND = { has_completed_focus = DOCUT_perot_jobs_2 has_completed_focus = DOCUT_perot_world_2 }
+                AND = { has_completed_focus = DOCUT_perot_jobs_2 has_completed_focus = DOCUT_perot_defense_2 }
+                AND = { has_completed_focus = DOCUT_perot_jobs_2 has_completed_focus = DOCUT_perot_home_2 }
+                AND = { has_completed_focus = DOCUT_perot_world_2 has_completed_focus = DOCUT_perot_defense_2 }
+                AND = { has_completed_focus = DOCUT_perot_world_2 has_completed_focus = DOCUT_perot_home_2 }
+                AND = { has_completed_focus = DOCUT_perot_defense_2 has_completed_focus = DOCUT_perot_home_2 }
+            }
+        }
+    }
+}
+
+docut_floor_three = {
+    OR = {
+        AND = {
+            has_country_flag = docut_admin_bush
+            OR = {
+                AND = { has_completed_focus = DOCUT_bush_jobs_2 has_completed_focus = DOCUT_bush_world_2 has_completed_focus = DOCUT_bush_defense_2 }
+                AND = { has_completed_focus = DOCUT_bush_jobs_2 has_completed_focus = DOCUT_bush_world_2 has_completed_focus = DOCUT_bush_home_2 }
+                AND = { has_completed_focus = DOCUT_bush_jobs_2 has_completed_focus = DOCUT_bush_defense_2 has_completed_focus = DOCUT_bush_home_2 }
+                AND = { has_completed_focus = DOCUT_bush_world_2 has_completed_focus = DOCUT_bush_defense_2 has_completed_focus = DOCUT_bush_home_2 }
+            }
+        }
+        AND = {
+            has_country_flag = docut_admin_buchanan
+            OR = {
+                AND = { has_completed_focus = DOCUT_buchanan_jobs_2 has_completed_focus = DOCUT_buchanan_world_2 has_completed_focus = DOCUT_buchanan_defense_2 }
+                AND = { has_completed_focus = DOCUT_buchanan_jobs_2 has_completed_focus = DOCUT_buchanan_world_2 has_completed_focus = DOCUT_buchanan_home_2 }
+                AND = { has_completed_focus = DOCUT_buchanan_jobs_2 has_completed_focus = DOCUT_buchanan_defense_2 has_completed_focus = DOCUT_buchanan_home_2 }
+                AND = { has_completed_focus = DOCUT_buchanan_world_2 has_completed_focus = DOCUT_buchanan_defense_2 has_completed_focus = DOCUT_buchanan_home_2 }
+            }
+        }
+        AND = {
+            has_country_flag = docut_admin_clinton
+            OR = {
+                AND = { has_completed_focus = DOCUT_clinton_jobs_2 has_completed_focus = DOCUT_clinton_world_2 has_completed_focus = DOCUT_clinton_defense_2 }
+                AND = { has_completed_focus = DOCUT_clinton_jobs_2 has_completed_focus = DOCUT_clinton_world_2 has_completed_focus = DOCUT_clinton_home_2 }
+                AND = { has_completed_focus = DOCUT_clinton_jobs_2 has_completed_focus = DOCUT_clinton_defense_2 has_completed_focus = DOCUT_clinton_home_2 }
+                AND = { has_completed_focus = DOCUT_clinton_world_2 has_completed_focus = DOCUT_clinton_defense_2 has_completed_focus = DOCUT_clinton_home_2 }
+            }
+        }
+        AND = {
+            has_country_flag = docut_admin_brown
+            OR = {
+                AND = { has_completed_focus = DOCUT_brown_jobs_2 has_completed_focus = DOCUT_brown_world_2 has_completed_focus = DOCUT_brown_defense_2 }
+                AND = { has_completed_focus = DOCUT_brown_jobs_2 has_completed_focus = DOCUT_brown_world_2 has_completed_focus = DOCUT_brown_home_2 }
+                AND = { has_completed_focus = DOCUT_brown_jobs_2 has_completed_focus = DOCUT_brown_defense_2 has_completed_focus = DOCUT_brown_home_2 }
+                AND = { has_completed_focus = DOCUT_brown_world_2 has_completed_focus = DOCUT_brown_defense_2 has_completed_focus = DOCUT_brown_home_2 }
+            }
+        }
+        AND = {
+            has_country_flag = docut_admin_perot
+            OR = {
+                AND = { has_completed_focus = DOCUT_perot_jobs_2 has_completed_focus = DOCUT_perot_world_2 has_completed_focus = DOCUT_perot_defense_2 }
+                AND = { has_completed_focus = DOCUT_perot_jobs_2 has_completed_focus = DOCUT_perot_world_2 has_completed_focus = DOCUT_perot_home_2 }
+                AND = { has_completed_focus = DOCUT_perot_jobs_2 has_completed_focus = DOCUT_perot_defense_2 has_completed_focus = DOCUT_perot_home_2 }
+                AND = { has_completed_focus = DOCUT_perot_world_2 has_completed_focus = DOCUT_perot_defense_2 has_completed_focus = DOCUT_perot_home_2 }
+            }
+        }
+    }
+}
+
+docut_legacy_bush = {
+    has_country_flag = docut_admin_bush
+    OR = {
+            AND = { has_completed_focus = DOCUT_bush_jobs_6 has_completed_focus = DOCUT_bush_world_6 has_completed_focus = DOCUT_bush_defense_6 }
+            AND = { has_completed_focus = DOCUT_bush_jobs_6 has_completed_focus = DOCUT_bush_world_6 has_completed_focus = DOCUT_bush_home_6 }
+            AND = { has_completed_focus = DOCUT_bush_jobs_6 has_completed_focus = DOCUT_bush_defense_6 has_completed_focus = DOCUT_bush_home_6 }
+            AND = { has_completed_focus = DOCUT_bush_world_6 has_completed_focus = DOCUT_bush_defense_6 has_completed_focus = DOCUT_bush_home_6 }
+        }
+}
+
+docut_legacy_buchanan = {
+    has_country_flag = docut_admin_buchanan
+    OR = {
+            AND = { has_completed_focus = DOCUT_buchanan_jobs_6 has_completed_focus = DOCUT_buchanan_world_6 has_completed_focus = DOCUT_buchanan_defense_6 }
+            AND = { has_completed_focus = DOCUT_buchanan_jobs_6 has_completed_focus = DOCUT_buchanan_world_6 has_completed_focus = DOCUT_buchanan_home_6 }
+            AND = { has_completed_focus = DOCUT_buchanan_jobs_6 has_completed_focus = DOCUT_buchanan_defense_6 has_completed_focus = DOCUT_buchanan_home_6 }
+            AND = { has_completed_focus = DOCUT_buchanan_world_6 has_completed_focus = DOCUT_buchanan_defense_6 has_completed_focus = DOCUT_buchanan_home_6 }
+        }
+}
+
+docut_legacy_clinton = {
+    has_country_flag = docut_admin_clinton
+    OR = {
+            AND = { has_completed_focus = DOCUT_clinton_jobs_6 has_completed_focus = DOCUT_clinton_world_6 has_completed_focus = DOCUT_clinton_defense_6 }
+            AND = { has_completed_focus = DOCUT_clinton_jobs_6 has_completed_focus = DOCUT_clinton_world_6 has_completed_focus = DOCUT_clinton_home_6 }
+            AND = { has_completed_focus = DOCUT_clinton_jobs_6 has_completed_focus = DOCUT_clinton_defense_6 has_completed_focus = DOCUT_clinton_home_6 }
+            AND = { has_completed_focus = DOCUT_clinton_world_6 has_completed_focus = DOCUT_clinton_defense_6 has_completed_focus = DOCUT_clinton_home_6 }
+        }
+}
+
+docut_legacy_brown = {
+    has_country_flag = docut_admin_brown
+    OR = {
+            AND = { has_completed_focus = DOCUT_brown_jobs_6 has_completed_focus = DOCUT_brown_world_6 has_completed_focus = DOCUT_brown_defense_6 }
+            AND = { has_completed_focus = DOCUT_brown_jobs_6 has_completed_focus = DOCUT_brown_world_6 has_completed_focus = DOCUT_brown_home_6 }
+            AND = { has_completed_focus = DOCUT_brown_jobs_6 has_completed_focus = DOCUT_brown_defense_6 has_completed_focus = DOCUT_brown_home_6 }
+            AND = { has_completed_focus = DOCUT_brown_world_6 has_completed_focus = DOCUT_brown_defense_6 has_completed_focus = DOCUT_brown_home_6 }
+        }
+}
+
+docut_legacy_perot = {
+    has_country_flag = docut_admin_perot
+    OR = {
+            AND = { has_completed_focus = DOCUT_perot_jobs_6 has_completed_focus = DOCUT_perot_world_6 has_completed_focus = DOCUT_perot_defense_6 }
+            AND = { has_completed_focus = DOCUT_perot_jobs_6 has_completed_focus = DOCUT_perot_world_6 has_completed_focus = DOCUT_perot_home_6 }
+            AND = { has_completed_focus = DOCUT_perot_jobs_6 has_completed_focus = DOCUT_perot_defense_6 has_completed_focus = DOCUT_perot_home_6 }
+            AND = { has_completed_focus = DOCUT_perot_world_6 has_completed_focus = DOCUT_perot_defense_6 has_completed_focus = DOCUT_perot_home_6 }
+        }
+}
+
+docut_in_term = { original_tag = USA has_global_flag = docw_day_inauguration date < 1997.1.20 }

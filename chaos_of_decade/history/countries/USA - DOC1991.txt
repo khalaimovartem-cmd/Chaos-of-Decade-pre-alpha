@@ -6,7 +6,8 @@ set_stability = 0.55
 set_war_support = 0.1
 set_research_slots = 3
 set_technology = { infantry_weapons = 1 tech_support = 1 tech_trucks = 1 gw_artillery = 1 }
-add_ideas = { civilian_economy volunteer_only free_trade DOC_NO_CONTENT }
+add_ideas = { civilian_economy volunteer_only free_trade }
+set_party_name = { ideology = democratic name = DOCUS_gop long_name = DOCUS_gop_long }
 
 # DOC_ARSENAL BEGIN - tools/arsenal/apply_history.ps1
 # The US arsenal (common/technologies/doc_usa.txt) and the army of January 1991. The divisions in the Gulf are with the UN mandate force (history/units/DOC_UNM_1991.txt), the troops in Germany, Korea and Japan come with events/docarmy_union.txt.

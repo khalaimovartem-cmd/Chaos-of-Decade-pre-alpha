@@ -15,6 +15,7 @@
 | `TECH.md` | дерево технологий 1960–2025: девять вкладок, три блока, флот, авиация, стартовые технологии |
 | `ARSENAL.md` | вкладки «Арсенал США» и «Экспортное вооружение», американское и экспортное снаряжение |
 | `ARMIES_1991.md` | составы армий СССР, республик, США, сил ООН и Ирака, раздел Советской армии |
+| [USA_1992.md](USA_1992.md) | США, выборы 1992 года, пять президентских программ и последствия решений до января 1997 года |
 | `GULF_WAR.md` | война в Персидском заливе 1991 года |
 | `CREDITS.html` | источники и лицензии фотографий и флагов |
 | `MOD_MAP.md` | этот файл |
@@ -41,6 +42,7 @@
 | `doc_vpk_`, `DOC_VPK_` | вкладка «ВПК», снаряжение |
 | `doc_tech`, `doc_inf_`…`doc_ind_folder`, `doc_ru_`, `doc_ua_`, `doc_w_`, `doc_e_`, `doc_s_`, `doc_g_`, `doc_x_`, `doc_a_`, `doc_n_`, `doc_el_`, `doc_in_` | дерево технологий 1960–2025 (TECH.md) |
 | `DOCE_`, `doce_`, флаги `doc_infl_*` | инфляция 1990-х: нацдухи и флаги |
+| `DOCUS_`, `docus_`, `DOCUT_`, `docut_` | США, кампания 1992 года и срок 1993–1997 |
 | `doc_usa_`, `doc_exp_`, `DOC_USA_`, `DOC_EXP_` | вкладки «Арсенал США» и «Экспортное вооружение» |
 | `docarmy`, `doc_army_` | армии 1991 года, раздел Советской армии |
 | `docgulf`, `DOCG_`, тег `UNM` | война в Заливе, силы мандата ООН |
@@ -50,9 +52,9 @@
 
 | Что | Где |
 |---|---|
-| Деревья фокусов | `common/national_focus/`: СССР — `cod_union.txt`; РСФСР и Россия 1991–1993 — `doc19_rsr.txt` (до августа `DOC19_`, после `DOC192_`, 1993 — `DOC193_` в конце файла); Украина, Беларусь, Казахстан — `doc112_ukr/blr/kaz.txt`; остальные — общее дерево `doc_prototype.txt` |
+| Деревья фокусов | `common/national_focus/`: СССР — `cod_union.txt`; РСФСР и Россия 1991–1993 — `doc19_rsr.txt` (до августа `DOC19_`, после `DOC192_`, 1993 — `DOC193_` в конце файла); Украина, Беларусь, Казахстан — `doc112_ukr/blr/kaz.txt`; США — `docus_1992.txt`; остальные — общее дерево `doc_prototype.txt` |
 | События | `events/`: файл = пространство имён (`doc192_russia.txt` → `doc192`, `doc193_russia.txt` → `doc193` и `doc193_news`, `doc193_republics.txt` → `doc193r`, `docw_world.txt` → `docw` и т. д.) |
-| Календари по датам | `common/scripted_effects/` (`doc192_history.txt`, `doc193_history.txt`, `docw_world.txt`, `doc112_union.txt`), запускаются из `common/on_actions/` (`on_daily_SOV`, `on_daily_RSR`, `on_daily_USA`) |
+| Календари по датам | `common/scripted_effects/` (`doc192_history.txt`, `doc193_history.txt`, `docw_world.txt`, `docus_1992.txt`, `docut_term.txt`, `doc112_union.txt`), запускаются из `common/on_actions/` (`on_daily_SOV`, `on_daily_RSR`, `on_daily_USA`) |
 | Национальные духи | `common/ideas/` (`doc192_history.txt`, `doc193_history.txt`, …) |
 | Решения | `common/decisions/` и категории в `common/decisions/categories/` |
 | Балансы сил | `common/bop/` (`DOC192_power` — «Президент и Съезд») |

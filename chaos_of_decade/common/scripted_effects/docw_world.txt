@@ -1,9 +1,11 @@
-# World events of 1991-1993 (see WORLD_EVENTS.md). Runs daily in the scope of the United States.
+# World events and US politics (see WORLD_EVENTS.md and USA_1992.md). Runs daily in the scope of the United States.
 
 docw_world_tick = {
     # January-February 1991: the Gulf War is played out (common/scripted_effects/docgulf_war.txt). Desert Storm
     # (docw.1) begins on 17 January if Iraq stays in Kuwait; the hundred hours (docw.2) come with the victory.
     docgulf_tick = yes
+    docus_calendar = yes
+    if = { limit = { has_global_flag = docw_day_inauguration } docut_daily = yes }
     # April 1991, after a coalition victory: the uprisings in Iraq and the safe haven in the north.
     if = {
         limit = { NOT = { date < 1991.4.7 } has_global_flag = docgulf_victory NOT = { has_global_flag = docw_day_haven } }
@@ -119,12 +121,6 @@ docw_world_tick = {
         every_country = { limit = { is_ai = no } news_event = { id = docw.15 } }
         if = { limit = { country_exists = ENG } ENG = { add_stability = -0.03 add_political_power = -30 } }
     }
-    # 3 November 1992: Bill Clinton wins the presidential election.
-    if = {
-        limit = { NOT = { date < 1992.11.3 } NOT = { has_global_flag = docw_day_clinton_vote } }
-        set_global_flag = docw_day_clinton_vote
-        every_country = { limit = { is_ai = no } news_event = { id = docw.16 } }
-    }
     # 9 December 1992: Operation Restore Hope in Somalia.
     if = {
         limit = { NOT = { date < 1992.12.9 } NOT = { has_global_flag = docw_day_somalia } }
@@ -146,19 +142,6 @@ docw_world_tick = {
         limit = { NOT = { date < 1993.1.3 } NOT = { has_global_flag = docw_day_start2 } }
         set_global_flag = docw_day_start2
         if = { limit = { country_exists = RSR has_global_flag = doc112_dissolved } every_country = { limit = { is_ai = no } news_event = { id = docw.19 } } }
-    }
-    # 20 January 1993: the inauguration of Bill Clinton.
-    if = {
-        limit = { NOT = { date < 1993.1.20 } NOT = { has_global_flag = docw_day_inauguration } }
-        set_global_flag = docw_day_inauguration
-        if = {
-            limit = { has_character = DOC_USA_1991 }
-            recruit_character = DOCW_clinton
-            set_politics = { ruling_party = democratic elections_allowed = no }
-            promote_character = { character = DOCW_clinton ideology = socialism }
-            DOCW_clinton = { add_country_leader_trait = DOC19_elected }
-            retire_character = DOC_USA_1991
-        }
     }
     # 26 February 1993: a bomb under the World Trade Center.
     if = {
@@ -196,11 +179,23 @@ docw_world_tick = {
         set_global_flag = docw_day_eu
         every_country = { limit = { is_ai = no } news_event = { id = docw.24 } }
     }
-    # 8 December 1993: NAFTA becomes law in the United States.
+    # 8 December 1993: the new administration determines the fate of NAFTA.
     if = {
         limit = { NOT = { date < 1993.12.8 } NOT = { has_global_flag = docw_day_nafta } }
         set_global_flag = docw_day_nafta
-        every_country = { limit = { is_ai = no } news_event = { id = docw.25 } }
-        add_political_power = 25
+        if = {
+            limit = { has_country_flag = docut_admin_bush }
+            every_country = { limit = { is_ai = no } news_event = { id = docus.6 } }
+            add_political_power = 25
+        }
+        else_if = {
+            limit = { OR = { has_country_flag = docut_admin_perot has_country_flag = docut_admin_buchanan has_country_flag = docut_admin_brown } }
+            every_country = { limit = { is_ai = no } news_event = { id = docus.7 } }
+            add_stability = 0.01
+        }
+        else = {
+            every_country = { limit = { is_ai = no } news_event = { id = docw.25 } }
+            add_political_power = 25
+        }
     }
 }

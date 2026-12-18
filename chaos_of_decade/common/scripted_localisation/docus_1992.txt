@@ -1,0 +1,41 @@
+defined_text = {
+    name = GetDocUSMandate
+    text = { trigger = { has_country_flag = docus_mandate } localization_key = DOCUS_strong }
+    text = { localization_key = DOCUS_weak }
+}
+
+defined_text = {
+    name = GetDocUSStaff
+    text = { trigger = { docus_ready = yes } localization_key = DOCUS_staff_ready }
+    text = { localization_key = DOCUS_staff_work }
+}
+
+defined_text = {
+    name = GetDocUSInaugural
+    text = { trigger = { has_country_flag = docus_won_bush } localization_key = DOCUS_term_bush_desc }
+    text = { trigger = { has_country_flag = docus_won_buchanan } localization_key = DOCUS_term_buchanan_desc }
+    text = { trigger = { has_country_flag = docus_won_clinton } localization_key = DOCUS_term_clinton_desc }
+    text = { trigger = { has_country_flag = docus_won_brown } localization_key = DOCUS_term_brown_desc }
+    text = { trigger = { has_country_flag = docus_won_perot } localization_key = DOCUS_term_perot_desc }
+    text = { localization_key = DOCUS_term_clinton_desc }
+}
+
+defined_text = {
+    name = GetDocUSTicket
+    text = { trigger = { has_country_flag = docus_confirmed check_variable = { docus_ticket = 1 } } localization_key = DOCUS_chosen_bush }
+    text = { trigger = { has_country_flag = docus_confirmed check_variable = { docus_ticket = 2 } } localization_key = DOCUS_chosen_buchanan }
+    text = { trigger = { has_country_flag = docus_confirmed check_variable = { docus_ticket = 3 } } localization_key = DOCUS_chosen_clinton }
+    text = { trigger = { has_country_flag = docus_confirmed check_variable = { docus_ticket = 4 } } localization_key = DOCUS_chosen_brown }
+    text = { trigger = { has_country_flag = docus_confirmed check_variable = { docus_ticket = 5 } } localization_key = DOCUS_chosen_perot }
+    text = { localization_key = DOCUS_none }
+}
+
+defined_text = {
+    name = GetDocUSDetails
+    text = { trigger = { check_variable = { docus_draft = 1 } } localization_key = DOCUS_detail_bush }
+    text = { trigger = { check_variable = { docus_draft = 2 } } localization_key = DOCUS_detail_buchanan }
+    text = { trigger = { check_variable = { docus_draft = 3 } } localization_key = DOCUS_detail_clinton }
+    text = { trigger = { check_variable = { docus_draft = 4 } } localization_key = DOCUS_detail_brown }
+    text = { trigger = { check_variable = { docus_draft = 5 } } localization_key = DOCUS_detail_perot }
+    text = { localization_key = DOCUS_empty }
+}

@@ -1,0 +1,46 @@
+ideas = {
+    country = {
+        DOCUS_term_bush = {
+            picture = DOCUS_spirit_bush
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { production_speed_industrial_complex_factor = 0.06 air_mission_efficiency = 0.04 }
+        }
+        DOCUS_term_buchanan = {
+            picture = DOCUS_spirit_buchanan
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { industrial_capacity_factory = 0.08 trade_opinion_factor = -0.10 }
+        }
+        DOCUS_term_clinton = {
+            picture = DOCUS_spirit_clinton
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { stability_factor = 0.04 production_speed_buildings_factor = 0.05 }
+        }
+        DOCUS_term_brown = {
+            picture = DOCUS_spirit_brown
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { research_speed_factor = 0.04 stability_factor = 0.03 }
+        }
+        DOCUS_term_perot = {
+            picture = DOCUS_spirit_perot
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = -0.07 political_power_factor = -0.05 }
+        }
+        DOCUS_slump = {
+            picture = DOCUS_recession
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { production_speed_industrial_complex_factor = -0.08 stability_factor = -0.02 }
+        }
+        DOCUS_hundred = {
+            picture = DOCUS_oath
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.15 stability_factor = 0.03 }
+        }
+    }
+}

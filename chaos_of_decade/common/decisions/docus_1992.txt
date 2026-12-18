@@ -1,0 +1,10 @@
+DOCUS_campaign = {
+    DOCUS_open = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 0
+        visible = { docus_campaign_active = yes }
+        available = { NOT = { has_country_flag = docus_panel } }
+        complete_effect = { docus_open_panel = yes }
+        ai_will_do = { factor = 0 }
+    }
+}

@@ -1,0 +1,23 @@
+docus_campaign_active = {
+    original_tag = USA
+    is_ai = no
+    NOT = { date < 1992.2.18 }
+    date < 1992.11.3
+    NOT = { has_global_flag = docw_day_clinton_vote }
+}
+docus_valid_draft = {
+    OR = {
+        check_variable = { docus_draft = 1 }
+        check_variable = { docus_draft = 2 }
+        check_variable = { docus_draft = 3 }
+        check_variable = { docus_draft = 4 }
+        check_variable = { docus_draft = 5 }
+    }
+}
+docus_ready = {
+    OR = {
+        AND = { has_completed_focus = DOCUS_tv has_completed_focus = DOCUS_debate }
+        AND = { has_completed_focus = DOCUS_tv has_completed_focus = DOCUS_ballot }
+        AND = { has_completed_focus = DOCUS_debate has_completed_focus = DOCUS_ballot }
+    }
+}
