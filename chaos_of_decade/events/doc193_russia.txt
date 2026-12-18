@@ -14,7 +14,6 @@ country_event = {
         add_political_power = 30
         add_stability = 0.02
         custom_effect_tooltip = DOC193_trend_up_tt
-        hidden_effect = { add_to_variable = { docecon_trend = 1 } add_to_variable = { docecon_price_anchor = 100 } }
     }
     option = {
         name = doc193.1.b
@@ -22,7 +21,7 @@ country_event = {
         add_stability = 0.03
         army_experience = 10
         custom_effect_tooltip = DOC193_prices_up_tt
-        hidden_effect = { add_to_variable = { docecon_price_anchor = 200 } add_to_variable = { docecon_trend = 1 } }
+        doce_inflation_raise = yes
     }
     option = {
         name = doc193.1.c
@@ -30,7 +29,7 @@ country_event = {
         add_political_power = 20
         add_stability = -0.02
         custom_effect_tooltip = DOC193_prices_down_tt
-        hidden_effect = { multiply_variable = { docecon_price_anchor = 0.85 } }
+        doce_inflation_lower = yes
     }
     option = {
         name = doc193.1.e
@@ -303,7 +302,7 @@ country_event = {
         ai_chance = { base = 60 }
         add_stability = -0.04
         custom_effect_tooltip = DOC193_prices_down_tt
-        hidden_effect = { multiply_variable = { docecon_price_anchor = 0.85 } }
+        doce_inflation_lower = yes
         set_global_flag = doc193_ruble_reform
         custom_effect_tooltip = DOC193_ruble_zone_end_tt
         hidden_effect = { every_country = { limit = { doc193_ruble_member = yes } country_event = { id = doc193r.30 days = 3 } } }
@@ -313,7 +312,6 @@ country_event = {
         ai_chance = { base = 40 }
         add_stability = -0.01
         custom_effect_tooltip = DOC193_prices_down_small_tt
-        hidden_effect = { multiply_variable = { docecon_price_anchor = 0.95 } }
         set_global_flag = doc193_ruble_reform
         custom_effect_tooltip = DOC193_ruble_zone_end_tt
         hidden_effect = { every_country = { limit = { doc193_ruble_member = yes } country_event = { id = doc193r.30 days = 3 } } }
@@ -740,14 +738,13 @@ country_event = {
         name = doc193.86.a
         ai_chance = { base = 50 }
         custom_effect_tooltip = DOC193_prices_up_tt
-        hidden_effect = { add_to_variable = { docecon_price_anchor = 300 } add_to_variable = { docecon_trend = 2 } }
+        doce_inflation_raise = yes
         add_stability = 0.04
     }
     option = {
         name = doc193.86.b
         ai_chance = { base = 50 }
         custom_effect_tooltip = DOC193_trend_up_tt
-        hidden_effect = { add_to_variable = { docecon_trend = 1 } }
         add_political_power = 30
     }
 }

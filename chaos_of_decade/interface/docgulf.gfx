@@ -1,0 +1,7 @@
+spriteTypes = {
+    # The Gulf War of 1991 (tools/world/make_gulf_art.ps1).
+    spriteType = { name = "GFX_DOCG_ultimatum" texturefile = "gfx/event_pictures/docw/docg_ultimatum.dds" }
+    spriteType = { name = "GFX_DOCG_news_101" texturefile = "gfx/event_pictures/docw/news_101.dds" }
+    spriteType = { name = "GFX_DOCG_news_102" texturefile = "gfx/event_pictures/docw/news_102.dds" }
+    spriteType = { name = "GFX_DOCG_news_103" texturefile = "gfx/event_pictures/docw/news_103.dds" }
+}

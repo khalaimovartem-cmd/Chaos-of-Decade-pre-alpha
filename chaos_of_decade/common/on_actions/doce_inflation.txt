@@ -1,0 +1,19 @@
+on_actions = {
+    # Inflation fades month by month (common/scripted_effects/doce_inflation.txt).
+    on_monthly_SOV = { effect = { doce_inflation_month = yes } }
+    on_monthly_RSR = { effect = { doce_inflation_month = yes } }
+    on_monthly_UKR = { effect = { doce_inflation_month = yes } }
+    on_monthly_BLR = { effect = { doce_inflation_month = yes } }
+    on_monthly_KAZ = { effect = { doce_inflation_month = yes } }
+    on_monthly_UZB = { effect = { doce_inflation_month = yes } }
+    on_monthly_TMS = { effect = { doce_inflation_month = yes } }
+    on_monthly_KYR = { effect = { doce_inflation_month = yes } }
+    on_monthly_TAJ = { effect = { doce_inflation_month = yes } }
+    on_monthly_AZR = { effect = { doce_inflation_month = yes } }
+    on_monthly_ARM = { effect = { doce_inflation_month = yes } }
+    on_monthly_GEO = { effect = { doce_inflation_month = yes } }
+    on_monthly_MOL = { effect = { doce_inflation_month = yes } }
+    on_monthly_LIT = { effect = { doce_inflation_month = yes } }
+    on_monthly_LAT = { effect = { doce_inflation_month = yes } }
+    on_monthly_EST = { effect = { doce_inflation_month = yes } }
+}

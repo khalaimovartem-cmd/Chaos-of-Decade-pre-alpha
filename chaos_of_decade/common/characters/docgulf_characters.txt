@@ -1,0 +1,13 @@
+characters = {
+    # The commander of the coalition in the Gulf War: the leader of the UN mandate force (UNM) and its field marshal.
+    # The portrait is drawn by tools/world/make_gulf_art.ps1.
+    DOCG_schwarzkopf = {
+        name = DOCG_schwarzkopf
+        portraits = {
+            civilian = { large = "gfx/leaders/DOC/DOCG_schwarzkopf.dds" }
+            army = { large = "gfx/leaders/DOC/DOCG_schwarzkopf.dds" }
+        }
+        country_leader = { ideology = conservatism expire = "2100.1.1.1" traits = { } }
+        field_marshal = { traits = { offensive_doctrine } skill = 5 attack_skill = 5 defense_skill = 4 planning_skill = 5 logistics_skill = 5 }
+    }
+}

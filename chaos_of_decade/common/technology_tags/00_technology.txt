@@ -145,73 +145,115 @@ technology_categories = {
 technology_folders = {
 	infantry_folder = {
 		ledger = army
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	support_folder = {
 		ledger = army
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	armour_folder = {
 		ledger = army
-		available = {
-			NOT = {
-				has_dlc = "No Step Back"
-			}
-		}
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	nsb_armour_folder = {
 		ledger = army
-		available = {
-			has_dlc = "No Step Back"
-		}
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	artillery_folder = {
 		ledger = army
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	naval_folder = {
-		available = {
-			not = { has_dlc = "Man the Guns" }
-		}
 		ledger = navy
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	mtgnavalfolder = {
-		available = {
-			has_dlc = "Man the Guns"
-		}
 		ledger = navy
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	mtgnavalsupportfolder = {
-		available = {
-			has_dlc = "Man the Guns"
-		}
 		ledger = navy
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	air_techs_folder = {
-		available = { NOT = { has_dlc = "By Blood Alone" } }
 		ledger = air
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	bba_air_techs_folder = {
-		available = {
-			has_dlc = "By Blood Alone"
-		}
 		ledger = air
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	electronics_folder = {
 		ledger = civilian
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	industry_folder = {
 		ledger = civilian
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
 	# Chaos of Decade: the Soviet military-industrial complex and its successors (common/technologies/doc_vpk.txt).
 	doc_vpk_folder = {
 		ledger = army
-		available = {
-			OR = {
-				original_tag = SOV original_tag = RSR original_tag = UKR original_tag = BLR
-				original_tag = KAZ original_tag = UZB original_tag = TMS original_tag = KYR
-				original_tag = TAJ original_tag = AZR original_tag = ARM original_tag = GEO
-				original_tag = MOL original_tag = LIT original_tag = LAT original_tag = EST
-			}
-		}
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
 	}
+# DOC_ARSENAL doc_usa_folder BEGIN
+	# Chaos of Decade: the doc_usa_folder - common/technologies/doc_usa.txt, tools/arsenal/make_arsenal.ps1.
+	doc_usa_folder = {
+		ledger = army
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
+	}
+# DOC_ARSENAL doc_usa_folder END
+# DOC_ARSENAL doc_exp_folder BEGIN
+	# Chaos of Decade: the doc_exp_folder - common/technologies/doc_exp.txt, tools/arsenal/make_arsenal.ps1.
+	doc_exp_folder = {
+		ledger = army
+		# Chaos of Decade: replaced by the modern tree (tools/tech/make_techtree.ps1).
+		available = { always = no }
+	}
+# DOC_ARSENAL doc_exp_folder END
+# DOC_TECH folders BEGIN
+	doc_inf_folder = {
+		ledger = army
+	}
+	doc_sup_folder = {
+		ledger = army
+	}
+	doc_arm_folder = {
+		ledger = army
+	}
+	doc_art_folder = {
+		ledger = army
+	}
+	doc_nav_folder = {
+		ledger = navy
+	}
+	doc_nsp_folder = {
+		ledger = navy
+	}
+	doc_air_folder = {
+		ledger = air
+	}
+	doc_ele_folder = {
+		ledger = civilian
+	}
+	doc_ind_folder = {
+		ledger = civilian
+	}
+# DOC_TECH folders END
 	land_doctrine_folder = {
 		ledger = army
 		doctrine = yes

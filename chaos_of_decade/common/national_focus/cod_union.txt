@@ -218,7 +218,6 @@ hidden_effect = {
         cancel_if_invalid = yes
         ai_will_do = { factor = 1 }
         completion_reward = {
-            custom_effect_tooltip = docecon_union_treaty_tt
             hidden_effect = { SOV = { country_event = { id = doc121_union.1 } } }
 
             SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = -0.08 } } }
@@ -966,7 +965,6 @@ hidden_effect = {
                 set_country_flag = docopp_u_3
                 set_country_flag = docopp_u_8
                 set_country_flag = { flag = docopp_reserves days = 60 value = 1 }
-                if = { limit = { has_country_flag = docecon_initialized } add_to_variable = { docecon_debt = 10 } }
                 docopp_ui_update = yes
                 country_event = { id = doc133.64 days = 3 }
             }

@@ -1,4 +1,4 @@
-capital = 361
+﻿capital = 361
 recruit_character = DOC_USA_1991
 set_politics = { ruling_party = democratic elections_allowed = no }
 set_popularities = { democratic = 100 }
@@ -7,3 +7,453 @@ set_war_support = 0.1
 set_research_slots = 3
 set_technology = { infantry_weapons = 1 tech_support = 1 tech_trucks = 1 gw_artillery = 1 }
 add_ideas = { civilian_economy volunteer_only free_trade DOC_NO_CONTENT }
+
+# DOC_ARSENAL BEGIN - tools/arsenal/apply_history.ps1
+# The US arsenal (common/technologies/doc_usa.txt) and the army of January 1991. The divisions in the Gulf are with the UN mandate force (history/units/DOC_UNM_1991.txt), the troops in Germany, Korea and Japan come with events/docarmy_union.txt.
+set_technology = {
+	doc_usa_m14 = 1
+	doc_usa_m16 = 1
+	doc_usa_m16a2 = 1
+	doc_usa_airborne = 1
+	doc_usa_air_assault = 1
+	doc_usa_rangers = 1
+	doc_usa_marines = 1
+	doc_usa_light_div = 1
+	doc_usa_m113 = 1
+	doc_usa_bradley = 1
+	doc_usa_bradley_a2 = 1
+	doc_usa_m35 = 1
+	doc_usa_hmmwv = 1
+	doc_usa_m60 = 1
+	doc_usa_m60a3 = 1
+	doc_usa_m1 = 1
+	doc_usa_m1a1 = 1
+	doc_usa_m1a1ha = 1
+	doc_usa_m109 = 1
+	doc_usa_m198 = 1
+	doc_usa_mlrs = 1
+	doc_usa_vulcan = 1
+	doc_usa_stinger = 1
+	doc_usa_avenger = 1
+	doc_usa_tow = 1
+	doc_usa_tow2 = 1
+	doc_usa_logistics = 1
+	doc_usa_volunteer = 1
+	doc_usa_airland = 1
+	doc_usa_sincgars = 1
+	doc_usa_gps = 1
+}
+create_equipment_variant = {
+	name = "M60A3 Patton"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_2
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_cast_armor
+		engine_type_slot = tank_diesel_engine
+		special_type_slot_1 = stabilizer
+		special_type_slot_2 = smoke_launchers
+		special_type_slot_3 = extra_ammo_storage
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 3 tank_nsb_armor_upgrade = 4 }
+}
+create_equipment_variant = {
+	name = "M1 Abrams"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_2
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_welded_armor
+		engine_type_slot = tank_gas_turbine_engine
+		special_type_slot_1 = stabilizer
+		special_type_slot_2 = smoke_launchers
+		special_type_slot_3 = wet_ammo_storage
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 6 tank_nsb_armor_upgrade = 7 }
+}
+create_equipment_variant = {
+	name = "M1A1 Abrams"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_welded_armor
+		engine_type_slot = tank_gas_turbine_engine
+		special_type_slot_1 = stabilizer
+		special_type_slot_2 = smoke_launchers
+		special_type_slot_3 = wet_ammo_storage
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 6 tank_nsb_armor_upgrade = 9 }
+}
+create_equipment_variant = {
+	name = "M1A1HA Abrams"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_welded_armor
+		engine_type_slot = tank_gas_turbine_engine
+		special_type_slot_1 = stabilizer
+		special_type_slot_2 = smoke_launchers
+		special_type_slot_3 = wet_ammo_storage
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 6 tank_nsb_armor_upgrade = 12 }
+}
+oob = "DOC_USA_1991"
+# DOC_ARSENAL END
+
+# DOC_TECH BEGIN - tools/tech/make_techtree.ps1: the west bloc and the shared lines up to 1990.
+set_technology = {
+	doc_usa_m14 = 1
+	doc_usa_m16 = 1
+	doc_usa_m16a2 = 1
+	doc_usa_airborne = 1
+	doc_usa_air_assault = 1
+	doc_usa_rangers = 1
+	doc_usa_marines = 1
+	doc_usa_light_div = 1
+	doc_usa_m113 = 1
+	doc_usa_bradley = 1
+	doc_usa_bradley_a2 = 1
+	doc_usa_m35 = 1
+	doc_usa_hmmwv = 1
+	doc_g_nv1 = 1
+	doc_g_armor = 1
+	doc_usa_logistics = 1
+	doc_usa_volunteer = 1
+	doc_usa_airland = 1
+	doc_usa_sincgars = 1
+	doc_usa_gps = 1
+	doc_x_uav1 = 1
+	doc_x_eng = 1
+	doc_x_log = 1
+	doc_x_medevac = 1
+	doc_x_ew1 = 1
+	doc_x_ew2 = 1
+	doc_usa_m60 = 1
+	doc_usa_m60a3 = 1
+	doc_usa_m1 = 1
+	doc_usa_m1a1 = 1
+	doc_usa_m1a1ha = 1
+	doc_a_composite = 1
+	doc_a_thermal = 1
+	doc_usa_m109 = 1
+	doc_usa_m198 = 1
+	doc_usa_mlrs = 1
+	doc_usa_vulcan = 1
+	doc_usa_stinger = 1
+	doc_w_patriot = 1
+	doc_usa_avenger = 1
+	doc_usa_tow = 1
+	doc_usa_tow2 = 1
+	doc_n_dd1 = 1
+	doc_n_ff1 = 1
+	doc_n_dd2 = 1
+	doc_n_cg1 = 1
+	doc_n_cgn = 1
+	doc_n_cg2 = 1
+	doc_n_cv1 = 1
+	doc_n_vstol = 1
+	doc_n_cv2 = 1
+	doc_n_ssm1 = 1
+	doc_n_sam1 = 1
+	doc_n_ciws = 1
+	doc_n_vls = 1
+	doc_n_ssk1 = 1
+	doc_n_ssn1 = 1
+	doc_n_ssbn = 1
+	doc_n_ssn2 = 1
+	doc_n_lst = 1
+	doc_n_mcm = 1
+	doc_n_lhd = 1
+	doc_n_lcac = 1
+	doc_n_asw1 = 1
+	doc_n_sonar = 1
+	doc_n_mpa = 1
+	doc_a_f2 = 1
+	doc_a_f3 = 1
+	doc_a_f4 = 1
+	doc_a_cas = 1
+	doc_a_lgb = 1
+	doc_a_strike = 1
+	doc_a_strat1 = 1
+	doc_a_mrb = 1
+	doc_a_strat2 = 1
+	doc_a_tanker = 1
+	doc_a_transport = 1
+	doc_a_heli = 1
+	doc_a_awacs = 1
+	doc_a_cv1 = 1
+	doc_a_cv2 = 1
+	doc_el_mainframe = 1
+	doc_el_micro = 1
+	doc_el_pc = 1
+	doc_el_oth = 1
+	doc_el_spysat = 1
+	doc_el_commsat = 1
+	doc_el_nav = 1
+	doc_el_crypto1 = 1
+	doc_el_sigint = 1
+	doc_el_crypto2 = 1
+	doc_in_auto = 1
+	doc_in_cnc = 1
+	doc_in_robot = 1
+	doc_in_prefab = 1
+	doc_in_heavy = 1
+	doc_in_cad = 1
+	doc_in_offshore = 1
+	doc_in_pipeline = 1
+	doc_in_horizontal = 1
+	doc_in_nuclear1 = 1
+	doc_in_container = 1
+	doc_in_nuclear2 = 1
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+		name = "F-4E Phantom II"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_1x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			engine_type_slot = jet_engine_axial_1x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+		}
+	}
+	create_equipment_variant = {
+		name = "F-15C Eagle"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_2x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+			special_type_slot_3 = fuel_tanks_small
+		}
+	}
+	create_equipment_variant = {
+		name = "F-16C Fighting Falcon"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_2x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			engine_type_slot = jet_engine_axial_1x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+			special_type_slot_3 = fuel_tanks_small
+		}
+	}
+	create_equipment_variant = {
+		name = "A-10A Thunderbolt II"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = tank_buster_2
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			fixed_auxiliary_weapon_slot_2 = heavy_bomb_locks
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = armor_plate_small
+		}
+	}
+	create_equipment_variant = {
+		name = "F-111F Aardvark"
+		type = medium_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = radio_navigation_2
+			special_type_slot_2 = bomb_sights_2
+		}
+	}
+	create_equipment_variant = {
+		name = "F-15E Strike Eagle"
+		type = medium_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = radio_navigation_2
+			special_type_slot_2 = bomb_sights_2
+		}
+	}
+	create_equipment_variant = {
+		name = "B-52H Stratofortress"
+		type = large_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = large_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+			fixed_auxiliary_weapon_slot_2 = large_bomb_bay
+			engine_type_slot = jet_engine_axial_4x
+			special_type_slot_1 = bomb_sights_2
+			special_type_slot_2 = radio_navigation_2
+			special_type_slot_3 = cannon_defense_turret
+		}
+	}
+	create_equipment_variant = {
+		name = "B-1B Lancer"
+		type = large_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = large_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+			fixed_auxiliary_weapon_slot_2 = large_bomb_bay
+			engine_type_slot = jet_engine_axial_4x
+			special_type_slot_1 = bomb_sights_2
+			special_type_slot_2 = radio_navigation_2
+			special_type_slot_3 = cannon_defense_turret
+		}
+	}
+	create_equipment_variant = {
+		name = "F-14A Tomcat"
+		type = cv_small_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_2x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+		}
+	}
+	create_equipment_variant = {
+		name = "F/A-18C Hornet"
+		type = cv_small_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_2x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+		}
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "Oliver Hazard Perry class"
+		type = ship_hull_light_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_sonar_3
+			fixed_ship_engine_slot = light_ship_engine_4
+			fixed_ship_torpedo_slot = ship_torpedo_4
+			front_1_custom_slot = ship_depth_charge_4
+			mid_1_custom_slot = ship_torpedo_4
+			mid_2_custom_slot = ship_depth_charge_4
+			rear_1_custom_slot = ship_anti_air_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Spruance class"
+		type = ship_hull_light_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = light_ship_engine_4
+			fixed_ship_torpedo_slot = ship_torpedo_4
+			front_1_custom_slot = ship_anti_air_4
+			mid_1_custom_slot = ship_torpedo_4
+			mid_2_custom_slot = ship_anti_air_4
+			rear_1_custom_slot = ship_depth_charge_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Ticonderoga class"
+		type = ship_hull_cruiser_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = cruiser_ship_engine_4
+			fixed_ship_armor_slot = ship_armor_cruiser_4
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			front_1_custom_slot = ship_anti_air_4
+			mid_1_custom_slot = ship_torpedo_4
+			rear_1_custom_slot = ship_anti_air_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Virginia class"
+		type = ship_hull_cruiser_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = cruiser_ship_engine_4
+			fixed_ship_armor_slot = ship_armor_cruiser_4
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			front_1_custom_slot = ship_anti_air_4
+			mid_1_custom_slot = ship_torpedo_4
+			rear_1_custom_slot = ship_anti_air_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Nimitz class"
+		type = ship_hull_carrier_3
+		parent_version = 0
+		modules = {
+			fixed_ship_deck_slot_1 = ship_deck_space
+			fixed_ship_deck_slot_2 = ship_deck_space
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = carrier_ship_engine_4
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			front_1_custom_slot = ship_deck_space
+			mid_1_custom_slot = ship_deck_space
+			mid_2_custom_slot = ship_deck_space
+			rear_1_custom_slot = ship_armor_carrier_deck
+		}
+	}
+	create_equipment_variant = {
+		name = "Los Angeles class"
+		type = ship_hull_nuclear_submarine
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_nuclear
+			fixed_ship_engine_slot = sub_ship_nuclear_engine_1
+			front_1_custom_slot = ship_torpedo_sub_4
+			mid_1_custom_slot = ship_anechoic_tile
+			rear_1_custom_slot = sub_missile_launcher
+			rear_2_custom_slot = ship_torpedo_sub_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Ohio class"
+		type = ship_hull_nuclear_submarine
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_nuclear
+			fixed_ship_engine_slot = sub_ship_nuclear_engine_1
+			front_1_custom_slot = ship_torpedo_sub_4
+			mid_1_custom_slot = ship_anechoic_tile
+			rear_1_custom_slot = slbm_launcher
+			rear_2_custom_slot = ship_torpedo_sub_4
+		}
+	}
+}
+# DOC_TECH END

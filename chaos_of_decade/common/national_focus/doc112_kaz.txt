@@ -341,7 +341,6 @@ focus_tree = {
             factor = 2
         }
         completion_reward = {
-            custom_effect_tooltip = docecon_KAZ_industry_tt
             if = {
                 limit = { owns_state = 587 }
                 587 = { add_resource = { type = oil amount = 6 } }

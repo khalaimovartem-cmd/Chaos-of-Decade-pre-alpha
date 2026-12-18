@@ -1,0 +1,258 @@
+# American land equipment of 1959-1996 (the US arsenal folder, common/technologies/doc_usa.txt).
+# Every model is a variant of a vanilla archetype, so the usual battalions and companies use it.
+# The file name starts with zz_ so that it loads after the vanilla archetypes (infantry.txt, mechanized.txt ...):
+# a parent or archetype that is not loaded yet is a "Malformed token" and crashes the game at the start.
+
+equipments = {
+
+	# ---------- Small arms ----------
+	doc_m14_equipment = {
+		year = 1959
+		archetype = infantry_equipment
+		parent = infantry_equipment_3
+		priority = 20
+		visual_level = 3
+		defense = 38
+		breakthrough = 6
+		soft_attack = 14
+		hard_attack = 3
+		ap_attack = 11
+		reliability = 0.95
+		build_cost_ic = 0.75
+		resources = { steel = 4 }
+	}
+	doc_m16_equipment = {
+		year = 1964
+		archetype = infantry_equipment
+		parent = doc_m14_equipment
+		priority = 21
+		visual_level = 3
+		defense = 44
+		breakthrough = 7
+		soft_attack = 17
+		hard_attack = 4
+		ap_attack = 13
+		reliability = 0.9
+		build_cost_ic = 0.85
+		resources = { steel = 4 }
+	}
+	doc_m16a2_equipment = {
+		year = 1983
+		archetype = infantry_equipment
+		parent = doc_m16_equipment
+		priority = 22
+		visual_level = 3
+		defense = 52
+		breakthrough = 8
+		soft_attack = 21
+		hard_attack = 5
+		ap_attack = 16
+		reliability = 0.95
+		build_cost_ic = 0.95
+		resources = { steel = 4 }
+	}
+	doc_m4_equipment = {
+		year = 1994
+		archetype = infantry_equipment
+		parent = doc_m16a2_equipment
+		priority = 23
+		visual_level = 3
+		defense = 55
+		breakthrough = 10
+		soft_attack = 23
+		hard_attack = 6
+		ap_attack = 17
+		reliability = 0.95
+		build_cost_ic = 1.1
+		resources = { steel = 4 }
+	}
+
+	# ---------- Trucks ----------
+	doc_m35_equipment = {
+		year = 1960
+		archetype = motorized_equipment
+		parent = motorized_equipment_1
+		priority = 20
+		maximum_speed = 13
+		reliability = 0.9
+		build_cost_ic = 1.6
+	}
+	doc_hmmwv_equipment = {
+		year = 1985
+		archetype = motorized_equipment
+		parent = doc_m35_equipment
+		priority = 21
+		maximum_speed = 16
+		reliability = 0.95
+		breakthrough = 2
+		build_cost_ic = 2
+	}
+	doc_fmtv_equipment = {
+		year = 1995
+		archetype = motorized_equipment
+		parent = doc_hmmwv_equipment
+		priority = 22
+		maximum_speed = 16
+		reliability = 0.97
+		breakthrough = 2
+		build_cost_ic = 2.2
+	}
+
+	# ---------- Armoured carriers and infantry fighting vehicles ----------
+	doc_m113_equipment = {
+		year = 1960
+		archetype = mechanized_equipment
+		parent = mechanized_equipment_3
+		priority = 50
+		visual_level = 2
+		maximum_speed = 14
+		defense = 34
+		breakthrough = 10
+		hardness = 0.7
+		armor_value = 18
+		soft_attack = 7
+		hard_attack = 3
+		ap_attack = 25
+		build_cost_ic = 9
+		resources = { steel = 3 aluminium = 1 }
+	}
+	doc_bradley_equipment = {
+		year = 1981
+		archetype = mechanized_equipment
+		parent = doc_m113_equipment
+		priority = 52
+		visual_level = 2
+		maximum_speed = 14
+		defense = 44
+		breakthrough = 18
+		hardness = 0.8
+		armor_value = 28
+		soft_attack = 15
+		hard_attack = 12
+		ap_attack = 60
+		build_cost_ic = 15
+		resources = { steel = 4 aluminium = 1 rubber = 1 }
+	}
+	doc_bradley_a2_equipment = {
+		year = 1988
+		archetype = mechanized_equipment
+		parent = doc_bradley_equipment
+		priority = 53
+		visual_level = 2
+		maximum_speed = 14
+		defense = 48
+		breakthrough = 21
+		hardness = 0.82
+		armor_value = 32
+		soft_attack = 17
+		hard_attack = 13
+		ap_attack = 65
+		build_cost_ic = 16
+		resources = { steel = 4 aluminium = 1 rubber = 1 }
+	}
+
+	# ---------- Artillery ----------
+	doc_m109_equipment = {
+		year = 1963
+		archetype = artillery_equipment
+		parent = artillery_equipment_3
+		priority = 20
+		visual_level = 2
+		defense = 22
+		breakthrough = 18
+		soft_attack = 40
+		hard_attack = 5
+		ap_attack = 10
+		reliability = 0.9
+		build_cost_ic = 5
+	}
+	doc_m198_equipment = {
+		year = 1979
+		archetype = artillery_equipment
+		parent = doc_m109_equipment
+		priority = 21
+		visual_level = 2
+		defense = 24
+		breakthrough = 22
+		soft_attack = 48
+		hard_attack = 6
+		ap_attack = 11
+		reliability = 0.9
+		build_cost_ic = 5.5
+	}
+	doc_paladin_equipment = {
+		year = 1994
+		archetype = artillery_equipment
+		parent = doc_m198_equipment
+		priority = 22
+		visual_level = 2
+		defense = 28
+		breakthrough = 28
+		soft_attack = 58
+		hard_attack = 8
+		ap_attack = 13
+		reliability = 0.9
+		build_cost_ic = 7.5
+	}
+	doc_mlrs_equipment = {
+		year = 1983
+		archetype = rocket_artillery_equipment
+		parent = rocket_artillery_equipment_2
+		priority = 20
+		visual_level = 1
+		defense = 20
+		breakthrough = 32
+		soft_attack = 64
+		hard_attack = 6
+		ap_attack = 6
+		build_cost_ic = 9
+	}
+
+	# ---------- Air defence and anti-tank ----------
+	doc_vulcan_equipment = {
+		year = 1968
+		archetype = anti_air_equipment
+		parent = anti_air_equipment_3
+		priority = 20
+		visual_level = 2
+		soft_attack = 9
+		hard_attack = 14
+		ap_attack = 50
+		air_attack = 30
+		build_cost_ic = 5
+	}
+	doc_avenger_equipment = {
+		year = 1989
+		archetype = anti_air_equipment
+		parent = doc_vulcan_equipment
+		priority = 21
+		visual_level = 2
+		soft_attack = 8
+		hard_attack = 10
+		ap_attack = 40
+		air_attack = 56
+		build_cost_ic = 9
+	}
+	doc_tow_equipment = {
+		year = 1970
+		archetype = anti_tank_equipment
+		parent = anti_tank_equipment_3
+		priority = 20
+		visual_level = 2
+		soft_attack = 4
+		hard_attack = 40
+		ap_attack = 170
+		build_cost_ic = 6
+	}
+	doc_javelin_equipment = {
+		year = 1996
+		archetype = anti_tank_equipment
+		parent = doc_tow_equipment
+		priority = 21
+		visual_level = 2
+		soft_attack = 6
+		hard_attack = 48
+		ap_attack = 220
+		build_cost_ic = 8
+	}
+}

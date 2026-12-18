@@ -1,0 +1,25 @@
+spriteTypes = {
+    # Division template icons of the United States, the UN mandate force and Iraq (tools/vpk/make_division_icons.ps1).
+    spriteType = { name = "GFX_div_templ_136_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_136.dds" }
+    spriteType = { name = "GFX_div_templ_136_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_136.dds" }
+    spriteType = { name = "GFX_div_templ_137_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_137.dds" }
+    spriteType = { name = "GFX_div_templ_137_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_137.dds" }
+    spriteType = { name = "GFX_div_templ_138_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_138.dds" }
+    spriteType = { name = "GFX_div_templ_138_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_138.dds" }
+    spriteType = { name = "GFX_div_templ_139_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_139.dds" }
+    spriteType = { name = "GFX_div_templ_139_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_139.dds" }
+    spriteType = { name = "GFX_div_templ_140_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_140.dds" }
+    spriteType = { name = "GFX_div_templ_140_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_140.dds" }
+    spriteType = { name = "GFX_div_templ_141_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_141.dds" }
+    spriteType = { name = "GFX_div_templ_141_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_141.dds" }
+    spriteType = { name = "GFX_div_templ_142_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_142.dds" }
+    spriteType = { name = "GFX_div_templ_142_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_142.dds" }
+    spriteType = { name = "GFX_div_templ_143_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_143.dds" }
+    spriteType = { name = "GFX_div_templ_143_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_143.dds" }
+    spriteType = { name = "GFX_div_templ_144_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_144.dds" }
+    spriteType = { name = "GFX_div_templ_144_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_144.dds" }
+    spriteType = { name = "GFX_div_templ_145_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_145.dds" }
+    spriteType = { name = "GFX_div_templ_145_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_145.dds" }
+    spriteType = { name = "GFX_div_templ_146_large" textureFile = "gfx/interface/counters/division_templates_large/custom_template_146.dds" }
+    spriteType = { name = "GFX_div_templ_146_small" textureFile = "gfx/interface/counters/division_templates_small/custom_template_146.dds" }
+}

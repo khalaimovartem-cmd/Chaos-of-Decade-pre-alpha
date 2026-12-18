@@ -524,7 +524,6 @@ hidden_effect = {
   completion_reward = {
    add_stability = 0.02
    custom_effect_tooltip = DOC192_trade_tt
-   hidden_effect = { add_to_variable = { docecon_trend = 1 } }
    country_event = { id = doc192.21 }
   }
  }
@@ -658,7 +657,6 @@ hidden_effect = {
    add_stability = 0.03
    doc192_congress_small = yes
    custom_effect_tooltip = DOC192_trade_tt
-   hidden_effect = { add_to_variable = { docecon_trend = 1 } }
    country_event = { id = doc192.31 }
   }
  }
@@ -1203,7 +1201,7 @@ hidden_effect = {
   completion_reward = {
    add_ideas = DOC193_fedorov_course
    custom_effect_tooltip = DOC193_prices_down_tt
-   hidden_effect = { multiply_variable = { docecon_price_anchor = 0.75 } }
+   doce_inflation_lower = yes
    doc192_budget_cuts = yes
   }
  }
@@ -1265,7 +1263,7 @@ hidden_effect = {
   completion_reward = {
    add_political_power = 20
    custom_effect_tooltip = DOC193_prices_down_small_tt
-   hidden_effect = { subtract_from_variable = { docecon_price_anchor = 100 } clamp_variable = { var = docecon_price_anchor min = 4 } }
+   doce_inflation_lower = yes
   }
  }
 

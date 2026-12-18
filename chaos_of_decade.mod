@@ -1,6 +1,6 @@
-version="0.1.16 CLAUDE VERSION"
+version="0.1.17 CLAUDE VERSION"
 tags={ "Alternative History" "Historical" }
-name="Chaos of Decade — Prototype (0.1.16 CLAUDE VERSION)"
+name="Chaos of Decade — Prototype (0.1.17 CLAUDE VERSION)"
 supported_version="1.19.5"
 replace_path="common/bookmarks"
 replace_path="common/frontend/backgrounds"

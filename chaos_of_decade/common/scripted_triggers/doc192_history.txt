@@ -25,7 +25,6 @@ doc192_ruble_republic = {
     OR = { tag = UKR tag = BLR tag = KAZ tag = UZB tag = KYR tag = TAJ tag = TMS tag = MOL tag = ARM tag = AZR tag = GEO }
     exists = yes
     is_subject = no
-    has_country_flag = docecon_initialized
     # A republic with its own currency no longer imports the Russian price shocks (1992-1993).
     NOT = { has_country_flag = doc193_own_currency }
 }

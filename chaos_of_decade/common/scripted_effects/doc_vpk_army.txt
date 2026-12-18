@@ -1,7 +1,9 @@
-# The Soviet Army and its division in December 1991 (orders of battle: history/units, tools/vpk/make_oob.ps1).
+# The Soviet Army of 1991 and its division between the republics (orders of battle: history/units,
+# tools/army/make_armies.ps1). The divisions stationed in each republic are created at the start by
+# events/docarmy_union.txt with one id per republic; when the republic leaves the Union they pass to it.
 
-# SOV scope, daily. A republic that has left the Union keeps the Soviet garrisons on its soil until the
-# army is divided: it gives the Union military access once.
+# SOV scope, daily. A republic that has left the Union keeps the Soviet garrisons that stay Russian on its
+# soil until the army is divided: it gives the Union military access once.
 doc_vpk_union_access = {
     every_country = {
         limit = {
@@ -18,26 +20,82 @@ doc_vpk_union_access = {
     }
 }
 
-# RSR scope, after Russia has annexed the Union without its troops. Each successor takes the divisions
-# stationed on its territory; the troops in the Baltic states, Transnistria and Tajikistan are withdrawn.
-doc_vpk_divide_army = {
+# Any scope, daily in SOV and once more just before Russia annexes the Union. A republic that is no longer a
+# subject of the Union takes the divisions on its territory: the Union loses them (by id) and the republic gets
+# the same divisions from DOC_<TAG>_1991. Republics without Soviet divisions of their own get their national
+# guards and volunteers. Called only while the Union exists.
+doc_army_split = {
     if = {
-        limit = { NOT = { has_global_flag = doc_vpk_army_divided } }
-        set_global_flag = doc_vpk_army_divided
-        load_oob = "DOC_RSR_1992"
-        if = { limit = { country_exists = UKR UKR = { is_subject = no } } UKR = { load_oob = "DOC_UKR_1992" } }
-        if = { limit = { country_exists = BLR BLR = { is_subject = no } } BLR = { load_oob = "DOC_BLR_1992" } }
-        if = { limit = { country_exists = KAZ KAZ = { is_subject = no } } KAZ = { load_oob = "DOC_KAZ_1992" } }
-        if = { limit = { country_exists = UZB UZB = { is_subject = no } } UZB = { load_oob = "DOC_UZB_1992" } }
-        if = { limit = { country_exists = TMS TMS = { is_subject = no } } TMS = { load_oob = "DOC_TMS_1992" } }
-        if = { limit = { country_exists = KYR KYR = { is_subject = no } } KYR = { load_oob = "DOC_KYR_1992" } }
-        if = { limit = { country_exists = TAJ TAJ = { is_subject = no } } TAJ = { load_oob = "DOC_TAJ_1992" } }
-        if = { limit = { country_exists = AZR AZR = { is_subject = no } } AZR = { load_oob = "DOC_AZR_1992" } }
-        if = { limit = { country_exists = ARM ARM = { is_subject = no } } ARM = { load_oob = "DOC_ARM_1992" } }
-        if = { limit = { country_exists = GEO GEO = { is_subject = no } } GEO = { load_oob = "DOC_GEO_1992" } }
-        if = { limit = { country_exists = MOL MOL = { is_subject = no } } MOL = { load_oob = "DOC_MOL_1992" } }
-        if = { limit = { country_exists = LIT LIT = { is_subject = no } } LIT = { load_oob = "DOC_LIT_1992" } }
-        if = { limit = { country_exists = LAT LAT = { is_subject = no } } LAT = { load_oob = "DOC_LAT_1992" } }
-        if = { limit = { country_exists = EST EST = { is_subject = no } } EST = { load_oob = "DOC_EST_1992" } }
+        limit = { country_exists = SOV }
+        if = {
+            limit = { country_exists = RSR RSR = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            RSR = { set_country_flag = doc_army_received load_oob = "DOC_RSR_1991" }
+            SOV = { delete_unit = { id = 9101 } }
+        }
+        if = {
+            limit = { country_exists = UKR UKR = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            UKR = { set_country_flag = doc_army_received load_oob = "DOC_UKR_1991" }
+            SOV = { delete_unit = { id = 9102 } }
+        }
+        if = {
+            limit = { country_exists = BLR BLR = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            BLR = { set_country_flag = doc_army_received load_oob = "DOC_BLR_1991" }
+            SOV = { delete_unit = { id = 9103 } }
+        }
+        if = {
+            limit = { country_exists = KAZ KAZ = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            KAZ = { set_country_flag = doc_army_received load_oob = "DOC_KAZ_1991" }
+            SOV = { delete_unit = { id = 9104 } }
+        }
+        if = {
+            limit = { country_exists = UZB UZB = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            UZB = { set_country_flag = doc_army_received load_oob = "DOC_UZB_1991" }
+            SOV = { delete_unit = { id = 9105 } }
+        }
+        if = {
+            limit = { country_exists = TMS TMS = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            TMS = { set_country_flag = doc_army_received load_oob = "DOC_TMS_1991" }
+            SOV = { delete_unit = { id = 9106 } }
+        }
+        if = {
+            limit = { country_exists = KYR KYR = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            KYR = { set_country_flag = doc_army_received load_oob = "DOC_KYR_1991" }
+            SOV = { delete_unit = { id = 9107 } }
+        }
+        if = {
+            limit = { country_exists = AZR AZR = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            AZR = { set_country_flag = doc_army_received load_oob = "DOC_AZR_1991" }
+            SOV = { delete_unit = { id = 9108 } }
+        }
+        if = {
+            limit = { country_exists = ARM ARM = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            ARM = { set_country_flag = doc_army_received load_oob = "DOC_ARM_1991" }
+            SOV = { delete_unit = { id = 9109 } }
+        }
+        if = {
+            limit = { country_exists = MOL MOL = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            MOL = { set_country_flag = doc_army_received load_oob = "DOC_MOL_1991" }
+            SOV = { delete_unit = { id = 9110 } }
+        }
+        if = {
+            limit = { country_exists = GEO GEO = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            GEO = { set_country_flag = doc_army_received load_oob = "DOC_GEO_1991" }
+        }
+        if = {
+            limit = { country_exists = TAJ TAJ = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            TAJ = { set_country_flag = doc_army_received load_oob = "DOC_TAJ_1991" }
+        }
+        if = {
+            limit = { country_exists = LIT LIT = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            LIT = { set_country_flag = doc_army_received load_oob = "DOC_LIT_1991" }
+        }
+        if = {
+            limit = { country_exists = LAT LAT = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            LAT = { set_country_flag = doc_army_received load_oob = "DOC_LAT_1991" }
+        }
+        if = {
+            limit = { country_exists = EST EST = { NOT = { is_subject_of = SOV } NOT = { has_country_flag = doc_army_received } } }
+            EST = { set_country_flag = doc_army_received load_oob = "DOC_EST_1991" }
+        }
     }
 }

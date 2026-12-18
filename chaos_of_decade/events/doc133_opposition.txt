@@ -303,7 +303,6 @@ country_event = {
             set_temp_variable = { docopp_add_c = -3 } set_temp_variable = { docopp_add_o = 0 }
             docopp_add_target = yes
             add_to_variable = { doc132_paralysis = 2 }
-            if = { limit = { has_country_flag = docecon_initialized } add_to_variable = { docecon_debt = 3 } }
             docopp_aggregate = yes docopp_ui_update = yes
         }
     }

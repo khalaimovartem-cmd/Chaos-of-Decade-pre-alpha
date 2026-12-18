@@ -1,0 +1,457 @@
+# Land equipment of 1971-2022 for the modern technology tree (tools/tech/tech_data.ps1). The name starts with zzzz_ so that
+# it loads after the vanilla archetypes and zz_doc_vpk, zz_doc_usa, zzz_doc_exp (a parent not loaded yet crashes the game).
+
+equipments = {
+	doc_ak12_equipment = {
+		year = 2012
+		archetype = infantry_equipment
+		parent = doc_ak74m_equipment
+		priority = 30
+		visual_level = 3
+		defense = 58
+		breakthrough = 11
+		soft_attack = 25
+		hard_attack = 6
+		ap_attack = 18
+		reliability = 0.95
+		build_cost_ic = 1.2
+		resources = { steel = 4 }
+	}
+	doc_fort_equipment = {
+		year = 2009
+		archetype = infantry_equipment
+		parent = doc_ak74m_equipment
+		priority = 30
+		visual_level = 3
+		defense = 55
+		breakthrough = 10
+		soft_attack = 23
+		hard_attack = 6
+		ap_attack = 17
+		reliability = 0.9
+		build_cost_ic = 1.1
+		resources = { steel = 4 }
+	}
+	doc_nat_rifle_equipment = {
+		year = 2005
+		archetype = infantry_equipment
+		parent = doc_ak74m_equipment
+		priority = 30
+		visual_level = 3
+		defense = 54
+		breakthrough = 10
+		soft_attack = 22
+		hard_attack = 5
+		ap_attack = 17
+		reliability = 0.9
+		build_cost_ic = 1
+		resources = { steel = 4 }
+	}
+	doc_m4a1_equipment = {
+		year = 2006
+		archetype = infantry_equipment
+		parent = doc_m4_equipment
+		priority = 30
+		visual_level = 3
+		defense = 58
+		breakthrough = 11
+		soft_attack = 25
+		hard_attack = 7
+		ap_attack = 19
+		reliability = 0.95
+		build_cost_ic = 1.2
+		resources = { steel = 4 }
+	}
+	doc_xm7_equipment = {
+		year = 2022
+		archetype = infantry_equipment
+		parent = doc_m4a1_equipment
+		priority = 30
+		visual_level = 3
+		defense = 62
+		breakthrough = 13
+		soft_attack = 28
+		hard_attack = 8
+		ap_attack = 22
+		reliability = 0.95
+		build_cost_ic = 1.5
+		resources = { steel = 4 }
+	}
+	doc_ak103_equipment = {
+		year = 2001
+		archetype = infantry_equipment
+		parent = doc_ak74_equipment
+		priority = 30
+		visual_level = 3
+		defense = 53
+		breakthrough = 9
+		soft_attack = 22
+		hard_attack = 5
+		ap_attack = 16
+		reliability = 0.95
+		build_cost_ic = 1
+		resources = { steel = 4 }
+	}
+	doc_e_rifle_equipment = {
+		year = 2016
+		archetype = infantry_equipment
+		parent = doc_ak103_equipment
+		priority = 30
+		visual_level = 3
+		defense = 56
+		breakthrough = 11
+		soft_attack = 24
+		hard_attack = 6
+		ap_attack = 18
+		reliability = 0.9
+		build_cost_ic = 1.1
+		resources = { steel = 4 }
+	}
+	doc_btr82_equipment = {
+		year = 2010
+		archetype = mechanized_equipment
+		parent = doc_bmp3_equipment
+		priority = 30
+		visual_level = 2
+		maximum_speed = 17
+		defense = 42
+		breakthrough = 18
+		hardness = 0.7
+		armor_value = 22
+		soft_attack = 16
+		hard_attack = 8
+		ap_attack = 50
+		reliability = 0.9
+		build_cost_ic = 12
+		resources = { steel = 3 rubber = 2 }
+	}
+	doc_kurganets_equipment = {
+		year = 2018
+		archetype = mechanized_equipment
+		parent = doc_btr82_equipment
+		priority = 30
+		visual_level = 2
+		maximum_speed = 15
+		defense = 52
+		breakthrough = 26
+		hardness = 0.85
+		armor_value = 34
+		soft_attack = 20
+		hard_attack = 14
+		ap_attack = 70
+		build_cost_ic = 18
+		resources = { steel = 5 rubber = 1 }
+	}
+	doc_btr4_equipment = {
+		year = 2009
+		archetype = mechanized_equipment
+		parent = doc_btr94_equipment
+		priority = 30
+		visual_level = 2
+		maximum_speed = 16
+		defense = 42
+		breakthrough = 19
+		hardness = 0.7
+		armor_value = 22
+		soft_attack = 15
+		hard_attack = 9
+		ap_attack = 55
+		reliability = 0.85
+		build_cost_ic = 12
+		resources = { steel = 3 rubber = 2 }
+	}
+	doc_stryker_equipment = {
+		year = 2002
+		archetype = mechanized_equipment
+		parent = doc_bradley_a2_equipment
+		priority = 30
+		visual_level = 2
+		maximum_speed = 17
+		defense = 46
+		breakthrough = 20
+		hardness = 0.75
+		armor_value = 26
+		soft_attack = 14
+		hard_attack = 10
+		ap_attack = 60
+		reliability = 0.95
+		build_cost_ic = 14
+		resources = { steel = 4 rubber = 2 }
+	}
+	doc_ampv_equipment = {
+		year = 2018
+		archetype = mechanized_equipment
+		parent = doc_stryker_equipment
+		priority = 30
+		visual_level = 2
+		maximum_speed = 14
+		defense = 54
+		breakthrough = 26
+		hardness = 0.85
+		armor_value = 36
+		soft_attack = 20
+		hard_attack = 15
+		ap_attack = 75
+		build_cost_ic = 18
+		resources = { steel = 5 aluminium = 1 rubber = 1 }
+	}
+	doc_e_ifv_equipment = {
+		year = 2005
+		archetype = mechanized_equipment
+		parent = doc_bmp2_equipment
+		priority = 30
+		visual_level = 2
+		maximum_speed = 15
+		defense = 40
+		breakthrough = 16
+		hardness = 0.7
+		armor_value = 22
+		soft_attack = 12
+		hard_attack = 8
+		ap_attack = 45
+		reliability = 0.9
+		build_cost_ic = 11
+		resources = { steel = 3 rubber = 2 }
+	}
+	doc_typhoon_equipment = {
+		year = 2012
+		archetype = motorized_equipment
+		parent = doc_ural_equipment
+		priority = 30
+		maximum_speed = 15
+		reliability = 0.9
+		breakthrough = 3
+		build_cost_ic = 3
+	}
+	doc_mrap_equipment = {
+		year = 2007
+		archetype = motorized_equipment
+		parent = doc_fmtv_equipment
+		priority = 30
+		maximum_speed = 15
+		reliability = 0.95
+		breakthrough = 4
+		build_cost_ic = 3.5
+	}
+	doc_jltv_equipment = {
+		year = 2016
+		archetype = motorized_equipment
+		parent = doc_mrap_equipment
+		priority = 30
+		maximum_speed = 17
+		reliability = 0.97
+		breakthrough = 4
+		build_cost_ic = 3.2
+	}
+	doc_e_mrap_equipment = {
+		year = 2010
+		archetype = motorized_equipment
+		parent = doc_ural_equipment
+		priority = 30
+		maximum_speed = 15
+		reliability = 0.9
+		breakthrough = 3
+		build_cost_ic = 2.6
+	}
+	doc_akatsiya_equipment = {
+		year = 1971
+		archetype = artillery_equipment
+		parent = doc_d30_equipment
+		priority = 30
+		visual_level = 2
+		defense = 24
+		breakthrough = 20
+		soft_attack = 44
+		hard_attack = 6
+		ap_attack = 11
+		reliability = 0.9
+		build_cost_ic = 5.5
+	}
+	doc_koalitsiya_equipment = {
+		year = 2020
+		archetype = artillery_equipment
+		parent = doc_msta_equipment
+		priority = 30
+		visual_level = 2
+		defense = 30
+		breakthrough = 32
+		soft_attack = 66
+		hard_attack = 9
+		ap_attack = 14
+		reliability = 0.85
+		build_cost_ic = 9
+	}
+	doc_m777_equipment = {
+		year = 2005
+		archetype = artillery_equipment
+		parent = doc_paladin_equipment
+		priority = 30
+		visual_level = 2
+		defense = 28
+		breakthrough = 30
+		soft_attack = 60
+		hard_attack = 8
+		ap_attack = 13
+		reliability = 0.9
+		build_cost_ic = 6.5
+	}
+	doc_m109a7_equipment = {
+		year = 2015
+		archetype = artillery_equipment
+		parent = doc_m777_equipment
+		priority = 30
+		visual_level = 2
+		defense = 30
+		breakthrough = 32
+		soft_attack = 64
+		hard_attack = 9
+		ap_attack = 14
+		reliability = 0.9
+		build_cost_ic = 8.5
+	}
+	doc_e_sph_equipment = {
+		year = 2005
+		archetype = artillery_equipment
+		parent = doc_gc45_equipment
+		priority = 30
+		visual_level = 2
+		defense = 26
+		breakthrough = 26
+		soft_attack = 54
+		hard_attack = 7
+		ap_attack = 12
+		reliability = 0.85
+		build_cost_ic = 6.5
+	}
+	doc_tornado_equipment = {
+		year = 2012
+		archetype = rocket_artillery_equipment
+		parent = doc_tos_equipment
+		priority = 30
+		visual_level = 1
+		defense = 24
+		breakthrough = 40
+		soft_attack = 76
+		hard_attack = 6
+		ap_attack = 6
+		build_cost_ic = 11
+	}
+	doc_himars_equipment = {
+		year = 2005
+		archetype = rocket_artillery_equipment
+		parent = doc_mlrs_equipment
+		priority = 30
+		visual_level = 1
+		defense = 22
+		breakthrough = 36
+		soft_attack = 70
+		hard_attack = 7
+		ap_attack = 7
+		build_cost_ic = 9
+	}
+	doc_e_mlrs_equipment = {
+		year = 2010
+		archetype = rocket_artillery_equipment
+		parent = doc_grad_equipment
+		priority = 30
+		visual_level = 1
+		defense = 20
+		breakthrough = 32
+		soft_attack = 60
+		hard_attack = 5
+		ap_attack = 5
+		build_cost_ic = 8
+	}
+	doc_osa_equipment = {
+		year = 1972
+		archetype = anti_air_equipment
+		parent = doc_zu23_equipment
+		priority = 30
+		visual_level = 2
+		soft_attack = 10
+		hard_attack = 16
+		ap_attack = 55
+		air_attack = 40
+		build_cost_ic = 7
+	}
+	doc_pantsir_equipment = {
+		year = 2012
+		archetype = anti_air_equipment
+		parent = doc_tunguska_equipment
+		priority = 30
+		visual_level = 2
+		soft_attack = 14
+		hard_attack = 24
+		ap_attack = 80
+		air_attack = 70
+		build_cost_ic = 12
+	}
+	doc_nasams_equipment = {
+		year = 2006
+		archetype = anti_air_equipment
+		parent = doc_avenger_equipment
+		priority = 30
+		visual_level = 2
+		soft_attack = 8
+		hard_attack = 10
+		ap_attack = 40
+		air_attack = 72
+		build_cost_ic = 11
+	}
+	doc_e_tor_equipment = {
+		year = 2010
+		archetype = anti_air_equipment
+		parent = doc_shilka_equipment
+		priority = 30
+		visual_level = 2
+		soft_attack = 10
+		hard_attack = 18
+		ap_attack = 60
+		air_attack = 58
+		build_cost_ic = 10
+	}
+	doc_kornet_equipment = {
+		year = 1998
+		archetype = anti_tank_equipment
+		parent = doc_konkurs_equipment
+		priority = 30
+		visual_level = 2
+		soft_attack = 5
+		hard_attack = 46
+		ap_attack = 200
+		build_cost_ic = 7
+	}
+	doc_khrizantema_equipment = {
+		year = 2015
+		archetype = anti_tank_equipment
+		parent = doc_kornet_equipment
+		priority = 30
+		visual_level = 2
+		soft_attack = 6
+		hard_attack = 54
+		ap_attack = 240
+		build_cost_ic = 9
+	}
+	doc_javelin_f_equipment = {
+		year = 2015
+		archetype = anti_tank_equipment
+		parent = doc_javelin_equipment
+		priority = 30
+		visual_level = 2
+		soft_attack = 7
+		hard_attack = 52
+		ap_attack = 240
+		build_cost_ic = 9
+	}
+	doc_e_kornet_equipment = {
+		year = 2003
+		archetype = anti_tank_equipment
+		parent = doc_konkurs_equipment
+		priority = 30
+		visual_level = 2
+		soft_attack = 5
+		hard_attack = 44
+		ap_attack = 190
+		build_cost_ic = 7
+	}
+}

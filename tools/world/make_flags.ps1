@@ -146,6 +146,12 @@ $flags['ERI'] = New-Flag { param($g)
     foreach ($k in 0..5) { $yy = $cy - 90 + $k * 22; $g.FillEllipse((B $gold), $cx - 22, $yy, 18, 10); $g.FillEllipse((B $gold), $cx + 4, $yy + 8, 18, 10) }
 }
 
+# The UN mandate force of the Gulf War (UNM): the flag of the United Nations from photos/un_flag.png.
+$flags['UNM'] = New-Flag { param($g)
+    $g.InterpolationMode = 'HighQualityBicubic'
+    $src = [Drawing.Image]::FromFile((Join-Path $PSScriptRoot 'photos\un_flag.png'))
+    $g.DrawImage($src, (New-Object Drawing.Rectangle 0, 0, $W, $H)); $src.Dispose()
+}
 $sizes = @(@('', 82, 52), @('medium', 41, 26), @('small', 10, 7))
 $suffixes = @('', '_communism', '_democratic', '_fascism', '_neutrality')
 foreach ($name in $flags.Keys) {

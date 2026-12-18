@@ -1,0 +1,245 @@
+﻿add_namespace = docgulf
+
+# The Gulf War of 1991 (common/scripted_effects/docgulf_war.txt, GULF_WAR.md).
+
+# 15 January 1991: the deadline of Resolution 678. Iraq chooses.
+country_event = {
+    id = docgulf.1
+    title = docgulf.1.t
+    desc = docgulf.1.d
+    picture = GFX_DOCG_ultimatum
+    is_triggered_only = yes
+    option = {
+        name = docgulf.1.a
+        ai_chance = { base = 100 }
+        add_ideas = DOCG_mother_of_battles
+        add_war_support = 0.10
+    }
+    option = {
+        name = docgulf.1.b
+        ai_chance = { base = 0 }
+        trigger = { NOT = { has_global_flag = docgulf_war } 656 = { is_owned_by = IRQ } }
+        set_global_flag = docgulf_peace
+        release = KUW
+        add_stability = -0.10
+        add_political_power = -100
+        if = { limit = { has_idea = DOCG_embargo } remove_ideas = DOCG_embargo }
+        add_ideas = DOCW_un_sanctions
+        every_country = { limit = { is_ai = no } news_event = { id = docgulf.2 } }
+    }
+}
+
+# Iraq leaves Kuwait without a war.
+news_event = {
+    id = docgulf.2
+    title = docgulf.2.t
+    desc = docgulf.2.d
+    picture = GFX_DOCG_news_101
+    is_triggered_only = yes
+    major = yes
+    option = { name = docgulf.2.a }
+}
+
+# 17 January 1991: Desert Storm. Iraq scope. The UN mandate force appears in western Kuwait and declares war;
+# the Iraqi army in Kuwait is set up again in the two provinces Iraq keeps (events/docgulf_units.txt).
+country_event = {
+    id = docgulf.10
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_global_flag = docgulf_war
+        delete_unit = { state = 656 }
+        656 = { add_core_of = UNM }
+        release = UNM
+        656 = { remove_core_of = UNM }
+        # A large victory point in the province the force holds: it cannot capitulate on the first day.
+        set_victory_points = { province = 13367 value = 25 }
+        UNM = {
+            set_technology = {
+                doc_usa_m14 = 1 doc_usa_m16 = 1 doc_usa_m16a2 = 1 doc_usa_airborne = 1 doc_usa_air_assault = 1 doc_usa_rangers = 1
+                doc_usa_marines = 1 doc_usa_light_div = 1 doc_usa_m113 = 1 doc_usa_bradley = 1 doc_usa_bradley_a2 = 1 doc_usa_m35 = 1
+                doc_usa_hmmwv = 1 doc_usa_m60 = 1 doc_usa_m60a3 = 1 doc_usa_m1 = 1 doc_usa_m1a1 = 1 doc_usa_m1a1ha = 1 doc_usa_m109 = 1
+                doc_usa_m198 = 1 doc_usa_mlrs = 1 doc_usa_vulcan = 1 doc_usa_stinger = 1 doc_usa_avenger = 1 doc_usa_tow = 1 doc_usa_tow2 = 1
+                doc_usa_logistics = 1 doc_usa_volunteer = 1 doc_usa_airland = 1 doc_usa_sincgars = 1 doc_usa_gps = 1
+                popup = no
+            }
+            # The tanks of the coalition, named in the orders of battle (history/units/DOC_UNM_1991.txt).
+            create_equipment_variant = {
+                name = "M1A1 Abrams"
+                type = modern_tank_chassis_1
+                parent_version = 0
+                modules = {
+                    main_armament_slot = tank_heavy_cannon_3
+                    turret_type_slot = tank_modern_tank_turret
+                    suspension_type_slot = tank_torsion_bar_suspension
+                    armor_type_slot = tank_welded_armor
+                    engine_type_slot = tank_gas_turbine_engine
+                    special_type_slot_1 = stabilizer
+                    special_type_slot_2 = smoke_launchers
+                    special_type_slot_3 = wet_ammo_storage
+                    special_type_slot_4 = tank_radio_3
+                }
+                upgrades = { tank_nsb_engine_upgrade = 6 tank_nsb_armor_upgrade = 9 }
+            }
+            create_equipment_variant = {
+                name = "M1A1HA Abrams"
+                type = modern_tank_chassis_1
+                parent_version = 0
+                modules = {
+                    main_armament_slot = tank_heavy_cannon_3
+                    turret_type_slot = tank_modern_tank_turret
+                    suspension_type_slot = tank_torsion_bar_suspension
+                    armor_type_slot = tank_welded_armor
+                    engine_type_slot = tank_gas_turbine_engine
+                    special_type_slot_1 = stabilizer
+                    special_type_slot_2 = smoke_launchers
+                    special_type_slot_3 = wet_ammo_storage
+                    special_type_slot_4 = tank_radio_3
+                }
+                upgrades = { tank_nsb_engine_upgrade = 6 tank_nsb_armor_upgrade = 12 }
+            }
+            create_equipment_variant = {
+                name = "M60A1"
+                type = modern_tank_chassis_1
+                parent_version = 0
+                modules = {
+                    main_armament_slot = tank_heavy_cannon_2
+                    turret_type_slot = tank_modern_tank_turret
+                    suspension_type_slot = tank_torsion_bar_suspension
+                    armor_type_slot = tank_cast_armor
+                    engine_type_slot = tank_diesel_engine
+                    special_type_slot_1 = stabilizer
+                    special_type_slot_2 = smoke_launchers
+                    special_type_slot_3 = tank_radio_3
+                }
+                upgrades = { tank_nsb_engine_upgrade = 2 tank_nsb_armor_upgrade = 3 }
+            }
+            create_equipment_variant = {
+                name = "Challenger 1"
+                type = modern_tank_chassis_1
+                parent_version = 0
+                modules = {
+                    main_armament_slot = tank_heavy_cannon_3
+                    turret_type_slot = tank_modern_tank_turret
+                    suspension_type_slot = tank_torsion_bar_suspension
+                    armor_type_slot = tank_welded_armor
+                    engine_type_slot = tank_diesel_engine
+                    special_type_slot_1 = stabilizer
+                    special_type_slot_2 = smoke_launchers
+                    special_type_slot_3 = tank_radio_3
+                }
+                upgrades = { tank_nsb_engine_upgrade = 4 tank_nsb_armor_upgrade = 12 }
+            }
+            create_equipment_variant = {
+                name = "AMX-30B2"
+                type = modern_tank_chassis_1
+                parent_version = 0
+                modules = {
+                    main_armament_slot = tank_heavy_cannon_2
+                    turret_type_slot = tank_modern_tank_turret
+                    suspension_type_slot = tank_torsion_bar_suspension
+                    armor_type_slot = tank_cast_armor
+                    engine_type_slot = tank_diesel_engine
+                    special_type_slot_1 = stabilizer
+                    special_type_slot_2 = smoke_launchers
+                    special_type_slot_3 = tank_radio_3
+                }
+                upgrades = { tank_nsb_engine_upgrade = 3 tank_nsb_armor_upgrade = 2 }
+            }
+            create_equipment_variant = {
+                name = "T-62"
+                type = modern_tank_chassis_1
+                parent_version = 0
+                modules = {
+                    main_armament_slot = tank_high_velocity_cannon_2
+                    turret_type_slot = tank_modern_tank_turret
+                    suspension_type_slot = tank_torsion_bar_suspension
+                    armor_type_slot = tank_cast_armor
+                    engine_type_slot = tank_diesel_engine
+                    special_type_slot_1 = stabilizer
+                    special_type_slot_2 = smoke_launchers
+                    special_type_slot_3 = tank_radio_2
+                }
+                upgrades = { tank_nsb_engine_upgrade = 1 tank_nsb_armor_upgrade = 2 }
+            }
+            create_equipment_variant = {
+                name = "M-84"
+                type = modern_tank_chassis_1
+                parent_version = 0
+                modules = {
+                    main_armament_slot = tank_heavy_cannon_3
+                    turret_type_slot = tank_modern_tank_turret
+                    suspension_type_slot = tank_torsion_bar_suspension
+                    armor_type_slot = tank_cast_armor
+                    engine_type_slot = tank_diesel_engine
+                    special_type_slot_1 = auto_loader
+                    special_type_slot_2 = stabilizer
+                    special_type_slot_3 = smoke_launchers
+                    special_type_slot_4 = tank_radio_3
+                }
+                upgrades = { tank_nsb_engine_upgrade = 3 tank_nsb_armor_upgrade = 5 }
+            }
+            if = { limit = { NOT = { has_idea = DOCG_un_mandate } } add_ideas = DOCG_un_mandate }
+            load_oob = "DOC_UNM_1991"
+            declare_war_on = { target = IRQ type = topple_government }
+            add_ai_strategy = { type = conquer id = IRQ value = 200 }
+            add_ai_strategy = { type = antagonize id = IRQ value = 200 }
+        }
+        if = { limit = { country_exists = SAU } SAU = { give_military_access = UNM } }
+        # Iraq keeps Kuwait City and the north; its army there is created by docgulf_units.1.
+        set_province_controller = 8085
+        set_province_controller = 13366
+        add_ideas = DOCG_air_campaign
+        add_stability = -0.05
+        add_war_support = 0.05
+        country_event = { id = docgulf_units.1 }
+        if = { limit = { country_exists = USA } USA = { add_war_support = 0.05 country_event = { id = docgulf.12 } } }
+        if = { limit = { country_exists = SOV } SOV = { country_event = { id = docw.101 days = 2 } } }
+        every_country = { limit = { is_ai = no } news_event = { id = docw.1 } }
+        every_country = { limit = { is_ai = no } news_event = { id = docgulf.11 days = 1 } }
+    }
+}
+
+# The UN mandate force enters Kuwait.
+news_event = {
+    id = docgulf.11
+    title = docgulf.11.t
+    desc = docgulf.11.d
+    picture = GFX_DOCG_news_102
+    is_triggered_only = yes
+    major = yes
+    option = { name = docgulf.11.a }
+}
+
+# The United States: the troops in the Gulf fight under the UN mandate. A player may take the command.
+country_event = {
+    id = docgulf.12
+    title = docgulf.12.t
+    desc = docgulf.12.d
+    picture = GFX_DOCW_storm_doc
+    is_triggered_only = yes
+    option = {
+        name = docgulf.12.a
+        ai_chance = { base = 100 }
+        add_political_power = 25
+    }
+    option = {
+        name = docgulf.12.b
+        ai_chance = { base = 0 }
+        trigger = { is_ai = no country_exists = UNM UNM = { is_ai = yes } }
+        custom_effect_tooltip = docgulf.12.b.tt
+        UNM = { change_tag_from = USA }
+    }
+}
+
+# The coalition has lost: Kuwait becomes the nineteenth province of Iraq.
+news_event = {
+    id = docgulf.20
+    title = docgulf.20.t
+    desc = docgulf.20.d
+    picture = GFX_DOCG_news_103
+    is_triggered_only = yes
+    major = yes
+    option = { name = docgulf.20.a trigger = { NOT = { tag = IRQ } } }
+    option = { name = docgulf.20.b trigger = { tag = IRQ } }
+}

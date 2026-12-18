@@ -273,7 +273,6 @@ focus_tree = {
             factor = 2
         }
         completion_reward = {
-            custom_effect_tooltip = docecon_BLR_industry_tt
             add_ideas = DOC112_i_BLR_orders
         }
     }

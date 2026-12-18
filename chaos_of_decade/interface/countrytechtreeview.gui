@@ -4080,6 +4080,3241 @@ guiTypes = {
 				format = "UP"
 			}
 		}
+# DOC_ARSENAL doc_usa_folder BEGIN
+		containerWindowType = {
+			name = "doc_usa_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 2350 height = 1820
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_usa_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1964"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1968"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1972"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1976"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1983"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1986"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1989"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1991"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1993"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_year_22"
+					position = { x = 24 y = 1678 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_9"
+					position = { x = 774 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_9"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_12"
+					position = { x = 984 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_12"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_15"
+					position = { x = 1194 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_15"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_18"
+					position = { x = 1404 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_18"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_21"
+					position = { x = 1614 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_21"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_24"
+					position = { x = 1824 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_24"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_usa_head_27"
+					position = { x = 2034 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_USA_HEAD_27"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_usa_m14_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 2150 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_m35_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 2150 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_m60_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 2150 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_m109_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 2150 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_vulcan_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 2150 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_tow_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 2150 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_logistics_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 2150 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_usa_folder END
+# DOC_ARSENAL doc_exp_folder BEGIN
+		containerWindowType = {
+			name = "doc_exp_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 2140 height = 1400
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_exp_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1964"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1968"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1972"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1976"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1983"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1986"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1989"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_head_9"
+					position = { x = 774 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_HEAD_9"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_head_12"
+					position = { x = 984 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_HEAD_12"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_head_15"
+					position = { x = 1194 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_HEAD_15"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_head_18"
+					position = { x = 1404 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_HEAD_18"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_head_21"
+					position = { x = 1614 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_HEAD_21"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_exp_head_24"
+					position = { x = 1824 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_EXP_HEAD_24"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_exp_ak_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1940 height = 1280 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_advisers_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1940 height = 1280 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_btr60_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1940 height = 1280 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_t55_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1940 height = 1280 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_d30_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1940 height = 1280 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_grad_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1940 height = 1280 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_zu23_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1940 height = 1280 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_malyutka_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1940 height = 1280 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_exp_folder END
+# DOC_ARSENAL doc_tech_inf BEGIN
+		containerWindowType = {
+			name = "doc_inf_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 1510 height = 1960
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_tech_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_INF_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1965"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1970"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1975"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1985"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1990"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2000"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2005"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2010"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_22"
+					position = { x = 24 y = 1678 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2015"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_year_24"
+					position = { x = 24 y = 1818 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2020"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_INF_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_INF_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_INF_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_head_9"
+					position = { x = 774 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_INF_HEAD_9"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_head_12"
+					position = { x = 984 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_INF_HEAD_12"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_inf_head_15"
+					position = { x = 1194 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_INF_HEAD_15"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_vpk_akm_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_m14_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_ak_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_vdv_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_airborne_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_commandos_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_ua_guard_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_mt_volunteers_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_bl_defence_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_marines_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_advisers_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_bmp1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_m113_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_btr60_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_ural_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_m35_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_e_mrap_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_g_nv1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1310 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_tech_inf END
+# DOC_ARSENAL doc_tech_sup BEGIN
+		containerWindowType = {
+			name = "doc_sup_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 1090 height = 1890
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_tech_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_SUP_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1965"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1970"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1975"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1985"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1990"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2000"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2005"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2010"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_year_22"
+					position = { x = 24 y = 1678 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2015"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_SUP_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_SUP_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_SUP_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_sup_head_9"
+					position = { x = 774 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_SUP_HEAD_9"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_vpk_comms_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1770 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_logistics_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1770 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_x_uav1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1770 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_x_eng_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1770 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_x_ew1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1770 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_tech_sup END
+# DOC_ARSENAL doc_tech_arm BEGIN
+		containerWindowType = {
+			name = "doc_arm_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 670 height = 1960
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_tech_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ARM_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1965"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1970"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1975"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1985"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1990"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2000"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2005"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2010"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_22"
+					position = { x = 24 y = 1678 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2015"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_year_24"
+					position = { x = 24 y = 1818 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2020"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ARM_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_arm_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ARM_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_vpk_t64_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 470 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_m60_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 470 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_t55_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 470 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_a_composite_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 470 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_tech_arm END
+# DOC_ARSENAL doc_tech_art BEGIN
+		containerWindowType = {
+			name = "doc_art_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 1090 height = 1960
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_tech_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ART_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1965"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1970"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1975"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1985"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1990"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2000"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2005"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2010"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_22"
+					position = { x = 24 y = 1678 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2015"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_year_24"
+					position = { x = 24 y = 1818 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2020"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ART_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ART_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ART_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_art_head_9"
+					position = { x = 774 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ART_HEAD_9"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_vpk_d30_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_m109_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_d30_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_grad_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_mlrs_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_grad_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_zu23_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_vulcan_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_zu23_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_fagot_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_usa_tow_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_exp_malyutka_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_tech_art END
+# DOC_ARSENAL doc_tech_nav BEGIN
+		containerWindowType = {
+			name = "doc_nav_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 1090 height = 1960
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_tech_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_NAV_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1965"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1970"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1975"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1985"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1990"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2000"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2005"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2010"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_22"
+					position = { x = 24 y = 1678 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2015"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_year_24"
+					position = { x = 24 y = 1818 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2020"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_NAV_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_NAV_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_NAV_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nav_head_9"
+					position = { x = 774 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_NAV_HEAD_9"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_n_dd1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_n_cg1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_n_cv1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_n_ssm1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 890 height = 1840 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_tech_nav END
+# DOC_ARSENAL doc_tech_nsp BEGIN
+		containerWindowType = {
+			name = "doc_nsp_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 880 height = 1680
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_tech_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_NSP_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1965"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1970"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1975"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1985"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1990"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2000"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2005"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2010"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_NSP_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_NSP_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_nsp_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_NSP_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_n_ssk1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 680 height = 1560 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_n_lst_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 680 height = 1560 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_n_asw1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 680 height = 1560 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_tech_nsp END
+# DOC_ARSENAL doc_tech_air BEGIN
+		containerWindowType = {
+			name = "doc_air_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 1300 height = 1820
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_tech_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_AIR_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1965"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1970"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1975"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1985"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1990"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2000"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2005"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2010"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_year_22"
+					position = { x = 24 y = 1678 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2015"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_AIR_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_AIR_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_AIR_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_head_9"
+					position = { x = 774 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_AIR_HEAD_9"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_air_head_12"
+					position = { x = 984 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_AIR_HEAD_12"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_a_f2_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_a_cas_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_a_strat1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_a_tanker_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_a_cv1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_tech_air END
+# DOC_ARSENAL doc_tech_ele BEGIN
+		containerWindowType = {
+			name = "doc_ele_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 880 height = 1890
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_tech_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ELE_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1965"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1970"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1975"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1985"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1990"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2000"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2005"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2010"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_year_22"
+					position = { x = 24 y = 1678 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2015"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ELE_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ELE_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ele_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_ELE_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_el_mainframe_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 680 height = 1770 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_el_oth_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 680 height = 1770 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_el_crypto1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 680 height = 1770 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_tech_ele END
+# DOC_ARSENAL doc_tech_ind BEGIN
+		containerWindowType = {
+			name = "doc_ind_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 1300 height = 1820
+					min = { width = 100%% height = 100%% }
+				}
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_doc_tech_blueprint_bg"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_title"
+					position = { x = 24 y = 14 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_IND_TITLE"
+					maxWidth = 900
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_0"
+					position = { x = 24 y = 138 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1960"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_2"
+					position = { x = 24 y = 278 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1965"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_4"
+					position = { x = 24 y = 418 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1970"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_6"
+					position = { x = 24 y = 558 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1975"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_8"
+					position = { x = 24 y = 698 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1980"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_10"
+					position = { x = 24 y = 838 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1985"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_12"
+					position = { x = 24 y = 978 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1990"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_14"
+					position = { x = 24 y = 1118 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "1995"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_16"
+					position = { x = 24 y = 1258 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2000"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_18"
+					position = { x = 24 y = 1398 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2005"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_20"
+					position = { x = 24 y = 1538 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2010"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_year_22"
+					position = { x = 24 y = 1678 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0 }
+					text = "2015"
+					maxWidth = 110
+					maxHeight = 40
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_head_0"
+					position = { x = 144 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_IND_HEAD_0"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_head_3"
+					position = { x = 354 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_IND_HEAD_3"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_head_6"
+					position = { x = 564 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_IND_HEAD_6"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_head_9"
+					position = { x = 774 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_IND_HEAD_9"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "doc_t_ind_head_12"
+					position = { x = 984 y = 62 }
+					textureFile = ""
+					font = "hoi_22tech"
+					borderSize = { x = 0 y = 0 }
+					text = "DOC_T_IND_HEAD_12"
+					maxWidth = 183
+					maxHeight = 40
+					format = centre
+					Orientation = "UPPER_LEFT"
+				}
+			}
+
+			gridboxtype = {
+				name = "doc_in_auto_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_in_prefab_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_in_offshore_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_in_nuclear1_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "doc_vpk_conversion_tree"
+				position = { x = 200 y = 120 }
+				size = { width = 1100 height = 1700 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+		}
+# DOC_ARSENAL doc_tech_ind END
 		containerWindowType = {
 			name = "folder_tabs"
 			position = { x=0 y=7 }
@@ -4199,6 +7434,105 @@ guiTypes = {
 				clicksound = ui_research_tab_industry
 			}
 
+# DOC_ARSENAL doc_usa_folder_tab BEGIN
+			buttonType = {
+				position = { x = 823 y = 0 }
+				name = "doc_usa_folder_tab"
+				quadTextureSprite = "GFX_doc_usa_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_infantry
+			}
+# DOC_ARSENAL doc_usa_folder_tab END
+# DOC_ARSENAL doc_exp_folder_tab BEGIN
+			buttonType = {
+				position = { x = 823 y = 0 }
+				name = "doc_exp_folder_tab"
+				quadTextureSprite = "GFX_doc_exp_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_infantry
+			}
+# DOC_ARSENAL doc_exp_folder_tab END
+# DOC_ARSENAL doc_tech_inf_tab BEGIN
+			buttonType = {
+				position = { x = 22 y = 0 }
+				name = "doc_inf_folder_tab"
+				quadTextureSprite = "GFX_infantry_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_infantry
+			}
+# DOC_ARSENAL doc_tech_inf_tab END
+# DOC_ARSENAL doc_tech_sup_tab BEGIN
+			buttonType = {
+				position = { x = 111 y = 0 }
+				name = "doc_sup_folder_tab"
+				quadTextureSprite = "GFX_support_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_support
+			}
+# DOC_ARSENAL doc_tech_sup_tab END
+# DOC_ARSENAL doc_tech_arm_tab BEGIN
+			buttonType = {
+				position = { x = 200 y = 0 }
+				name = "doc_arm_folder_tab"
+				quadTextureSprite = "GFX_armour_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_armor
+			}
+# DOC_ARSENAL doc_tech_arm_tab END
+# DOC_ARSENAL doc_tech_art_tab BEGIN
+			buttonType = {
+				position = { x = 289 y = 0 }
+				name = "doc_art_folder_tab"
+				quadTextureSprite = "GFX_artillery_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_artillery
+			}
+# DOC_ARSENAL doc_tech_art_tab END
+# DOC_ARSENAL doc_tech_nav_tab BEGIN
+			buttonType = {
+				position = { x = 378 y = 0 }
+				name = "doc_nav_folder_tab"
+				quadTextureSprite = "GFX_naval_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_naval
+			}
+# DOC_ARSENAL doc_tech_nav_tab END
+# DOC_ARSENAL doc_tech_nsp_tab BEGIN
+			buttonType = {
+				position = { x = 467 y = 0 }
+				name = "doc_nsp_folder_tab"
+				quadTextureSprite = "GFX_naval_support_tab"
+				frame = 1
+				clicksound = ui_research_tab_naval
+			}
+# DOC_ARSENAL doc_tech_nsp_tab END
+# DOC_ARSENAL doc_tech_air_tab BEGIN
+			buttonType = {
+				position = { x = 556 y = 0 }
+				name = "doc_air_folder_tab"
+				quadTextureSprite = "GFX_air_techs_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_air
+			}
+# DOC_ARSENAL doc_tech_air_tab END
+# DOC_ARSENAL doc_tech_ele_tab BEGIN
+			buttonType = {
+				position = { x = 645 y = 0 }
+				name = "doc_ele_folder_tab"
+				quadTextureSprite = "GFX_techtree_engineering_tab"
+				frame = 1
+				clicksound = ui_research_tab_engineering
+			}
+# DOC_ARSENAL doc_tech_ele_tab END
+# DOC_ARSENAL doc_tech_ind_tab BEGIN
+			buttonType = {
+				position = { x = 734 y = 0 }
+				name = "doc_ind_folder_tab"
+				quadTextureSprite = "GFX_industry_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_industry
+			}
+# DOC_ARSENAL doc_tech_ind_tab END
 			iconType = {
 				name = "highlight_industry_folder"
 				spriteType = "GFX_tutorial_research_folder_icon_glow"
@@ -7016,6 +10350,1678 @@ guiTypes = {
 		size = { width=1 height=1 }
 	}
 
+# DOC_ARSENAL doc_usa_folder_items BEGIN
+	# Chaos of Decade: tech items of the doc_usa_folder.
+	containerWindowType = {
+		name = "techtree_doc_usa_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_usa_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_usa_folder_items END
+# DOC_ARSENAL doc_exp_folder_items BEGIN
+	# Chaos of Decade: tech items of the doc_exp_folder.
+	containerWindowType = {
+		name = "techtree_doc_exp_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_exp_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_exp_folder_items END
+# DOC_ARSENAL doc_tech_inf_items BEGIN
+	# Chaos of Decade: tech items of the doc_inf_folder.
+	containerWindowType = {
+		name = "techtree_doc_inf_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_inf_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_tech_inf_items END
+# DOC_ARSENAL doc_tech_sup_items BEGIN
+	# Chaos of Decade: tech items of the doc_sup_folder.
+	containerWindowType = {
+		name = "techtree_doc_sup_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_sup_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_tech_sup_items END
+# DOC_ARSENAL doc_tech_arm_items BEGIN
+	# Chaos of Decade: tech items of the doc_arm_folder.
+	containerWindowType = {
+		name = "techtree_doc_arm_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_arm_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_tech_arm_items END
+# DOC_ARSENAL doc_tech_art_items BEGIN
+	# Chaos of Decade: tech items of the doc_art_folder.
+	containerWindowType = {
+		name = "techtree_doc_art_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_art_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_tech_art_items END
+# DOC_ARSENAL doc_tech_nav_items BEGIN
+	# Chaos of Decade: tech items of the doc_nav_folder.
+	containerWindowType = {
+		name = "techtree_doc_nav_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_nav_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_tech_nav_items END
+# DOC_ARSENAL doc_tech_nsp_items BEGIN
+	# Chaos of Decade: tech items of the doc_nsp_folder.
+	containerWindowType = {
+		name = "techtree_doc_nsp_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_nsp_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_tech_nsp_items END
+# DOC_ARSENAL doc_tech_air_items BEGIN
+	# Chaos of Decade: tech items of the doc_air_folder.
+	containerWindowType = {
+		name = "techtree_doc_air_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_air_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_tech_air_items END
+# DOC_ARSENAL doc_tech_ele_items BEGIN
+	# Chaos of Decade: tech items of the doc_ele_folder.
+	containerWindowType = {
+		name = "techtree_doc_ele_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_ele_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_tech_ele_items END
+# DOC_ARSENAL doc_tech_ind_items BEGIN
+	# Chaos of Decade: tech items of the doc_ind_folder.
+	containerWindowType = {
+		name = "techtree_doc_ind_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=91 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 160
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+
+		containerWindowType = {
+			name = "sub_technology_slot_0"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_rocket"
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "sub_technology_slot_1"
+			position = { x=141 y=1 }
+			size = { width = 35 height = 26 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				spriteType ="GFX_subtechnology_unavailable_item_bg"
+			}
+
+			iconType = {
+				name = "picture"
+				position = { x=2 y=2 }
+				spriteType = "GFX_subtech_td"
+				alwaystransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+
+	}
+
+	containerWindowType = {
+		name = "techtree_doc_ind_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+		
+		gridboxtype = {
+			# contains special_project_specialization
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+# DOC_ARSENAL doc_tech_ind_items END
 	# Chaos of Decade: tech items of the VPK folder.
 	containerWindowType = {
 		name = "techtree_doc_vpk_folder_item"

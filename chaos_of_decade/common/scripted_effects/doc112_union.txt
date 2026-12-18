@@ -769,14 +769,15 @@ doc112_final_transfer = {
         remove_dynamic_modifier = { modifier = doc112_statehood }
         if = {
             limit = { country_exists = RSR }
-            docecon_union_succession = yes
             if = {
                 limit = { is_ai = no RSR = { is_ai = yes } }
                 RSR = { change_tag_from = SOV }
             }
-            # The Soviet Army is not inherited whole: Russia and the other successors take the divisions on their soil.
-            RSR = { annex_country = { target = SOV transfer_troops = no } }
-            RSR = { doc_vpk_divide_army = yes }
+            # The Soviet Army is not inherited whole: each successor takes the divisions on its soil (doc_army_split,
+            # common/scripted_effects/doc_vpk_army.txt), Russia inherits the rest - Moscow, the groups of forces
+            # abroad and the garrisons that stay Russian in the other republics.
+            SOV = { doc_army_split = yes }
+            RSR = { annex_country = { target = SOV transfer_troops = yes } }
             # Moscow passes to Russia with the rest of the Union and becomes its capital again.
             RSR = {
                 set_capital = { state = 219 }

@@ -2383,7 +2383,6 @@ doc132_rsr_inherits = {
             clr_country_flag = doc112_board_open
             clr_country_flag = doc132_ui_open
         }
-        docecon_union_succession = yes
         if = {
             limit = { RSR = { is_subject_of = SOV } }
             end_puppet = RSR

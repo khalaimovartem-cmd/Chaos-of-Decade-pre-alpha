@@ -302,39 +302,6 @@ docdebug_category = {
         complete_effect = { RSR = { set_country_flag = doc193_president_won country_event = { id = doc193.71 } } }
         ai_will_do = { factor = 0 }
     }
-    # ---------- Economy ----------
-
-    docdebug_economy_month = {
-        icon = GFX_decision_generic_industry
-        cost = 0
-        visible = { has_global_flag = docecon_world_initialized }
-        complete_effect = {
-            docecon_month = yes
-            every_country = {
-                limit = { is_ai = no }
-                docecon_ui_update = yes
-            }
-        }
-        ai_will_do = { factor = 0 }
-    }
-
-    docdebug_economy_reset = {
-        icon = GFX_decision_generic_industry
-        cost = 0
-        visible = { has_global_flag = docecon_world_initialized }
-        complete_effect = {
-            every_country = { clr_country_flag = docecon_initialized }
-            clr_global_flag = docecon_world_initialized
-            docecon_bootstrap = yes
-            every_country = {
-                limit = { is_ai = no }
-                docecon_report_values = yes
-                docecon_ui_update = yes
-            }
-        }
-        ai_will_do = { factor = 0 }
-    }
-
     docdebug_political_power = {
         icon = GFX_decision_generic_research
         cost = 0

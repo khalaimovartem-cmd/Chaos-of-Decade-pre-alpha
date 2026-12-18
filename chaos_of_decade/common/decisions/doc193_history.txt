@@ -40,7 +40,7 @@ DOC193_campaign = {
         complete_effect = {
             doc193_campaign = yes
             custom_effect_tooltip = DOC193_prices_up_tt
-            hidden_effect = { add_to_variable = { docecon_price_anchor = 150 } }
+            doce_inflation_raise = yes
         }
         ai_will_do = { factor = 1 }
     }

@@ -87,8 +87,8 @@ doc193_count_referendum = {
     subtract_from_temp_variable = { doc193_t = 0.4 }
     multiply_temp_variable = { doc193_t = 25 }
     add_to_variable = { doc193_ref_q1 = doc193_t }
-    if = { limit = { check_variable = { docecon_inflation > 1500 } } subtract_from_variable = { doc193_ref_q1 = 3 } }
-    if = { limit = { check_variable = { docecon_inflation < 400 } } add_to_variable = { doc193_ref_q1 = 2 } }
+    if = { limit = { has_country_flag = doc_infl_hyper } subtract_from_variable = { doc193_ref_q1 = 3 } }
+    if = { limit = { NOT = { doce_high_or_worse = yes } } add_to_variable = { doc193_ref_q1 = 2 } }
     set_temp_variable_to_random = { var = doc193_r min = -2 max = 2 }
     add_to_variable = { doc193_ref_q1 = doc193_r }
     clamp_variable = { var = doc193_ref_q1 min = 32 max = 76 }
@@ -148,13 +148,13 @@ doc193_count_duma = {
     subtract_from_variable = { doc193_v_ldpr = doc193_t }
     # Prices: high inflation feeds the protest vote, a calmer year helps the reformers.
     if = {
-        limit = { check_variable = { docecon_inflation > 800 } }
+        limit = { has_country_flag = doc_infl_hyper }
         add_to_variable = { doc193_v_ldpr = 3 }
         add_to_variable = { doc193_v_kprf = 1 }
         subtract_from_variable = { doc193_v_choice = 2 }
     }
     else_if = {
-        limit = { check_variable = { docecon_inflation < 300 } }
+        limit = { NOT = { doce_high_or_worse = yes } }
         subtract_from_variable = { doc193_v_ldpr = 3 }
         add_to_variable = { doc193_v_choice = 3 }
     }
@@ -397,11 +397,7 @@ doc193_russia_calendar = {
 # A republic introduces its own money; Russian price shocks no longer reach it.
 doc193_national_currency = {
     set_country_flag = doc193_own_currency
-    custom_effect_tooltip = DOC193_currency_tt
-    hidden_effect = {
-        add_to_variable = { docecon_price_anchor = 150 }
-        add_to_variable = { docecon_trend = -1 }
-    }
+    doce_inflation_raise = yes
     if = { limit = { has_idea = DOC193_new_ruble_zone } remove_ideas = DOC193_new_ruble_zone }
     add_timed_idea = { idea = DOC193_new_currency days = 270 }
     add_political_power = 25

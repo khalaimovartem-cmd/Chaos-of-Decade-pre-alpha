@@ -1,0 +1,44 @@
+spriteTypes = {
+    # The doc_usa_folder (tools/arsenal/make_arsenal.ps1).
+    spriteType = { name = "GFX_doc_usa_folder_tab" textureFile = "gfx/interface/techtree/doc_usa_tab.dds" noOfFrames = 2 }
+    corneredTileSpriteType = { name = "GFX_doc_usa_blueprint_bg" textureFile = "gfx/interface/techtree/doc_usa_grid.dds" size = { x = 140 y = 140 } borderSize = { x = 0 y = 0 } tilingCenter = yes alwaystransparent = yes }
+    spriteType = { name = "GFX_doc_usa_m14_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m14.dds" }
+    spriteType = { name = "GFX_doc_usa_m16_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m16.dds" }
+    spriteType = { name = "GFX_doc_usa_m16a2_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m16a2.dds" }
+    spriteType = { name = "GFX_doc_usa_m4_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m4.dds" }
+    spriteType = { name = "GFX_doc_usa_airborne_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_airborne.dds" }
+    spriteType = { name = "GFX_doc_usa_air_assault_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_air_assault.dds" }
+    spriteType = { name = "GFX_doc_usa_rangers_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_rangers.dds" }
+    spriteType = { name = "GFX_doc_usa_marines_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_marines.dds" }
+    spriteType = { name = "GFX_doc_usa_light_div_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_light_div.dds" }
+    spriteType = { name = "GFX_doc_usa_m113_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m113.dds" }
+    spriteType = { name = "GFX_doc_usa_bradley_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_bradley.dds" }
+    spriteType = { name = "GFX_doc_usa_bradley_a2_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_bradley_a2.dds" }
+    spriteType = { name = "GFX_doc_usa_m35_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m35.dds" }
+    spriteType = { name = "GFX_doc_usa_hmmwv_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_hmmwv.dds" }
+    spriteType = { name = "GFX_doc_usa_fmtv_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_fmtv.dds" }
+    spriteType = { name = "GFX_doc_usa_m60_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m60.dds" }
+    spriteType = { name = "GFX_doc_usa_m60a3_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m60a3.dds" }
+    spriteType = { name = "GFX_doc_usa_m1_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m1.dds" }
+    spriteType = { name = "GFX_doc_usa_m1a1_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m1a1.dds" }
+    spriteType = { name = "GFX_doc_usa_m1a1ha_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m1a1ha.dds" }
+    spriteType = { name = "GFX_doc_usa_m1a2_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m1a2.dds" }
+    spriteType = { name = "GFX_doc_usa_m109_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m109.dds" }
+    spriteType = { name = "GFX_doc_usa_m198_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_m198.dds" }
+    spriteType = { name = "GFX_doc_usa_mlrs_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_mlrs.dds" }
+    spriteType = { name = "GFX_doc_usa_atacms_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_atacms.dds" }
+    spriteType = { name = "GFX_doc_usa_paladin_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_paladin.dds" }
+    spriteType = { name = "GFX_doc_usa_vulcan_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_vulcan.dds" }
+    spriteType = { name = "GFX_doc_usa_stinger_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_stinger.dds" }
+    spriteType = { name = "GFX_doc_usa_avenger_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_avenger.dds" }
+    spriteType = { name = "GFX_doc_usa_tow_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_tow.dds" }
+    spriteType = { name = "GFX_doc_usa_tow2_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_tow2.dds" }
+    spriteType = { name = "GFX_doc_usa_javelin_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_javelin.dds" }
+    spriteType = { name = "GFX_doc_usa_logistics_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_logistics.dds" }
+    spriteType = { name = "GFX_doc_usa_volunteer_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_volunteer.dds" }
+    spriteType = { name = "GFX_doc_usa_airland_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_airland.dds" }
+    spriteType = { name = "GFX_doc_usa_sincgars_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_sincgars.dds" }
+    spriteType = { name = "GFX_doc_usa_gps_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_gps.dds" }
+    spriteType = { name = "GFX_doc_usa_jstars_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_jstars.dds" }
+    spriteType = { name = "GFX_doc_usa_force_xxi_medium" textureFile = "gfx/interface/technologies/doc_usa/doc_usa_force_xxi.dds" }
+}

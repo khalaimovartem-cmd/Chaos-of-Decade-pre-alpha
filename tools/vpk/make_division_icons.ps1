@@ -1,5 +1,5 @@
 ﻿# Division template icons of the Soviet army and its successors: minimal geometric signs embossed like the
-# vanilla ones. Large 76x42 (designer, army lists), small 30x12 (map counters). Numbers 122-135 follow the
+# vanilla ones. Large 76x42 (designer, army lists), small 30x12 (map counters). Numbers 122-146 follow the
 # vanilla icons (0-121), so the division designer lists them after the built-in ones.
 param([string]$Mod = (Join-Path $PSScriptRoot '..\..\chaos_of_decade'), [string]$Preview)
 . (Join-Path $PSScriptRoot '..\gkchp\ddsutil.ps1')
@@ -76,6 +76,29 @@ $signs['134'] = @('guards', { @((P-Poly @(28, 24, 72, 24, 72, 50, 64, 44, 56, 50
 # 135 Territorial defence: a pin on the land.
 $signs['135'] = @('territorial', { $p = New-Object Drawing.Drawing2D.GraphicsPath; $p.AddArc(36, 4, 28, 28, 150, 240); $p.AddLine(62, 25, 50, 46); $p.AddLine(50, 46, 38, 25); $p.CloseFigure(); $p.AddEllipse(45, 13, 10, 10); $p.FillMode = 'Alternate'; @($p, (Bar 14 48 72 4)) })
 
+# ---------- The United States, the UN mandate force and Iraq (tools/army/make_armies.ps1) ----------
+# 136 US armour: the NATO sign of armour (a track loop) under a star.
+$signs['136'] = @('us_armor', { @((Arc-Band 32 36 11 5 90 180), (Arc-Band 68 36 11 5 270 180), (Bar 32 24.5 36 5), (Bar 32 42.5 36 5), (Star-Path 50 10 8)) })
+# 137 US mechanised infantry: the track loop with the cross of infantry inside.
+$signs['137'] = @('us_mech', { @((Arc-Band 30 30 13 5 90 180), (Arc-Band 70 30 13 5 270 180), (Bar 30 16 40 5), (Bar 30 39 40 5), (Thick-Line 34 20 66 40 3.6), (Thick-Line 34 40 66 20 3.6)) })
+# 138 US airborne: a canopy between two wings.
+$signs['138'] = @('us_airborne', { @((Arc-Band 50 32 15 4.5 180 180), (Thick-Line 50 32 50 50 3), (P-Poly @(6, 30, 32, 24, 36, 32, 12, 36)), (P-Poly @(94, 30, 68, 24, 64, 32, 88, 36))) })
+# 139 Air assault: the rotor of a helicopter seen from above.
+$signs['139'] = @('air_assault', { @((Thick-Line 12 14 88 46 4.4), (Thick-Line 12 46 88 14 4.4), (Ring 50 30 9 4.5)) })
+# 140 Light infantry: the cross of infantry over a bar.
+$signs['140'] = @('light_infantry', { @((Thick-Line 28 8 72 44 6), (Thick-Line 28 44 72 8 6), (Bar 18 50 64 4)) })
+# 141 Marines: a globe on an anchor.
+$signs['141'] = @('marines', { @((Ring 50 24 15 3.6), (Thick-Line 36 24 64 24 2.4), (Thick-Line 50 4 50 54 3.6), (Arc-Band 50 34 18 3.6 20 140), (Bar 40 6 20 3)) })
+# 142 Cavalry: two crossed sabres.
+$signs['142'] = @('cavalry', { @((Thick-Line 18 50 78 8 4), (Thick-Line 82 50 22 8 4), (Bar 18 40 14 4), (Bar 68 40 14 4)) })
+# 143 The UN mandate force and the coalition: a globe in a wreath.
+$signs['143'] = @('un', { @((Ring 50 27 13 3), (Thick-Line 37 27 63 27 2), (Thick-Line 50 14 50 40 2), (Arc-Band 50 27 22 3.4 95 80), (Arc-Band 50 27 22 3.4 5 80)) })
+# 144 The Iraqi army: a stepped ziggurat.
+$signs['144'] = @('ziggurat', { , @(P-Poly @(12, 50, 88, 50, 88, 42, 78, 42, 78, 34, 66, 34, 66, 26, 34, 26, 34, 34, 22, 34, 22, 42, 12, 42)) })
+# 145 The Republican Guard: the ziggurat under a star.
+$signs['145'] = @('republican_guard', { @((P-Poly @(18, 52, 82, 52, 82, 45, 72, 45, 72, 38, 60, 38, 60, 31, 40, 31, 40, 38, 28, 38, 28, 45, 18, 45)), (Star-Path 50 14 11)) })
+# 146 Iraqi infantry: two crossed rifles.
+$signs['146'] = @('iraqi_infantry', { @((Thick-Line 20 50 76 10 4), (Thick-Line 80 50 24 10 4), (P-Poly @(14, 46, 24, 54, 28, 48, 20, 42)), (P-Poly @(86, 46, 76, 54, 72, 48, 80, 42))) })
 $made = [ordered]@{}
 foreach ($n in $signs.Keys) {
     $paths = & $signs[$n][1]
@@ -87,7 +110,7 @@ foreach ($n in $signs.Keys) {
 }
 
 if ($Preview) {
-    $sheet = New-Object Drawing.Bitmap (2 * 90 * 7), (2 * 70 * 2)
+    $sheet = New-Object Drawing.Bitmap (2 * 90 * 7), (2 * 70 * 4)
     $g = [Drawing.Graphics]::FromImage($sheet); $g.Clear([Drawing.Color]::FromArgb(255, 58, 62, 56)); $g.InterpolationMode = 'NearestNeighbor'
     $i = 0
     foreach ($n in $made.Keys) {

@@ -1,0 +1,45 @@
+# Inflation and credits of the 1990s (common/scripted_effects/doce_inflation.txt).
+ideas = {
+    country = {
+        DOCE_hyperinflation = {
+            picture = generic_economic_crisis
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.10
+                production_speed_buildings_factor = -0.25
+                industrial_capacity_factory = -0.15
+                stability_factor = -0.10
+                political_power_factor = -0.10
+            }
+        }
+        DOCE_high_inflation = {
+            picture = generic_devalue_currency
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.06
+                production_speed_buildings_factor = -0.15
+                industrial_capacity_factory = -0.08
+                stability_factor = -0.05
+            }
+        }
+        DOCE_moderate_inflation = {
+            picture = generic_mild_economic_recovery
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.03
+                production_speed_buildings_factor = -0.05
+                stability_factor = -0.02
+            }
+        }
+        DOCE_foreign_credit = {
+            picture = generic_foreign_capital
+            removal_cost = -1
+            modifier = { production_speed_buildings_factor = 0.10 }
+        }
+        DOCE_cheap_credit = {
+            picture = generic_production_bonus
+            removal_cost = -1
+            modifier = { industrial_capacity_factory = 0.05 }
+        }
+    }
+}

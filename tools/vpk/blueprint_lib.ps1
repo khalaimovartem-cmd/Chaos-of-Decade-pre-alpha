@@ -5,8 +5,18 @@
 
 $script:K = 4
 $script:CW = 150; $script:CH = 58
-function BC([int]$a = 255) { [Drawing.Color]::FromArgb($a, 196, 242, 210) }
-function BF([int]$a = 34) { [Drawing.Color]::FromArgb($a, 150, 220, 180) }
+# Palettes: green (Soviet, default), blue (cyanotype: Western), sand (export arms), steel (shared technologies). Each colour is R,G,B.
+$script:Palettes = @{
+    green = @{ line = @(196, 242, 210); fill = @(150, 220, 180); bg1 = @(18, 58, 43); bg2 = @(11, 40, 30); grid = @(120, 200, 160); title = @(14, 46, 34); tile = @(13, 38, 29) }
+    blue  = @{ line = @(222, 236, 255); fill = @(160, 200, 255); bg1 = @(20, 58, 120); bg2 = @(12, 36, 84); grid = @(130, 172, 236); title = @(14, 42, 96); tile = @(13, 38, 86) }
+    steel = @{ line = @(232, 236, 240); fill = @(190, 198, 208); bg1 = @(56, 62, 70); bg2 = @(36, 40, 47); grid = @(150, 160, 172); title = @(42, 47, 54); tile = @(38, 42, 49) }
+    sand  = @{ line = @(252, 238, 206); fill = @(232, 204, 152); bg1 = @(96, 72, 40); bg2 = @(66, 49, 26); grid = @(222, 192, 140); title = @(72, 54, 29); tile = @(60, 45, 25) }
+}
+$script:Pal = $script:Palettes.green
+function Set-Palette([string]$name) { $script:Pal = $script:Palettes[$name] }
+function PC([string]$key, [int]$a = 255) { $c = $script:Pal[$key]; [Drawing.Color]::FromArgb($a, $c[0], $c[1], $c[2]) }
+function BC([int]$a = 255) { PC line $a }
+function BF([int]$a = 34) { PC fill $a }
 function Pn([float]$w = 4.5, [int]$a = 255) { $p = New-Object Drawing.Pen (BC $a), $w; $p.LineJoin = 'Round'; $p.StartCap = 'Round'; $p.EndCap = 'Round'; $p }
 function Thin([int]$a = 200) { Pn 2.2 $a }
 function Dash([int]$a = 170) { $p = Pn 2 $a; $p.DashPattern = [single[]]@(10, 4, 2, 4); $p }
@@ -162,17 +172,17 @@ function New-Blueprint([string]$title, [scriptblock]$draw) {
     $W = $script:CW * $script:K; $H = $script:CH * $script:K
     $b = New-Object Drawing.Bitmap $W, $H, ([Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [Drawing.Graphics]::FromImage($b); $g.SmoothingMode = 'AntiAlias'; $g.TextRenderingHint = 'AntiAliasGridFit'
-    $bg = New-Object Drawing.Drawing2D.LinearGradientBrush (New-Object Drawing.Rectangle 0, 0, $W, $H), ([Drawing.Color]::FromArgb(255, 18, 58, 43)), ([Drawing.Color]::FromArgb(255, 11, 40, 30)), 60
+    $bg = New-Object Drawing.Drawing2D.LinearGradientBrush (New-Object Drawing.Rectangle 0, 0, $W, $H), (PC bg1), (PC bg2), 60
     $g.FillRectangle($bg, 0, 0, $W, $H)
-    for ($x = 0; $x -lt $W; $x += 24) { $g.DrawLine((New-Object Drawing.Pen ([Drawing.Color]::FromArgb($(if ($x % 120 -eq 0) { 70 } else { 32 }), 120, 200, 160)), 1.5), $x, 0, $x, $H) }
-    for ($y = 0; $y -lt $H; $y += 24) { $g.DrawLine((New-Object Drawing.Pen ([Drawing.Color]::FromArgb($(if ($y % 120 -eq 0) { 70 } else { 32 }), 120, 200, 160)), 1.5), 0, $y, $W, $y) }
+    for ($x = 0; $x -lt $W; $x += 24) { $g.DrawLine((New-Object Drawing.Pen (PC grid $(if ($x % 120 -eq 0) { 70 } else { 32 })), 1.5), $x, 0, $x, $H) }
+    for ($y = 0; $y -lt $H; $y += 24) { $g.DrawLine((New-Object Drawing.Pen (PC grid $(if ($y % 120 -eq 0) { 70 } else { 32 })), 1.5), 0, $y, $W, $y) }
     & $draw $g
     $g.DrawRectangle((Pn 4 230), 6, 6, $W - 13, $H - 13)
     $g.DrawRectangle((Thin 150), 14, 14, $W - 29, $H - 29)
     if ($title) {
         $f = New-Object Drawing.Font 'Arial', 30, ([Drawing.FontStyle]::Bold), ([Drawing.GraphicsUnit]::Pixel)
         $tw = [Math]::Ceiling($g.MeasureString($title, $f).Width) + 18
-        $g.FillRectangle((New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(235, 14, 46, 34))), $W - 14 - $tw, $H - 56, $tw, 42)
+        $g.FillRectangle((New-Object Drawing.SolidBrush (PC title 235)), $W - 14 - $tw, $H - 56, $tw, 42)
         $g.DrawRectangle((Pn 3 230), $W - 14 - $tw, $H - 56, $tw, 42)
         $g.DrawString($title, $f, (New-Object Drawing.SolidBrush (BC 245)), [float]($W - 14 - $tw + 9), [float]($H - 52))
     }

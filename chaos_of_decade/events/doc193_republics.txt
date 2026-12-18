@@ -42,7 +42,7 @@ country_event = {
         ai_chance = { base = 50 }
         add_stability = 0.03
         custom_effect_tooltip = DOC193_prices_up_tt
-        hidden_effect = { add_to_variable = { docecon_price_anchor = 200 } }
+        doce_inflation_raise = yes
     }
 }
 
@@ -59,7 +59,6 @@ country_event = {
         add_stability = -0.05
         set_country_flag = doc193_fleet_for_debts
         custom_effect_tooltip = DOC193_debt_down_tt
-        hidden_effect = { subtract_from_variable = { docecon_debt = 10 } clamp_variable = { var = docecon_debt min = 0 } }
     }
     option = {
         name = doc193r.9.b
@@ -221,7 +220,7 @@ country_event = {
         ai_chance = { base = 80 }
         add_ideas = DOC193_tengiz
         custom_effect_tooltip = DOC193_cash_up_tt
-        hidden_effect = { add_to_variable = { docecon_cash = 5 } }
+        doce_foreign_credit = yes
     }
     option = {
         name = doc193r.4.b

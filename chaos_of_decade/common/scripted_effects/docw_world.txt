@@ -1,27 +1,12 @@
 # World events of 1991-1993 (see WORLD_EVENTS.md). Runs daily in the scope of the United States.
 
 docw_world_tick = {
-    # 17 January 1991: Operation Desert Storm begins.
+    # January-February 1991: the Gulf War is played out (common/scripted_effects/docgulf_war.txt). Desert Storm
+    # (docw.1) begins on 17 January if Iraq stays in Kuwait; the hundred hours (docw.2) come with the victory.
+    docgulf_tick = yes
+    # April 1991, after a coalition victory: the uprisings in Iraq and the safe haven in the north.
     if = {
-        limit = { NOT = { date < 1991.1.17 } NOT = { has_global_flag = docw_day_storm } }
-        set_global_flag = docw_day_storm
-        every_country = { limit = { is_ai = no } news_event = { id = docw.1 } }
-        if = { limit = { country_exists = IRQ } IRQ = { add_stability = -0.05 add_war_support = 0.05 } }
-        add_war_support = 0.05
-        if = { limit = { country_exists = SOV } SOV = { country_event = { id = docw.101 days = 2 } } }
-    }
-    # 28 February 1991: the ground war ends after a hundred hours; Kuwait is free.
-    if = {
-        limit = { NOT = { date < 1991.2.28 } NOT = { has_global_flag = docw_day_kuwait } }
-        set_global_flag = docw_day_kuwait
-        every_country = { limit = { is_ai = no } news_event = { id = docw.2 } }
-        if = { limit = { country_exists = IRQ } IRQ = { add_ideas = DOCW_un_sanctions add_stability = -0.08 } }
-        if = { limit = { country_exists = KUW } KUW = { add_stability = 0.1 } }
-        add_political_power = 50
-    }
-    # April 1991: the uprisings in Iraq and the safe haven in the north.
-    if = {
-        limit = { NOT = { date < 1991.4.7 } NOT = { has_global_flag = docw_day_haven } }
+        limit = { NOT = { date < 1991.4.7 } has_global_flag = docgulf_victory NOT = { has_global_flag = docw_day_haven } }
         set_global_flag = docw_day_haven
         every_country = { limit = { is_ai = no } news_event = { id = docw.3 } }
         if = { limit = { country_exists = IRQ } IRQ = { add_stability = -0.05 } }
