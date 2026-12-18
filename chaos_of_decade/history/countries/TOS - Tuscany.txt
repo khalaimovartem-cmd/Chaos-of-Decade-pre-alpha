@@ -675,7 +675,7 @@ if = {
 	}
 	create_equipment_variant = {
 		name = "A-4 Skyhawk"
-		type = small_plane_airframe_5
+		type = small_plane_cas_airframe_5
 		modules = {
 			fixed_main_weapon_slot = tank_buster_2
 			fixed_auxiliary_weapon_slot_1 = rocket_rails
