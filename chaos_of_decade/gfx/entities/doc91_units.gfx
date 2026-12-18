@@ -1,0 +1,59 @@
+objectTypes = {
+    pdxmesh = {
+        name = "doc91_sov_mesh"
+        file = "gfx/models/units/doc91/doc91_sov.mesh"
+        animation = { id = "idle" type = "doc91_rifle_idle_animation" }
+        animation = { id = "march_move" type = "doc91_rifle_march_move_animation" }
+        animation = { id = "move" type = "doc91_rifle_move_animation" }
+        animation = { id = "attack" type = "doc91_rifle_attack_animation" }
+        animation = { id = "support_attack" type = "doc91_rifle_support_attack_animation" }
+        animation = { id = "retreat" type = "doc91_rifle_retreat_animation" }
+        animation = { id = "training" type = "doc91_rifle_training_animation" }
+        animation = { id = "death" type = "doc91_rifle_death_animation" }
+    }
+    pdxmesh = {
+        name = "doc91_woodland_mesh"
+        file = "gfx/models/units/doc91/doc91_woodland.mesh"
+        animation = { id = "idle" type = "doc91_rifle_idle_animation" }
+        animation = { id = "march_move" type = "doc91_rifle_march_move_animation" }
+        animation = { id = "move" type = "doc91_rifle_move_animation" }
+        animation = { id = "attack" type = "doc91_rifle_attack_animation" }
+        animation = { id = "support_attack" type = "doc91_rifle_support_attack_animation" }
+        animation = { id = "retreat" type = "doc91_rifle_retreat_animation" }
+        animation = { id = "training" type = "doc91_rifle_training_animation" }
+        animation = { id = "death" type = "doc91_rifle_death_animation" }
+    }
+    pdxmesh = {
+        name = "doc91_gulf_mesh"
+        file = "gfx/models/units/doc91/doc91_gulf.mesh"
+        animation = { id = "idle" type = "doc91_rifle_idle_animation" }
+        animation = { id = "march_move" type = "doc91_rifle_march_move_animation" }
+        animation = { id = "move" type = "doc91_rifle_move_animation" }
+        animation = { id = "attack" type = "doc91_rifle_attack_animation" }
+        animation = { id = "support_attack" type = "doc91_rifle_support_attack_animation" }
+        animation = { id = "retreat" type = "doc91_rifle_retreat_animation" }
+        animation = { id = "training" type = "doc91_rifle_training_animation" }
+        animation = { id = "death" type = "doc91_rifle_death_animation" }
+    }
+    pdxmesh = {
+        name = "doc91_t80u_mesh"
+        file = "gfx/models/units/doc91/doc91_t80u.mesh"
+        animation = { id = "idle" type = "doc91_t80u_idle_animation" }
+        animation = { id = "move" type = "doc91_t80u_move_animation" }
+        animation = { id = "attack" type = "doc91_t80u_attack_animation" }
+    }
+    pdxmesh = {
+        name = "doc91_m1a1_mesh"
+        file = "gfx/models/units/doc91/doc91_m1a1.mesh"
+        animation = { id = "idle" type = "doc91_m1a1_idle_animation" }
+        animation = { id = "move" type = "doc91_m1a1_move_animation" }
+        animation = { id = "attack" type = "doc91_m1a1_attack_animation" }
+    }
+    pdxmesh = {
+        name = "doc91_m1a2_mesh"
+        file = "gfx/models/units/doc91/doc91_m1a2.mesh"
+        animation = { id = "idle" type = "doc91_m1a2_idle_animation" }
+        animation = { id = "move" type = "doc91_m1a2_move_animation" }
+        animation = { id = "attack" type = "doc91_m1a2_attack_animation" }
+    }
+}

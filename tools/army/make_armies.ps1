@@ -240,12 +240,23 @@ $IRQ_KTO = @(
 # Where the western group of IV Corps goes when the coalition takes 13367: the Iraqi side of the border.
 $KTO_WAR = @{ 'p13367' = 'p13368' }
 
+# Explicit template models follow transferred Soviet formations and the US contingents.
+# Other UNM members, volunteers, artillery and Iraqi formations retain their own defaults.
+$MapModels = @{}
+foreach ($k in 'msd','gmsd','vdd','pulad','odon','cadre','mtn') { $MapModels[$k] = 'sov' }
+$MapModels['td'] = 't80u'
+foreach ($k in 'us_mech','us_abn','us_aaslt','us_light','us_mtn','us_mot','us_mar','us_ng','us_bde') { $MapModels[$k] = 'woodland' }
+foreach ($k in 'un_mech','un_abn','un_aaslt','un_mar') { $MapModels[$k] = 'gulf' }
+foreach ($k in 'us_ad','us_cav','us_acr','us_ngad','un_ad','un_cav','un_acr') { $MapModels[$k] = 'm1a1' }
+
 # ---------- Writers ----------
 function Write-Templates([string[]]$keys) {
     $s = ''
     foreach ($k in $keys) {
         $t = $Tpl[$k]
-        $s += "`tdivision_template = {`n`t`tname = `"$($t.name)`"`n`t`ttemplate_counter = $($t.counter)`n`t`tpriority = $($t.prio)`n`t`tregiments = {`n"
+        $s += "`tdivision_template = {`n`t`tname = `"$($t.name)`"`n`t`ttemplate_counter = $($t.counter)`n`t`tpriority = $($t.prio)`n"
+        if ($MapModels.ContainsKey($k)) { $s += "`t`toverride_model = doc91_$($MapModels[$k])_entity`n" }
+        $s += "`t`tregiments = {`n"
         $x = 0
         foreach ($c in $t.cols) { $y = 0; for ($i = 0; $i -lt $c.Count; $i += 2) { for ($n = 0; $n -lt $c[$i + 1]; $n++) { $s += "`t`t`t$($c[$i]) = { x = $x y = $y }`n"; $y++ } }; $x++ }
         $s += "`t`t}`n`t`tsupport = {`n"

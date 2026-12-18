@@ -100,6 +100,8 @@
 4. Скопируй мод в игру: `robocopy chaos_of_decade "%USERPROFILE%\Documents\Paradox Interactive\Hearts of Iron IV\mod\chaos_of_decade" /MIR` (коды 0–3 — успех). Игру запускает пользователь сам; после запуска смотри `Документы/Paradox Interactive/Hearts of Iron IV/logs/error.log` и папку `crashes`.
 5. Что ещё не проверено в игре и требует внимания: появление дивизий через `create_unit` (контингенты республик, иракские войска в Кувейте), выпуск тега `UNM` и ход войны в Заливе, перенос игрока между США и силами ООН (`change_tag_from`), три кнопки вкладок на одном месте. Портрет Шварцкопфа — нарисованная заглушка: заменить фотографией с источником в CREDITS.html (как с портретами 1991–1993).
 
-## 3D-модели бронетехники
+## 3D-модели на карте
 
-[Т-80У, M1A1 HA и M1A2](models/armor/README.md) — GLB двух уровней детализации в models/armor/, автономный просмотрщик в preview/armor/index.html. Сборка через tools/armor/make_models.ps1. В игре модели пока не подключены.
+[Пехота СССР и США](models/infantry/README.md) и [Т-80У, M1A1 HA и M1A2](models/armor/README.md) хранятся в models/ в двух уровнях детализации. Автономные просмотрщики находятся в preview/infantry/index.html и preview/armor/index.html.
+
+[Игровые файлы и проверка](tools/map_models/README.md) — сборка через `tools/map_models/make_map_models.ps1 -RebuildSources`. Имена начинаются с `doc91_`. Модели, DDS и анимации лежат в `chaos_of_decade/gfx/models/units/doc91/`, связи с игровыми состояниями — в `gfx/entities/doc91_units.gfx` и `doc91_units.asset`. Привязки шаблонов дивизий задаёт `tools/army/make_armies.ps1`, моделей исследуемых «Абрамсов» — `tools/tech/tech_data.ps1`. После сборки проверьте в новой партии масштаб и анимации на карте.

@@ -6,6 +6,7 @@
 		name = "Гвардейская мотострелковая дивизия"
 		template_counter = 134
 		priority = 2
+		override_model = doc91_sov_entity
 		regiments = {
 			mechanized = { x = 0 y = 0 }
 			mechanized = { x = 0 y = 1 }
@@ -31,6 +32,7 @@
 		name = "Танковая дивизия"
 		template_counter = 123
 		priority = 1
+		override_model = doc91_t80u_entity
 		regiments = {
 			modern_armor = { x = 0 y = 0 }
 			modern_armor = { x = 0 y = 1 }
@@ -55,6 +57,7 @@
 		name = "Дивизия оперативного назначения"
 		template_counter = 130
 		priority = 1
+		override_model = doc91_sov_entity
 		regiments = {
 			motorized = { x = 0 y = 0 }
 			motorized = { x = 0 y = 1 }
@@ -92,6 +95,7 @@
 		name = "Мотострелковая дивизия"
 		template_counter = 122
 		priority = 1
+		override_model = doc91_sov_entity
 		regiments = {
 			mechanized = { x = 0 y = 0 }
 			mechanized = { x = 0 y = 1 }
@@ -116,6 +120,7 @@
 		name = "Воздушно-десантная дивизия"
 		template_counter = 124
 		priority = 2
+		override_model = doc91_sov_entity
 		regiments = {
 			paratrooper = { x = 0 y = 0 }
 			paratrooper = { x = 0 y = 1 }
@@ -135,6 +140,7 @@
 		name = "Кадрированная мотострелковая дивизия"
 		template_counter = 133
 		priority = 0
+		override_model = doc91_sov_entity
 		regiments = {
 			motorized = { x = 0 y = 0 }
 			motorized = { x = 0 y = 1 }
@@ -149,6 +155,7 @@
 		name = "Пулемётно-артиллерийская дивизия"
 		template_counter = 126
 		priority = 0
+		override_model = doc91_sov_entity
 		regiments = {
 			infantry = { x = 0 y = 0 }
 			infantry = { x = 0 y = 1 }
@@ -168,6 +175,7 @@
 		name = "Горнострелковая дивизия"
 		template_counter = 132
 		priority = 1
+		override_model = doc91_sov_entity
 		regiments = {
 			mountaineers = { x = 0 y = 0 }
 			mountaineers = { x = 0 y = 1 }

@@ -5,6 +5,7 @@
 		name = "Гвардейская мотострелковая дивизия"
 		template_counter = 134
 		priority = 2
+		override_model = doc91_sov_entity
 		regiments = {
 			mechanized = { x = 0 y = 0 }
 			mechanized = { x = 0 y = 1 }
@@ -30,6 +31,7 @@
 		name = "Мотострелковая дивизия"
 		template_counter = 122
 		priority = 1
+		override_model = doc91_sov_entity
 		regiments = {
 			mechanized = { x = 0 y = 0 }
 			mechanized = { x = 0 y = 1 }

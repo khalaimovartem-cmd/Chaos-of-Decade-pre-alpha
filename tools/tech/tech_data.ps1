@@ -2,6 +2,12 @@
 # and the layout of every technology (old VPK, US and export ones included) in the nine tabs that replace the
 # vanilla ones. Bodies go to common/ files: ASCII only. Names and descriptions are Russian.
 
+# Model shown for the researched tank variant. The 1991 divisional overrides are in tools/army.
+$TankModels = @{
+    doc_usa_m1a1 = 'doc91_m1a1_entity'
+    doc_usa_m1a1ha = 'doc91_m1a1_entity'
+    doc_usa_m1a2 = 'doc91_m1a2_entity'
+}
 $NewTech = [ordered]@{}
 function N([string]$id, [int]$year, [string]$cat, [double]$cost, [string]$body, [string]$name, [string]$desc, [string]$title, [scriptblock]$draw, [int]$ai = 1) {
     $NewTech[$id] = @{ id = $id; year = $year; cat = $cat; cost = $cost; body = $body; name = $name; desc = $desc; title = $title; draw = $draw; ai = $ai }
