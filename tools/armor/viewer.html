@@ -1,0 +1,273 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaos of Decade · Бронетехника</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--light:#f3f0e6;--dim:#abb5b7;--hot:#ffbe5b;--line:#96acbd38}
+body{margin:0;background:#12191d;color:var(--light);font:14px 'Segoe UI',sans-serif;overflow:hidden;user-select:none}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#stage{position:absolute;inset:0;background:radial-gradient(ellipse at 52% 36%,#526069,#243138 61%,#11171b)}
+header,.row,footer,.models,.tools,.pair,.range{display:flex;align-items:center}
+header,footer{position:absolute;left:0;right:0;justify-content:space-between;padding:0 3.5vw;gap:18px}
+header{top:0;height:70px;border-bottom:1px solid var(--line);background:#11171bb8}
+.logo{font:900 17px 'Arial Black',Arial,sans-serif;letter-spacing:1.6px;gap:14px}
+.mark{color:#151b1e;background:var(--hot);width:33px;height:33px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
+.logo span:last-child{font:12px 'Consolas',monospace;letter-spacing:2px;border-left:1px solid #8c9a9e77;padding:4px 0 4px 19px;margin-left:5px;color:var(--dim)}
+button,select{font:600 13px 'Segoe UI',sans-serif;color:inherit;cursor:pointer;background:#141c21ad;border:1px solid var(--line);border-radius:5px;padding:11px 16px;white-space:nowrap;transition:background .15s,border-color .2s}
+button:hover,select:hover{background:#394952;border-color:#829397}button.active{color:var(--hot);border-color:#ffbe5b88;background:#332d24}
+button:focus-visible{outline:2px solid var(--hot)}
+.tools{gap:8px}#save{gap:10px;color:#ffcb78}svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#title{position:absolute;left:3.55vw;top:calc(70px + 4vh);pointer-events:none;text-shadow:0 3px 12px #1116}
+.meta{letter-spacing:2.1px;text-transform:uppercase;font:600 13px Consolas,monospace;color:var(--hot)}
+h1{font:900 clamp(42px,5vw,86px)/1 'Arial Narrow',Arial,sans-serif;letter-spacing:-.035em;margin:8px 0;transform:scaleX(.88);transform-origin:left}
+#note{font-size:15px;color:#dee4e3}
+aside{position:absolute;right:3.55vw;top:46%;transform:translateY(-50%);display:grid;gap:7px}
+aside button,#clean{width:44px;height:44px;padding:0;display:grid;place-items:center}
+footer{bottom:0;background:#11181df5;border-top:1px solid var(--line);min-height:106px;padding-top:15px;padding-bottom:15px}
+.models{gap:9px}.models button{min-width:clamp(120px,11.2vw,186px);text-align:left;padding:13px 16px 12px}
+.models button div{font:700 17px Arial;margin-top:6px}
+.models button small{font:12px Consolas,monospace;letter-spacing:.8px;color:#afb9bf}.models button.active small{color:var(--hot)}
+.pair{gap:2.1vw}.range{flex-direction:column;align-items:stretch;gap:6px;width:clamp(118px,13vw,250px)}
+label{display:flex;justify-content:space-between;gap:10px;font-weight:600}output{font:14px Consolas,monospace;color:var(--hot)}input{margin:4px 0;cursor:pointer;accent-color:var(--hot);width:100%;height:6px}
+.legend{position:absolute;left:3.55vw;right:3.55vw;bottom:calc(106px + 2.7vh);justify-content:space-between;color:#c6d1d5;font:12px Consolas,monospace;letter-spacing:1px;pointer-events:none}
+#load{position:absolute;inset:44% 15% auto;text-align:center;white-space:pre-wrap;pointer-events:none}
+.hide .ui{display:none}#restore{position:absolute;top:12px;right:12px;display:none;opacity:.45}.hide:not(.shot) #restore{display:block}
+#together{gap:7px}
+body.compact #title{opacity:.25}#title{transition:opacity .2s}
+#save:disabled{opacity:.5;cursor:wait}
+@media(max-width:980px){#together span{display:none}.models button{min-width:105px;padding:12px}.logo span:last-child,.hint{display:none}.models button div{font-size:15px}.pair{gap:18px}header{height:58px}#title{top:76px}}
+@media(max-width:760px){footer{flex-direction:column;gap:11px;padding:10px}.models,.pair{width:100%;justify-content:center}.range{width:40vw}.models button{flex:1;min-width:0;padding:8px}.models button small{font-size:10px}.legend{bottom:155px}.logo{font-size:11px;gap:7px;letter-spacing:.6px}aside{top:auto;transform:none;bottom:183px;display:flex;gap:3px}aside button,#clean{width:35px;height:35px}#save span,.logo span:last-child{display:none}#save,select,#together{padding:8px 7px;font-size:12px}.tools{gap:5px}#note{font-size:12px}#title{top:8.7vh}h1{font-size:38px}.meta{font-size:11px}#stage{bottom:60px}}
+@media(max-width:480px){.logo{font-size:0}.tools{gap:5px}}
+@media(max-height:590px){header{height:45px}#title{top:54px}#note,.legend,.logo span:last-child,.models button small{display:none}h1{font-size:27px}footer{padding:7px 13px;min-height:58px;flex-direction:row}.models button{padding:7px;min-width:0}.models button div{font-size:12px;margin-top:0}.pair{gap:10px}.range{width:14vw;font-size:12px}aside{bottom:68px;top:auto;display:flex;transform:none}aside button,#clean{width:33px;height:33px}select,#save{padding:6px}#stage{bottom:0}}
+.shot #stage{inset:0}
+</style></head><body>
+<div id="stage"></div>
+<header class="ui"><div class="logo row"><span class="mark"><svg viewBox="0 0 22 22"><path stroke-width="3" d="M3 6l8 5 8-5M3 12l8 5 8-5"/></svg></span>CHAOS OF DECADE<span>БРОНЕТЕХНИКА</span></div>
+<div class="tools"><button id="together" class="row" title="Сравнить в одном масштабе (C)"><svg viewBox="0 0 24 24"><path d="M2 7h5v10H2zm8-3h5v13h-5zm8 5h4v8h-4zM2 20h20"/></svg><span>Сравнить</span></button><select id="lod" aria-label="Детализация модели"><option value="">Детальная</option><option value="_map">Для карты</option></select>
+<button class="row" id="save" title="Скачать текущую модель GLB"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Скачать GLB</span></button>
+<button id="clean" title="Скрыть интерфейс (H)"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div></header>
+<section id="title" class="ui"><div id="nation" class="meta"></div><h1 id="name"></h1><div id="note"></div></section>
+<aside class="ui">
+<button id="spin" title="Автообзор (пробел)"><svg viewBox="0 0 24 24"><path d="M4 14c-6-7 16-10 18-3 1 5-7 7-13 6m4-4-4 4 4 4"/></svg></button>
+<button id="side" title="Вид сбоку"><svg viewBox="0 0 24 24"><path d="M5 18h13l3-4H3l2 4zm1-7 2-4h6l2 4zM15 9h7"/></svg></button>
+<button id="top" title="Вид сверху"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zm3 0v16m8 0v16m-4-9V1"/><circle cx="12" cy="13" r="3"/></svg></button>
+<button id="wire" title="Каркас (W)"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10m9-5L12 12 3 17M12 2v10"/></svg></button>
+<button id="home" title="Вернуть начальный вид (R)"><svg viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 2 8"/></svg></button>
+</aside>
+<div class="legend row ui"><span id="stats"></span><span class="hint">Перетащить — обзор　 /　 Колесо — масштаб　 /　 1–3 — смена танка</span></div>
+<footer class="ui">
+<div class="models"><button><small>СССР · 1991</small><div>Т‑80У</div></button><button><small>США · 1991</small><div>M1A1 HA</div></button><button><small>США · 1996</small><div>M1A2</div></button></div>
+<div class="pair"><div class="range"><label for="yaw">Башня<output id="yawVal">0°</output></label><input id="yaw" type="range" min="-180" max="180" value="0"></div>
+<div class="range"><label for="pitch">Орудие<output id="pitchVal">2°</output></label><input id="pitch" type="range" min="-4" max="15" value="2"></div></div>
+</footer><button id="restore" type="button">Показать панель</button><div id="load">Загрузка модели…</div>
+<script src="lib/three.min.js"></script>
+<script>
+'use strict'
+const packed=/*ASSETS*/
+const $=s=>document.getElementById(s),T=window.THREE,opts=new URLSearchParams(location.search)
+const rows=[['t80u','СССР　/　1991','Т-80У','Оливковая окраска · «Контакт-5»'],['m1a1','США　/　1991','M1A1 HA','Abrams · Песочная окраска'],['m1a2','США　/　1996','M1A2','Abrams · Трёхцветный камуфляж']]
+let compare=opts.has('all'),visible=[],selected=Math.max(0,rows.findIndex(r=>r[0]===opts.get('id'))),active,turn=false,wire=false,token=0,last=0
+const buttons=[...document.querySelectorAll('.models button')], cache={}, stage=$('stage')
+const shot=opts.has('shot')
+if(shot)document.body.className='shot hide'
+function fail(e){$('load').innerText='Не удалось открыть модель. Проверьте поддержку WebGL 2 в браузере.\n'+e}
+window.onerror=msg=>fail(msg)
+window.onunhandledrejection=e=>fail(e.reason)
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:shot})
+renderer.shadowMap.enabled=true
+renderer.shadowMap.type=T.PCFSoftShadowMap
+renderer.setPixelRatio(Math.min(1.8,devicePixelRatio))
+stage.appendChild(renderer.domElement)
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,110)
+const sun=new T.DirectionalLight(0xffefcf,2.17)
+sun.position.set(4,8,-5);sun.castShadow=true
+Object.assign(sun.shadow.camera,{left:-7,right:7,bottom:-6,top:6,near:.1,far:24})
+sun.shadow.camera.updateProjectionMatrix()
+sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias= .018;sun.shadow.bias=-.00027
+const rim=new T.DirectionalLight(0xd7eaff,2.45);rim.position.set(-3,4,6)
+const front=new T.DirectionalLight(0xffedd9,.48);front.position.set(-6,2,-4)
+scene.add(sun,rim,front,new T.HemisphereLight(0xf0f5ff,0xaca599,1.88))
+// Feathered contact footprint and a survey grid on the studio floor.
+const plane=(w,h,mat,y=0)=>{
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);return m
+}
+const floor=plane(46,46,new T.ShadowMaterial({opacity:.35}),.002);floor.receiveShadow=true
+const cv=document.createElement('canvas');cv.width=cv.height=512
+const ctx=cv.getContext('2d')
+ctx.filter='blur(28px)';ctx.fillStyle='rgba(0,0,0,.86)';ctx.fillRect(56,90,400,332)
+ctx.filter='blur(8px)';ctx.fillRect(91,76,329,53);ctx.fillRect(91,383,329,53)
+const contact=plane(9.2,4.98,new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,opacity:.99,depthWrite:false}),.007)
+const contacts=[contact,contact.clone(),contact.clone()],dial=[]
+scene.add(...contacts.slice(1))
+function lines(arr,opacity){
+ let m=new T.LineSegments(new T.BufferGeometry().setFromPoints(arr.map(([x,z])=>new T.Vector3(x,-.004,z))),new T.LineBasicMaterial({color:0xb3c5ce,transparent:true,opacity,depthWrite:false}))
+ m.renderOrder=-1;scene.add(m);dial.push(m)
+}
+let marks=[],circle=[]
+for(let i=0;i<180;i++){
+ let a=i*Math.PI/90,b=(i+1)*Math.PI/90,r=i%15===0?4.82:i%5===0?4.72:4.64
+ let p=(r,a)=>[r*Math.cos(a),r*Math.sin(a)]
+ marks.push(p(4.57,a),p(r,a));circle.push(p(4.52,a),p(4.52,b))
+}
+lines(marks,.22);lines(circle,.18)
+let az=.74,el=.306,zoom=1
+const C=renderer.domElement
+function draw(){
+ let w=stage.clientWidth,h=stage.clientHeight
+ cam.aspect=w/h
+ // Fit the projected silhouette, including the rotating muzzle and both aerials.
+ const cameraAxis=new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el))
+ const right=new T.Vector3(-Math.cos(az),0,-Math.sin(az)),up=cameraAxis.clone().cross(right)
+ const slope=Math.tan(cam.fov*Math.PI/360),kx=slope*cam.aspect*(shot?.895:w<750?.88:.811)
+ const ky=slope*(shot?.85:w<760?.50:Math.max(.46,Math.min(.71,1-303/h)))
+ let left=100,rightEdge=-100,bottom=100,peak=-100
+ if(active){
+   for(let item of visible){
+   item.nodes[0].updateMatrixWorld(true)
+   const v=new T.Vector3()
+   for(let i=0;i<3;i++)for(let p of item.fit[i]){
+     v.copy(p).applyMatrix4(item.nodes[i].matrixWorld)
+     const d=cameraAxis.dot(v),x=right.dot(v),y=up.dot(v)
+     left=Math.min(left,x-d*kx);rightEdge=Math.max(rightEdge,x+d*kx)
+     peak=Math.max(peak,y+d*ky);bottom=Math.min(bottom,y-d*ky)
+   }
+   }
+ }else return
+ let dist=Math.max((rightEdge-left)/(2*kx),(peak-bottom)/(2*ky),shot?10.4:11.4)
+ const midY=(peak+bottom)/2
+ let look=new T.Vector3().addScaledVector(right,(rightEdge+left)/2).addScaledVector(up,midY+(shot?-.024:-.051)*dist*slope)
+ cam.position.copy(cameraAxis).multiplyScalar(dist*zoom).add(look)
+ cam.lookAt(look);cam.updateProjectionMatrix();cam.updateMatrixWorld()
+ if(!shot){
+   const title=$('title').getBoundingClientRect()
+   const occluded=visible.some(item=>{
+     const muzzle=new T.Vector3(item.key.startsWith('t80u')?4.84:4.21,0,0).applyMatrix4(item.nodes[2].matrixWorld).project(cam)
+     return (1+muzzle.x)*w*.5<title.right+18 && (1-muzzle.y)*h*.5<title.bottom+18
+   })
+   document.body.classList.toggle('compact',occluded)
+ }
+ renderer.render(scene,cam)
+}
+function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight,false);draw()}
+window.addEventListener('resize',resize)
+async function unpack(key){
+ const bin=Uint8Array.from(atob(packed[key]),c=>c.charCodeAt(0))
+ const data=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+ const len=new DataView(data).getUint32(12,true), j=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,len)))
+ function view(i){const b=j.bufferViews[i];return new Uint8Array(data,28+len+b.byteOffset,b.byteLength)}
+ function attr(i){
+  const a=j.accessors[i],b=view(a.bufferView),type=({5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array})[a.componentType]
+  return new T.BufferAttribute(new type(data,b.byteOffset,b.length/type.BYTES_PER_ELEMENT),({SCALAR:1,VEC3:3,VEC2:2,VEC4:4})[a.type],!!a.normalized)
+ }
+ let img=new Image(),url=URL.createObjectURL(new Blob([view(j.images[0].bufferView)],{type:'image/png'}))
+ img.src=url;await img.decode();URL.revokeObjectURL(url)
+ let tex=new T.Texture(img);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;tex.flipY=false;tex.colorSpace=T.SRGBColorSpace;tex.needsUpdate=true
+ let materials=j.materials.map(m=>{
+   const p=m.pbrMetallicRoughness
+   return new T.MeshStandardMaterial({vertexColors:true,map:p.baseColorTexture?tex:null,metalness:p.metallicFactor,roughness:p.roughnessFactor,emissive:new T.Color().fromArray(m.emissiveFactor||[0,0,0])})
+ })
+ let count=0, nodes=j.nodes.map(n=>{
+   let group=new T.Group();group.position.fromArray(n.translation);group.name=n.name
+   for(let p of j.meshes[n.mesh].primitives){
+     let g=new T.BufferGeometry()
+     for(let [semantic,i] of Object.entries(p.attributes))g.setAttribute(({POSITION:'position',NORMAL:'normal',TEXCOORD_0:'uv',COLOR_0:'color'})[semantic],attr(i))
+     g.setIndex(attr(p.indices));count+=g.index.count/3
+     let m=new T.Mesh(g,materials[p.material]);m.castShadow=m.receiveShadow=true;group.add(m)
+   }return group
+ })
+ j.nodes.forEach((n,i)=>n.children?.forEach(k=>nodes[i].add(nodes[k])))
+ const fit=nodes.map(group=>{
+   const samples=[]
+   for(const m of group.children){
+     if(!m.isMesh)continue
+     let p=m.geometry.attributes.position
+     for(let j=0;j<p.count;j+=Math.max(1,Math.floor(p.count/1300)))samples.push(new T.Vector3().fromBufferAttribute(p,j))
+   }
+   return samples
+ })
+ return {data,key,nodes,count,materials,fit}
+}
+function pose(){
+ if(!active)return
+ for(let item of visible){
+   item.nodes[1].rotation.y=-$('yaw').value*Math.PI/180
+   item.nodes[2].rotation.z=$('pitch').value*Math.PI/180
+   for(let m of item.materials)m.wireframe=wire
+ }
+ for(let name of ['pitch','yaw'])$(name+'Val').value=$(name).value+'°'
+ draw()
+}
+async function choose(i){
+ let version=++token
+ selected=i
+ const [id,nation,name,note]=rows[i],key=id+$('lod').value
+ $('save').disabled=true
+ const list=compare?rows.map(r=>r[0]+$('lod').value):[key]
+ const loaded=await Promise.all(list.map(k=>cache[k]??=unpack(k)))
+ if(version!==token)return
+ visible.forEach(v=>scene.remove(v.nodes[0]))
+ visible=loaded;active=visible[compare?i:0]
+ contacts.forEach((foot,j)=>{
+   foot.visible=j<visible.length
+   if(!foot.visible)return
+   const offset=compare?j-1:0, obj=visible[j].nodes[0]
+   obj.position.set(-offset*2.1,0,offset*5.52)
+   foot.position.set(obj.position.x,.007,obj.position.z)
+   scene.add(obj)
+ })
+ dial.forEach(m=>m.visible=!compare)
+ const b=compare?13:7
+ Object.assign(sun.shadow.camera,{left:-b,right:b,bottom:-b,top:b,far:34})
+ sun.shadow.camera.updateProjectionMatrix();sun.position.set(4,8,-5).multiplyScalar(compare?1.9:1)
+ $('together').classList.toggle('active',compare)
+ $('save').title='Скачать '+name+' (GLB)'
+ buttons.forEach((b,j)=>b.classList.toggle('active',j===i))
+ $('name').textContent=compare?'СССР / США':name;$('nation').textContent=compare?'ОДИН МАСШТАБ　/　1991–1996':nation
+ $('note').textContent=compare?'Для скачивания выбран '+name:note
+ $('stats').textContent=visible.reduce((sum,item)=>sum+item.count,0).toLocaleString('ru-RU')+' ТРЕУГОЛЬНИКОВ　 /　 GLB'
+ $('load').textContent='';$('save').disabled=false;pose();document.body.dataset.ready=key+(compare?'-all':'')
+}
+$('together').onclick=()=>{
+ compare=!compare;rotate(false);zoom=1;az=compare?1.065:.74;el=compare?.46:.306
+ choose(selected)
+}
+$('save').onclick=()=>{
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([active.data],{type:'model/gltf-binary'}));a.download=active.key+'.glb';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function spin(t){if(!turn)return;az+=Math.min(.06,(t-last)*.00032);last=t;draw();requestAnimationFrame(spin)}
+function rotate(on){if(on===turn)return;turn=on;$('spin').classList.toggle('active',turn);if(on){last=performance.now();requestAnimationFrame(spin)}}
+$('spin').onclick=()=>rotate(!turn)
+$('wire').onclick=()=>{$('wire').classList.toggle('active',wire=!wire);pose()}
+$('home').onclick=()=>{rotate(false);az=compare?1.065:.74;el=compare?.46:.306;zoom=1;$('pitch').value=2;$('yaw').value=0;if(wire)$('wire').click();pose()}
+$('side').onclick=()=>{rotate(false);az=0;el=.04;zoom=1;draw()}
+$('top').onclick=()=>{rotate(false);az=0;el=1.57;zoom=1;draw()}
+$('clean').onclick=$('restore').onclick=()=>document.body.classList.toggle('hide')
+buttons.forEach((b,i)=>b.onclick=()=>choose(i))
+$('lod').onchange=()=>choose(selected)
+$('pitch').oninput=$('yaw').oninput=pose
+window.onkeydown=e=>{
+ if(e.target.tagName==='SELECT'||e.ctrlKey||e.altKey||e.metaKey)return
+ if(['Digit1','Digit2','Digit3'].includes(e.code))choose(Number(e.code.at(-1))-1)
+ let key={KeyC:'together',KeyW:'wire',KeyR:'home',KeyH:'clean',Space:'spin',Escape:'restore'}[e.code]
+ if(key&&!(e.code==='Escape'&&!document.body.classList.contains('hide'))){e.preventDefault();$(key).click()}
+}
+let points=new Map()
+function pinch(){const [a,b]=points.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function scale(f){zoom=Math.max(.39,Math.min(1.82,zoom*f))}
+C.onpointerdown=e=>{rotate(false);C.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY])}
+C.onpointermove=e=>{
+ const p=points.get(e.pointerId);if(!p)return
+ if(points.size===2){let l=pinch();points.set(e.pointerId,[e.clientX,e.clientY]);scale(l/Math.max(1,pinch()))}
+ else{az+=(e.clientX-p[0])*.008;el=Math.max(.022,Math.min(1.57,el+(e.clientY-p[1])*.008));points.set(e.pointerId,[e.clientX,e.clientY])}
+ draw()
+}
+C.onpointerup=C.onpointercancel=C.onlostpointercapture=e=>points.delete(e.pointerId)
+C.onwheel=e=>{e.preventDefault();scale(Math.exp(e.deltaY*.001));draw()}
+for(let n of ['yaw','pitch'])if(opts.has(n))$(n).value=opts.get(n)
+if(opts.has('map'))$('lod').value='_map'
+if(compare){az=1.065;el=.46}
+if(opts.has('az'))az=+opts.get('az')
+if(opts.has('el'))el=+opts.get('el')
+if(opts.has('zoom'))zoom=+opts.get('zoom')
+resize();choose(selected)
+</script></body></html>

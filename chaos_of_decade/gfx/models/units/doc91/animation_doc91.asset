@@ -1,0 +1,84 @@
+animation = {
+    name = "doc91_rifle_idle_animation"
+    file = "doc91_rifle_idle.anim"
+}
+
+animation = {
+    name = "doc91_rifle_march_move_animation"
+    file = "doc91_rifle_march_move.anim"
+}
+
+animation = {
+    name = "doc91_rifle_move_animation"
+    file = "doc91_rifle_move.anim"
+}
+
+animation = {
+    name = "doc91_rifle_attack_animation"
+    file = "doc91_rifle_attack.anim"
+}
+
+animation = {
+    name = "doc91_rifle_support_attack_animation"
+    file = "doc91_rifle_support_attack.anim"
+}
+
+animation = {
+    name = "doc91_rifle_retreat_animation"
+    file = "doc91_rifle_retreat.anim"
+}
+
+animation = {
+    name = "doc91_rifle_training_animation"
+    file = "doc91_rifle_training.anim"
+}
+
+animation = {
+    name = "doc91_rifle_death_animation"
+    file = "doc91_rifle_death.anim"
+}
+
+animation = {
+    name = "doc91_t80u_idle_animation"
+    file = "doc91_t80u_idle.anim"
+}
+
+animation = {
+    name = "doc91_t80u_move_animation"
+    file = "doc91_t80u_move.anim"
+}
+
+animation = {
+    name = "doc91_t80u_attack_animation"
+    file = "doc91_t80u_attack.anim"
+}
+
+animation = {
+    name = "doc91_m1a1_idle_animation"
+    file = "doc91_m1a1_idle.anim"
+}
+
+animation = {
+    name = "doc91_m1a1_move_animation"
+    file = "doc91_m1a1_move.anim"
+}
+
+animation = {
+    name = "doc91_m1a1_attack_animation"
+    file = "doc91_m1a1_attack.anim"
+}
+
+animation = {
+    name = "doc91_m1a2_idle_animation"
+    file = "doc91_m1a2_idle.anim"
+}
+
+animation = {
+    name = "doc91_m1a2_move_animation"
+    file = "doc91_m1a2_move.anim"
+}
+
+animation = {
+    name = "doc91_m1a2_attack_animation"
+    file = "doc91_m1a2_attack.anim"
+}

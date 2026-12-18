@@ -110,6 +110,11 @@ $s += "# Rows: two per five years from 1960. Columns: three slots apart. Lines o
 foreach ($id in $Placed.Keys) {
     $p = $Placed[$id]; $t = Get-Tech $id
     $body = $t.body
+    if ($TankModels.ContainsKey($id)) {
+        $type = 'type = modern_tank_chassis_1'
+        if (-not $body.Contains($type)) { throw "Missing tank design for $id" }
+        $body = $body.Replace($type, "$type`n`t`tmodel = `"$($TankModels[$id])`"")
+    }
     if ($p.allow) {
         $pre = ''
         if ($body -notmatch '(?m)^allow_branch = ') { $pre += "allow_branch = { $($p.allow) }`n" }

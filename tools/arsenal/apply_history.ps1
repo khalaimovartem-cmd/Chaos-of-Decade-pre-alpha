@@ -9,6 +9,9 @@ $bom = New-Object Text.UTF8Encoding $true
 
 function Variant([string]$name, [string]$gun, [string]$armor, [string]$engine, [string[]]$spec, [int]$eng, [int]$arm) {
     $s = "create_equipment_variant = {`n`tname = `"$name`"`n`ttype = modern_tank_chassis_1`n`tparent_version = 0`n`tmodules = {`n"
+    if ($name -in 'M1A1 Abrams','M1A1HA Abrams') {
+        $s = $s.Replace('type = modern_tank_chassis_1', "type = modern_tank_chassis_1`n`tmodel = `"doc91_m1a1_entity`"")
+    }
     $s += "`t`tmain_armament_slot = $gun`n`t`tturret_type_slot = tank_modern_tank_turret`n`t`tsuspension_type_slot = tank_torsion_bar_suspension`n"
     $s += "`t`tarmor_type_slot = $armor`n`t`tengine_type_slot = $engine`n"
     for ($k = 0; $k -lt $spec.Count; $k++) { $s += "`t`tspecial_type_slot_$($k + 1) = $($spec[$k])`n" }

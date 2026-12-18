@@ -1,0 +1,93 @@
+particle = {
+    name = "doc91_dust_file"
+    subsystem = {
+        name = "haze"
+        max_amount = 10
+        emitter_type = "point"
+        billboard = yes
+        local_space = yes
+        hide = no
+        sort = "depth"
+        texture = { file = "gfx/particles/cloud_7.dds" x = 1 y = 1 shader = "ParticleAlphaBlend" }
+        color = { x = 177 y = 154 z = 119 alpha = 76,settle }
+        position = { x = 0.0 y = 0.0 z = 0.0 }
+        start = 0.0
+        duration = -1.0
+        emitter_yaw = { 180.0 0.0 }
+        emitter_pitch = { 0.0 0.0 }
+        velocity_yaw = { 0.0 16.0 }
+        velocity_pitch = { 3.0 3.0 }
+        velocity = { 3.2 0.65 }
+        emission = 13.0
+        life = { 0.44 0.08 }
+        size = { 0.89,spread 0.16 }
+        rotation = { 0.0 180.0 }
+        force = lift
+    }
+    subsystem = {
+        name = "soil"
+        max_amount = 4
+        emitter_type = "point"
+        billboard = yes
+        local_space = yes
+        hide = no
+        sort = "depth"
+        texture = { file = "gfx/particles/doc91_grit.dds" x = 1 y = 1 shader = "ParticleAlphaBlend" }
+        color = { x = 105 y = 83 z = 54 alpha = 194,settle }
+        position = { x = 0.0 y = 0.0 z = 0.0 }
+        start = 0.0
+        duration = -1.0
+        emitter_yaw = { 180.0 0.0 }
+        emitter_pitch = { 0.0 0.0 }
+        velocity_yaw = { 0.0 16.0 }
+        velocity_pitch = { 17.0 7.0 }
+        velocity = { 3.75 0.65 }
+        emission = 6.0
+        life = { 0.23 0.035 }
+        size = { 0.084 0.025 }
+        rotation = { 0.0 180.0 }
+        force = fall
+    }
+    animation = {
+        name = "settle"
+        start = 0.0
+        duration = 1.0
+        repeat = no
+        minValue = 0.0
+        maxValue = 1.0
+        curve = { 0.0 0.0 0.09 1.0 0.43 0.72 0.86 0.12 1.0 0.0 }
+        op = "MUL"
+        time = "life"
+    }
+    animation = {
+        name = "spread"
+        start = 0.0
+        duration = 1.0
+        repeat = no
+        minValue = 0.0
+        maxValue = 1.0
+        curve = { 0.0 0.31 0.38 0.71 1.0 1.0 }
+        op = "MUL"
+        time = "life"
+    }
+    force = {
+        name = "fall"
+        type = "planar"
+        position = { 0.0 0.0 0.0 }
+        direction = { 0.0 -1.0 0.0 }
+        local_force = yes
+        yaw = 0.0
+        division = 16
+        amount = 9.8
+    }
+    force = {
+        name = "lift"
+        type = "planar"
+        position = { 0.0 0.0 0.0 }
+        direction = { 0.0 1.0 0.0 }
+        local_force = yes
+        yaw = 0.0
+        division = 16
+        amount = 1.55
+    }
+}

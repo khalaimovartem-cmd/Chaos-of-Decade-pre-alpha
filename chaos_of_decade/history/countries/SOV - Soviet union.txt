@@ -98,6 +98,7 @@ set_technology = {
 }create_equipment_variant = {
 	name = "Т-80У"
 	type = modern_tank_chassis_1
+	model = "doc91_t80u_entity"
 	parent_version = 0
 	modules = {
 		main_armament_slot = tank_heavy_cannon_3
