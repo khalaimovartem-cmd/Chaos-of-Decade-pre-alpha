@@ -14,3 +14,6 @@
 *.mesh binary
 *.anim binary
 *.bin binary
+*.glb binary
+preview/armor/index.html binary
+preview/armor/lib/three.min.js binary
