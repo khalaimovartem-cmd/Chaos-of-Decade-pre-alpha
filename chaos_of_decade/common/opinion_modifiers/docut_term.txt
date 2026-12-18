@@ -1,0 +1,5 @@
+opinion_modifiers = {
+    DOCUT_partner = { value = 10 }
+    DOCUT_distance = { value = -10 }
+    DOCUT_trade = { value = 15 }
+}

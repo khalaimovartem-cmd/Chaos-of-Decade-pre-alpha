@@ -82,6 +82,7 @@ docus_inaugurate = {
         if = { limit = { NOT = { has_character = DOC_USA_1991 } } recruit_character = DOC_USA_1991 }
         promote_character = { character = DOC_USA_1991 ideology = conservatism }
         DOC_USA_1991 = { add_country_leader_trait = DOC19_elected }
+        set_country_flag = docut_admin_bush
         add_ideas = DOCUS_term_bush
     }
     else_if = {
@@ -91,6 +92,7 @@ docus_inaugurate = {
         promote_character = { character = DOCUS_buchanan ideology = conservatism }
         DOCUS_buchanan = { add_country_leader_trait = DOC19_elected }
         if = { limit = { has_character = DOC_USA_1991 } retire_character = DOC_USA_1991 }
+        set_country_flag = docut_admin_buchanan
         add_ideas = DOCUS_term_buchanan
     }
     else_if = {
@@ -100,6 +102,7 @@ docus_inaugurate = {
         promote_character = { character = DOCW_clinton ideology = socialism }
         DOCW_clinton = { add_country_leader_trait = DOC19_elected }
         if = { limit = { has_character = DOC_USA_1991 } retire_character = DOC_USA_1991 }
+        set_country_flag = docut_admin_clinton
         add_ideas = DOCUS_term_clinton
     }
     else_if = {
@@ -109,6 +112,7 @@ docus_inaugurate = {
         promote_character = { character = DOCUS_brown ideology = liberalism }
         DOCUS_brown = { add_country_leader_trait = DOC19_elected }
         if = { limit = { has_character = DOC_USA_1991 } retire_character = DOC_USA_1991 }
+        set_country_flag = docut_admin_brown
         add_ideas = DOCUS_term_brown
     }
     else_if = {
@@ -118,8 +122,10 @@ docus_inaugurate = {
         promote_character = { character = DOCUS_perot ideology = liberalism }
         DOCUS_perot = { add_country_leader_trait = DOC19_elected }
         if = { limit = { has_character = DOC_USA_1991 } retire_character = DOC_USA_1991 }
+        set_country_flag = docut_admin_perot
         add_ideas = DOCUS_term_perot
     }
     if = { limit = { has_country_flag = docus_mandate } add_timed_idea = { idea = DOCUS_hundred days = 100 } }
+    mark_focus_tree_layout_dirty = yes
     country_event = { id = docus.10 }
 }

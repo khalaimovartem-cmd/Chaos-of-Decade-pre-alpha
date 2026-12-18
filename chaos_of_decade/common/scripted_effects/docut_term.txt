@@ -1,0 +1,193 @@
+docut_clear_office = {
+    clr_country_flag = docut_admin_bush
+    clr_country_flag = docut_admin_buchanan
+    clr_country_flag = docut_admin_clinton
+    clr_country_flag = docut_admin_brown
+    clr_country_flag = docut_admin_perot
+    clr_country_flag = docut_admin_other
+    if = { limit = { has_idea = DOCUS_term_bush } remove_ideas = DOCUS_term_bush }
+    if = { limit = { has_idea = DOCUS_term_buchanan } remove_ideas = DOCUS_term_buchanan }
+    if = { limit = { has_idea = DOCUS_term_clinton } remove_ideas = DOCUS_term_clinton }
+    if = { limit = { has_idea = DOCUS_term_brown } remove_ideas = DOCUS_term_brown }
+    if = { limit = { has_idea = DOCUS_term_perot } remove_ideas = DOCUS_term_perot }
+}
+
+docut_refresh_office = {
+    if = {
+        limit = { has_country_leader = { character = DOC_USA_1991 ruling_only = yes } }
+        if = {
+            limit = { NOT = { has_country_flag = docut_admin_bush } }
+            docut_clear_office = yes
+            set_country_flag = docut_admin_bush
+            add_ideas = DOCUS_term_bush
+            mark_focus_tree_layout_dirty = yes
+        }
+    }
+    else_if = {
+        limit = { has_country_leader = { character = DOCUS_buchanan ruling_only = yes } }
+        if = {
+            limit = { NOT = { has_country_flag = docut_admin_buchanan } }
+            docut_clear_office = yes
+            set_country_flag = docut_admin_buchanan
+            add_ideas = DOCUS_term_buchanan
+            mark_focus_tree_layout_dirty = yes
+        }
+    }
+    else_if = {
+        limit = { has_country_leader = { character = DOCW_clinton ruling_only = yes } }
+        if = {
+            limit = { NOT = { has_country_flag = docut_admin_clinton } }
+            docut_clear_office = yes
+            set_country_flag = docut_admin_clinton
+            add_ideas = DOCUS_term_clinton
+            mark_focus_tree_layout_dirty = yes
+        }
+    }
+    else_if = {
+        limit = { has_country_leader = { character = DOCUS_brown ruling_only = yes } }
+        if = {
+            limit = { NOT = { has_country_flag = docut_admin_brown } }
+            docut_clear_office = yes
+            set_country_flag = docut_admin_brown
+            add_ideas = DOCUS_term_brown
+            mark_focus_tree_layout_dirty = yes
+        }
+    }
+    else_if = {
+        limit = { has_country_leader = { character = DOCUS_perot ruling_only = yes } }
+        if = {
+            limit = { NOT = { has_country_flag = docut_admin_perot } }
+            docut_clear_office = yes
+            set_country_flag = docut_admin_perot
+            add_ideas = DOCUS_term_perot
+            mark_focus_tree_layout_dirty = yes
+        }
+    }
+    else_if = {
+        limit = { NOT = { has_country_flag = docut_admin_other } }
+        docut_clear_office = yes
+        set_country_flag = docut_admin_other
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+docut_finish_jobs = {
+    if = { limit = { has_idea = DOCUT_jobless } remove_ideas = DOCUT_jobless }
+    if = { limit = { has_idea = DOCUT_hiring } remove_ideas = DOCUT_hiring }
+    if = { limit = { has_idea = DOCUT_recovery } remove_ideas = DOCUT_recovery }
+    if = { limit = { has_idea = DOCUT_orders } remove_ideas = DOCUT_orders }
+}
+
+docut_finish_world = {
+    if = { limit = { has_idea = DOCUT_talks } remove_ideas = DOCUT_talks }
+    if = { limit = { has_idea = DOCUT_shield } remove_ideas = DOCUT_shield }
+}
+
+docut_finish_defense = {
+    if = { limit = { has_idea = DOCUT_drawdown } remove_ideas = DOCUT_drawdown }
+    if = { limit = { has_idea = DOCUT_reskill } remove_ideas = DOCUT_reskill }
+    if = { limit = { has_idea = DOCUT_conversion } remove_ideas = DOCUT_conversion }
+    if = { limit = { has_idea = DOCUT_readiness } remove_ideas = DOCUT_readiness }
+}
+
+docut_finish_home = {
+    if = { limit = { has_idea = DOCUT_gap } remove_ideas = DOCUT_gap }
+    if = { limit = { has_idea = DOCUT_wired } remove_ideas = DOCUT_wired }
+    if = { limit = { has_idea = DOCUT_local } remove_ideas = DOCUT_local }
+}
+
+docut_calendar = {
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_start } NOT = { date < 1993.1.20 } }
+        set_country_flag = docut_day_start
+        add_ideas = DOCUT_jobless
+        add_ideas = DOCUT_drawdown
+        add_ideas = DOCUT_gap
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_cities } NOT = { date < 1993.2.4 } }
+        set_country_flag = docut_day_cities
+        country_event = { id = docut.1 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_river } NOT = { date < 1993.8.1 } }
+        set_country_flag = docut_day_river
+        add_timed_idea = { idea = DOCUT_flood days = 90 }
+        country_event = { id = docut.2 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_river_return } NOT = { date < 1993.11.6 } }
+        set_country_flag = docut_day_river_return
+        country_event = { id = docut.3 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_veteran } NOT = { date < 1994.3.19 } }
+        set_country_flag = docut_day_veteran
+        country_event = { id = docut.4 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_hustings } NOT = { date < 1994.6.8 } }
+        set_country_flag = docut_day_hustings
+        country_event = { id = docut.5 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_midterms } NOT = { date < 1994.11.8 } }
+        set_country_flag = docut_day_midterms
+        if = { limit = { OR = { docut_floor_three = yes AND = { has_country_flag = docus_mandate docut_floor_two = yes } } } add_ideas = DOCUT_accord country_event = { id = docut.6 } } else = { add_ideas = DOCUT_opposition country_event = { id = docut.7 } }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_peso } NOT = { date < 1995.1.31 } }
+        set_country_flag = docut_day_peso
+        if = { limit = { country_exists = MEX } set_country_flag = docut_border country_event = { id = docut.8 } }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_cargo } NOT = { date < 1995.7.12 } }
+        set_country_flag = docut_day_cargo
+        if = { limit = { has_country_flag = docut_border } country_event = { id = docut.9 } }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_funding } NOT = { date < 1995.11.14 } }
+        set_country_flag = docut_day_funding
+        if = { limit = { has_idea = DOCUT_accord } add_timed_idea = { idea = DOCUT_reserve days = 90 } country_event = { id = docut.10 } } else = { add_ideas = DOCUT_shutdown country_event = { id = docut.11 } }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_gates } NOT = { date < 1995.12.16 } }
+        set_country_flag = docut_day_gates
+        country_event = { id = docut.12 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_budget } NOT = { date < 1996.1.6 } }
+        set_country_flag = docut_day_budget
+        if = { limit = { has_idea = DOCUT_shutdown } set_country_flag = docut_backpay add_timed_idea = { idea = DOCUT_arrears days = 120 } } else = { add_timed_idea = { idea = DOCUT_services days = 150 } }
+        if = { limit = { has_idea = DOCUT_shutdown } remove_ideas = DOCUT_shutdown }
+        if = { limit = { has_idea = DOCUT_interim } remove_ideas = DOCUT_interim }
+        if = { limit = { has_idea = DOCUT_opposition } remove_ideas = DOCUT_opposition }
+        if = { limit = { has_idea = DOCUT_accord } remove_ideas = DOCUT_accord }
+        country_event = { id = docut.13 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_cable } NOT = { date < 1996.2.8 } }
+        set_country_flag = docut_day_cable
+        country_event = { id = docut.14 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_class } NOT = { date < 1996.9.5 } }
+        set_country_flag = docut_day_class
+        country_event = { id = docut.15 }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = docut_day_closing } NOT = { date < 1997.1.20 } }
+        set_country_flag = docut_day_closing
+        if = { limit = { docut_legacy_bush = yes } add_ideas = DOCUT_legacy_bush country_event = { id = docut.20 } }
+        else_if = { limit = { docut_legacy_buchanan = yes } add_ideas = DOCUT_legacy_buchanan country_event = { id = docut.21 } }
+        else_if = { limit = { docut_legacy_clinton = yes } add_ideas = DOCUT_legacy_clinton country_event = { id = docut.22 } }
+        else_if = { limit = { docut_legacy_brown = yes } add_ideas = DOCUT_legacy_brown country_event = { id = docut.23 } }
+        else_if = { limit = { docut_legacy_perot = yes } add_ideas = DOCUT_legacy_perot country_event = { id = docut.24 } }
+        else = { add_timed_idea = { idea = DOCUT_record days = 120 } country_event = { id = docut.25 } }
+    }
+}
+
+docut_daily = {
+    docut_refresh_office = yes
+    if = { limit = { NOT = { has_country_flag = docut_day_closing } } docut_calendar = yes }
+}

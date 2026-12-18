@@ -1,0 +1,370 @@
+defined_text = {
+    name = GetDocutStoryBushJobs
+    text = { trigger = { has_country_flag = docut_bush_jobs_a } localization_key = DOCUT_story_bush_jobs_a }
+    text = { localization_key = DOCUT_story_bush_jobs_b }
+}
+
+defined_text = {
+    name = GetDocutResultBushJobs
+    text = { trigger = { has_country_flag = docut_bush_jobs_a } localization_key = DOCUT_policy_recovery }
+    text = { trigger = { has_country_flag = docut_bush_jobs_b } localization_key = DOCUT_policy_orders }
+    text = { localization_key = DOCUT_jobs_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBushWorld
+    text = { trigger = { has_country_flag = docut_bush_world_a } localization_key = DOCUT_story_bush_world_a }
+    text = { localization_key = DOCUT_story_bush_world_b }
+}
+
+defined_text = {
+    name = GetDocutResultBushWorld
+    text = { trigger = { has_country_flag = docut_bush_world_a } localization_key = DOCUT_policy_talks }
+    text = { trigger = { has_country_flag = docut_bush_world_b } localization_key = DOCUT_policy_shield }
+    text = { localization_key = DOCUT_world_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBushDefense
+    text = { trigger = { has_country_flag = docut_bush_defense_a } localization_key = DOCUT_story_bush_defense_a }
+    text = { localization_key = DOCUT_story_bush_defense_b }
+}
+
+defined_text = {
+    name = GetDocutResultBushDefense
+    text = { trigger = { has_country_flag = docut_bush_defense_a } localization_key = DOCUT_policy_conversion }
+    text = { trigger = { has_country_flag = docut_bush_defense_b } localization_key = DOCUT_policy_readiness }
+    text = { localization_key = DOCUT_defense_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBushHome
+    text = { trigger = { has_country_flag = docut_bush_home_a } localization_key = DOCUT_story_bush_home_a }
+    text = { localization_key = DOCUT_story_bush_home_b }
+}
+
+defined_text = {
+    name = GetDocutResultBushHome
+    text = { trigger = { has_country_flag = docut_bush_home_a } localization_key = DOCUT_policy_wired }
+    text = { trigger = { has_country_flag = docut_bush_home_b } localization_key = DOCUT_policy_local }
+    text = { localization_key = DOCUT_home_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBuchananJobs
+    text = { trigger = { has_country_flag = docut_buchanan_jobs_a } localization_key = DOCUT_story_buchanan_jobs_a }
+    text = { localization_key = DOCUT_story_buchanan_jobs_b }
+}
+
+defined_text = {
+    name = GetDocutResultBuchananJobs
+    text = { trigger = { has_country_flag = docut_buchanan_jobs_a } localization_key = DOCUT_policy_recovery }
+    text = { trigger = { has_country_flag = docut_buchanan_jobs_b } localization_key = DOCUT_policy_orders }
+    text = { localization_key = DOCUT_jobs_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBuchananWorld
+    text = { trigger = { has_country_flag = docut_buchanan_world_a } localization_key = DOCUT_story_buchanan_world_a }
+    text = { localization_key = DOCUT_story_buchanan_world_b }
+}
+
+defined_text = {
+    name = GetDocutResultBuchananWorld
+    text = { trigger = { has_country_flag = docut_buchanan_world_a } localization_key = DOCUT_policy_talks }
+    text = { trigger = { has_country_flag = docut_buchanan_world_b } localization_key = DOCUT_policy_shield }
+    text = { localization_key = DOCUT_world_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBuchananDefense
+    text = { trigger = { has_country_flag = docut_buchanan_defense_a } localization_key = DOCUT_story_buchanan_defense_a }
+    text = { localization_key = DOCUT_story_buchanan_defense_b }
+}
+
+defined_text = {
+    name = GetDocutResultBuchananDefense
+    text = { trigger = { has_country_flag = docut_buchanan_defense_a } localization_key = DOCUT_policy_conversion }
+    text = { trigger = { has_country_flag = docut_buchanan_defense_b } localization_key = DOCUT_policy_readiness }
+    text = { localization_key = DOCUT_defense_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBuchananHome
+    text = { trigger = { has_country_flag = docut_buchanan_home_a } localization_key = DOCUT_story_buchanan_home_a }
+    text = { localization_key = DOCUT_story_buchanan_home_b }
+}
+
+defined_text = {
+    name = GetDocutResultBuchananHome
+    text = { trigger = { has_country_flag = docut_buchanan_home_a } localization_key = DOCUT_policy_wired }
+    text = { trigger = { has_country_flag = docut_buchanan_home_b } localization_key = DOCUT_policy_local }
+    text = { localization_key = DOCUT_home_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryClintonJobs
+    text = { trigger = { has_country_flag = docut_clinton_jobs_a } localization_key = DOCUT_story_clinton_jobs_a }
+    text = { localization_key = DOCUT_story_clinton_jobs_b }
+}
+
+defined_text = {
+    name = GetDocutResultClintonJobs
+    text = { trigger = { has_country_flag = docut_clinton_jobs_a } localization_key = DOCUT_policy_recovery }
+    text = { trigger = { has_country_flag = docut_clinton_jobs_b } localization_key = DOCUT_policy_orders }
+    text = { localization_key = DOCUT_jobs_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryClintonWorld
+    text = { trigger = { has_country_flag = docut_clinton_world_a } localization_key = DOCUT_story_clinton_world_a }
+    text = { localization_key = DOCUT_story_clinton_world_b }
+}
+
+defined_text = {
+    name = GetDocutResultClintonWorld
+    text = { trigger = { has_country_flag = docut_clinton_world_a } localization_key = DOCUT_policy_talks }
+    text = { trigger = { has_country_flag = docut_clinton_world_b } localization_key = DOCUT_policy_shield }
+    text = { localization_key = DOCUT_world_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryClintonDefense
+    text = { trigger = { has_country_flag = docut_clinton_defense_a } localization_key = DOCUT_story_clinton_defense_a }
+    text = { localization_key = DOCUT_story_clinton_defense_b }
+}
+
+defined_text = {
+    name = GetDocutResultClintonDefense
+    text = { trigger = { has_country_flag = docut_clinton_defense_a } localization_key = DOCUT_policy_conversion }
+    text = { trigger = { has_country_flag = docut_clinton_defense_b } localization_key = DOCUT_policy_readiness }
+    text = { localization_key = DOCUT_defense_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryClintonHome
+    text = { trigger = { has_country_flag = docut_clinton_home_a } localization_key = DOCUT_story_clinton_home_a }
+    text = { localization_key = DOCUT_story_clinton_home_b }
+}
+
+defined_text = {
+    name = GetDocutResultClintonHome
+    text = { trigger = { has_country_flag = docut_clinton_home_a } localization_key = DOCUT_policy_wired }
+    text = { trigger = { has_country_flag = docut_clinton_home_b } localization_key = DOCUT_policy_local }
+    text = { localization_key = DOCUT_home_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBrownJobs
+    text = { trigger = { has_country_flag = docut_brown_jobs_a } localization_key = DOCUT_story_brown_jobs_a }
+    text = { localization_key = DOCUT_story_brown_jobs_b }
+}
+
+defined_text = {
+    name = GetDocutResultBrownJobs
+    text = { trigger = { has_country_flag = docut_brown_jobs_a } localization_key = DOCUT_policy_recovery }
+    text = { trigger = { has_country_flag = docut_brown_jobs_b } localization_key = DOCUT_policy_orders }
+    text = { localization_key = DOCUT_jobs_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBrownWorld
+    text = { trigger = { has_country_flag = docut_brown_world_a } localization_key = DOCUT_story_brown_world_a }
+    text = { localization_key = DOCUT_story_brown_world_b }
+}
+
+defined_text = {
+    name = GetDocutResultBrownWorld
+    text = { trigger = { has_country_flag = docut_brown_world_a } localization_key = DOCUT_policy_talks }
+    text = { trigger = { has_country_flag = docut_brown_world_b } localization_key = DOCUT_policy_shield }
+    text = { localization_key = DOCUT_world_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBrownDefense
+    text = { trigger = { has_country_flag = docut_brown_defense_a } localization_key = DOCUT_story_brown_defense_a }
+    text = { localization_key = DOCUT_story_brown_defense_b }
+}
+
+defined_text = {
+    name = GetDocutResultBrownDefense
+    text = { trigger = { has_country_flag = docut_brown_defense_a } localization_key = DOCUT_policy_conversion }
+    text = { trigger = { has_country_flag = docut_brown_defense_b } localization_key = DOCUT_policy_readiness }
+    text = { localization_key = DOCUT_defense_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryBrownHome
+    text = { trigger = { has_country_flag = docut_brown_home_a } localization_key = DOCUT_story_brown_home_a }
+    text = { localization_key = DOCUT_story_brown_home_b }
+}
+
+defined_text = {
+    name = GetDocutResultBrownHome
+    text = { trigger = { has_country_flag = docut_brown_home_a } localization_key = DOCUT_policy_wired }
+    text = { trigger = { has_country_flag = docut_brown_home_b } localization_key = DOCUT_policy_local }
+    text = { localization_key = DOCUT_home_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryPerotJobs
+    text = { trigger = { has_country_flag = docut_perot_jobs_a } localization_key = DOCUT_story_perot_jobs_a }
+    text = { localization_key = DOCUT_story_perot_jobs_b }
+}
+
+defined_text = {
+    name = GetDocutResultPerotJobs
+    text = { trigger = { has_country_flag = docut_perot_jobs_a } localization_key = DOCUT_policy_recovery }
+    text = { trigger = { has_country_flag = docut_perot_jobs_b } localization_key = DOCUT_policy_orders }
+    text = { localization_key = DOCUT_jobs_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryPerotWorld
+    text = { trigger = { has_country_flag = docut_perot_world_a } localization_key = DOCUT_story_perot_world_a }
+    text = { localization_key = DOCUT_story_perot_world_b }
+}
+
+defined_text = {
+    name = GetDocutResultPerotWorld
+    text = { trigger = { has_country_flag = docut_perot_world_a } localization_key = DOCUT_policy_talks }
+    text = { trigger = { has_country_flag = docut_perot_world_b } localization_key = DOCUT_policy_shield }
+    text = { localization_key = DOCUT_world_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryPerotDefense
+    text = { trigger = { has_country_flag = docut_perot_defense_a } localization_key = DOCUT_story_perot_defense_a }
+    text = { localization_key = DOCUT_story_perot_defense_b }
+}
+
+defined_text = {
+    name = GetDocutResultPerotDefense
+    text = { trigger = { has_country_flag = docut_perot_defense_a } localization_key = DOCUT_policy_conversion }
+    text = { trigger = { has_country_flag = docut_perot_defense_b } localization_key = DOCUT_policy_readiness }
+    text = { localization_key = DOCUT_defense_change_tt }
+}
+
+defined_text = {
+    name = GetDocutStoryPerotHome
+    text = { trigger = { has_country_flag = docut_perot_home_a } localization_key = DOCUT_story_perot_home_a }
+    text = { localization_key = DOCUT_story_perot_home_b }
+}
+
+defined_text = {
+    name = GetDocutResultPerotHome
+    text = { trigger = { has_country_flag = docut_perot_home_a } localization_key = DOCUT_policy_wired }
+    text = { trigger = { has_country_flag = docut_perot_home_b } localization_key = DOCUT_policy_local }
+    text = { localization_key = DOCUT_home_change_tt }
+}
+
+defined_text = {
+    name = GetDocutRiver
+    text = { trigger = { has_country_flag = docut_rescued } localization_key = DOCUT_river_a }
+    text = { localization_key = DOCUT_river_b }
+}
+
+defined_text = {
+    name = GetDocutGulfLetter
+    text = { trigger = { has_global_flag = docgulf_victory } localization_key = DOCUT_gulf_win }
+    text = { trigger = { has_global_flag = docgulf_defeat } localization_key = DOCUT_gulf_loss }
+    text = { trigger = { has_global_flag = docgulf_peace } localization_key = DOCUT_gulf_peace }
+    text = { localization_key = DOCUT_gulf_wait }
+}
+
+defined_text = {
+    name = GetDocutCargo
+    text = { trigger = { has_country_flag = docut_credit } localization_key = DOCUT_cargo_a }
+    text = { localization_key = DOCUT_cargo_b }
+}
+
+defined_text = {
+    name = GetDocutDecember
+    text = { trigger = { has_idea = DOCUT_shutdown } localization_key = DOCUT_december_a }
+    text = { localization_key = DOCUT_december_b }
+}
+
+defined_text = {
+    name = GetDocutPayday
+    text = { trigger = { has_country_flag = docut_backpay } localization_key = DOCUT_payday_a }
+    text = { localization_key = DOCUT_payday_b }
+}
+
+defined_text = {
+    name = GetDocutSchool
+    text = { trigger = { NOT = { has_idea = DOCUT_gap } } localization_key = DOCUT_school_a }
+    text = { localization_key = DOCUT_school_b }
+}
+
+defined_text = {
+    name = GetDocutTrackJobs
+    text = { trigger = { OR = { AND = { has_country_flag = docut_admin_bush has_completed_focus = DOCUT_bush_jobs_6 } AND = { has_country_flag = docut_admin_buchanan has_completed_focus = DOCUT_buchanan_jobs_6 } AND = { has_country_flag = docut_admin_clinton has_completed_focus = DOCUT_clinton_jobs_6 } AND = { has_country_flag = docut_admin_brown has_completed_focus = DOCUT_brown_jobs_6 } AND = { has_country_flag = docut_admin_perot has_completed_focus = DOCUT_perot_jobs_6 } } } localization_key = DOCUT_done }
+    text = { localization_key = DOCUT_pending }
+}
+
+defined_text = {
+    name = GetDocutTrackWorld
+    text = { trigger = { OR = { AND = { has_country_flag = docut_admin_bush has_completed_focus = DOCUT_bush_world_6 } AND = { has_country_flag = docut_admin_buchanan has_completed_focus = DOCUT_buchanan_world_6 } AND = { has_country_flag = docut_admin_clinton has_completed_focus = DOCUT_clinton_world_6 } AND = { has_country_flag = docut_admin_brown has_completed_focus = DOCUT_brown_world_6 } AND = { has_country_flag = docut_admin_perot has_completed_focus = DOCUT_perot_world_6 } } } localization_key = DOCUT_done }
+    text = { localization_key = DOCUT_pending }
+}
+
+defined_text = {
+    name = GetDocutTrackDefense
+    text = { trigger = { OR = { AND = { has_country_flag = docut_admin_bush has_completed_focus = DOCUT_bush_defense_6 } AND = { has_country_flag = docut_admin_buchanan has_completed_focus = DOCUT_buchanan_defense_6 } AND = { has_country_flag = docut_admin_clinton has_completed_focus = DOCUT_clinton_defense_6 } AND = { has_country_flag = docut_admin_brown has_completed_focus = DOCUT_brown_defense_6 } AND = { has_country_flag = docut_admin_perot has_completed_focus = DOCUT_perot_defense_6 } } } localization_key = DOCUT_done }
+    text = { localization_key = DOCUT_pending }
+}
+
+defined_text = {
+    name = GetDocutTrackHome
+    text = { trigger = { OR = { AND = { has_country_flag = docut_admin_bush has_completed_focus = DOCUT_bush_home_6 } AND = { has_country_flag = docut_admin_buchanan has_completed_focus = DOCUT_buchanan_home_6 } AND = { has_country_flag = docut_admin_clinton has_completed_focus = DOCUT_clinton_home_6 } AND = { has_country_flag = docut_admin_brown has_completed_focus = DOCUT_brown_home_6 } AND = { has_country_flag = docut_admin_perot has_completed_focus = DOCUT_perot_home_6 } } } localization_key = DOCUT_done }
+    text = { localization_key = DOCUT_pending }
+}
+
+defined_text = {
+    name = GetDocutMandate
+    text = { trigger = { has_country_flag = docus_mandate } localization_key = DOCUT_short }
+    text = { localization_key = DOCUT_long }
+}
+
+defined_text = {
+    name = GetDocutFunding
+    text = { trigger = { has_idea = DOCUT_shutdown } localization_key = DOCUT_shutdown }
+    text = { trigger = { has_idea = DOCUT_interim } localization_key = DOCUT_interim }
+    text = { trigger = { has_idea = DOCUT_opposition } localization_key = DOCUT_opposition }
+    text = { trigger = { has_idea = DOCUT_accord } localization_key = DOCUT_accord }
+    text = { trigger = { has_idea = DOCUT_arrears } localization_key = DOCUT_arrears }
+    text = { trigger = { has_idea = DOCUT_services } localization_key = DOCUT_services }
+    text = { localization_key = DOCUT_report_Funding }
+}
+
+defined_text = {
+    name = GetDocutFloor
+    text = { trigger = { date < 1994.11.8 } localization_key = DOCUT_floor_goal }
+    text = { localization_key = DOCUT_floor_result }
+}
+
+defined_text = {
+    name = GetDocutLabor
+    text = { trigger = { has_idea = DOCUT_jobless } localization_key = DOCUT_jobless }
+    text = { trigger = { has_idea = DOCUT_hiring } localization_key = DOCUT_hiring }
+    text = { trigger = { has_idea = DOCUT_recovery } localization_key = DOCUT_recovery }
+    text = { trigger = { has_idea = DOCUT_orders } localization_key = DOCUT_orders }
+    text = { localization_key = DOCUT_report_Labor }
+}
+
+defined_text = {
+    name = GetDocutBases
+    text = { trigger = { has_idea = DOCUT_drawdown } localization_key = DOCUT_drawdown }
+    text = { trigger = { has_idea = DOCUT_reskill } localization_key = DOCUT_reskill }
+    text = { trigger = { has_idea = DOCUT_conversion } localization_key = DOCUT_conversion }
+    text = { trigger = { has_idea = DOCUT_readiness } localization_key = DOCUT_readiness }
+    text = { localization_key = DOCUT_report_Bases }
+}
+
+defined_text = {
+    name = GetDocutCounty
+    text = { trigger = { has_idea = DOCUT_gap } localization_key = DOCUT_gap }
+    text = { trigger = { has_idea = DOCUT_wired } localization_key = DOCUT_wired }
+    text = { trigger = { has_idea = DOCUT_local } localization_key = DOCUT_local }
+    text = { localization_key = DOCUT_report_County }
+}

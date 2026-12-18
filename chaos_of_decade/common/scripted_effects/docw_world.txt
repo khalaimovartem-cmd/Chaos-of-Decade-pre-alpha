@@ -1,10 +1,11 @@
-# World events of 1991-1993 (see WORLD_EVENTS.md). Runs daily in the scope of the United States.
+# World events and US politics (see WORLD_EVENTS.md and USA_1992.md). Runs daily in the scope of the United States.
 
 docw_world_tick = {
     # January-February 1991: the Gulf War is played out (common/scripted_effects/docgulf_war.txt). Desert Storm
     # (docw.1) begins on 17 January if Iraq stays in Kuwait; the hundred hours (docw.2) come with the victory.
     docgulf_tick = yes
     docus_calendar = yes
+    if = { limit = { has_global_flag = docw_day_inauguration } docut_daily = yes }
     # April 1991, after a coalition victory: the uprisings in Iraq and the safe haven in the north.
     if = {
         limit = { NOT = { date < 1991.4.7 } has_global_flag = docgulf_victory NOT = { has_global_flag = docw_day_haven } }
@@ -183,12 +184,12 @@ docw_world_tick = {
         limit = { NOT = { date < 1993.12.8 } NOT = { has_global_flag = docw_day_nafta } }
         set_global_flag = docw_day_nafta
         if = {
-            limit = { has_country_flag = docus_won_bush }
+            limit = { has_country_flag = docut_admin_bush }
             every_country = { limit = { is_ai = no } news_event = { id = docus.6 } }
             add_political_power = 25
         }
         else_if = {
-            limit = { OR = { has_country_flag = docus_won_perot has_country_flag = docus_won_buchanan has_country_flag = docus_won_brown } }
+            limit = { OR = { has_country_flag = docut_admin_perot has_country_flag = docut_admin_buchanan has_country_flag = docut_admin_brown } }
             every_country = { limit = { is_ai = no } news_event = { id = docus.7 } }
             add_stability = 0.01
         }

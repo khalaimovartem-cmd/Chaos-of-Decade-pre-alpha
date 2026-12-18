@@ -1,0 +1,6 @@
+DOCUT_desk = {
+    allowed = { original_tag = USA }
+    visible = { docut_in_term = yes }
+    visible_when_empty = yes
+    priority = 145
+}

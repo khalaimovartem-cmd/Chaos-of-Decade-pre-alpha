@@ -1,0 +1,184 @@
+ideas = {
+    country = {
+        DOCUT_jobless = {
+            picture = DOCUT_jobless
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { stability_factor = -0.04 political_power_factor = -0.05 }
+        }
+        DOCUT_hiring = {
+            picture = DOCUT_hiring
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { production_speed_industrial_complex_factor = 0.02 }
+        }
+        DOCUT_recovery = {
+            picture = DOCUT_recovery
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { stability_factor = 0.03 production_speed_industrial_complex_factor = 0.04 }
+        }
+        DOCUT_drawdown = {
+            picture = DOCUT_drawdown
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { stability_factor = -0.02 industrial_capacity_factory = -0.03 }
+        }
+        DOCUT_reskill = {
+            picture = DOCUT_reskill
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { industrial_capacity_factory = -0.01 research_speed_factor = 0.01 }
+        }
+        DOCUT_conversion = {
+            picture = DOCUT_conversion
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { production_speed_buildings_factor = 0.04 research_speed_factor = 0.01 }
+        }
+        DOCUT_opposition = {
+            picture = DOCUT_opposition
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { political_power_factor = -0.10 }
+        }
+        DOCUT_accord = {
+            picture = DOCUT_accord
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.05 }
+        }
+        DOCUT_shutdown = {
+            picture = DOCUT_shutdown
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { political_power_factor = -0.15 stability_factor = -0.04 production_speed_buildings_factor = -0.08 }
+        }
+        DOCUT_reserve = {
+            picture = DOCUT_reserve
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = -0.03 }
+        }
+        DOCUT_gap = {
+            picture = DOCUT_gap
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { research_speed_factor = -0.03 }
+        }
+        DOCUT_wired = {
+            picture = DOCUT_wired
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { research_speed_factor = 0.04 }
+        }
+        DOCUT_interim = {
+            picture = DOCUT_interim
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { political_power_factor = -0.04 production_speed_buildings_factor = -0.02 }
+        }
+        DOCUT_arrears = {
+            picture = DOCUT_arrears
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = 0.05 }
+        }
+        DOCUT_local = {
+            picture = DOCUT_local
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { stability_factor = 0.02 political_power_factor = 0.04 }
+        }
+        DOCUT_shield = {
+            picture = DOCUT_shield
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { war_support_factor = 0.03 supply_consumption_factor = -0.03 }
+        }
+        DOCUT_flood = {
+            picture = DOCUT_flood
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { production_speed_buildings_factor = -0.08 supply_consumption_factor = 0.04 }
+        }
+        DOCUT_boats = {
+            picture = DOCUT_boats
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { stability_factor = 0.03 supply_consumption_factor = -0.03 }
+        }
+        DOCUT_peso = {
+            picture = DOCUT_peso
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { industrial_capacity_factory = -0.04 production_speed_industrial_complex_factor = -0.05 }
+        }
+        DOCUT_bridgecredit = {
+            picture = DOCUT_bridgecredit
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = 0.03 industrial_capacity_factory = 0.02 }
+        }
+        DOCUT_orders = {
+            picture = DOCUT_orders
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { industrial_capacity_factory = 0.04 production_factory_max_efficiency_factor = 0.02 }
+        }
+        DOCUT_readiness = {
+            picture = DOCUT_readiness
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { army_org_factor = 0.04 supply_consumption_factor = -0.02 }
+        }
+        DOCUT_talks = {
+            picture = DOCUT_talks
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.05 trade_opinion_factor = 0.05 }
+        }
+        DOCUT_services = {
+            picture = DOCUT_services
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { stability_factor = 0.02 production_speed_buildings_factor = 0.03 }
+        }
+        DOCUT_record = {
+            picture = DOCUT_record
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { political_power_factor = -0.03 }
+        }
+        DOCUT_legacy_bush = {
+            picture = DOCUT_legacy_bush
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.04 supply_consumption_factor = -0.03 }
+        }
+        DOCUT_legacy_buchanan = {
+            picture = DOCUT_legacy_buchanan
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { industrial_capacity_factory = 0.04 production_speed_arms_factory_factor = 0.03 }
+        }
+        DOCUT_legacy_clinton = {
+            picture = DOCUT_legacy_clinton
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { research_speed_factor = 0.02 production_speed_industrial_complex_factor = 0.04 }
+        }
+        DOCUT_legacy_brown = {
+            picture = DOCUT_legacy_brown
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { stability_factor = 0.03 production_speed_buildings_factor = 0.03 }
+        }
+        DOCUT_legacy_perot = {
+            picture = DOCUT_legacy_perot
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = -0.04 production_factory_max_efficiency_factor = 0.02 }
+        }
+    }
+}

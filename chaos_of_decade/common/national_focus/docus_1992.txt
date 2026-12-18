@@ -3,17 +3,18 @@ focus_tree = {
     country = { factor = 0 modifier = { add = 100 original_tag = USA } }
     default = no
     initial_show_position = { x = 10 y = 0 }
-    continuous_focus_position = { x = 50 y = 1550 }
+    continuous_focus_position = { x = 50 y = 970 }
 
     focus = {
         id = DOCUS_union
+        allow_branch = { NOT = { has_global_flag = docw_day_inauguration } }
         icon = GFX_goal_DOCUS_union
         x = 10
         y = 0
         cost = 2
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 40
@@ -28,8 +29,8 @@ focus_tree = {
         cost = 3
         prerequisite = { focus = DOCUS_union }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 12 }
         completion_reward = {
             add_political_power = 20 add_war_support = 0.02
@@ -44,8 +45,8 @@ focus_tree = {
         cost = 5
         prerequisite = { focus = DOCUS_mandate }
         available = { date < 1993.1.20 OR = { has_global_flag = docgulf_over has_global_flag = docgulf_peace NOT = { date < 1991.9.2 } } }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             if = {
@@ -68,8 +69,8 @@ focus_tree = {
         cost = 4
         prerequisite = { focus = DOCUS_desert }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.50 uses = 1 category = support_tech } navy_experience = 10
@@ -84,8 +85,8 @@ focus_tree = {
         cost = 5
         prerequisite = { focus = DOCUS_return }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_stability = 0.02 add_manpower = 15000
@@ -100,8 +101,8 @@ focus_tree = {
         cost = 3
         prerequisite = { focus = DOCUS_union }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 11 }
         completion_reward = {
             add_political_power = 35
@@ -116,8 +117,8 @@ focus_tree = {
         cost = 5
         prerequisite = { focus = DOCUS_recession }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 12 }
         completion_reward = {
             if = { limit = { has_idea = DOCUS_slump } remove_ideas = DOCUS_slump } add_stability = 0.01
@@ -132,8 +133,8 @@ focus_tree = {
         cost = 6
         prerequisite = { focus = DOCUS_jobs }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.50 uses = 1 category = construction_tech }
@@ -148,8 +149,8 @@ focus_tree = {
         cost = 5
         prerequisite = { focus = DOCUS_bridges }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_stability = 0.025
@@ -164,8 +165,8 @@ focus_tree = {
         cost = 6
         prerequisite = { focus = DOCUS_homes }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             if = { limit = { owns_state = 393 } 393 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 35 }
@@ -180,8 +181,8 @@ focus_tree = {
         cost = 4
         prerequisite = { focus = DOCUS_union }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 30
@@ -196,8 +197,8 @@ focus_tree = {
         cost = 4
         prerequisite = { focus = DOCUS_summit }
         available = { date < 1993.1.20 NOT = { date < 1991.5.1 } }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 25 add_stability = 0.01
@@ -212,8 +213,8 @@ focus_tree = {
         cost = 6
         prerequisite = { focus = DOCUS_treaty }
         available = { date < 1993.1.20 NOT = { date < 1991.9.1 } }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = -15 add_stability = 0.02 add_tech_bonus = { bonus = 0.35 uses = 1 category = decryption_tech }
@@ -228,8 +229,8 @@ focus_tree = {
         cost = 6
         prerequisite = { focus = DOCUS_threat }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.50 uses = 1 category = electronics } air_experience = 10
@@ -244,8 +245,8 @@ focus_tree = {
         cost = 6
         prerequisite = { focus = DOCUS_space }
         available = { date < 1993.1.20 NOT = { date < 1992.1.1 } }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             if = { limit = { has_global_flag = doc112_dissolved } add_political_power = 50 } else = { add_stability = 0.02 add_political_power = 20 }
@@ -260,8 +261,8 @@ focus_tree = {
         cost = 4
         prerequisite = { focus = DOCUS_union }
         available = { date < 1993.1.20 }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 45
@@ -276,8 +277,8 @@ focus_tree = {
         cost = 5
         prerequisite = { focus = DOCUS_congress }
         available = { date < 1993.1.20 NOT = { date < 1991.7.1 } }
-        cancel_if_invalid = no
-        continue_if_invalid = yes
+        cancel_if_invalid = yes
+        continue_if_invalid = no
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_stability = 0.025 add_political_power = -10
@@ -337,9 +338,10 @@ focus_tree = {
 
     focus = {
         id = DOCUS_oath
+        allow_branch = { has_global_flag = docw_day_inauguration }
         icon = GFX_goal_DOCUS_oath
         x = 10
-        y = 7
+        y = 0
         cost = 2
         available = { custom_trigger_tooltip = { tooltip = DOCUS_inaug_tt has_global_flag = docw_day_inauguration } }
         ai_will_do = { factor = 5 }
@@ -350,12 +352,14 @@ focus_tree = {
 
     focus = {
         id = DOCUS_second
+        allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_bush }
         icon = GFX_goal_DOCUS_second
-        x = 2
-        y = 8
+        x = 10
+        y = 1
         cost = 3
         prerequisite = { focus = DOCUS_oath }
-        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_bush has_country_flag = docus_won_bush } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 55
@@ -365,10 +369,12 @@ focus_tree = {
     focus = {
         id = DOCUS_capital
         icon = GFX_goal_DOCUS_capital
-        x = 1
-        y = 9
+        x = 9
+        y = 2
         cost = 6
         prerequisite = { focus = DOCUS_second }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.50 uses = 1 category = industry }
@@ -378,10 +384,12 @@ focus_tree = {
     focus = {
         id = DOCUS_exports
         icon = GFX_goal_DOCUS_exports
-        x = 1
-        y = 10
+        x = 9
+        y = 3
         cost = 7
         prerequisite = { focus = DOCUS_capital }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             if = { limit = { owns_state = 366 } 366 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { add_political_power = 35 }
@@ -391,10 +399,12 @@ focus_tree = {
     focus = {
         id = DOCUS_schools
         icon = GFX_goal_DOCUS_schools
-        x = 3
-        y = 9
+        x = 11
+        y = 2
         cost = 5
         prerequisite = { focus = DOCUS_second }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.50 uses = 1 category = computing_tech }
@@ -404,10 +414,12 @@ focus_tree = {
     focus = {
         id = DOCUS_nato
         icon = GFX_goal_DOCUS_nato
-        x = 3
-        y = 10
+        x = 11
+        y = 3
         cost = 6
         prerequisite = { focus = DOCUS_schools }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             army_experience = 15 navy_experience = 15
@@ -417,10 +429,12 @@ focus_tree = {
     focus = {
         id = DOCUS_wings
         icon = GFX_goal_DOCUS_wings
-        x = 3
-        y = 11
+        x = 11
+        y = 4
         cost = 6
         prerequisite = { focus = DOCUS_nato }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.50 uses = 1 category = light_fighter } air_experience = 20
@@ -430,11 +444,13 @@ focus_tree = {
     focus = {
         id = DOCUS_partners
         icon = GFX_goal_DOCUS_partners
-        x = 2
-        y = 12
+        x = 10
+        y = 5
         cost = 7
         prerequisite = { focus = DOCUS_exports }
         prerequisite = { focus = DOCUS_wings }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_stability = 0.025 add_war_support = 0.02
@@ -443,12 +459,14 @@ focus_tree = {
 
     focus = {
         id = DOCUS_bell
+        allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_buchanan }
         icon = GFX_goal_DOCUS_bell
-        x = 6
-        y = 8
+        x = 10
+        y = 1
         cost = 3
         prerequisite = { focus = DOCUS_oath }
-        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_buchanan has_country_flag = docus_won_buchanan } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 45 add_war_support = 0.02
@@ -458,10 +476,12 @@ focus_tree = {
     focus = {
         id = DOCUS_iron
         icon = GFX_goal_DOCUS_iron
-        x = 5
-        y = 9
+        x = 9
+        y = 2
         cost = 6
         prerequisite = { focus = DOCUS_bell }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             if = { limit = { owns_state = 360 } 360 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { add_political_power = 35 }
@@ -471,10 +491,12 @@ focus_tree = {
     focus = {
         id = DOCUS_farm
         icon = GFX_goal_DOCUS_farm
-        x = 5
-        y = 10
+        x = 9
+        y = 3
         cost = 7
         prerequisite = { focus = DOCUS_iron }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = -15 add_stability = 0.03
@@ -484,10 +506,12 @@ focus_tree = {
     focus = {
         id = DOCUS_judges
         icon = GFX_goal_DOCUS_judges
-        x = 7
-        y = 9
+        x = 11
+        y = 2
         cost = 5
         prerequisite = { focus = DOCUS_bell }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 55
@@ -497,10 +521,12 @@ focus_tree = {
     focus = {
         id = DOCUS_counties
         icon = GFX_goal_DOCUS_counties
-        x = 7
-        y = 10
+        x = 11
+        y = 3
         cost = 6
         prerequisite = { focus = DOCUS_judges }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_stability = 0.02
@@ -510,10 +536,12 @@ focus_tree = {
     focus = {
         id = DOCUS_ports
         icon = GFX_goal_DOCUS_ports
-        x = 7
-        y = 11
+        x = 11
+        y = 4
         cost = 6
         prerequisite = { focus = DOCUS_counties }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.50 uses = 1 category = computing_tech }
@@ -523,11 +551,13 @@ focus_tree = {
     focus = {
         id = DOCUS_beacon
         icon = GFX_goal_DOCUS_beacon
-        x = 6
-        y = 12
+        x = 10
+        y = 5
         cost = 7
         prerequisite = { focus = DOCUS_farm }
         prerequisite = { focus = DOCUS_ports }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             if = { limit = { owns_state = 362 } 362 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { add_political_power = 35 } navy_experience = 20
@@ -536,12 +566,14 @@ focus_tree = {
 
     focus = {
         id = DOCUS_rock
+        allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_clinton }
         icon = GFX_goal_DOCUS_rock
         x = 10
-        y = 8
+        y = 1
         cost = 3
         prerequisite = { focus = DOCUS_oath }
-        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_clinton has_country_flag = docus_won_clinton } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 55
@@ -552,9 +584,11 @@ focus_tree = {
         id = DOCUS_budget
         icon = GFX_goal_DOCUS_budget
         x = 9
-        y = 9
+        y = 2
         cost = 6
         prerequisite = { focus = DOCUS_rock }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 35 add_tech_bonus = { bonus = 0.35 uses = 1 category = industry }
@@ -565,9 +599,11 @@ focus_tree = {
         id = DOCUS_health
         icon = GFX_goal_DOCUS_health
         x = 9
-        y = 10
+        y = 3
         cost = 7
         prerequisite = { focus = DOCUS_budget }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = -25 add_stability = 0.04
@@ -578,9 +614,11 @@ focus_tree = {
         id = DOCUS_leave
         icon = GFX_goal_DOCUS_leave
         x = 11
-        y = 9
+        y = 2
         cost = 5
         prerequisite = { focus = DOCUS_rock }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_stability = 0.025
@@ -591,9 +629,11 @@ focus_tree = {
         id = DOCUS_cities
         icon = GFX_goal_DOCUS_cities
         x = 11
-        y = 10
+        y = 3
         cost = 6
         prerequisite = { focus = DOCUS_leave }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             if = { limit = { owns_state = 361 } 361 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 35 }
@@ -604,9 +644,11 @@ focus_tree = {
         id = DOCUS_net
         icon = GFX_goal_DOCUS_net
         x = 11
-        y = 11
+        y = 4
         cost = 6
         prerequisite = { focus = DOCUS_cities }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.75 uses = 1 category = computing_tech }
@@ -617,10 +659,12 @@ focus_tree = {
         id = DOCUS_service
         icon = GFX_goal_DOCUS_service
         x = 10
-        y = 12
+        y = 5
         cost = 7
         prerequisite = { focus = DOCUS_health }
         prerequisite = { focus = DOCUS_net }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_manpower = 20000 add_stability = 0.02
@@ -629,12 +673,14 @@ focus_tree = {
 
     focus = {
         id = DOCUS_bear
+        allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_brown }
         icon = GFX_goal_DOCUS_bear
-        x = 14
-        y = 8
+        x = 10
+        y = 1
         cost = 3
         prerequisite = { focus = DOCUS_oath }
-        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_brown has_country_flag = docus_won_brown } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 40 add_stability = 0.01
@@ -644,10 +690,12 @@ focus_tree = {
     focus = {
         id = DOCUS_donors
         icon = GFX_goal_DOCUS_donors
-        x = 13
-        y = 9
+        x = 9
+        y = 2
         cost = 6
         prerequisite = { focus = DOCUS_bear }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = -15 add_stability = 0.03
@@ -657,10 +705,12 @@ focus_tree = {
     focus = {
         id = DOCUS_hotline
         icon = GFX_goal_DOCUS_hotline
-        x = 13
-        y = 10
+        x = 9
+        y = 3
         cost = 7
         prerequisite = { focus = DOCUS_donors }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 45
@@ -670,10 +720,12 @@ focus_tree = {
     focus = {
         id = DOCUS_solar
         icon = GFX_goal_DOCUS_solar
-        x = 15
-        y = 9
+        x = 11
+        y = 2
         cost = 5
         prerequisite = { focus = DOCUS_bear }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.50 uses = 1 category = electronics }
@@ -683,10 +735,12 @@ focus_tree = {
     focus = {
         id = DOCUS_forests
         icon = GFX_goal_DOCUS_forests
-        x = 15
-        y = 10
+        x = 11
+        y = 3
         cost = 6
         prerequisite = { focus = DOCUS_solar }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_stability = 0.015 add_tech_bonus = { bonus = 0.35 uses = 1 category = construction_tech }
@@ -696,10 +750,12 @@ focus_tree = {
     focus = {
         id = DOCUS_local
         icon = GFX_goal_DOCUS_local
-        x = 15
-        y = 11
+        x = 11
+        y = 4
         cost = 6
         prerequisite = { focus = DOCUS_forests }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 40 add_stability = 0.01
@@ -709,11 +765,13 @@ focus_tree = {
     focus = {
         id = DOCUS_wind
         icon = GFX_goal_DOCUS_wind
-        x = 14
-        y = 12
+        x = 10
+        y = 5
         cost = 7
         prerequisite = { focus = DOCUS_hotline }
         prerequisite = { focus = DOCUS_local }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             if = { limit = { owns_state = 378 } 378 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 35 }
@@ -722,12 +780,14 @@ focus_tree = {
 
     focus = {
         id = DOCUS_texas
+        allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_perot }
         icon = GFX_goal_DOCUS_texas
-        x = 18
-        y = 8
+        x = 10
+        y = 1
         cost = 3
         prerequisite = { focus = DOCUS_oath }
-        available = { custom_trigger_tooltip = { tooltip = DOCUS_win_perot has_country_flag = docus_won_perot } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 65
@@ -737,10 +797,12 @@ focus_tree = {
     focus = {
         id = DOCUS_audit
         icon = GFX_goal_DOCUS_audit
-        x = 17
-        y = 9
+        x = 9
+        y = 2
         cost = 6
         prerequisite = { focus = DOCUS_texas }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_political_power = 35 add_stability = 0.01
@@ -750,10 +812,12 @@ focus_tree = {
     focus = {
         id = DOCUS_growth
         icon = GFX_goal_DOCUS_growth
-        x = 17
-        y = 10
+        x = 9
+        y = 3
         cost = 7
         prerequisite = { focus = DOCUS_audit }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.75 uses = 1 category = industry }
@@ -763,10 +827,12 @@ focus_tree = {
     focus = {
         id = DOCUS_trucks
         icon = GFX_goal_DOCUS_trucks
-        x = 19
-        y = 9
+        x = 11
+        y = 2
         cost = 5
         prerequisite = { focus = DOCUS_texas }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.50 uses = 1 category = motorized_equipment } add_stability = 0.01
@@ -776,10 +842,12 @@ focus_tree = {
     focus = {
         id = DOCUS_forum
         icon = GFX_goal_DOCUS_forum
-        x = 19
-        y = 10
+        x = 11
+        y = 3
         cost = 6
         prerequisite = { focus = DOCUS_trucks }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_stability = 0.025
@@ -789,10 +857,12 @@ focus_tree = {
     focus = {
         id = DOCUS_chip
         icon = GFX_goal_DOCUS_chip
-        x = 19
-        y = 11
+        x = 11
+        y = 4
         cost = 6
         prerequisite = { focus = DOCUS_forum }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             add_tech_bonus = { bonus = 0.75 uses = 1 category = computing_tech }
@@ -802,14 +872,1999 @@ focus_tree = {
     focus = {
         id = DOCUS_vault
         icon = GFX_goal_DOCUS_vault
-        x = 18
-        y = 12
+        x = 10
+        y = 5
         cost = 7
         prerequisite = { focus = DOCUS_growth }
         prerequisite = { focus = DOCUS_chip }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
         ai_will_do = { factor = 5 }
         completion_reward = {
             if = { limit = { owns_state = 375 } 375 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 35 } add_political_power = 20
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_jobs_1
+        icon = GFX_goal_DOCUT_bush_jobs_1
+        x = 2
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_second }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = construction_tech }
+            add_political_power = 15
+            if = { limit = { has_idea = DOCUT_jobless } swap_ideas = { remove_idea = DOCUT_jobless add_idea = DOCUT_hiring } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_jobs_2
+        icon = GFX_goal_DOCUT_bush_jobs_2
+        x = 2
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_bush_jobs_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = docut.100 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_jobs_3
+        icon = GFX_goal_DOCUT_bush_jobs_3
+        x = 1
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = industry }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_jobs_4
+        icon = GFX_goal_DOCUT_bush_jobs_4
+        x = 3
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { owns_state = 375 } 375 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_jobs_5
+        icon = GFX_goal_DOCUT_bush_jobs_5
+        x = 2
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_jobs_3 }
+        prerequisite = { focus = DOCUT_bush_jobs_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = air_equipment }
+            air_experience = 10
+            custom_effect_tooltip = DOCUT_bush_jobs_result_tt
+            hidden_effect = { docut_finish_jobs = yes if = { limit = { has_country_flag = docut_bush_jobs_a } add_ideas = DOCUT_recovery } else = { add_ideas = DOCUT_orders } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_jobs_6
+        icon = GFX_goal_DOCUT_bush_jobs_6
+        x = 2
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_jobs_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = KOR } KOR = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.101 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_world_1
+        icon = GFX_goal_DOCUT_bush_world_1
+        x = 6
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_second }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 20
+            if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_world_2
+        icon = GFX_goal_DOCUT_bush_world_2
+        x = 6
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_bush_world_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            if = { limit = { country_exists = POL } POL = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            country_event = { id = docut.102 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_world_3
+        icon = GFX_goal_DOCUT_bush_world_3
+        x = 5
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            air_experience = 15
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = support_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_world_4
+        icon = GFX_goal_DOCUT_bush_world_4
+        x = 7
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { country_exists = ISR } ISR = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = EGY } EGY = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_world_5
+        icon = GFX_goal_DOCUT_bush_world_5
+        x = 6
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_world_3 }
+        prerequisite = { focus = DOCUT_bush_world_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = FRA } FRA = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_political_power = 15
+            custom_effect_tooltip = DOCUT_bush_world_result_tt
+            hidden_effect = { docut_finish_world = yes if = { limit = { has_country_flag = docut_bush_world_a } add_ideas = DOCUT_talks } else = { add_ideas = DOCUT_shield } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_world_6
+        icon = GFX_goal_DOCUT_bush_world_6
+        x = 6
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_world_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_political_power = 40
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.103 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_defense_1
+        icon = GFX_goal_DOCUT_bush_defense_1
+        x = 14
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_second }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            army_experience = 15
+            if = { limit = { has_idea = DOCUT_drawdown } swap_ideas = { remove_idea = DOCUT_drawdown add_idea = DOCUT_reskill } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_defense_2
+        icon = GFX_goal_DOCUT_bush_defense_2
+        x = 14
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_bush_defense_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            navy_experience = 15
+            country_event = { id = docut.104 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_defense_3
+        icon = GFX_goal_DOCUT_bush_defense_3
+        x = 13
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = electronics }
+            army_experience = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_defense_4
+        icon = GFX_goal_DOCUT_bush_defense_4
+        x = 15
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            air_experience = 20
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_defense_5
+        icon = GFX_goal_DOCUT_bush_defense_5
+        x = 14
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_defense_3 }
+        prerequisite = { focus = DOCUT_bush_defense_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { owns_state = 362 } 362 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+            custom_effect_tooltip = DOCUT_bush_defense_result_tt
+            hidden_effect = { docut_finish_defense = yes if = { limit = { has_country_flag = docut_bush_defense_a } add_ideas = DOCUT_conversion } else = { add_ideas = DOCUT_readiness } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_defense_6
+        icon = GFX_goal_DOCUT_bush_defense_6
+        x = 14
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_defense_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = cv_tech }
+            navy_experience = 15
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.105 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_home_1
+        icon = GFX_goal_DOCUT_bush_home_1
+        x = 18
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_second }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_home_2
+        icon = GFX_goal_DOCUT_bush_home_2
+        x = 18
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_bush_home_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = docut.106 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_home_3
+        icon = GFX_goal_DOCUT_bush_home_3
+        x = 17
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = motorized_equipment }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_home_4
+        icon = GFX_goal_DOCUT_bush_home_4
+        x = 19
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_manpower = 8000
+            add_political_power = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_home_5
+        icon = GFX_goal_DOCUT_bush_home_5
+        x = 18
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_home_3 }
+        prerequisite = { focus = DOCUT_bush_home_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_stability = 0.01
+            add_political_power = 15
+            custom_effect_tooltip = DOCUT_bush_home_result_tt
+            hidden_effect = { docut_finish_home = yes if = { limit = { has_country_flag = docut_bush_home_a } add_ideas = DOCUT_wired } else = { add_ideas = DOCUT_local } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_bush_home_6
+        icon = GFX_goal_DOCUT_bush_home_6
+        x = 18
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_bush_home_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_stability = 0.02
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.107 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_jobs_1
+        icon = GFX_goal_DOCUT_buchanan_jobs_1
+        x = 2
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_bell }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = industry }
+            if = { limit = { has_idea = DOCUT_jobless } swap_ideas = { remove_idea = DOCUT_jobless add_idea = DOCUT_hiring } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_jobs_2
+        icon = GFX_goal_DOCUT_buchanan_jobs_2
+        x = 2
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_buchanan_jobs_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 30
+            country_event = { id = docut.108 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_jobs_3
+        icon = GFX_goal_DOCUT_buchanan_jobs_3
+        x = 1
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { owns_state = 363 } 363 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_jobs_4
+        icon = GFX_goal_DOCUT_buchanan_jobs_4
+        x = 3
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = motorized_equipment }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_jobs_5
+        icon = GFX_goal_DOCUT_buchanan_jobs_5
+        x = 2
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_jobs_3 }
+        prerequisite = { focus = DOCUT_buchanan_jobs_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { owns_state = 364 } 364 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+            custom_effect_tooltip = DOCUT_buchanan_jobs_result_tt
+            hidden_effect = { docut_finish_jobs = yes if = { limit = { has_country_flag = docut_buchanan_jobs_a } add_ideas = DOCUT_recovery } else = { add_ideas = DOCUT_orders } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_jobs_6
+        icon = GFX_goal_DOCUT_buchanan_jobs_6
+        x = 2
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_jobs_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_stability = 0.02
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.109 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_world_1
+        icon = GFX_goal_DOCUT_buchanan_world_1
+        x = 6
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_bell }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 25
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_world_2
+        icon = GFX_goal_DOCUT_buchanan_world_2
+        x = 6
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_buchanan_world_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            navy_experience = 10
+            country_event = { id = docut.110 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_world_3
+        icon = GFX_goal_DOCUT_buchanan_world_3
+        x = 5
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_political_power = 20
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_world_4
+        icon = GFX_goal_DOCUT_buchanan_world_4
+        x = 7
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = KOR } KOR = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_world_5
+        icon = GFX_goal_DOCUT_buchanan_world_5
+        x = 6
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_world_3 }
+        prerequisite = { focus = DOCUT_buchanan_world_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            custom_effect_tooltip = DOCUT_buchanan_world_result_tt
+            hidden_effect = { docut_finish_world = yes if = { limit = { has_country_flag = docut_buchanan_world_a } add_ideas = DOCUT_talks } else = { add_ideas = DOCUT_shield } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_world_6
+        icon = GFX_goal_DOCUT_buchanan_world_6
+        x = 6
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_world_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_political_power = 45
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.111 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_defense_1
+        icon = GFX_goal_DOCUT_buchanan_defense_1
+        x = 14
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_bell }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_manpower = 12000
+            if = { limit = { has_idea = DOCUT_drawdown } swap_ideas = { remove_idea = DOCUT_drawdown add_idea = DOCUT_reskill } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_defense_2
+        icon = GFX_goal_DOCUT_buchanan_defense_2
+        x = 14
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_buchanan_defense_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            army_experience = 15
+            country_event = { id = docut.112 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_defense_3
+        icon = GFX_goal_DOCUT_buchanan_defense_3
+        x = 13
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = armor }
+            army_experience = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_defense_4
+        icon = GFX_goal_DOCUT_buchanan_defense_4
+        x = 15
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { owns_state = 357 } 357 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_defense_5
+        icon = GFX_goal_DOCUT_buchanan_defense_5
+        x = 14
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_defense_3 }
+        prerequisite = { focus = DOCUT_buchanan_defense_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = radar_tech }
+            if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            custom_effect_tooltip = DOCUT_buchanan_defense_result_tt
+            hidden_effect = { docut_finish_defense = yes if = { limit = { has_country_flag = docut_buchanan_defense_a } add_ideas = DOCUT_conversion } else = { add_ideas = DOCUT_readiness } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_defense_6
+        icon = GFX_goal_DOCUT_buchanan_defense_6
+        x = 14
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_defense_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            army_experience = 25
+            add_war_support = 0.02
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.113 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_home_1
+        icon = GFX_goal_DOCUT_buchanan_home_1
+        x = 18
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_bell }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 20
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_home_2
+        icon = GFX_goal_DOCUT_buchanan_home_2
+        x = 18
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_buchanan_home_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_stability = 0.01
+            country_event = { id = docut.114 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_home_3
+        icon = GFX_goal_DOCUT_buchanan_home_3
+        x = 17
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_manpower = 6000
+            add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_home_4
+        icon = GFX_goal_DOCUT_buchanan_home_4
+        x = 19
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = electronics }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_home_5
+        icon = GFX_goal_DOCUT_buchanan_home_5
+        x = 18
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_home_3 }
+        prerequisite = { focus = DOCUT_buchanan_home_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 30
+            custom_effect_tooltip = DOCUT_buchanan_home_result_tt
+            hidden_effect = { docut_finish_home = yes if = { limit = { has_country_flag = docut_buchanan_home_a } add_ideas = DOCUT_wired } else = { add_ideas = DOCUT_local } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_buchanan_home_6
+        icon = GFX_goal_DOCUT_buchanan_home_6
+        x = 18
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_buchanan_home_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_stability = 0.02
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.115 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_jobs_1
+        icon = GFX_goal_DOCUT_clinton_jobs_1
+        x = 2
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_rock }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 30
+            if = { limit = { has_idea = DOCUT_jobless } swap_ideas = { remove_idea = DOCUT_jobless add_idea = DOCUT_hiring } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_jobs_2
+        icon = GFX_goal_DOCUT_clinton_jobs_2
+        x = 2
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_clinton_jobs_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 20
+            country_event = { id = docut.116 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_jobs_3
+        icon = GFX_goal_DOCUT_clinton_jobs_3
+        x = 1
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { owns_state = 395 } 395 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_jobs_4
+        icon = GFX_goal_DOCUT_clinton_jobs_4
+        x = 3
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = computing_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_jobs_5
+        icon = GFX_goal_DOCUT_clinton_jobs_5
+        x = 2
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_jobs_3 }
+        prerequisite = { focus = DOCUT_clinton_jobs_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = electronics }
+            custom_effect_tooltip = DOCUT_clinton_jobs_result_tt
+            hidden_effect = { docut_finish_jobs = yes if = { limit = { has_country_flag = docut_clinton_jobs_a } add_ideas = DOCUT_recovery } else = { add_ideas = DOCUT_orders } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_jobs_6
+        icon = GFX_goal_DOCUT_clinton_jobs_6
+        x = 2
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_jobs_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_stability = 0.02
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.117 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_world_1
+        icon = GFX_goal_DOCUT_clinton_world_1
+        x = 6
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_rock }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { country_exists = POL } POL = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = HUN } HUN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_world_2
+        icon = GFX_goal_DOCUT_clinton_world_2
+        x = 6
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_clinton_world_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            if = { limit = { country_exists = KOR } KOR = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_political_power = 15
+            country_event = { id = docut.118 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_world_3
+        icon = GFX_goal_DOCUT_clinton_world_3
+        x = 5
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { country_exists = POL } POL = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            army_experience = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_world_4
+        icon = GFX_goal_DOCUT_clinton_world_4
+        x = 7
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { country_exists = HAI } HAI = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_political_power = 20
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_world_5
+        icon = GFX_goal_DOCUT_clinton_world_5
+        x = 6
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_world_3 }
+        prerequisite = { focus = DOCUT_clinton_world_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { country_exists = BOS } BOS = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = support_tech }
+            custom_effect_tooltip = DOCUT_clinton_world_result_tt
+            hidden_effect = { docut_finish_world = yes if = { limit = { has_country_flag = docut_clinton_world_a } add_ideas = DOCUT_talks } else = { add_ideas = DOCUT_shield } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_world_6
+        icon = GFX_goal_DOCUT_clinton_world_6
+        x = 6
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_world_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            if = { limit = { country_exists = FRA } FRA = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_political_power = 15
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.119 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_defense_1
+        icon = GFX_goal_DOCUT_clinton_defense_1
+        x = 14
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_rock }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            army_experience = 20
+            if = { limit = { has_idea = DOCUT_drawdown } swap_ideas = { remove_idea = DOCUT_drawdown add_idea = DOCUT_reskill } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_defense_2
+        icon = GFX_goal_DOCUT_clinton_defense_2
+        x = 14
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_clinton_defense_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            air_experience = 15
+            country_event = { id = docut.120 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_defense_3
+        icon = GFX_goal_DOCUT_clinton_defense_3
+        x = 13
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = radar_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_defense_4
+        icon = GFX_goal_DOCUT_clinton_defense_4
+        x = 15
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = dd_tech }
+            navy_experience = 15
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_defense_5
+        icon = GFX_goal_DOCUT_clinton_defense_5
+        x = 14
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_defense_3 }
+        prerequisite = { focus = DOCUT_clinton_defense_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            army_experience = 15
+            add_political_power = 15
+            custom_effect_tooltip = DOCUT_clinton_defense_result_tt
+            hidden_effect = { docut_finish_defense = yes if = { limit = { has_country_flag = docut_clinton_defense_a } add_ideas = DOCUT_conversion } else = { add_ideas = DOCUT_readiness } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_defense_6
+        icon = GFX_goal_DOCUT_clinton_defense_6
+        x = 14
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_defense_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            navy_experience = 10
+            army_experience = 15
+            air_experience = 10
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.121 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_home_1
+        icon = GFX_goal_DOCUT_clinton_home_1
+        x = 18
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_rock }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_stability = 0.01
+            add_political_power = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_home_2
+        icon = GFX_goal_DOCUT_clinton_home_2
+        x = 18
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_clinton_home_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = docut.122 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_home_3
+        icon = GFX_goal_DOCUT_clinton_home_3
+        x = 17
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = computing_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_home_4
+        icon = GFX_goal_DOCUT_clinton_home_4
+        x = 19
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_home_5
+        icon = GFX_goal_DOCUT_clinton_home_5
+        x = 18
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_home_3 }
+        prerequisite = { focus = DOCUT_clinton_home_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_manpower = 9000
+            add_political_power = 15
+            custom_effect_tooltip = DOCUT_clinton_home_result_tt
+            hidden_effect = { docut_finish_home = yes if = { limit = { has_country_flag = docut_clinton_home_a } add_ideas = DOCUT_wired } else = { add_ideas = DOCUT_local } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_clinton_home_6
+        icon = GFX_goal_DOCUT_clinton_home_6
+        x = 18
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_clinton_home_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_stability = 0.02
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.123 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_jobs_1
+        icon = GFX_goal_DOCUT_brown_jobs_1
+        x = 2
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_bear }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = excavation_tech }
+            if = { limit = { has_idea = DOCUT_jobless } swap_ideas = { remove_idea = DOCUT_jobless add_idea = DOCUT_hiring } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_jobs_2
+        icon = GFX_goal_DOCUT_brown_jobs_2
+        x = 2
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_brown_jobs_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = docut.124 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_jobs_3
+        icon = GFX_goal_DOCUT_brown_jobs_3
+        x = 1
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = construction_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_jobs_4
+        icon = GFX_goal_DOCUT_brown_jobs_4
+        x = 3
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = electronics }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_jobs_5
+        icon = GFX_goal_DOCUT_brown_jobs_5
+        x = 2
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_jobs_3 }
+        prerequisite = { focus = DOCUT_brown_jobs_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = motorized_equipment }
+            custom_effect_tooltip = DOCUT_brown_jobs_result_tt
+            hidden_effect = { docut_finish_jobs = yes if = { limit = { has_country_flag = docut_brown_jobs_a } add_ideas = DOCUT_recovery } else = { add_ideas = DOCUT_orders } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_jobs_6
+        icon = GFX_goal_DOCUT_brown_jobs_6
+        x = 2
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_jobs_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            if = { limit = { owns_state = 385 } 385 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.125 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_world_1
+        icon = GFX_goal_DOCUT_brown_world_1
+        x = 6
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_bear }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_world_2
+        icon = GFX_goal_DOCUT_brown_world_2
+        x = 6
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_brown_world_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = docut.126 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_world_3
+        icon = GFX_goal_DOCUT_brown_world_3
+        x = 5
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { country_exists = MEX } MEX = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_stability = 0.01
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_world_4
+        icon = GFX_goal_DOCUT_brown_world_4
+        x = 7
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = DEN } DEN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_world_5
+        icon = GFX_goal_DOCUT_brown_world_5
+        x = 6
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_world_3 }
+        prerequisite = { focus = DOCUT_brown_world_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { country_exists = BRA } BRA = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_political_power = 15
+            custom_effect_tooltip = DOCUT_brown_world_result_tt
+            hidden_effect = { docut_finish_world = yes if = { limit = { has_country_flag = docut_brown_world_a } add_ideas = DOCUT_talks } else = { add_ideas = DOCUT_shield } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_world_6
+        icon = GFX_goal_DOCUT_brown_world_6
+        x = 6
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_world_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            if = { limit = { country_exists = NZL } NZL = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = AST } AST = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_political_power = 20
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.127 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_defense_1
+        icon = GFX_goal_DOCUT_brown_defense_1
+        x = 14
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_bear }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 20
+            if = { limit = { has_idea = DOCUT_drawdown } swap_ideas = { remove_idea = DOCUT_drawdown add_idea = DOCUT_reskill } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_defense_2
+        icon = GFX_goal_DOCUT_brown_defense_2
+        x = 14
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_brown_defense_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 20
+            country_event = { id = docut.128 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_defense_3
+        icon = GFX_goal_DOCUT_brown_defense_3
+        x = 13
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = air_equipment }
+            air_experience = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_defense_4
+        icon = GFX_goal_DOCUT_brown_defense_4
+        x = 15
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = radar_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_defense_5
+        icon = GFX_goal_DOCUT_brown_defense_5
+        x = 14
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_defense_3 }
+        prerequisite = { focus = DOCUT_brown_defense_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            air_experience = 20
+            add_manpower = 5000
+            custom_effect_tooltip = DOCUT_brown_defense_result_tt
+            hidden_effect = { docut_finish_defense = yes if = { limit = { has_country_flag = docut_brown_defense_a } add_ideas = DOCUT_conversion } else = { add_ideas = DOCUT_readiness } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_defense_6
+        icon = GFX_goal_DOCUT_brown_defense_6
+        x = 14
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_defense_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            if = { limit = { owns_state = 378 } 378 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.129 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_home_1
+        icon = GFX_goal_DOCUT_brown_home_1
+        x = 18
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_bear }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 25
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_home_2
+        icon = GFX_goal_DOCUT_brown_home_2
+        x = 18
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_brown_home_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_stability = 0.01
+            country_event = { id = docut.130 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_home_3
+        icon = GFX_goal_DOCUT_brown_home_3
+        x = 17
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_political_power = 25
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_home_4
+        icon = GFX_goal_DOCUT_brown_home_4
+        x = 19
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_stability = 0.01
+            add_political_power = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_home_5
+        icon = GFX_goal_DOCUT_brown_home_5
+        x = 18
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_home_3 }
+        prerequisite = { focus = DOCUT_brown_home_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 30
+            custom_effect_tooltip = DOCUT_brown_home_result_tt
+            hidden_effect = { docut_finish_home = yes if = { limit = { has_country_flag = docut_brown_home_a } add_ideas = DOCUT_wired } else = { add_ideas = DOCUT_local } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_brown_home_6
+        icon = GFX_goal_DOCUT_brown_home_6
+        x = 18
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_brown_home_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_stability = 0.02
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.131 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_jobs_1
+        icon = GFX_goal_DOCUT_perot_jobs_1
+        x = 2
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_texas }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 30
+            if = { limit = { has_idea = DOCUT_jobless } swap_ideas = { remove_idea = DOCUT_jobless add_idea = DOCUT_hiring } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_jobs_2
+        icon = GFX_goal_DOCUT_perot_jobs_2
+        x = 2
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_perot_jobs_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = docut.132 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_jobs_3
+        icon = GFX_goal_DOCUT_perot_jobs_3
+        x = 1
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_political_power = 30
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_jobs_4
+        icon = GFX_goal_DOCUT_perot_jobs_4
+        x = 3
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_jobs_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = industry }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_jobs_5
+        icon = GFX_goal_DOCUT_perot_jobs_5
+        x = 2
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_jobs_3 }
+        prerequisite = { focus = DOCUT_perot_jobs_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = support_tech }
+            custom_effect_tooltip = DOCUT_perot_jobs_result_tt
+            hidden_effect = { docut_finish_jobs = yes if = { limit = { has_country_flag = docut_perot_jobs_a } add_ideas = DOCUT_recovery } else = { add_ideas = DOCUT_orders } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_jobs_6
+        icon = GFX_goal_DOCUT_perot_jobs_6
+        x = 2
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_jobs_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            if = { limit = { owns_state = 375 } 375 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.133 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_world_1
+        icon = GFX_goal_DOCUT_perot_world_1
+        x = 6
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_texas }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_political_power = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_world_2
+        icon = GFX_goal_DOCUT_perot_world_2
+        x = 6
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_perot_world_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 25
+            country_event = { id = docut.134 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_world_3
+        icon = GFX_goal_DOCUT_perot_world_3
+        x = 5
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            if = { limit = { country_exists = KOR } KOR = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_world_4
+        icon = GFX_goal_DOCUT_perot_world_4
+        x = 7
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_world_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = electronics }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_world_5
+        icon = GFX_goal_DOCUT_perot_world_5
+        x = 6
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_world_3 }
+        prerequisite = { focus = DOCUT_perot_world_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+            add_political_power = 20
+            custom_effect_tooltip = DOCUT_perot_world_result_tt
+            hidden_effect = { docut_finish_world = yes if = { limit = { has_country_flag = docut_perot_world_a } add_ideas = DOCUT_talks } else = { add_ideas = DOCUT_shield } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_world_6
+        icon = GFX_goal_DOCUT_perot_world_6
+        x = 6
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_world_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_stability = 0.02
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.135 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_defense_1
+        icon = GFX_goal_DOCUT_perot_defense_1
+        x = 14
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_texas }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_war_support = 0.02
+            add_political_power = 10
+            if = { limit = { has_idea = DOCUT_drawdown } swap_ideas = { remove_idea = DOCUT_drawdown add_idea = DOCUT_reskill } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_defense_2
+        icon = GFX_goal_DOCUT_perot_defense_2
+        x = 14
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_perot_defense_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            air_experience = 15
+            country_event = { id = docut.136 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_defense_3
+        icon = GFX_goal_DOCUT_perot_defense_3
+        x = 13
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = support_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_defense_4
+        icon = GFX_goal_DOCUT_perot_defense_4
+        x = 15
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_defense_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = motorized_equipment }
+            army_experience = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_defense_5
+        icon = GFX_goal_DOCUT_perot_defense_5
+        x = 14
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_defense_3 }
+        prerequisite = { focus = DOCUT_perot_defense_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = electronics }
+            army_experience = 10
+            custom_effect_tooltip = DOCUT_perot_defense_result_tt
+            hidden_effect = { docut_finish_defense = yes if = { limit = { has_country_flag = docut_perot_defense_a } add_ideas = DOCUT_conversion } else = { add_ideas = DOCUT_readiness } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_defense_6
+        icon = GFX_goal_DOCUT_perot_defense_6
+        x = 14
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_defense_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            army_experience = 20
+            navy_experience = 15
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.137 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_home_1
+        icon = GFX_goal_DOCUT_perot_home_1
+        x = 18
+        y = 2
+        cost = 6
+        prerequisite = { focus = DOCUS_texas }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 25
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_home_2
+        icon = GFX_goal_DOCUT_perot_home_2
+        x = 18
+        y = 3
+        cost = 6
+        prerequisite = { focus = DOCUT_perot_home_1 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 10 }
+        completion_reward = {
+            add_political_power = 20
+            country_event = { id = docut.138 }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_home_3
+        icon = GFX_goal_DOCUT_perot_home_3
+        x = 17
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.6.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_stability = 0.01
+            add_political_power = 10
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_home_4
+        icon = GFX_goal_DOCUT_perot_home_4
+        x = 19
+        y = 4
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_home_2 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.1.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = encryption_tech }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_home_5
+        icon = GFX_goal_DOCUT_perot_home_5
+        x = 18
+        y = 5
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_home_3 }
+        prerequisite = { focus = DOCUT_perot_home_4 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.8.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 9 }
+        completion_reward = {
+            add_political_power = 25
+            add_stability = 0.01
+            custom_effect_tooltip = DOCUT_perot_home_result_tt
+            hidden_effect = { docut_finish_home = yes if = { limit = { has_country_flag = docut_perot_home_a } add_ideas = DOCUT_wired } else = { add_ideas = DOCUT_local } }
+        }
+    }
+
+    focus = {
+        id = DOCUT_perot_home_6
+        icon = GFX_goal_DOCUT_perot_home_6
+        x = 18
+        y = 6
+        cost = 7
+        prerequisite = { focus = DOCUT_perot_home_5 }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1996.3.1 } }
+        cancel_if_invalid = yes
+        ai_will_do = { factor = 12 }
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.35 uses = 1 category = computing_tech }
+            add_stability = 0.01
+            custom_effect_tooltip = DOCUT_cap_tt
+            country_event = { id = docut.139 }
         }
     }
 }

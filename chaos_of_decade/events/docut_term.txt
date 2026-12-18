@@ -1,0 +1,929 @@
+add_namespace = docut
+
+country_event = {
+    id = docut.1
+    title = docut.1.t
+    desc = docut.1.d
+    picture = GFX_DOCUT_scene_1
+    is_triggered_only = yes
+    option = {
+        name = docut.1.a
+        ai_chance = { factor = 50 }
+        if = { limit = { has_idea = DOCUT_jobless } swap_ideas = { remove_idea = DOCUT_jobless add_idea = DOCUT_hiring } } add_political_power = -20
+    }
+    option = {
+        name = docut.1.b
+        ai_chance = { factor = 50 }
+        if = { limit = { has_idea = DOCUT_drawdown } swap_ideas = { remove_idea = DOCUT_drawdown add_idea = DOCUT_reskill } } add_political_power = -15
+    }
+}
+
+country_event = {
+    id = docut.2
+    title = docut.2.t
+    desc = docut.2.d
+    picture = GFX_DOCUT_scene_3
+    is_triggered_only = yes
+    option = {
+        name = docut.2.a
+        ai_chance = { factor = 65 }
+        add_political_power = -35 add_timed_idea = { idea = DOCUT_boats days = 90 } set_country_flag = docut_rescued
+    }
+    option = {
+        name = docut.2.b
+        ai_chance = { factor = 35 }
+        add_stability = -0.01 add_timed_idea = { idea = DOCUT_reserve days = 120 }
+    }
+}
+
+country_event = {
+    id = docut.3
+    title = docut.3.t
+    desc = docut.3.d
+    picture = GFX_DOCUT_scene_3
+    is_triggered_only = yes
+    option = {
+        name = docut.3.a
+    }
+}
+
+country_event = {
+    id = docut.4
+    title = docut.4.t
+    desc = docut.4.d
+    picture = GFX_DOCUT_scene_10
+    is_triggered_only = yes
+    option = {
+        name = docut.4.a
+        army_experience = 5
+    }
+}
+
+country_event = {
+    id = docut.5
+    title = docut.5.t
+    desc = docut.5.d
+    picture = GFX_DOCUT_scene_6
+    is_triggered_only = yes
+    option = {
+        name = docut.5.a
+    }
+}
+
+country_event = {
+    id = docut.6
+    title = docut.6.t
+    desc = docut.6.d
+    picture = GFX_DOCUT_scene_6
+    is_triggered_only = yes
+    option = {
+        name = docut.6.a
+    }
+}
+
+country_event = {
+    id = docut.7
+    title = docut.7.t
+    desc = docut.7.d
+    picture = GFX_DOCUT_scene_5
+    is_triggered_only = yes
+    option = {
+        name = docut.7.a
+    }
+}
+
+country_event = {
+    id = docut.8
+    title = docut.8.t
+    desc = docut.8.d
+    picture = GFX_DOCUT_scene_15
+    is_triggered_only = yes
+    option = {
+        name = docut.8.a
+        ai_chance = { factor = 60 }
+        add_timed_idea = { idea = DOCUT_bridgecredit days = 180 } if = { limit = { country_exists = MEX } MEX = { add_opinion_modifier = { target = USA modifier = DOCUT_trade } } } add_political_power = -30 set_country_flag = docut_credit
+    }
+    option = {
+        name = docut.8.b
+        ai_chance = { factor = 40 }
+        add_timed_idea = { idea = DOCUT_peso days = 150 } add_political_power = 15 if = { limit = { country_exists = MEX } MEX = { add_opinion_modifier = { target = USA modifier = DOCUT_distance } } }
+    }
+}
+
+country_event = {
+    id = docut.9
+    title = docut.9.t
+    desc = docut.9.d
+    picture = GFX_DOCUT_scene_14
+    is_triggered_only = yes
+    option = {
+        name = docut.9.a
+    }
+}
+
+country_event = {
+    id = docut.10
+    title = docut.10.t
+    desc = docut.10.d
+    picture = GFX_DOCUT_scene_8
+    is_triggered_only = yes
+    option = {
+        name = docut.10.a
+        add_political_power = 20
+    }
+}
+
+country_event = {
+    id = docut.11
+    title = docut.11.t
+    desc = docut.11.d
+    picture = GFX_DOCUT_scene_5
+    is_triggered_only = yes
+    option = {
+        name = docut.11.a
+        ai_chance = { factor = 55 }
+        add_political_power = -60 if = { limit = { has_idea = DOCUT_shutdown } swap_ideas = { remove_idea = DOCUT_shutdown add_idea = DOCUT_interim } }
+    }
+    option = {
+        name = docut.11.b
+        ai_chance = { factor = 45 }
+        add_political_power = 20 add_war_support = -0.01
+    }
+}
+
+country_event = {
+    id = docut.12
+    title = docut.12.t
+    desc = docut.12.d
+    picture = GFX_DOCUT_scene_8
+    is_triggered_only = yes
+    option = {
+        name = docut.12.a
+    }
+}
+
+country_event = {
+    id = docut.13
+    title = docut.13.t
+    desc = docut.13.d
+    picture = GFX_DOCUT_scene_4
+    is_triggered_only = yes
+    option = {
+        name = docut.13.a
+    }
+}
+
+country_event = {
+    id = docut.14
+    title = docut.14.t
+    desc = docut.14.d
+    picture = GFX_DOCUT_scene_12
+    is_triggered_only = yes
+    option = {
+        name = docut.14.a
+        ai_chance = { factor = 55 }
+        add_political_power = -40 if = { limit = { has_idea = DOCUT_gap } remove_ideas = DOCUT_gap } add_tech_bonus = { bonus = 0.35 uses = 1 category = computing_tech }
+    }
+    option = {
+        name = docut.14.b
+        ai_chance = { factor = 45 }
+        add_stability = 0.01 add_political_power = 10
+    }
+}
+
+country_event = {
+    id = docut.15
+    title = docut.15.t
+    desc = docut.15.d
+    picture = GFX_DOCUT_scene_11
+    is_triggered_only = yes
+    option = {
+        name = docut.15.a
+    }
+}
+
+country_event = {
+    id = docut.20
+    title = docut.20.t
+    desc = docut.20.d
+    picture = GFX_DOCUT_scene_13
+    is_triggered_only = yes
+    option = {
+        name = docut.20.a
+    }
+}
+
+country_event = {
+    id = docut.21
+    title = docut.21.t
+    desc = docut.21.d
+    picture = GFX_DOCUT_scene_13
+    is_triggered_only = yes
+    option = {
+        name = docut.21.a
+    }
+}
+
+country_event = {
+    id = docut.22
+    title = docut.22.t
+    desc = docut.22.d
+    picture = GFX_DOCUT_scene_13
+    is_triggered_only = yes
+    option = {
+        name = docut.22.a
+    }
+}
+
+country_event = {
+    id = docut.23
+    title = docut.23.t
+    desc = docut.23.d
+    picture = GFX_DOCUT_scene_13
+    is_triggered_only = yes
+    option = {
+        name = docut.23.a
+    }
+}
+
+country_event = {
+    id = docut.24
+    title = docut.24.t
+    desc = docut.24.d
+    picture = GFX_DOCUT_scene_13
+    is_triggered_only = yes
+    option = {
+        name = docut.24.a
+    }
+}
+
+country_event = {
+    id = docut.25
+    title = docut.25.t
+    desc = docut.25.d
+    picture = GFX_DOCUT_scene_13
+    is_triggered_only = yes
+    option = {
+        name = docut.25.a
+    }
+}
+
+country_event = {
+    id = docut.100
+    title = docut.100.t
+    desc = docut.100.d
+    picture = GFX_DOCUT_scene_2
+    is_triggered_only = yes
+    option = {
+        name = docut.100.a
+        ai_chance = { factor = 55 }
+        add_political_power = -25 add_stability = 0.02
+        custom_effect_tooltip = DOCUT_jobs_a_tt
+        hidden_effect = { set_country_flag = docut_bush_jobs_a }
+    }
+    option = {
+        name = docut.100.b
+        ai_chance = { factor = 45 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = industry } add_political_power = 10
+        custom_effect_tooltip = DOCUT_jobs_b_tt
+        hidden_effect = { set_country_flag = docut_bush_jobs_b }
+    }
+}
+
+country_event = {
+    id = docut.101
+    title = docut.101.t
+    desc = docut.101.d
+    picture = GFX_DOCUT_scene_14
+    is_triggered_only = yes
+    option = {
+        name = docut.101.a
+    }
+}
+
+country_event = {
+    id = docut.102
+    title = docut.102.t
+    desc = docut.102.d
+    picture = GFX_DOCUT_scene_16
+    is_triggered_only = yes
+    option = {
+        name = docut.102.a
+        ai_chance = { factor = 55 }
+        if = { limit = { country_exists = POL } POL = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } } if = { limit = { country_exists = HUN } HUN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        custom_effect_tooltip = DOCUT_world_a_tt
+        hidden_effect = { set_country_flag = docut_bush_world_a }
+    }
+    option = {
+        name = docut.102.b
+        ai_chance = { factor = 45 }
+        army_experience = 15 add_political_power = 20
+        custom_effect_tooltip = DOCUT_world_b_tt
+        hidden_effect = { set_country_flag = docut_bush_world_b }
+    }
+}
+
+country_event = {
+    id = docut.103
+    title = docut.103.t
+    desc = docut.103.d
+    picture = GFX_DOCUT_scene_16
+    is_triggered_only = yes
+    option = {
+        name = docut.103.a
+    }
+}
+
+country_event = {
+    id = docut.104
+    title = docut.104.t
+    desc = docut.104.d
+    picture = GFX_DOCUT_scene_9
+    is_triggered_only = yes
+    option = {
+        name = docut.104.a
+        ai_chance = { factor = 55 }
+        add_political_power = -25 if = { limit = { owns_state = 362 } 362 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+        custom_effect_tooltip = DOCUT_defense_a_tt
+        hidden_effect = { set_country_flag = docut_bush_defense_a }
+    }
+    option = {
+        name = docut.104.b
+        ai_chance = { factor = 45 }
+        navy_experience = 20 air_experience = 10
+        custom_effect_tooltip = DOCUT_defense_b_tt
+        hidden_effect = { set_country_flag = docut_bush_defense_b }
+    }
+}
+
+country_event = {
+    id = docut.105
+    title = docut.105.t
+    desc = docut.105.d
+    picture = GFX_DOCUT_scene_10
+    is_triggered_only = yes
+    option = {
+        name = docut.105.a
+    }
+}
+
+country_event = {
+    id = docut.106
+    title = docut.106.t
+    desc = docut.106.d
+    picture = GFX_DOCUT_scene_4
+    is_triggered_only = yes
+    option = {
+        name = docut.106.a
+        ai_chance = { factor = 55 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = computing_tech } add_political_power = -15
+        custom_effect_tooltip = DOCUT_home_a_tt
+        hidden_effect = { set_country_flag = docut_bush_home_a }
+    }
+    option = {
+        name = docut.106.b
+        ai_chance = { factor = 45 }
+        add_stability = 0.02
+        custom_effect_tooltip = DOCUT_home_b_tt
+        hidden_effect = { set_country_flag = docut_bush_home_b }
+    }
+}
+
+country_event = {
+    id = docut.107
+    title = docut.107.t
+    desc = docut.107.d
+    picture = GFX_DOCUT_scene_4
+    is_triggered_only = yes
+    option = {
+        name = docut.107.a
+    }
+}
+
+country_event = {
+    id = docut.108
+    title = docut.108.t
+    desc = docut.108.d
+    picture = GFX_DOCUT_scene_1
+    is_triggered_only = yes
+    option = {
+        name = docut.108.a
+        ai_chance = { factor = 55 }
+        if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } } add_stability = 0.01
+        custom_effect_tooltip = DOCUT_jobs_a_tt
+        hidden_effect = { set_country_flag = docut_buchanan_jobs_a }
+    }
+    option = {
+        name = docut.108.b
+        ai_chance = { factor = 45 }
+        if = { limit = { owns_state = 393 } 393 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { add_political_power = 30 } if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = USA modifier = DOCUT_distance } } }
+        custom_effect_tooltip = DOCUT_jobs_b_tt
+        hidden_effect = { set_country_flag = docut_buchanan_jobs_b }
+    }
+}
+
+country_event = {
+    id = docut.109
+    title = docut.109.t
+    desc = docut.109.d
+    picture = GFX_DOCUT_scene_2
+    is_triggered_only = yes
+    option = {
+        name = docut.109.a
+    }
+}
+
+country_event = {
+    id = docut.110
+    title = docut.110.t
+    desc = docut.110.d
+    picture = GFX_DOCUT_scene_16
+    is_triggered_only = yes
+    option = {
+        name = docut.110.a
+        ai_chance = { factor = 55 }
+        if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } } if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        custom_effect_tooltip = DOCUT_world_a_tt
+        hidden_effect = { set_country_flag = docut_buchanan_world_a }
+    }
+    option = {
+        name = docut.110.b
+        ai_chance = { factor = 45 }
+        add_political_power = 30 if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = USA modifier = DOCUT_distance } } }
+        custom_effect_tooltip = DOCUT_world_b_tt
+        hidden_effect = { set_country_flag = docut_buchanan_world_b }
+    }
+}
+
+country_event = {
+    id = docut.111
+    title = docut.111.t
+    desc = docut.111.d
+    picture = GFX_DOCUT_scene_5
+    is_triggered_only = yes
+    option = {
+        name = docut.111.a
+    }
+}
+
+country_event = {
+    id = docut.112
+    title = docut.112.t
+    desc = docut.112.d
+    picture = GFX_DOCUT_scene_10
+    is_triggered_only = yes
+    option = {
+        name = docut.112.a
+        ai_chance = { factor = 55 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = construction_tech } add_stability = 0.01
+        custom_effect_tooltip = DOCUT_defense_a_tt
+        hidden_effect = { set_country_flag = docut_buchanan_defense_a }
+    }
+    option = {
+        name = docut.112.b
+        ai_chance = { factor = 45 }
+        army_experience = 25 add_manpower = 6000
+        custom_effect_tooltip = DOCUT_defense_b_tt
+        hidden_effect = { set_country_flag = docut_buchanan_defense_b }
+    }
+}
+
+country_event = {
+    id = docut.113
+    title = docut.113.t
+    desc = docut.113.d
+    picture = GFX_DOCUT_scene_10
+    is_triggered_only = yes
+    option = {
+        name = docut.113.a
+    }
+}
+
+country_event = {
+    id = docut.114
+    title = docut.114.t
+    desc = docut.114.d
+    picture = GFX_DOCUT_scene_4
+    is_triggered_only = yes
+    option = {
+        name = docut.114.a
+        ai_chance = { factor = 55 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = electronics } add_political_power = -10
+        custom_effect_tooltip = DOCUT_home_a_tt
+        hidden_effect = { set_country_flag = docut_buchanan_home_a }
+    }
+    option = {
+        name = docut.114.b
+        ai_chance = { factor = 45 }
+        add_political_power = 20 add_stability = 0.01
+        custom_effect_tooltip = DOCUT_home_b_tt
+        hidden_effect = { set_country_flag = docut_buchanan_home_b }
+    }
+}
+
+country_event = {
+    id = docut.115
+    title = docut.115.t
+    desc = docut.115.d
+    picture = GFX_DOCUT_scene_12
+    is_triggered_only = yes
+    option = {
+        name = docut.115.a
+    }
+}
+
+country_event = {
+    id = docut.116
+    title = docut.116.t
+    desc = docut.116.d
+    picture = GFX_DOCUT_scene_4
+    is_triggered_only = yes
+    option = {
+        name = docut.116.a
+        ai_chance = { factor = 55 }
+        add_stability = 0.02 add_political_power = -20
+        custom_effect_tooltip = DOCUT_jobs_a_tt
+        hidden_effect = { set_country_flag = docut_clinton_jobs_a }
+    }
+    option = {
+        name = docut.116.b
+        ai_chance = { factor = 45 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = industry } add_political_power = 10
+        custom_effect_tooltip = DOCUT_jobs_b_tt
+        hidden_effect = { set_country_flag = docut_clinton_jobs_b }
+    }
+}
+
+country_event = {
+    id = docut.117
+    title = docut.117.t
+    desc = docut.117.d
+    picture = GFX_DOCUT_scene_4
+    is_triggered_only = yes
+    option = {
+        name = docut.117.a
+    }
+}
+
+country_event = {
+    id = docut.118
+    title = docut.118.t
+    desc = docut.118.d
+    picture = GFX_DOCUT_scene_7
+    is_triggered_only = yes
+    option = {
+        name = docut.118.a
+        ai_chance = { factor = 55 }
+        if = { limit = { country_exists = KOR } KOR = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } } if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } }
+        custom_effect_tooltip = DOCUT_world_a_tt
+        hidden_effect = { set_country_flag = docut_clinton_world_a }
+    }
+    option = {
+        name = docut.118.b
+        ai_chance = { factor = 45 }
+        add_political_power = 30
+        custom_effect_tooltip = DOCUT_world_b_tt
+        hidden_effect = { set_country_flag = docut_clinton_world_b }
+    }
+}
+
+country_event = {
+    id = docut.119
+    title = docut.119.t
+    desc = docut.119.d
+    picture = GFX_DOCUT_scene_14
+    is_triggered_only = yes
+    option = {
+        name = docut.119.a
+    }
+}
+
+country_event = {
+    id = docut.120
+    title = docut.120.t
+    desc = docut.120.d
+    picture = GFX_DOCUT_scene_10
+    is_triggered_only = yes
+    option = {
+        name = docut.120.a
+        ai_chance = { factor = 55 }
+        if = { limit = { owns_state = 365 } 365 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 30 } add_political_power = -20
+        custom_effect_tooltip = DOCUT_defense_a_tt
+        hidden_effect = { set_country_flag = docut_clinton_defense_a }
+    }
+    option = {
+        name = docut.120.b
+        ai_chance = { factor = 45 }
+        air_experience = 25 add_war_support = 0.01
+        custom_effect_tooltip = DOCUT_defense_b_tt
+        hidden_effect = { set_country_flag = docut_clinton_defense_b }
+    }
+}
+
+country_event = {
+    id = docut.121
+    title = docut.121.t
+    desc = docut.121.d
+    picture = GFX_DOCUT_scene_9
+    is_triggered_only = yes
+    option = {
+        name = docut.121.a
+    }
+}
+
+country_event = {
+    id = docut.122
+    title = docut.122.t
+    desc = docut.122.d
+    picture = GFX_DOCUT_scene_11
+    is_triggered_only = yes
+    option = {
+        name = docut.122.a
+        ai_chance = { factor = 55 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = computing_tech } add_political_power = -15
+        custom_effect_tooltip = DOCUT_home_a_tt
+        hidden_effect = { set_country_flag = docut_clinton_home_a }
+    }
+    option = {
+        name = docut.122.b
+        ai_chance = { factor = 45 }
+        add_manpower = 10000 add_stability = 0.01
+        custom_effect_tooltip = DOCUT_home_b_tt
+        hidden_effect = { set_country_flag = docut_clinton_home_b }
+    }
+}
+
+country_event = {
+    id = docut.123
+    title = docut.123.t
+    desc = docut.123.d
+    picture = GFX_DOCUT_scene_11
+    is_triggered_only = yes
+    option = {
+        name = docut.123.a
+    }
+}
+
+country_event = {
+    id = docut.124
+    title = docut.124.t
+    desc = docut.124.d
+    picture = GFX_DOCUT_scene_2
+    is_triggered_only = yes
+    option = {
+        name = docut.124.a
+        ai_chance = { factor = 55 }
+        add_stability = 0.02 add_political_power = -15
+        custom_effect_tooltip = DOCUT_jobs_a_tt
+        hidden_effect = { set_country_flag = docut_brown_jobs_a }
+    }
+    option = {
+        name = docut.124.b
+        ai_chance = { factor = 45 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = industry } add_political_power = 10
+        custom_effect_tooltip = DOCUT_jobs_b_tt
+        hidden_effect = { set_country_flag = docut_brown_jobs_b }
+    }
+}
+
+country_event = {
+    id = docut.125
+    title = docut.125.t
+    desc = docut.125.d
+    picture = GFX_DOCUT_scene_2
+    is_triggered_only = yes
+    option = {
+        name = docut.125.a
+    }
+}
+
+country_event = {
+    id = docut.126
+    title = docut.126.t
+    desc = docut.126.d
+    picture = GFX_DOCUT_scene_12
+    is_triggered_only = yes
+    option = {
+        name = docut.126.a
+        ai_chance = { factor = 55 }
+        if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } } add_stability = 0.01
+        custom_effect_tooltip = DOCUT_world_a_tt
+        hidden_effect = { set_country_flag = docut_brown_world_a }
+    }
+    option = {
+        name = docut.126.b
+        ai_chance = { factor = 45 }
+        add_political_power = 30
+        custom_effect_tooltip = DOCUT_world_b_tt
+        hidden_effect = { set_country_flag = docut_brown_world_b }
+    }
+}
+
+country_event = {
+    id = docut.127
+    title = docut.127.t
+    desc = docut.127.d
+    picture = GFX_DOCUT_scene_12
+    is_triggered_only = yes
+    option = {
+        name = docut.127.a
+    }
+}
+
+country_event = {
+    id = docut.128
+    title = docut.128.t
+    desc = docut.128.d
+    picture = GFX_DOCUT_scene_9
+    is_triggered_only = yes
+    option = {
+        name = docut.128.a
+        ai_chance = { factor = 55 }
+        add_political_power = -25 if = { limit = { owns_state = 378 } 378 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_political_power = 30 }
+        custom_effect_tooltip = DOCUT_defense_a_tt
+        hidden_effect = { set_country_flag = docut_brown_defense_a }
+    }
+    option = {
+        name = docut.128.b
+        ai_chance = { factor = 45 }
+        air_experience = 20 add_war_support = 0.01
+        custom_effect_tooltip = DOCUT_defense_b_tt
+        hidden_effect = { set_country_flag = docut_brown_defense_b }
+    }
+}
+
+country_event = {
+    id = docut.129
+    title = docut.129.t
+    desc = docut.129.d
+    picture = GFX_DOCUT_scene_9
+    is_triggered_only = yes
+    option = {
+        name = docut.129.a
+    }
+}
+
+country_event = {
+    id = docut.130
+    title = docut.130.t
+    desc = docut.130.d
+    picture = GFX_DOCUT_scene_5
+    is_triggered_only = yes
+    option = {
+        name = docut.130.a
+        ai_chance = { factor = 55 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = electronics } add_political_power = -10
+        custom_effect_tooltip = DOCUT_home_a_tt
+        hidden_effect = { set_country_flag = docut_brown_home_a }
+    }
+    option = {
+        name = docut.130.b
+        ai_chance = { factor = 45 }
+        add_political_power = 15 add_stability = 0.01
+        custom_effect_tooltip = DOCUT_home_b_tt
+        hidden_effect = { set_country_flag = docut_brown_home_b }
+    }
+}
+
+country_event = {
+    id = docut.131
+    title = docut.131.t
+    desc = docut.131.d
+    picture = GFX_DOCUT_scene_5
+    is_triggered_only = yes
+    option = {
+        name = docut.131.a
+    }
+}
+
+country_event = {
+    id = docut.132
+    title = docut.132.t
+    desc = docut.132.d
+    picture = GFX_DOCUT_scene_2
+    is_triggered_only = yes
+    option = {
+        name = docut.132.a
+        ai_chance = { factor = 55 }
+        add_stability = 0.02 add_political_power = -20
+        custom_effect_tooltip = DOCUT_jobs_a_tt
+        hidden_effect = { set_country_flag = docut_perot_jobs_a }
+    }
+    option = {
+        name = docut.132.b
+        ai_chance = { factor = 45 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = industry } add_political_power = 15
+        custom_effect_tooltip = DOCUT_jobs_b_tt
+        hidden_effect = { set_country_flag = docut_perot_jobs_b }
+    }
+}
+
+country_event = {
+    id = docut.133
+    title = docut.133.t
+    desc = docut.133.d
+    picture = GFX_DOCUT_scene_1
+    is_triggered_only = yes
+    option = {
+        name = docut.133.a
+    }
+}
+
+country_event = {
+    id = docut.134
+    title = docut.134.t
+    desc = docut.134.d
+    picture = GFX_DOCUT_scene_14
+    is_triggered_only = yes
+    option = {
+        name = docut.134.a
+        ai_chance = { factor = 55 }
+        if = { limit = { country_exists = MEX } MEX = { add_opinion_modifier = { target = USA modifier = DOCUT_partner } } } add_political_power = 10
+        custom_effect_tooltip = DOCUT_world_a_tt
+        hidden_effect = { set_country_flag = docut_perot_world_a }
+    }
+    option = {
+        name = docut.134.b
+        ai_chance = { factor = 45 }
+        add_political_power = 30 if = { limit = { country_exists = MEX } MEX = { add_opinion_modifier = { target = USA modifier = DOCUT_distance } } }
+        custom_effect_tooltip = DOCUT_world_b_tt
+        hidden_effect = { set_country_flag = docut_perot_world_b }
+    }
+}
+
+country_event = {
+    id = docut.135
+    title = docut.135.t
+    desc = docut.135.d
+    picture = GFX_DOCUT_scene_14
+    is_triggered_only = yes
+    option = {
+        name = docut.135.a
+    }
+}
+
+country_event = {
+    id = docut.136
+    title = docut.136.t
+    desc = docut.136.d
+    picture = GFX_DOCUT_scene_10
+    is_triggered_only = yes
+    option = {
+        name = docut.136.a
+        ai_chance = { factor = 55 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = computing_tech } add_political_power = -10
+        custom_effect_tooltip = DOCUT_defense_a_tt
+        hidden_effect = { set_country_flag = docut_perot_defense_a }
+    }
+    option = {
+        name = docut.136.b
+        ai_chance = { factor = 45 }
+        air_experience = 15 army_experience = 10
+        custom_effect_tooltip = DOCUT_defense_b_tt
+        hidden_effect = { set_country_flag = docut_perot_defense_b }
+    }
+}
+
+country_event = {
+    id = docut.137
+    title = docut.137.t
+    desc = docut.137.d
+    picture = GFX_DOCUT_scene_10
+    is_triggered_only = yes
+    option = {
+        name = docut.137.a
+    }
+}
+
+country_event = {
+    id = docut.138
+    title = docut.138.t
+    desc = docut.138.d
+    picture = GFX_DOCUT_scene_11
+    is_triggered_only = yes
+    option = {
+        name = docut.138.a
+        ai_chance = { factor = 55 }
+        add_tech_bonus = { bonus = 0.35 uses = 1 category = computing_tech } add_political_power = -15
+        custom_effect_tooltip = DOCUT_home_a_tt
+        hidden_effect = { set_country_flag = docut_perot_home_a }
+    }
+    option = {
+        name = docut.138.b
+        ai_chance = { factor = 45 }
+        add_political_power = 20 add_stability = 0.01
+        custom_effect_tooltip = DOCUT_home_b_tt
+        hidden_effect = { set_country_flag = docut_perot_home_b }
+    }
+}
+
+country_event = {
+    id = docut.139
+    title = docut.139.t
+    desc = docut.139.d
+    picture = GFX_DOCUT_scene_11
+    is_triggered_only = yes
+    option = {
+        name = docut.139.a
+    }
+}
