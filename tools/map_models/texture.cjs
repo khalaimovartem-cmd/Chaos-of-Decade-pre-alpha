@@ -177,4 +177,4 @@ function bake(asset){
   for(let size=n;size>256;size/=2)gloss=shrink(gloss,size)
   return {diffuse:dds(diffuse,n,true),normal:dds(normal,128,false),specular:dds(gloss,256,false)}
 }
-module.exports={bake}
+module.exports={bake,dds}

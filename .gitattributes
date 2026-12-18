@@ -16,6 +16,7 @@
 *.bin binary
 *.glb binary
 *.mp4 binary
+chaos_of_decade/gfx/particles/vehicles/doc91_dust.asset -binary text eol=lf diff
 preview/infantry/index.html binary
 chaos_of_decade/gfx/entities/doc91_units.asset -binary text eol=lf diff
 chaos_of_decade/gfx/models/units/doc91/animation_doc91.asset -binary text eol=lf diff

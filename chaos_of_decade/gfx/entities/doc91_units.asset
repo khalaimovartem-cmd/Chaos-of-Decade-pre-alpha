@@ -217,8 +217,8 @@ entity = {
         animation_blend_time = 0.2
         event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
         event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
-        event = { time = 0 node = "left_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
-        event = { time = 0 node = "right_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
     }
     state = {
         name = "retreat"
@@ -226,14 +226,15 @@ entity = {
         animation_blend_time = 0.2
         event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
         event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
-        event = { time = 0 node = "left_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
-        event = { time = 0 node = "right_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
     }
     state = {
         name = "training"
         animation = "idle"
         animation_blend_time = 0.2
     }
+    game_data = { texture_anim_speed = 0.575451 }
     state = {
         name = "attack"
         animation = "attack"
@@ -273,8 +274,8 @@ entity = {
         animation_blend_time = 0.2
         event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
         event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
-        event = { time = 0 node = "left_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
-        event = { time = 0 node = "right_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
     }
     state = {
         name = "retreat"
@@ -282,14 +283,15 @@ entity = {
         animation_blend_time = 0.2
         event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
         event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
-        event = { time = 0 node = "left_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
-        event = { time = 0 node = "right_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
     }
     state = {
         name = "training"
         animation = "idle"
         animation_blend_time = 0.2
     }
+    game_data = { texture_anim_speed = 0.592556 }
     state = {
         name = "attack"
         animation = "attack"
@@ -329,8 +331,8 @@ entity = {
         animation_blend_time = 0.2
         event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
         event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
-        event = { time = 0 node = "left_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
-        event = { time = 0 node = "right_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
     }
     state = {
         name = "retreat"
@@ -338,14 +340,15 @@ entity = {
         animation_blend_time = 0.2
         event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
         event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
-        event = { time = 0 node = "left_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
-        event = { time = 0 node = "right_tracks" particle = "tank_moving_tracks_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
     }
     state = {
         name = "training"
         animation = "idle"
         animation_blend_time = 0.2
     }
+    game_data = { texture_anim_speed = 0.592556 }
     state = {
         name = "attack"
         animation = "attack"

@@ -56,4 +56,5 @@ objectTypes = {
         animation = { id = "move" type = "doc91_m1a2_move_animation" }
         animation = { id = "attack" type = "doc91_m1a2_attack_animation" }
     }
+    pdxparticle = { name = "doc91_dust_particle" type = "doc91_dust_file" scale = 1 }
 }

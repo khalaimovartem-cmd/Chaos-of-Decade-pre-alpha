@@ -5,6 +5,7 @@ const {Writer}=require('./binary.cjs')
 const {bake}=require('./texture.cjs')
 const {axles,animation,durations,tankDurations,local}=require('./animation.cjs')
 const {entity}=require('./states.cjs')
+const tracks=require('./tracks.cjs'),dust=require('./dust.cjs')
 const gfx=path.resolve(__dirname,'../../chaos_of_decade/gfx')
 const folder='models/units/doc91'
 const out=path.join(gfx,folder),entities=path.join(gfx,'entities')
@@ -24,7 +25,10 @@ function mesh(obj,key){
   const positions=[],normals=[],uv=[],tangents=[],indices=[],weights=[],bones=[]
   const bounds=new T.Box3()
   let muzzle=0
-  for(const f of faces)for(const [i,v] of f.v.entries()){
+  const width=infantry?0:tracks.dimensions(id).z
+  const body=infantry?faces:faces.filter(f=>!tracks.staticBelt(f,width))
+  if(!infantry&&faces.length-body.length!==480)throw Error('Unexpected static belt on '+id)
+  for(const f of body)for(const [i,v] of f.v.entries()){
     const point=axis(v.p).multiplyScalar(scale),normal=axis(v.normal)
     const tangent=axis(f.tangent)
     tangent.addScaledVector(normal,-normal.dot(tangent))
@@ -40,6 +44,7 @@ function mesh(obj,key){
   b.node(4,'aabb').f('min',vec(bounds.min)).f('max',vec(bounds.max))
   b.node(4,'material').s('shader','PdxMeshAdvanced').s('diff',key+'_diffuse.dds').s('n',key+'_normal.dds').s('spec',key+'_specular.dds')
   b.node(4,'skin').i('bones',[infantry?4:1]).i('ix',bones).f('w',weights)
+  if(!infantry)tracks.addTracks(b,id)
   b.node(3,'skeleton')
   const world=[]
   for(const [index,j] of joints.entries()){
@@ -60,11 +65,16 @@ function mesh(obj,key){
   if(infantry)locate('muzzle','Rifle',V(id==='sov'?.667:.683,.014,0))
   else{
     locate('barrel','Gun',V(muzzle-joints[1].t.x-joints[2].t.x,0,0))
-    for(const s of [-1,1])locate(s<0?'left_tracks':'right_tracks','Hull',V(-2.72,.12,s*1.45))
+    for(const s of [-1,1])locate(s<0?'left_tracks':'right_tracks','Hull',V(id==='t80u'?-3.13:-3.28,.21,s*width))
     locate('exhaust','Hull',V(id==='t80u'?-3.53:-3.87,1.13,0))
   }
   return b.bytes()
 }
+const particles=path.join(gfx,'particles')
+fs.mkdirSync(path.join(particles,'vehicles'),{recursive:true})
+fs.writeFileSync(path.join(particles,'vehicles/doc91_dust.asset'),dust.effect())
+fs.writeFileSync(path.join(particles,'doc91_grit.dds'),dust.fleck())
+for(const [suffix,b] of Object.entries(tracks.textures()))fs.writeFileSync(path.join(out,'doc91_tracks_'+suffix+'.dds'),b)
 let gfxText='objectTypes = {\n',animations='',states=''
 for(const id of ['sov','woodland','gulf','t80u','m1a1','m1a2']){
   const infantry=['sov','woodland','gulf'].includes(id)
@@ -82,9 +92,10 @@ for(const id of ['sov','woodland','gulf','t80u','m1a1','m1a2']){
     gfxText+='        animation = { id = "'+name+'" type = "'+anim+'_animation" }\n'
   }
   gfxText+='    }\n'
-  states+=entity(key,infantry)
-  console.log(key,obj.faces.length,'triangles',obj.joints.length,'joints')
+  states+=entity(key,infantry,infantry?0:tracks.dimensions(id).rate)
+  console.log(key,obj.joints.length,'joints')
 }
+gfxText+='    pdxparticle = { name = "doc91_dust_particle" type = "doc91_dust_file" scale = 1 }\n'
 fs.writeFileSync(path.join(entities,'doc91_units.gfx'),gfxText+'}\n')
 fs.writeFileSync(path.join(entities,'doc91_units.asset'),states.trimEnd()+'\n')
 fs.writeFileSync(path.join(out,'animation_doc91.asset'),animations.trimEnd()+'\n')

@@ -6,6 +6,17 @@ const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
 const unit=p=>mul(p,1/(hypot(...p)||1)), avg=p=>mul(p.reduce(add),1/p.length)
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i,i*TAU/n))
 const sides=[-1,1], O=[0,0,0]
+function beltPath(sov){
+   const front=sov?3.016:3.195,back=sov?-3.11:-3.23,count=sov?6:7,step=sov?.86:.797
+   let path=[[front,.99],[back,1.052]]
+   for(let [x,y,r,a,b] of [[back,.763,.289,PI/2,4.24],[front,.722,.268,5.22,PI*2.5]]){
+     for(let i=1;i<=8;i++){
+       let t=a+(b-a)*i/8;path.push([x+r*cos(t),y+r*sin(t)])
+     }
+     if(x===back)path.push([-(count-1)*step*.5,.053],[(count-1)*step*.5+.09,.053],[front+r*cos(5.22),y+r*sin(5.22)])
+   }
+   return path
+}
 function model(id,low=false){
  const sov=id==='t80u', a2=id==='m1a2', fine=!low, parts=[]
  const base=sov?'#657047':a2?'#5f704f':'#d4b27f'
@@ -99,13 +110,7 @@ function model(id,low=false){
    for(let j=0;j<count;j++)wheel(.036+((count-1)*.5-j)*step,h,r,0)
    wheel(front,.722,.30,2);wheel(back,.763,.325,1)
    // Continuous running belt and individually spaced shoes on the high detail model.
-   let path=[[front,.99],[back,1.052]]
-   for(let [x,y,r,a,b] of [[back,.763,.289,PI/2,4.24],[front,.722,.268,5.22,PI*2.5]]){
-     for(let i=1;i<=8;i++){
-       let t=a+(b-a)*i/8;path.push([x+r*cos(t),y+r*sin(t)])
-     }
-     if(x===back)path.push([-(count-1)*step*.5,.053],[(count-1)*step*.5+.09,.053],[front+r*cos(5.22),y+r*sin(5.22)])
-   }
+   const path=beltPath(sov)
    for(let i=1;i<path.length;i++){
      let [x,y]=path[i-1],[X,Y]=path[i],l=hypot(X-x,Y-y),N=Math.max(1,Math.round(l/.167))
      at([(X+x)/2,(Y+y)/2,z],[0,0,atan2(Y-y,X-x)],()=>{
@@ -573,4 +578,4 @@ function model(id,low=false){
  gun()
  return {id,parts,base,low}
 }
-module.exports={model,seq,unit,sub,dot,mul,cross,add}
+module.exports={beltPath,model,seq,unit,sub,dot,mul,cross,add}

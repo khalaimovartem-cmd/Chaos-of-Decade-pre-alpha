@@ -9,10 +9,11 @@ function read(key){
   const file=native(key+'.mesh')
   assert.deepEqual(file.data.pdxasset,[1,0])
   const [object,locators]=file.children,[main,collision]=object.children
-  const mesh=main.children.find(n=>n.name==='mesh'),skeleton=main.children.find(n=>n.name==='skeleton')
-  const {p,n,ta,u0,tri}=mesh.data
-  const get=k=>mesh.children.find(c=>c.name===k).data
-  const {ix,w,bones}=get('skin'),material=get('material')
+  const skeleton=main.children.find(n=>n.name==='skeleton')
+  const parts=main.children.filter(c=>c.name==='mesh').map(mesh=>{
+    const get=k=>mesh.children.find(c=>c.name===k).data
+    return {...mesh.data,...get('skin'),material:get('material'),bounds:get('aabb')}
+  })
   const joints=skeleton.children.map(({name,data},i)=>{
     const {tx,pa}=data
     assert.equal(data.ix[0],i)
@@ -22,7 +23,7 @@ function read(key){
        tx[2],tx[5],tx[8],tx[11],0,0,0,1)
     return {name,inverse,parent:pa?pa[0]:-1}
   })
-  return {key,p,n,ta,u0,tri,ix,w,bones,material,joints,collision,locators:locators.children,bounds:get('aabb')}
+  return {key,...parts[0],parts,joints,collision,locators:locators.children}
 }
 function clip(model,filename){
   const [info,samples]=native(filename).children
