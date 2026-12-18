@@ -215,7 +215,9 @@ foreach ($tk in $Tabs.Keys) {
     $ids = @($Placed.Keys | Where-Object { $Placed[$_].tab -eq $tk })
     $maxX = ($ids | ForEach-Object { $Placed[$_].x } | Measure-Object -Maximum).Maximum
     $maxY = ($ids | ForEach-Object { $Placed[$_].y } | Measure-Object -Maximum).Maximum
-    $W = 200 + $maxX * 70 + 260; $H = 120 + $maxY * 70 + 160
+    # One slot of the grid: the items are 72x72, so 84 leaves a gap of 12 px between neighbours.
+    $Slot = 84
+    $W = 200 + $maxX * $Slot + 260; $H = 120 + $maxY * $Slot + 160
     $targets = @{}; foreach ($id in $ids) { foreach ($q in $Placed[$id].paths) { $targets[$q] = 1 } }
     $roots = @($ids | Where-Object { -not $targets.ContainsKey($_) })
     $c = "`t`tcontainerWindowType = {`n`t`t`tname = `"$($tab.folder)`"`n`t`t`tposition = { x=0 y=47 }`n`t`t`tsize = { width = 100%% height = 100%% }`n"
@@ -224,10 +226,10 @@ foreach ($tk in $Tabs.Keys) {
     $c += "`t`t`tcontainerWindowType = {`n`t`t`t`tname = `"size_filler`"`n`t`t`t`tposition = { x=0 y=0 }`n`t`t`t`tsize = {`n`t`t`t`t`twidth = $W height = $H`n`t`t`t`t`tmin = { width = 100%% height = 100%% }`n`t`t`t`t}`n"
     $c += "`t`t`t`tbackground = {`n`t`t`t`t`tname = `"Background`"`n`t`t`t`t`tquadTextureSprite = `"GFX_doc_tech_blueprint_bg`"`n`t`t`t`t}`n"
     $c += TextBox "doc_t_$($tk)_title" 24 14 'hoi_22tech' "DOC_T_$($up)_TITLE" 900 'left'
-    for ($y = 0; $y -le $maxY; $y += 2) { $c += TextBox "doc_t_$($tk)_year_$y" 24 (138 + $y * 70) 'hoi_36header' ([string](1960 + $y * 2.5)) 110 'left' }
-    foreach ($col in $tab.cols) { $c += TextBox "doc_t_$($tk)_head_$($col.c)" (200 + $col.c * 70 - 56) 62 'hoi_22tech' "DOC_T_$($up)_HEAD_$($col.c)" 183 'centre' }
+    for ($y = 0; $y -le $maxY; $y += 2) { $c += TextBox "doc_t_$($tk)_year_$y" 24 (138 + $y * $Slot) 'hoi_36header' ([string](1960 + $y * 2.5)) 110 'left' }
+    foreach ($col in $tab.cols) { $c += TextBox "doc_t_$($tk)_head_$($col.c)" (200 + $col.c * $Slot - 56) 62 'hoi_22tech' "DOC_T_$($up)_HEAD_$($col.c)" 183 'centre' }
     $c += "`t`t`t}`n`n"
-    foreach ($root in $roots) { $c += "`t`t`tgridboxtype = {`n`t`t`t`tname = `"$($root)_tree`"`n`t`t`t`tposition = { x = 200 y = 120 }`n`t`t`t`tsize = { width = $($W - 200) height = $($H - 120) }`n`t`t`t`tslotsize = { width = 70 height = 70 }`n`t`t`t`tformat = `"UP`"`n`t`t`t}`n" }
+    foreach ($root in $roots) { $c += "`t`t`tgridboxtype = {`n`t`t`t`tname = `"$($root)_tree`"`n`t`t`t`tposition = { x = 200 y = 120 }`n`t`t`t`tsize = { width = $($W - 200) height = $($H - 120) }`n`t`t`t`tslotsize = { width = $Slot height = $Slot }`n`t`t`t`tformat = `"UP`"`n`t`t`t}`n" }
     $c += "`t`t}`n"
     $gui = Set-Block $gui "doc_tech_$tk" $c "`t`tcontainerWindowType = {`n`t`t`tname = `"folder_tabs`""
     $b = "`t`t`tbuttonType = {`n`t`t`t`tposition = { x = $($tab.x) y = 0 }`n`t`t`t`tname = `"$($tab.folder)_tab`"`n`t`t`t`tquadTextureSprite = `"$($tab.tab)`"`n`t`t`t`tframe = 1`n`t`t`t`tclicksound = $($tab.click)`n`t`t`t}"

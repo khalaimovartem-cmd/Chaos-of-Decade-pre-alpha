@@ -1322,16 +1322,7 @@ doc112_calendar_tick = {
         }
         country_event = { id = doc112_rep.22 }
     }
-    if = {
-        limit = {
-            NOT = { date < 1991.8.18 }
-            NOT = { has_global_flag = doc112_day_foros }
-            doc112_negotiations_open = yes
-        }
-        set_global_flag = doc112_day_foros
-        set_country_flag = DOC91_president_in_foros
-        country_event = { id = doc91_union.15 }
-    }
+    # Foros: no longer on 18 August; the focus DOC91_foros sends the president to Foros and starts the coup.
 
 
     if = {

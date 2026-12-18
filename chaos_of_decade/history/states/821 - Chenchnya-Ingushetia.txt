@@ -20,6 +20,8 @@ state = {
 		victory_points = {
 			3672 5 
 		}
+		# Chechnya-Ingushetia starts as a demilitarized zone.
+		set_demilitarized_zone = yes
 		
 		
 	}

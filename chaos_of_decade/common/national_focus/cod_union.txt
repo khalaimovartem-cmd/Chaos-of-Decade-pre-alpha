@@ -352,11 +352,13 @@ hidden_effect = {
     RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = 0.08 } } }
 }
             add_political_power = -10
+            custom_effect_tooltip = DOC112_foros_date
             hidden_effect = {
                 set_country_flag = DOC91_president_in_foros
-
+                # The GKChP acts on the next day: on_daily_SOV starts the coup once this flag is set.
+                set_global_flag = doc112_day_foros
+                country_event = { id = doc91_union.15 }
             }
-            custom_effect_tooltip = DOC112_foros_date
         }
     }
 
@@ -367,7 +369,7 @@ hidden_effect = {
         y = 0
         cost = 2
         allow_branch = { has_global_flag = doc112_coup_failed }
-        available = { NOT = { date < 1991.8.22 } }
+        available = { has_global_flag = doc112_coup_failed }
         ai_will_do = { factor = 25 }
         completion_reward = {
             add_political_power = 15
@@ -541,7 +543,7 @@ hidden_effect = {
         cost = 3
         # The collective committee gives way to the branch of the leader it chose.
         allow_branch = { has_global_flag = doc112_coup_won NOT = { has_country_flag = doc132_ruler_set } }
-        available = { NOT = { date < 1991.8.22 } }
+        available = { has_global_flag = doc112_coup_won }
         search_filters = { FOCUS_FILTER_POLITICAL }
         ai_will_do = { factor = 25 }
         completion_reward = {

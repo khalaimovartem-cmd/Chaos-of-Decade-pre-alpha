@@ -4771,7 +4771,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 1510 height = 1960
+					width = 1720 height = 2296
 					min = { width = 100%% height = 100%% }
 				}
 				background = {
@@ -4804,7 +4804,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_2"
-					position = { x = 24 y = 278 }
+					position = { x = 24 y = 306 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4816,7 +4816,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_4"
-					position = { x = 24 y = 418 }
+					position = { x = 24 y = 474 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4828,7 +4828,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_6"
-					position = { x = 24 y = 558 }
+					position = { x = 24 y = 642 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4840,7 +4840,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_8"
-					position = { x = 24 y = 698 }
+					position = { x = 24 y = 810 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4852,7 +4852,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_10"
-					position = { x = 24 y = 838 }
+					position = { x = 24 y = 978 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4864,7 +4864,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_12"
-					position = { x = 24 y = 978 }
+					position = { x = 24 y = 1146 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4876,7 +4876,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_14"
-					position = { x = 24 y = 1118 }
+					position = { x = 24 y = 1314 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4888,7 +4888,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_16"
-					position = { x = 24 y = 1258 }
+					position = { x = 24 y = 1482 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4900,7 +4900,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_18"
-					position = { x = 24 y = 1398 }
+					position = { x = 24 y = 1650 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4912,7 +4912,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_20"
-					position = { x = 24 y = 1538 }
+					position = { x = 24 y = 1818 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4924,7 +4924,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_22"
-					position = { x = 24 y = 1678 }
+					position = { x = 24 y = 1986 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4936,7 +4936,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_year_24"
-					position = { x = 24 y = 1818 }
+					position = { x = 24 y = 2154 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -4960,7 +4960,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_head_3"
-					position = { x = 354 y = 62 }
+					position = { x = 396 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -4972,7 +4972,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_head_6"
-					position = { x = 564 y = 62 }
+					position = { x = 648 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -4984,7 +4984,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_head_9"
-					position = { x = 774 y = 62 }
+					position = { x = 900 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -4996,7 +4996,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_head_12"
-					position = { x = 984 y = 62 }
+					position = { x = 1152 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -5008,7 +5008,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_inf_head_15"
-					position = { x = 1194 y = 62 }
+					position = { x = 1404 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -5023,127 +5023,127 @@ guiTypes = {
 			gridboxtype = {
 				name = "doc_vpk_akm_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_m14_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_exp_ak_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_vdv_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_airborne_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_exp_commandos_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_ua_guard_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_mt_volunteers_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_bl_defence_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_marines_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_exp_advisers_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_bmp1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_m113_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_exp_btr60_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_ural_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_m35_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_e_mrap_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_g_nv1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1310 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1520 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 		}
@@ -5168,7 +5168,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 1090 height = 1890
+					width = 1216 height = 2212
 					min = { width = 100%% height = 100%% }
 				}
 				background = {
@@ -5201,7 +5201,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_2"
-					position = { x = 24 y = 278 }
+					position = { x = 24 y = 306 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5213,7 +5213,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_4"
-					position = { x = 24 y = 418 }
+					position = { x = 24 y = 474 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5225,7 +5225,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_6"
-					position = { x = 24 y = 558 }
+					position = { x = 24 y = 642 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5237,7 +5237,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_8"
-					position = { x = 24 y = 698 }
+					position = { x = 24 y = 810 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5249,7 +5249,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_10"
-					position = { x = 24 y = 838 }
+					position = { x = 24 y = 978 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5261,7 +5261,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_12"
-					position = { x = 24 y = 978 }
+					position = { x = 24 y = 1146 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5273,7 +5273,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_14"
-					position = { x = 24 y = 1118 }
+					position = { x = 24 y = 1314 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5285,7 +5285,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_16"
-					position = { x = 24 y = 1258 }
+					position = { x = 24 y = 1482 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5297,7 +5297,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_18"
-					position = { x = 24 y = 1398 }
+					position = { x = 24 y = 1650 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5309,7 +5309,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_20"
-					position = { x = 24 y = 1538 }
+					position = { x = 24 y = 1818 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5321,7 +5321,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_year_22"
-					position = { x = 24 y = 1678 }
+					position = { x = 24 y = 1986 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5345,7 +5345,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_head_3"
-					position = { x = 354 y = 62 }
+					position = { x = 396 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -5357,7 +5357,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_head_6"
-					position = { x = 564 y = 62 }
+					position = { x = 648 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -5369,7 +5369,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_sup_head_9"
-					position = { x = 774 y = 62 }
+					position = { x = 900 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -5384,36 +5384,36 @@ guiTypes = {
 			gridboxtype = {
 				name = "doc_vpk_comms_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1770 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2092 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_logistics_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1770 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2092 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_x_uav1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1770 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2092 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_x_eng_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1770 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2092 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_x_ew1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1770 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2092 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 		}
@@ -5438,7 +5438,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 670 height = 1960
+					width = 712 height = 2296
 					min = { width = 100%% height = 100%% }
 				}
 				background = {
@@ -5471,7 +5471,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_2"
-					position = { x = 24 y = 278 }
+					position = { x = 24 y = 306 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5483,7 +5483,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_4"
-					position = { x = 24 y = 418 }
+					position = { x = 24 y = 474 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5495,7 +5495,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_6"
-					position = { x = 24 y = 558 }
+					position = { x = 24 y = 642 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5507,7 +5507,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_8"
-					position = { x = 24 y = 698 }
+					position = { x = 24 y = 810 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5519,7 +5519,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_10"
-					position = { x = 24 y = 838 }
+					position = { x = 24 y = 978 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5531,7 +5531,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_12"
-					position = { x = 24 y = 978 }
+					position = { x = 24 y = 1146 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5543,7 +5543,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_14"
-					position = { x = 24 y = 1118 }
+					position = { x = 24 y = 1314 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5555,7 +5555,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_16"
-					position = { x = 24 y = 1258 }
+					position = { x = 24 y = 1482 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5567,7 +5567,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_18"
-					position = { x = 24 y = 1398 }
+					position = { x = 24 y = 1650 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5579,7 +5579,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_20"
-					position = { x = 24 y = 1538 }
+					position = { x = 24 y = 1818 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5591,7 +5591,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_22"
-					position = { x = 24 y = 1678 }
+					position = { x = 24 y = 1986 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5603,7 +5603,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_year_24"
-					position = { x = 24 y = 1818 }
+					position = { x = 24 y = 2154 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5627,7 +5627,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_arm_head_3"
-					position = { x = 354 y = 62 }
+					position = { x = 396 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -5642,29 +5642,29 @@ guiTypes = {
 			gridboxtype = {
 				name = "doc_vpk_t64_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 470 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 512 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_m60_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 470 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 512 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_exp_t55_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 470 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 512 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_a_composite_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 470 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 512 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 		}
@@ -5689,7 +5689,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 1090 height = 1960
+					width = 1216 height = 2296
 					min = { width = 100%% height = 100%% }
 				}
 				background = {
@@ -5722,7 +5722,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_2"
-					position = { x = 24 y = 278 }
+					position = { x = 24 y = 306 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5734,7 +5734,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_4"
-					position = { x = 24 y = 418 }
+					position = { x = 24 y = 474 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5746,7 +5746,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_6"
-					position = { x = 24 y = 558 }
+					position = { x = 24 y = 642 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5758,7 +5758,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_8"
-					position = { x = 24 y = 698 }
+					position = { x = 24 y = 810 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5770,7 +5770,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_10"
-					position = { x = 24 y = 838 }
+					position = { x = 24 y = 978 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5782,7 +5782,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_12"
-					position = { x = 24 y = 978 }
+					position = { x = 24 y = 1146 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5794,7 +5794,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_14"
-					position = { x = 24 y = 1118 }
+					position = { x = 24 y = 1314 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5806,7 +5806,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_16"
-					position = { x = 24 y = 1258 }
+					position = { x = 24 y = 1482 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5818,7 +5818,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_18"
-					position = { x = 24 y = 1398 }
+					position = { x = 24 y = 1650 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5830,7 +5830,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_20"
-					position = { x = 24 y = 1538 }
+					position = { x = 24 y = 1818 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5842,7 +5842,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_22"
-					position = { x = 24 y = 1678 }
+					position = { x = 24 y = 1986 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5854,7 +5854,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_year_24"
-					position = { x = 24 y = 1818 }
+					position = { x = 24 y = 2154 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -5878,7 +5878,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_head_3"
-					position = { x = 354 y = 62 }
+					position = { x = 396 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -5890,7 +5890,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_head_6"
-					position = { x = 564 y = 62 }
+					position = { x = 648 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -5902,7 +5902,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_art_head_9"
-					position = { x = 774 y = 62 }
+					position = { x = 900 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -5917,85 +5917,85 @@ guiTypes = {
 			gridboxtype = {
 				name = "doc_vpk_d30_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_m109_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_exp_d30_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_grad_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_mlrs_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_exp_grad_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_zu23_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_vulcan_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_exp_zu23_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_fagot_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_usa_tow_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_exp_malyutka_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 		}
@@ -6020,7 +6020,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 1090 height = 1960
+					width = 1216 height = 2296
 					min = { width = 100%% height = 100%% }
 				}
 				background = {
@@ -6053,7 +6053,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_2"
-					position = { x = 24 y = 278 }
+					position = { x = 24 y = 306 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6065,7 +6065,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_4"
-					position = { x = 24 y = 418 }
+					position = { x = 24 y = 474 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6077,7 +6077,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_6"
-					position = { x = 24 y = 558 }
+					position = { x = 24 y = 642 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6089,7 +6089,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_8"
-					position = { x = 24 y = 698 }
+					position = { x = 24 y = 810 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6101,7 +6101,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_10"
-					position = { x = 24 y = 838 }
+					position = { x = 24 y = 978 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6113,7 +6113,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_12"
-					position = { x = 24 y = 978 }
+					position = { x = 24 y = 1146 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6125,7 +6125,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_14"
-					position = { x = 24 y = 1118 }
+					position = { x = 24 y = 1314 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6137,7 +6137,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_16"
-					position = { x = 24 y = 1258 }
+					position = { x = 24 y = 1482 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6149,7 +6149,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_18"
-					position = { x = 24 y = 1398 }
+					position = { x = 24 y = 1650 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6161,7 +6161,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_20"
-					position = { x = 24 y = 1538 }
+					position = { x = 24 y = 1818 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6173,7 +6173,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_22"
-					position = { x = 24 y = 1678 }
+					position = { x = 24 y = 1986 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6185,7 +6185,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_year_24"
-					position = { x = 24 y = 1818 }
+					position = { x = 24 y = 2154 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6209,7 +6209,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_head_3"
-					position = { x = 354 y = 62 }
+					position = { x = 396 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6221,7 +6221,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_head_6"
-					position = { x = 564 y = 62 }
+					position = { x = 648 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6233,7 +6233,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nav_head_9"
-					position = { x = 774 y = 62 }
+					position = { x = 900 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6248,29 +6248,29 @@ guiTypes = {
 			gridboxtype = {
 				name = "doc_n_dd1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_n_cg1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_n_cv1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_n_ssm1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 890 height = 1840 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1016 height = 2176 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 		}
@@ -6295,7 +6295,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 880 height = 1680
+					width = 964 height = 1960
 					min = { width = 100%% height = 100%% }
 				}
 				background = {
@@ -6328,7 +6328,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_2"
-					position = { x = 24 y = 278 }
+					position = { x = 24 y = 306 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6340,7 +6340,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_4"
-					position = { x = 24 y = 418 }
+					position = { x = 24 y = 474 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6352,7 +6352,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_6"
-					position = { x = 24 y = 558 }
+					position = { x = 24 y = 642 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6364,7 +6364,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_8"
-					position = { x = 24 y = 698 }
+					position = { x = 24 y = 810 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6376,7 +6376,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_10"
-					position = { x = 24 y = 838 }
+					position = { x = 24 y = 978 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6388,7 +6388,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_12"
-					position = { x = 24 y = 978 }
+					position = { x = 24 y = 1146 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6400,7 +6400,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_14"
-					position = { x = 24 y = 1118 }
+					position = { x = 24 y = 1314 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6412,7 +6412,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_16"
-					position = { x = 24 y = 1258 }
+					position = { x = 24 y = 1482 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6424,7 +6424,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_18"
-					position = { x = 24 y = 1398 }
+					position = { x = 24 y = 1650 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6436,7 +6436,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_year_20"
-					position = { x = 24 y = 1538 }
+					position = { x = 24 y = 1818 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6460,7 +6460,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_head_3"
-					position = { x = 354 y = 62 }
+					position = { x = 396 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6472,7 +6472,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_nsp_head_6"
-					position = { x = 564 y = 62 }
+					position = { x = 648 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6487,22 +6487,22 @@ guiTypes = {
 			gridboxtype = {
 				name = "doc_n_ssk1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 680 height = 1560 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 764 height = 1840 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_n_lst_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 680 height = 1560 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 764 height = 1840 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_n_asw1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 680 height = 1560 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 764 height = 1840 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 		}
@@ -6527,7 +6527,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 1300 height = 1820
+					width = 1468 height = 2128
 					min = { width = 100%% height = 100%% }
 				}
 				background = {
@@ -6560,7 +6560,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_2"
-					position = { x = 24 y = 278 }
+					position = { x = 24 y = 306 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6572,7 +6572,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_4"
-					position = { x = 24 y = 418 }
+					position = { x = 24 y = 474 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6584,7 +6584,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_6"
-					position = { x = 24 y = 558 }
+					position = { x = 24 y = 642 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6596,7 +6596,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_8"
-					position = { x = 24 y = 698 }
+					position = { x = 24 y = 810 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6608,7 +6608,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_10"
-					position = { x = 24 y = 838 }
+					position = { x = 24 y = 978 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6620,7 +6620,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_12"
-					position = { x = 24 y = 978 }
+					position = { x = 24 y = 1146 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6632,7 +6632,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_14"
-					position = { x = 24 y = 1118 }
+					position = { x = 24 y = 1314 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6644,7 +6644,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_16"
-					position = { x = 24 y = 1258 }
+					position = { x = 24 y = 1482 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6656,7 +6656,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_18"
-					position = { x = 24 y = 1398 }
+					position = { x = 24 y = 1650 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6668,7 +6668,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_20"
-					position = { x = 24 y = 1538 }
+					position = { x = 24 y = 1818 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6680,7 +6680,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_year_22"
-					position = { x = 24 y = 1678 }
+					position = { x = 24 y = 1986 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6704,7 +6704,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_head_3"
-					position = { x = 354 y = 62 }
+					position = { x = 396 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6716,7 +6716,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_head_6"
-					position = { x = 564 y = 62 }
+					position = { x = 648 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6728,7 +6728,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_head_9"
-					position = { x = 774 y = 62 }
+					position = { x = 900 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6740,7 +6740,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_air_head_12"
-					position = { x = 984 y = 62 }
+					position = { x = 1152 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6755,36 +6755,36 @@ guiTypes = {
 			gridboxtype = {
 				name = "doc_a_f2_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_a_cas_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_a_strat1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_a_tanker_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_a_cv1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 		}
@@ -6809,7 +6809,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 880 height = 1890
+					width = 964 height = 2212
 					min = { width = 100%% height = 100%% }
 				}
 				background = {
@@ -6842,7 +6842,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_2"
-					position = { x = 24 y = 278 }
+					position = { x = 24 y = 306 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6854,7 +6854,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_4"
-					position = { x = 24 y = 418 }
+					position = { x = 24 y = 474 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6866,7 +6866,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_6"
-					position = { x = 24 y = 558 }
+					position = { x = 24 y = 642 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6878,7 +6878,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_8"
-					position = { x = 24 y = 698 }
+					position = { x = 24 y = 810 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6890,7 +6890,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_10"
-					position = { x = 24 y = 838 }
+					position = { x = 24 y = 978 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6902,7 +6902,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_12"
-					position = { x = 24 y = 978 }
+					position = { x = 24 y = 1146 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6914,7 +6914,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_14"
-					position = { x = 24 y = 1118 }
+					position = { x = 24 y = 1314 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6926,7 +6926,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_16"
-					position = { x = 24 y = 1258 }
+					position = { x = 24 y = 1482 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6938,7 +6938,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_18"
-					position = { x = 24 y = 1398 }
+					position = { x = 24 y = 1650 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6950,7 +6950,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_20"
-					position = { x = 24 y = 1538 }
+					position = { x = 24 y = 1818 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6962,7 +6962,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_year_22"
-					position = { x = 24 y = 1678 }
+					position = { x = 24 y = 1986 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -6986,7 +6986,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_head_3"
-					position = { x = 354 y = 62 }
+					position = { x = 396 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -6998,7 +6998,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ele_head_6"
-					position = { x = 564 y = 62 }
+					position = { x = 648 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -7013,22 +7013,22 @@ guiTypes = {
 			gridboxtype = {
 				name = "doc_el_mainframe_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 680 height = 1770 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 764 height = 2092 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_el_oth_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 680 height = 1770 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 764 height = 2092 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_el_crypto1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 680 height = 1770 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 764 height = 2092 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 		}
@@ -7053,7 +7053,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 1300 height = 1820
+					width = 1468 height = 2128
 					min = { width = 100%% height = 100%% }
 				}
 				background = {
@@ -7086,7 +7086,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_2"
-					position = { x = 24 y = 278 }
+					position = { x = 24 y = 306 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7098,7 +7098,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_4"
-					position = { x = 24 y = 418 }
+					position = { x = 24 y = 474 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7110,7 +7110,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_6"
-					position = { x = 24 y = 558 }
+					position = { x = 24 y = 642 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7122,7 +7122,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_8"
-					position = { x = 24 y = 698 }
+					position = { x = 24 y = 810 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7134,7 +7134,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_10"
-					position = { x = 24 y = 838 }
+					position = { x = 24 y = 978 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7146,7 +7146,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_12"
-					position = { x = 24 y = 978 }
+					position = { x = 24 y = 1146 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7158,7 +7158,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_14"
-					position = { x = 24 y = 1118 }
+					position = { x = 24 y = 1314 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7170,7 +7170,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_16"
-					position = { x = 24 y = 1258 }
+					position = { x = 24 y = 1482 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7182,7 +7182,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_18"
-					position = { x = 24 y = 1398 }
+					position = { x = 24 y = 1650 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7194,7 +7194,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_20"
-					position = { x = 24 y = 1538 }
+					position = { x = 24 y = 1818 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7206,7 +7206,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_year_22"
-					position = { x = 24 y = 1678 }
+					position = { x = 24 y = 1986 }
 					textureFile = ""
 					font = "hoi_36header"
 					borderSize = { x = 0 y = 0 }
@@ -7230,7 +7230,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_head_3"
-					position = { x = 354 y = 62 }
+					position = { x = 396 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -7242,7 +7242,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_head_6"
-					position = { x = 564 y = 62 }
+					position = { x = 648 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -7254,7 +7254,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_head_9"
-					position = { x = 774 y = 62 }
+					position = { x = 900 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -7266,7 +7266,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "doc_t_ind_head_12"
-					position = { x = 984 y = 62 }
+					position = { x = 1152 y = 62 }
 					textureFile = ""
 					font = "hoi_22tech"
 					borderSize = { x = 0 y = 0 }
@@ -7281,36 +7281,36 @@ guiTypes = {
 			gridboxtype = {
 				name = "doc_in_auto_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_in_prefab_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_in_offshore_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_in_nuclear1_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "doc_vpk_conversion_tree"
 				position = { x = 200 y = 120 }
-				size = { width = 1100 height = 1700 }
-				slotsize = { width = 70 height = 70 }
+				size = { width = 1268 height = 2008 }
+				slotsize = { width = 84 height = 84 }
 				format = "UP"
 			}
 		}

@@ -353,9 +353,9 @@ hidden_effect = {
   icon = GFX_goal_DOC192_victory
   x = 5
   y = 0
-  cost = 1
+  cost = 7
   allow_branch = { has_global_flag = doc112_coup_failed }
-  available = { NOT = { date < 1991.8.22 } }
+  available = { has_global_flag = doc112_coup_failed }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 50 }
   completion_reward = {
@@ -371,7 +371,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_party
   x = 5
   y = 1
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_victory }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 50 }
@@ -385,7 +385,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_ministries
   x = 3
   y = 2
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_party }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 40 }
@@ -401,7 +401,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_kgb
   x = 7
   y = 2
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_party }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 30 }
@@ -415,9 +415,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_powers
   x = 5
   y = 3
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_ministries focus = DOC192_kgb }
-  available = { NOT = { date < 1991.11.1 } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 50 }
   completion_reward = {
@@ -433,9 +432,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_course
   x = 5
   y = 4
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_powers }
-  available = { NOT = { date < 1991.11.6 } }
   search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 50 }
   completion_reward = {
@@ -449,9 +447,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_chechnya
   x = 3
   y = 4
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_ministries }
-  available = { NOT = { date < 1991.11.8 } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -464,7 +461,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_belavezha
   x = 5
   y = 5
-  cost = 1
+  cost = 7
   prerequisite = { focus = DOC192_course }
   available = { has_global_flag = doc112_belavezha }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -481,7 +478,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_heir
   x = 5
   y = 6
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_belavezha }
   available = { has_global_flag = doc112_dissolved }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -499,10 +496,9 @@ hidden_effect = {
   icon = GFX_goal_DOC192_prices
   x = 2
   y = 7
-  cost = 1
+  cost = 7
   prerequisite = { focus = DOC192_heir }
   allow_branch = { NOT = { has_country_flag = doc192_course_gradual } }
-  available = { NOT = { date < 1992.1.2 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 60 }
   completion_reward = {
@@ -516,9 +512,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_trade
   x = 1
   y = 8
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_prices }
-  available = { NOT = { date < 1992.1.29 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -533,7 +528,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_budget
   x = 3
   y = 8
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_prices }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
@@ -548,10 +543,9 @@ hidden_effect = {
   icon = GFX_goal_DOC192_imf
   x = 2
   y = 9
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_trade }
   prerequisite = { focus = DOC192_budget }
-  available = { NOT = { date < 1992.6.1 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -565,9 +559,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_privatization
   x = 1
   y = 10
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_trade }
-  available = { NOT = { date < 1992.6.11 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -582,9 +575,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_ruble_zone
   x = 3
   y = 10
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_budget }
-  available = { NOT = { date < 1992.7.1 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -598,9 +590,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_vouchers
   x = 1
   y = 11
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_privatization }
-  available = { NOT = { date < 1992.10.1 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 40 }
   completion_reward = {
@@ -614,7 +605,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_stabilization
   x = 3
   y = 11
-  cost = 4
+  cost = 28
   prerequisite = { focus = DOC192_ruble_zone }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 20 }
@@ -632,10 +623,9 @@ hidden_effect = {
   icon = GFX_goal_DOC192_G_prices
   x = 2
   y = 7
-  cost = 1
+  cost = 7
   prerequisite = { focus = DOC192_heir }
   allow_branch = { has_country_flag = doc192_course_gradual }
-  available = { NOT = { date < 1992.1.2 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 60 }
   completion_reward = {
@@ -649,7 +639,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_G_directors
   x = 1
   y = 8
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_G_prices }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
@@ -666,7 +656,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_G_union
   x = 3
   y = 8
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_G_prices }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
@@ -681,7 +671,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_G_credits
   x = 2
   y = 9
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_G_directors focus = DOC192_G_union }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
@@ -696,9 +686,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_G_leasing
   x = 1
   y = 10
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_G_directors }
-  available = { NOT = { date < 1992.6.1 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -712,9 +701,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_imf
   x = 3
   y = 10
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_G_union }
-  available = { NOT = { date < 1992.6.1 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -730,7 +718,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_soviet
   x = 6
   y = 7
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_heir }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 40 }
@@ -746,7 +734,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_rutskoy
   x = 5
   y = 8
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_soviet }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 30 }
@@ -760,7 +748,7 @@ hidden_effect = {
   icon = GFX_goal_DOC19_congress
   x = 7
   y = 8
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_soviet }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 30 }
@@ -775,9 +763,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_industrialists
   x = 6
   y = 9
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_rutskoy focus = DOC192_deputies }
-  available = { NOT = { date < 1992.5.1 } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -790,9 +777,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_civic_union
   x = 5
   y = 10
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_industrialists }
-  available = { NOT = { date < 1992.6.21 } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 25 }
   completion_reward = {
@@ -805,7 +791,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_constitution
   x = 7
   y = 10
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_industrialists }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 25 }
@@ -819,9 +805,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_salvation
   x = 5
   y = 11
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_civic_union }
-  available = { NOT = { date < 1992.10.24 } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 25 }
   completion_reward = {
@@ -834,7 +819,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_appeal
   x = 7
   y = 11
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_constitution }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 25 }
@@ -851,7 +836,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_year_end
   x = 6
   y = 12
-  cost = 1
+  cost = 7
   prerequisite = { focus = DOC192_salvation focus = DOC192_appeal }
   available = { has_global_flag = doc192_vii_done }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -870,7 +855,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_cis_forces
   x = 10
   y = 7
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_heir }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 30 }
@@ -884,7 +869,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_black_sea
   x = 9
   y = 8
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_cis_forces }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 25 }
@@ -903,9 +888,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_army
   x = 11
   y = 8
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_cis_forces }
-  available = { NOT = { date < 1992.5.7 } }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 40 }
   completion_reward = {
@@ -923,7 +907,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_withdrawal
   x = 9
   y = 9
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC192_black_sea }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 25 }
@@ -937,9 +921,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_tashkent
   x = 11
   y = 9
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_army }
-  available = { NOT = { date < 1992.5.15 } }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 40 }
   completion_reward = {
@@ -952,9 +935,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_dniester
   x = 9
   y = 10
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_withdrawal }
-  available = { NOT = { date < 1992.6.19 } }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -967,9 +949,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_ossetia
   x = 11
   y = 10
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_tashkent }
-  available = { NOT = { date < 1992.6.24 } }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -982,7 +963,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_caucasus
   x = 10
   y = 11
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_dniester focus = DOC192_ossetia }
   available = { has_country_flag = doc192_prigorodny }
   search_filters = { FOCUS_FILTER_MANPOWER }
@@ -1003,7 +984,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_cabinet
   x = 6
   y = 13
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC192_year_end }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 50 }
@@ -1015,7 +996,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_referendum
   x = 5
   y = 14
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_cabinet }
   allow_branch = { NOT = { has_global_flag = doc193_rutskoy_regime } }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1031,7 +1012,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_deputies
   x = 7
   y = 14
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_cabinet }
   allow_branch = { NOT = { has_global_flag = doc193_rutskoy_regime } }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1048,9 +1029,8 @@ hidden_effect = {
   icon = GFX_goal_DOC193_conference
   x = 6
   y = 15
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_referendum focus = DOC193_deputies }
-  available = { NOT = { date < 1993.6.5 } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 40 }
   completion_reward = {
@@ -1064,7 +1044,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_regions
   x = 4
   y = 16
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_conference }
   search_filters = { FOCUS_FILTER_STABILITY }
   ai_will_do = { factor = 30 }
@@ -1079,7 +1059,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_army_loyalty
   x = 8
   y = 16
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_conference }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 40 }
@@ -1094,7 +1074,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_decree
   x = 5
   y = 17
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_regions focus = DOC193_army_loyalty }
   mutually_exclusive = { focus = DOC193_zero_option }
   available = { NOT = { has_global_flag = doc193_day_decree } }
@@ -1112,7 +1092,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_zero_option
   x = 7
   y = 17
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_regions focus = DOC193_army_loyalty }
   mutually_exclusive = { focus = DOC193_decree }
   available = { NOT = { has_global_flag = doc193_day_decree } }
@@ -1129,7 +1109,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_october
   x = 5
   y = 18
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_decree }
   available = { has_country_flag = doc193_president_won }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1146,7 +1126,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_simultaneous
   x = 7
   y = 18
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_zero_option }
   available = { has_country_flag = doc193_zero_option }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1162,7 +1142,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_duma
   x = 6
   y = 19
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_october focus = DOC193_simultaneous }
   available = { has_country_flag = doc193_duma_campaign }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1175,7 +1155,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_constitution
   x = 6
   y = 20
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_duma }
   available = { has_global_flag = doc193_elections_done }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1194,7 +1174,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_fedorov
   x = 2
   y = 14
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_cabinet }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 40 }
@@ -1211,9 +1191,8 @@ hidden_effect = {
   icon = GFX_goal_DOC193_gko
   x = 1
   y = 15
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_fedorov }
-  available = { NOT = { date < 1993.5.18 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
   completion_reward = { doc192_imf_loan = yes }
@@ -1224,7 +1203,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_vouchers
   x = 3
   y = 15
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_fedorov }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 35 }
@@ -1239,9 +1218,8 @@ hidden_effect = {
   icon = GFX_goal_DOC192_imf
   x = 2
   y = 16
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_gko focus = DOC193_auctions }
-  available = { NOT = { date < 1993.6.30 } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 30 }
   completion_reward = {
@@ -1255,7 +1233,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_ruble_zone
   x = 2
   y = 17
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_stf }
   available = { has_global_flag = doc193_ruble_reform }
   search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1274,7 +1252,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_start2
   x = 10
   y = 14
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_cabinet }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 30 }
@@ -1289,7 +1267,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_withdrawal
   x = 9
   y = 15
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_start2 }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 30 }
@@ -1304,7 +1282,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_border
   x = 11
   y = 15
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_start2 }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 30 }
@@ -1319,7 +1297,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_caucasus
   x = 10
   y = 16
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_baltic focus = DOC193_border }
   available = { has_global_flag = doc193_day_sukhumi }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1338,9 +1316,8 @@ hidden_effect = {
   icon = GFX_goal_DOC193_doctrine
   x = 9
   y = 17
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_georgia }
-  available = { NOT = { date < 1993.11.2 } }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 30 }
   completion_reward = { add_ideas = DOC193_military_doctrine }
@@ -1352,7 +1329,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_near_abroad
   x = 11
   y = 17
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_georgia }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 30 }
@@ -1366,7 +1343,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_rutskoy
   x = 14
   y = 14
-  cost = 1
+  cost = 7
   allow_branch = { has_global_flag = doc193_rutskoy_regime }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 60 }
@@ -1381,7 +1358,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_soviet
   x = 14
   y = 15
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_R_acting }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 50 }
@@ -1393,7 +1370,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_G_directors
   x = 13
   y = 16
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_R_soviets }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   ai_will_do = { factor = 50 }
@@ -1405,7 +1382,7 @@ hidden_effect = {
   icon = GFX_goal_DOC192_army
   x = 15
   y = 16
-  cost = 3
+  cost = 21
   prerequisite = { focus = DOC193_R_soviets }
   search_filters = { FOCUS_FILTER_MANPOWER }
   ai_will_do = { factor = 40 }
@@ -1420,7 +1397,7 @@ hidden_effect = {
   icon = GFX_goal_DOC193_referendum
   x = 14
   y = 17
-  cost = 2
+  cost = 14
   prerequisite = { focus = DOC193_R_cabinet focus = DOC193_R_army }
   search_filters = { FOCUS_FILTER_POLITICAL }
   ai_will_do = { factor = 50 }
