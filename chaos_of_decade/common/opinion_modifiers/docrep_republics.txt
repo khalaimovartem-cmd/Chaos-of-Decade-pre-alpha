@@ -1,0 +1,6 @@
+opinion_modifiers = {
+    # Chaos of Decade: relations of Ukraine, Belarus and Kazakhstan in 1992-1993.
+    docrep_trust = { value = 20 }
+    docrep_quarrel = { value = -25 decay = 0.25 }
+    docrep_nuclear_defiance = { value = -40 decay = 0.1 }
+}

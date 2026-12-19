@@ -2367,6 +2367,7 @@ doc132_rsr_inherits = {
         }
         set_global_flag = doc112_dissolved
         set_global_flag = doc132_union_inherited
+        every_country = { limit = { OR = { original_tag = UKR original_tag = BLR original_tag = KAZ } exists = yes } mark_focus_tree_layout_dirty = yes }
         set_global_flag = doc133_outcome_rsr
         clr_global_flag = doc133_outcome_union
         doc130_end_dual_power = yes

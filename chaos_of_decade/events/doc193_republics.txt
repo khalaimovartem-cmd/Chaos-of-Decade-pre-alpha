@@ -29,7 +29,7 @@ country_event = {
     desc = doc193r.7.d
     picture = GFX_DOC193_pic_miners
     is_triggered_only = yes
-    immediate = { add_timed_idea = { idea = DOC193_miners days = 90 } }
+    immediate = { add_timed_idea = { idea = DOC193_miners days = 90 } set_country_flag = docrep_ukr_strike }
     option = {
         name = doc193r.7.a
         ai_chance = { base = 50 }

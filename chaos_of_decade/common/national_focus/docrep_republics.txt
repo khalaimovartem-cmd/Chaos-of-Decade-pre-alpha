@@ -1,0 +1,619 @@
+# Chaos of Decade: Ukraine, Belarus and Kazakhstan after the Union (1992-1993).
+# Shared focuses, included by the republic trees (doc112_ukr/blr/kaz.txt). Each branch opens below the 1991 one
+# once the Union is dissolved and the republic answers to no one. Costs are in days (FOCUS_POINT_DAYS = 1).
+# No calendar locks: the focuses follow each other or wait for an event of the republic calendar.
+
+########## UKRAINE ##########
+
+shared_focus = {
+    id = DOCREP_UKR_root
+    icon = GFX_goal_DOCREP_UKR_root
+    x = 7
+    y = 12
+    cost = 7
+    allow_branch = { has_global_flag = doc112_dissolved }
+    available = { doc192_free_republic = yes }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 50 }
+    completion_reward = {
+        add_political_power = 50
+        add_stability = 0.03
+        add_ideas = DOCREP_UKR_young_state
+    }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_oath
+    icon = GFX_goal_DOCREP_UKR_oath
+    x = 4
+    y = 13
+    cost = 21
+    prerequisite = { focus = DOCREP_UKR_root }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    ai_will_do = { factor = 20 }
+    completion_reward = {
+        army_experience = 15
+        add_manpower = 20000
+        add_war_support = 0.03
+    }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_fleet
+    icon = GFX_goal_DOCREP_UKR_fleet
+    x = 3
+    y = 14
+    cost = 28
+    prerequisite = { focus = DOCREP_UKR_oath }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = { country_event = { id = docrep.1 } }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_nukes
+    icon = GFX_goal_DOCREP_UKR_nukes
+    x = 5
+    y = 14
+    cost = 35
+    prerequisite = { focus = DOCREP_UKR_oath }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = { country_event = { id = docrep.2 } }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_guarantees
+    icon = GFX_goal_DOCREP_UKR_guarantees
+    x = 4
+    y = 15
+    cost = 28
+    prerequisite = { focus = DOCREP_UKR_fleet }
+    prerequisite = { focus = DOCREP_UKR_nukes }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        if = {
+            limit = { has_country_flag = docrep_ukr_nuclear_power }
+            custom_effect_tooltip = DOCREP_UKR_deterrent_tt
+            add_war_support = 0.05
+            add_stability = 0.02
+        }
+        else = {
+            custom_effect_tooltip = DOCREP_UKR_guarantees_tt
+            add_stability = 0.05
+            hidden_effect = {
+                if = { limit = { country_exists = USA } add_opinion_modifier = { target = USA modifier = docrep_trust } reverse_add_opinion_modifier = { target = USA modifier = docrep_trust } }
+                if = { limit = { country_exists = RSR } add_opinion_modifier = { target = RSR modifier = docrep_trust } reverse_add_opinion_modifier = { target = RSR modifier = docrep_trust } }
+            }
+        }
+    }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_coupons
+    icon = GFX_goal_DOCREP_UKR_coupons
+    x = 7
+    y = 13
+    cost = 21
+    prerequisite = { focus = DOCREP_UKR_root }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 20 }
+    completion_reward = {
+        if = {
+            limit = { NOT = { has_country_flag = doc193_own_currency } }
+            custom_effect_tooltip = DOCREP_own_currency_tt
+            doc193_national_currency = yes
+        }
+        else = { add_political_power = 40 }
+    }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_kuchma
+    icon = GFX_goal_DOCREP_UKR_kuchma
+    x = 7
+    y = 14
+    cost = 28
+    prerequisite = { focus = DOCREP_UKR_coupons }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 20 }
+    completion_reward = { country_event = { id = docrep.3 } }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_privatization
+    icon = GFX_goal_DOCREP_UKR_privatization
+    x = 6
+    y = 15
+    cost = 28
+    prerequisite = { focus = DOCREP_UKR_kuchma }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        add_stability = -0.02
+        add_timed_idea = { idea = DOCREP_UKR_small_business days = 365 }
+    }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_strike
+    icon = GFX_goal_DOCREP_UKR_strike
+    x = 8
+    y = 15
+    cost = 14
+    prerequisite = { focus = DOCREP_UKR_kuchma }
+    available = { custom_trigger_tooltip = { tooltip = DOCREP_UKR_strike_av has_country_flag = docrep_ukr_strike } }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 25 }
+    completion_reward = {
+        if = { limit = { has_idea = DOC193_miners } remove_ideas = DOC193_miners }
+        add_stability = 0.05
+        custom_effect_tooltip = DOC193_prices_up_tt
+        doce_inflation_raise = yes
+        set_country_flag = doc193_ukr_early_elections
+    }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_stabilization
+    icon = GFX_goal_DOCREP_UKR_stabilization
+    x = 7
+    y = 16
+    cost = 35
+    prerequisite = { focus = DOCREP_UKR_privatization focus = DOCREP_UKR_strike }
+    available = { custom_trigger_tooltip = { tooltip = DOCREP_own_currency_av has_country_flag = doc193_own_currency } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 20 }
+    completion_reward = {
+        doce_inflation_lower = yes
+        if = { limit = { has_idea = DOC193_hyperinflation } remove_ideas = DOC193_hyperinflation }
+        if = { limit = { has_country_flag = docrep_ukr_denuclear } doce_foreign_credit = yes }
+        add_political_power = 30
+    }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_crimea
+    icon = GFX_goal_DOCREP_UKR_crimea
+    x = 10
+    y = 13
+    cost = 28
+    prerequisite = { focus = DOCREP_UKR_root }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = { country_event = { id = docrep.4 } }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_cis
+    icon = GFX_goal_DOCREP_UKR_cis
+    x = 9
+    y = 14
+    cost = 28
+    prerequisite = { focus = DOCREP_UKR_crimea }
+    mutually_exclusive = { focus = DOCREP_UKR_europe }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        add_ideas = DOCREP_UKR_cis_trade
+        hidden_effect = {
+            every_country = {
+                limit = { OR = { original_tag = RSR original_tag = BLR original_tag = KAZ } exists = yes }
+                add_opinion_modifier = { target = PREV modifier = doc112_partner }
+                reverse_add_opinion_modifier = { target = PREV modifier = doc112_partner }
+            }
+        }
+        custom_effect_tooltip = DOCREP_UKR_cis_tt
+    }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_europe
+    icon = GFX_goal_DOCREP_UKR_europe
+    x = 11
+    y = 14
+    cost = 28
+    prerequisite = { focus = DOCREP_UKR_crimea }
+    mutually_exclusive = { focus = DOCREP_UKR_cis }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+        add_ideas = DOCREP_UKR_west_partner
+        hidden_effect = {
+            every_country = {
+                limit = { OR = { original_tag = USA original_tag = POL original_tag = GER } exists = yes }
+                add_opinion_modifier = { target = PREV modifier = docrep_trust }
+                reverse_add_opinion_modifier = { target = PREV modifier = docrep_trust }
+            }
+        }
+        custom_effect_tooltip = DOCREP_UKR_europe_tt
+    }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_elections
+    icon = GFX_goal_DOCREP_UKR_elections
+    x = 10
+    y = 15
+    cost = 35
+    prerequisite = { focus = DOCREP_UKR_cis focus = DOCREP_UKR_europe }
+    available = { custom_trigger_tooltip = { tooltip = DOCREP_UKR_elections_av OR = { has_country_flag = doc193_ukr_early_elections has_completed_focus = DOCREP_UKR_stabilization } } }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 20 }
+    completion_reward = { country_event = { id = docrep.5 } }
+}
+
+shared_focus = {
+    id = DOCREP_UKR_way
+    icon = GFX_goal_DOCREP_UKR_way
+    x = 7
+    y = 17
+    cost = 35
+    prerequisite = { focus = DOCREP_UKR_guarantees }
+    prerequisite = { focus = DOCREP_UKR_stabilization }
+    prerequisite = { focus = DOCREP_UKR_elections }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 30 }
+    completion_reward = {
+        if = { limit = { has_idea = DOCREP_UKR_young_state } remove_ideas = DOCREP_UKR_young_state }
+        add_stability = 0.05
+        add_political_power = 75
+        add_ideas = DOCREP_UKR_own_way
+    }
+}
+
+########## BELARUS ##########
+
+shared_focus = {
+    id = DOCREP_BLR_root
+    icon = GFX_goal_DOCREP_BLR_root
+    x = 6
+    y = 10
+    cost = 7
+    allow_branch = { has_global_flag = doc112_dissolved }
+    available = { doc192_free_republic = yes }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 50 }
+    completion_reward = {
+        add_political_power = 40
+        add_ideas = DOCREP_BLR_two_centers
+    }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_neutral
+    icon = GFX_goal_DOCREP_BLR_neutral
+    x = 4
+    y = 11
+    cost = 21
+    prerequisite = { focus = DOCREP_BLR_root }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        add_stability = 0.03
+        add_war_support = -0.03
+        hidden_effect = { if = { limit = { country_exists = USA } add_opinion_modifier = { target = USA modifier = docrep_trust } reverse_add_opinion_modifier = { target = USA modifier = docrep_trust } } }
+        custom_effect_tooltip = DOCREP_BLR_neutral_tt
+    }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_missiles
+    icon = GFX_goal_DOCREP_BLR_missiles
+    x = 3
+    y = 12
+    cost = 28
+    prerequisite = { focus = DOCREP_BLR_neutral }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = { country_event = { id = docrep.10 } }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_army
+    icon = GFX_goal_DOCREP_BLR_army
+    x = 5
+    y = 12
+    cost = 21
+    prerequisite = { focus = DOCREP_BLR_neutral }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        army_experience = 15
+        add_manpower = 10000
+    }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_tashkent
+    icon = GFX_goal_DOCREP_BLR_tashkent
+    x = 4
+    y = 13
+    cost = 28
+    prerequisite = { focus = DOCREP_BLR_missiles focus = DOCREP_BLR_army }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        set_country_flag = doc193_blr_treaty
+        add_war_support = 0.03
+        hidden_effect = {
+            every_country = {
+                limit = { OR = { original_tag = RSR original_tag = KAZ } exists = yes }
+                add_opinion_modifier = { target = PREV modifier = doc112_partner }
+                reverse_add_opinion_modifier = { target = PREV modifier = doc112_partner }
+            }
+        }
+        custom_effect_tooltip = DOCREP_BLR_tashkent_tt
+    }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_zaichik
+    icon = GFX_goal_DOCREP_BLR_zaichik
+    x = 6
+    y = 11
+    cost = 21
+    prerequisite = { focus = DOCREP_BLR_root }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        add_political_power = 25
+        add_stability = 0.02
+        custom_effect_tooltip = DOCREP_BLR_zaichik_tt
+    }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_kebich
+    icon = GFX_goal_DOCREP_BLR_kebich
+    x = 7
+    y = 12
+    cost = 28
+    prerequisite = { focus = DOCREP_BLR_zaichik }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 15 }
+    completion_reward = { country_event = { id = docrep.11 } }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_kurapaty
+    icon = GFX_goal_DOCREP_BLR_kurapaty
+    x = 8
+    y = 11
+    cost = 21
+    prerequisite = { focus = DOCREP_BLR_root }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+        add_stability = 0.02
+        add_popularity = { ideology = democratic popularity = 0.03 }
+    }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_language
+    icon = GFX_goal_DOCREP_BLR_language
+    x = 9
+    y = 12
+    cost = 21
+    prerequisite = { focus = DOCREP_BLR_kurapaty }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+        add_political_power = 30
+        add_stability = -0.02
+    }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_commission
+    icon = GFX_goal_DOCREP_BLR_commission
+    x = 8
+    y = 13
+    cost = 28
+    prerequisite = { focus = DOCREP_BLR_language }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = { country_event = { id = docrep.12 } }
+}
+
+shared_focus = {
+    id = DOCREP_BLR_constitution
+    icon = GFX_goal_DOCREP_BLR_constitution
+    x = 6
+    y = 14
+    cost = 35
+    prerequisite = { focus = DOCREP_BLR_tashkent }
+    prerequisite = { focus = DOCREP_BLR_kebich }
+    prerequisite = { focus = DOCREP_BLR_commission }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 30 }
+    completion_reward = { country_event = { id = docrep.13 } }
+}
+
+########## KAZAKHSTAN ##########
+
+shared_focus = {
+    id = DOCREP_KAZ_root
+    icon = GFX_goal_DOCREP_KAZ_root
+    x = 6
+    y = 10
+    cost = 7
+    allow_branch = { has_global_flag = doc112_dissolved }
+    available = { doc192_free_republic = yes }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 50 }
+    completion_reward = {
+        add_political_power = 50
+        add_stability = 0.03
+    }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_arsenal
+    icon = GFX_goal_DOCREP_KAZ_arsenal
+    x = 4
+    y = 11
+    cost = 35
+    prerequisite = { focus = DOCREP_KAZ_root }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = { country_event = { id = docrep.20 } }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_baikonur
+    icon = GFX_goal_DOCREP_KAZ_baikonur
+    x = 3
+    y = 12
+    cost = 28
+    prerequisite = { focus = DOCREP_KAZ_arsenal }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        add_political_power = 40
+        hidden_effect = { if = { limit = { country_exists = RSR } add_opinion_modifier = { target = RSR modifier = doc112_partner } reverse_add_opinion_modifier = { target = RSR modifier = doc112_partner } } }
+        add_timed_idea = { idea = DOCREP_KAZ_space_rent days = 730 }
+    }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_army
+    icon = GFX_goal_DOCREP_KAZ_army
+    x = 5
+    y = 12
+    cost = 21
+    prerequisite = { focus = DOCREP_KAZ_arsenal }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        army_experience = 15
+        add_manpower = 15000
+    }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_constitution
+    icon = GFX_goal_DOCREP_KAZ_constitution
+    x = 6
+    y = 11
+    cost = 28
+    prerequisite = { focus = DOCREP_KAZ_root }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 20 }
+    completion_reward = {
+        add_stability = 0.05
+        add_political_power = 30
+    }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_tengiz
+    icon = GFX_goal_DOCREP_KAZ_tengiz
+    x = 7
+    y = 12
+    cost = 35
+    prerequisite = { focus = DOCREP_KAZ_constitution }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 20 }
+    completion_reward = { country_event = { id = docrep.21 } }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_tenge
+    icon = GFX_goal_DOCREP_KAZ_tenge
+    x = 7
+    y = 13
+    cost = 21
+    prerequisite = { focus = DOCREP_KAZ_tengiz }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    ai_will_do = { factor = 20 }
+    completion_reward = {
+        if = {
+            limit = { NOT = { has_country_flag = doc193_own_currency } }
+            custom_effect_tooltip = DOCREP_own_currency_tt
+            doc193_national_currency = yes
+        }
+        else = {
+            doce_inflation_lower = yes
+            add_political_power = 25
+        }
+    }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_balance
+    icon = GFX_goal_DOCREP_KAZ_balance
+    x = 9
+    y = 11
+    cost = 28
+    prerequisite = { focus = DOCREP_KAZ_root }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        add_ideas = DOCREP_KAZ_multivector
+        hidden_effect = {
+            every_country = {
+                limit = { OR = { original_tag = USA original_tag = RSR original_tag = PRC } exists = yes }
+                add_opinion_modifier = { target = PREV modifier = docrep_trust }
+                reverse_add_opinion_modifier = { target = PREV modifier = docrep_trust }
+            }
+        }
+        custom_effect_tooltip = DOCREP_KAZ_balance_tt
+    }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_eurasian
+    icon = GFX_goal_DOCREP_KAZ_eurasian
+    x = 9
+    y = 12
+    cost = 28
+    prerequisite = { focus = DOCREP_KAZ_balance }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 15 }
+    completion_reward = {
+        add_political_power = 40
+        hidden_effect = {
+            every_country = {
+                limit = { OR = { original_tag = RSR original_tag = BLR original_tag = KYR original_tag = UZB } exists = yes }
+                add_opinion_modifier = { target = PREV modifier = doc112_partner }
+                reverse_add_opinion_modifier = { target = PREV modifier = doc112_partner }
+            }
+        }
+        custom_effect_tooltip = DOCREP_KAZ_eurasian_tt
+    }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_akmola
+    icon = GFX_goal_DOCREP_KAZ_akmola
+    x = 10
+    y = 13
+    cost = 42
+    prerequisite = { focus = DOCREP_KAZ_eurasian }
+    search_filters = { FOCUS_FILTER_STABILITY }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+        add_political_power = -40
+        add_ideas = DOCREP_KAZ_new_capital
+    }
+}
+
+shared_focus = {
+    id = DOCREP_KAZ_strategy
+    icon = GFX_goal_DOCREP_KAZ_strategy
+    x = 6
+    y = 14
+    cost = 35
+    prerequisite = { focus = DOCREP_KAZ_baikonur focus = DOCREP_KAZ_army }
+    prerequisite = { focus = DOCREP_KAZ_tenge }
+    prerequisite = { focus = DOCREP_KAZ_akmola }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    ai_will_do = { factor = 30 }
+    completion_reward = {
+        add_ideas = DOCREP_KAZ_strong_president
+        add_stability = 0.05
+    }
+}

@@ -408,7 +408,8 @@ doc193_republics_tick = {
     if = {
         limit = { NOT = { has_global_flag = doc193_day_karbovanets } OR = { NOT = { date < 1992.11.12 } doc193_calendar_forced = yes } }
         set_global_flag = doc193_day_karbovanets
-        if = { limit = { country_exists = UKR UKR = { doc192_free_republic = yes } } UKR = { country_event = { id = doc193r.1 } } }
+        # A Ukraine that already brought in its own currency by the focus DOCREP_UKR_coupons gets no second currency event.
+        if = { limit = { country_exists = UKR UKR = { doc192_free_republic = yes NOT = { has_country_flag = doc193_own_currency } } } UKR = { country_event = { id = doc193r.1 } } }
     }
     # 1 January 1993: Ukrainian prices run away; Armenia enters a winter without gas or light.
     if = {
