@@ -2,7 +2,11 @@ focus_tree = {
     id = DOCUS_tree
     country = { factor = 0 modifier = { add = 100 original_tag = USA } }
     default = no
-    initial_show_position = { x = 10 y = 0 }
+    # The 1991-1992 branch stays on top (its completed focuses remain visible); the term of office opens below it.
+    initial_show_position = {
+        x = 10 y = 0
+        offset = { x = 0 y = 8 trigger = { has_global_flag = docw_day_inauguration } }
+    }
     continuous_focus_position = { x = 50 y = 970 }
 
     focus = {
@@ -11,8 +15,8 @@ focus_tree = {
         icon = GFX_goal_DOCUS_union
         x = 10
         y = 0
-        cost = 2
-        available = { date < 1993.1.20 }
+        cost = 14
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -26,9 +30,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_mandate
         x = 4
         y = 1
-        cost = 3
+        cost = 21
         prerequisite = { focus = DOCUS_union }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 12 }
@@ -42,9 +46,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_desert
         x = 4
         y = 2
-        cost = 5
+        cost = 35
         prerequisite = { focus = DOCUS_mandate }
-        available = { date < 1993.1.20 OR = { has_global_flag = docgulf_over has_global_flag = docgulf_peace NOT = { date < 1991.9.2 } } }
+        available = { NOT = { has_global_flag = docw_day_inauguration } OR = { has_global_flag = docgulf_over has_global_flag = docgulf_peace } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -66,9 +70,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_return
         x = 4
         y = 3
-        cost = 4
+        cost = 28
         prerequisite = { focus = DOCUS_desert }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -82,9 +86,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_veterans
         x = 4
         y = 4
-        cost = 5
+        cost = 35
         prerequisite = { focus = DOCUS_return }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -98,9 +102,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_recession
         x = 8
         y = 1
-        cost = 3
+        cost = 21
         prerequisite = { focus = DOCUS_union }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 11 }
@@ -114,9 +118,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_jobs
         x = 8
         y = 2
-        cost = 5
+        cost = 35
         prerequisite = { focus = DOCUS_recession }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 12 }
@@ -130,9 +134,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_bridges
         x = 8
         y = 3
-        cost = 6
+        cost = 42
         prerequisite = { focus = DOCUS_jobs }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -146,9 +150,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_homes
         x = 8
         y = 4
-        cost = 5
+        cost = 35
         prerequisite = { focus = DOCUS_bridges }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -162,9 +166,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_plant
         x = 8
         y = 5
-        cost = 6
+        cost = 42
         prerequisite = { focus = DOCUS_homes }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -178,9 +182,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_summit
         x = 12
         y = 1
-        cost = 4
+        cost = 28
         prerequisite = { focus = DOCUS_union }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -194,9 +198,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_treaty
         x = 12
         y = 2
-        cost = 4
+        cost = 28
         prerequisite = { focus = DOCUS_summit }
-        available = { date < 1993.1.20 NOT = { date < 1991.5.1 } }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -210,9 +214,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_threat
         x = 12
         y = 3
-        cost = 6
+        cost = 42
         prerequisite = { focus = DOCUS_treaty }
-        available = { date < 1993.1.20 NOT = { date < 1991.9.1 } }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -226,9 +230,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_space
         x = 12
         y = 4
-        cost = 6
+        cost = 42
         prerequisite = { focus = DOCUS_threat }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -242,9 +246,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_order
         x = 12
         y = 5
-        cost = 6
+        cost = 42
         prerequisite = { focus = DOCUS_space }
-        available = { date < 1993.1.20 NOT = { date < 1992.1.1 } }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -258,9 +262,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_congress
         x = 16
         y = 1
-        cost = 4
+        cost = 28
         prerequisite = { focus = DOCUS_union }
-        available = { date < 1993.1.20 }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -274,9 +278,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_rights
         x = 16
         y = 2
-        cost = 5
+        cost = 35
         prerequisite = { focus = DOCUS_congress }
-        available = { date < 1993.1.20 NOT = { date < 1991.7.1 } }
+        available = { NOT = { has_global_flag = docw_day_inauguration } }
         cancel_if_invalid = yes
         continue_if_invalid = no
         ai_will_do = { factor = 5 }
@@ -290,9 +294,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_tv
         x = 14
         y = 3
-        cost = 4
+        cost = 28
         prerequisite = { focus = DOCUS_rights }
-        available = { date < 1992.11.3 NOT = { date < 1992.2.18 } }
+        available = { NOT = { has_global_flag = docw_day_clinton_vote } }
         cancel_if_invalid = no
         continue_if_invalid = yes
         ai_will_do = { factor = 15 }
@@ -307,9 +311,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_debate
         x = 16
         y = 3
-        cost = 5
+        cost = 35
         prerequisite = { focus = DOCUS_rights }
-        available = { date < 1992.11.3 NOT = { date < 1992.6.1 } }
+        available = { NOT = { has_global_flag = docw_day_clinton_vote } }
         cancel_if_invalid = no
         continue_if_invalid = yes
         ai_will_do = { factor = 15 }
@@ -324,9 +328,9 @@ focus_tree = {
         icon = GFX_goal_DOCUS_ballot
         x = 18
         y = 3
-        cost = 4
+        cost = 28
         prerequisite = { focus = DOCUS_rights }
-        available = { date < 1992.11.3 NOT = { date < 1992.8.15 } }
+        available = { NOT = { has_global_flag = docw_day_clinton_vote } }
         cancel_if_invalid = no
         continue_if_invalid = yes
         ai_will_do = { factor = 15 }
@@ -341,8 +345,8 @@ focus_tree = {
         allow_branch = { has_global_flag = docw_day_inauguration }
         icon = GFX_goal_DOCUS_oath
         x = 10
-        y = 0
-        cost = 2
+        y = 8
+        cost = 14
         available = { custom_trigger_tooltip = { tooltip = DOCUS_inaug_tt has_global_flag = docw_day_inauguration } }
         ai_will_do = { factor = 5 }
         completion_reward = {
@@ -355,8 +359,8 @@ focus_tree = {
         allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_bush }
         icon = GFX_goal_DOCUS_second
         x = 10
-        y = 1
-        cost = 3
+        y = 9
+        cost = 21
         prerequisite = { focus = DOCUS_oath }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -370,8 +374,8 @@ focus_tree = {
         id = DOCUS_capital
         icon = GFX_goal_DOCUS_capital
         x = 9
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_second }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -385,8 +389,8 @@ focus_tree = {
         id = DOCUS_exports
         icon = GFX_goal_DOCUS_exports
         x = 9
-        y = 3
-        cost = 7
+        y = 11
+        cost = 49
         prerequisite = { focus = DOCUS_capital }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -400,8 +404,8 @@ focus_tree = {
         id = DOCUS_schools
         icon = GFX_goal_DOCUS_schools
         x = 11
-        y = 2
-        cost = 5
+        y = 10
+        cost = 35
         prerequisite = { focus = DOCUS_second }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -415,8 +419,8 @@ focus_tree = {
         id = DOCUS_nato
         icon = GFX_goal_DOCUS_nato
         x = 11
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUS_schools }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -430,8 +434,8 @@ focus_tree = {
         id = DOCUS_wings
         icon = GFX_goal_DOCUS_wings
         x = 11
-        y = 4
-        cost = 6
+        y = 12
+        cost = 42
         prerequisite = { focus = DOCUS_nato }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -445,8 +449,8 @@ focus_tree = {
         id = DOCUS_partners
         icon = GFX_goal_DOCUS_partners
         x = 10
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUS_exports }
         prerequisite = { focus = DOCUS_wings }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
@@ -462,8 +466,8 @@ focus_tree = {
         allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_buchanan }
         icon = GFX_goal_DOCUS_bell
         x = 10
-        y = 1
-        cost = 3
+        y = 9
+        cost = 21
         prerequisite = { focus = DOCUS_oath }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -477,8 +481,8 @@ focus_tree = {
         id = DOCUS_iron
         icon = GFX_goal_DOCUS_iron
         x = 9
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bell }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -492,8 +496,8 @@ focus_tree = {
         id = DOCUS_farm
         icon = GFX_goal_DOCUS_farm
         x = 9
-        y = 3
-        cost = 7
+        y = 11
+        cost = 49
         prerequisite = { focus = DOCUS_iron }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -507,8 +511,8 @@ focus_tree = {
         id = DOCUS_judges
         icon = GFX_goal_DOCUS_judges
         x = 11
-        y = 2
-        cost = 5
+        y = 10
+        cost = 35
         prerequisite = { focus = DOCUS_bell }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -522,8 +526,8 @@ focus_tree = {
         id = DOCUS_counties
         icon = GFX_goal_DOCUS_counties
         x = 11
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUS_judges }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -537,8 +541,8 @@ focus_tree = {
         id = DOCUS_ports
         icon = GFX_goal_DOCUS_ports
         x = 11
-        y = 4
-        cost = 6
+        y = 12
+        cost = 42
         prerequisite = { focus = DOCUS_counties }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -552,8 +556,8 @@ focus_tree = {
         id = DOCUS_beacon
         icon = GFX_goal_DOCUS_beacon
         x = 10
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUS_farm }
         prerequisite = { focus = DOCUS_ports }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
@@ -569,8 +573,8 @@ focus_tree = {
         allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_clinton }
         icon = GFX_goal_DOCUS_rock
         x = 10
-        y = 1
-        cost = 3
+        y = 9
+        cost = 21
         prerequisite = { focus = DOCUS_oath }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -584,8 +588,8 @@ focus_tree = {
         id = DOCUS_budget
         icon = GFX_goal_DOCUS_budget
         x = 9
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_rock }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -599,8 +603,8 @@ focus_tree = {
         id = DOCUS_health
         icon = GFX_goal_DOCUS_health
         x = 9
-        y = 3
-        cost = 7
+        y = 11
+        cost = 49
         prerequisite = { focus = DOCUS_budget }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -614,8 +618,8 @@ focus_tree = {
         id = DOCUS_leave
         icon = GFX_goal_DOCUS_leave
         x = 11
-        y = 2
-        cost = 5
+        y = 10
+        cost = 35
         prerequisite = { focus = DOCUS_rock }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -629,8 +633,8 @@ focus_tree = {
         id = DOCUS_cities
         icon = GFX_goal_DOCUS_cities
         x = 11
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUS_leave }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -644,8 +648,8 @@ focus_tree = {
         id = DOCUS_net
         icon = GFX_goal_DOCUS_net
         x = 11
-        y = 4
-        cost = 6
+        y = 12
+        cost = 42
         prerequisite = { focus = DOCUS_cities }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -659,8 +663,8 @@ focus_tree = {
         id = DOCUS_service
         icon = GFX_goal_DOCUS_service
         x = 10
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUS_health }
         prerequisite = { focus = DOCUS_net }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
@@ -676,8 +680,8 @@ focus_tree = {
         allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_brown }
         icon = GFX_goal_DOCUS_bear
         x = 10
-        y = 1
-        cost = 3
+        y = 9
+        cost = 21
         prerequisite = { focus = DOCUS_oath }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -691,8 +695,8 @@ focus_tree = {
         id = DOCUS_donors
         icon = GFX_goal_DOCUS_donors
         x = 9
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bear }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -706,8 +710,8 @@ focus_tree = {
         id = DOCUS_hotline
         icon = GFX_goal_DOCUS_hotline
         x = 9
-        y = 3
-        cost = 7
+        y = 11
+        cost = 49
         prerequisite = { focus = DOCUS_donors }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -721,8 +725,8 @@ focus_tree = {
         id = DOCUS_solar
         icon = GFX_goal_DOCUS_solar
         x = 11
-        y = 2
-        cost = 5
+        y = 10
+        cost = 35
         prerequisite = { focus = DOCUS_bear }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -736,8 +740,8 @@ focus_tree = {
         id = DOCUS_forests
         icon = GFX_goal_DOCUS_forests
         x = 11
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUS_solar }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -751,8 +755,8 @@ focus_tree = {
         id = DOCUS_local
         icon = GFX_goal_DOCUS_local
         x = 11
-        y = 4
-        cost = 6
+        y = 12
+        cost = 42
         prerequisite = { focus = DOCUS_forests }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -766,8 +770,8 @@ focus_tree = {
         id = DOCUS_wind
         icon = GFX_goal_DOCUS_wind
         x = 10
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUS_hotline }
         prerequisite = { focus = DOCUS_local }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
@@ -783,8 +787,8 @@ focus_tree = {
         allow_branch = { has_global_flag = docw_day_inauguration has_country_flag = docut_admin_perot }
         icon = GFX_goal_DOCUS_texas
         x = 10
-        y = 1
-        cost = 3
+        y = 9
+        cost = 21
         prerequisite = { focus = DOCUS_oath }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -798,8 +802,8 @@ focus_tree = {
         id = DOCUS_audit
         icon = GFX_goal_DOCUS_audit
         x = 9
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_texas }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -813,8 +817,8 @@ focus_tree = {
         id = DOCUS_growth
         icon = GFX_goal_DOCUS_growth
         x = 9
-        y = 3
-        cost = 7
+        y = 11
+        cost = 49
         prerequisite = { focus = DOCUS_audit }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -828,8 +832,8 @@ focus_tree = {
         id = DOCUS_trucks
         icon = GFX_goal_DOCUS_trucks
         x = 11
-        y = 2
-        cost = 5
+        y = 10
+        cost = 35
         prerequisite = { focus = DOCUS_texas }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -843,8 +847,8 @@ focus_tree = {
         id = DOCUS_forum
         icon = GFX_goal_DOCUS_forum
         x = 11
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUS_trucks }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -858,8 +862,8 @@ focus_tree = {
         id = DOCUS_chip
         icon = GFX_goal_DOCUS_chip
         x = 11
-        y = 4
-        cost = 6
+        y = 12
+        cost = 42
         prerequisite = { focus = DOCUS_forum }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -873,8 +877,8 @@ focus_tree = {
         id = DOCUS_vault
         icon = GFX_goal_DOCUS_vault
         x = 10
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUS_growth }
         prerequisite = { focus = DOCUS_chip }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
@@ -889,8 +893,8 @@ focus_tree = {
         id = DOCUT_bush_jobs_1
         icon = GFX_goal_DOCUT_bush_jobs_1
         x = 2
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_second }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -906,10 +910,10 @@ focus_tree = {
         id = DOCUT_bush_jobs_2
         icon = GFX_goal_DOCUT_bush_jobs_2
         x = 2
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_bush_jobs_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -922,10 +926,10 @@ focus_tree = {
         id = DOCUT_bush_jobs_3
         icon = GFX_goal_DOCUT_bush_jobs_3
         x = 1
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_bush_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -937,10 +941,10 @@ focus_tree = {
         id = DOCUT_bush_jobs_4
         icon = GFX_goal_DOCUT_bush_jobs_4
         x = 3
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_bush_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -952,11 +956,11 @@ focus_tree = {
         id = DOCUT_bush_jobs_5
         icon = GFX_goal_DOCUT_bush_jobs_5
         x = 2
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_bush_jobs_3 }
         prerequisite = { focus = DOCUT_bush_jobs_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -971,10 +975,10 @@ focus_tree = {
         id = DOCUT_bush_jobs_6
         icon = GFX_goal_DOCUT_bush_jobs_6
         x = 2
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_bush_jobs_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -989,8 +993,8 @@ focus_tree = {
         id = DOCUT_bush_world_1
         icon = GFX_goal_DOCUT_bush_world_1
         x = 6
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_second }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -1005,10 +1009,10 @@ focus_tree = {
         id = DOCUT_bush_world_2
         icon = GFX_goal_DOCUT_bush_world_2
         x = 6
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_bush_world_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1021,10 +1025,10 @@ focus_tree = {
         id = DOCUT_bush_world_3
         icon = GFX_goal_DOCUT_bush_world_3
         x = 5
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_bush_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1037,10 +1041,10 @@ focus_tree = {
         id = DOCUT_bush_world_4
         icon = GFX_goal_DOCUT_bush_world_4
         x = 7
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_bush_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1053,11 +1057,11 @@ focus_tree = {
         id = DOCUT_bush_world_5
         icon = GFX_goal_DOCUT_bush_world_5
         x = 6
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_bush_world_3 }
         prerequisite = { focus = DOCUT_bush_world_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1073,10 +1077,10 @@ focus_tree = {
         id = DOCUT_bush_world_6
         icon = GFX_goal_DOCUT_bush_world_6
         x = 6
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_bush_world_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1090,8 +1094,8 @@ focus_tree = {
         id = DOCUT_bush_defense_1
         icon = GFX_goal_DOCUT_bush_defense_1
         x = 14
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_second }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -1106,10 +1110,10 @@ focus_tree = {
         id = DOCUT_bush_defense_2
         icon = GFX_goal_DOCUT_bush_defense_2
         x = 14
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_bush_defense_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1122,10 +1126,10 @@ focus_tree = {
         id = DOCUT_bush_defense_3
         icon = GFX_goal_DOCUT_bush_defense_3
         x = 13
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_bush_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1138,10 +1142,10 @@ focus_tree = {
         id = DOCUT_bush_defense_4
         icon = GFX_goal_DOCUT_bush_defense_4
         x = 15
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_bush_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1153,11 +1157,11 @@ focus_tree = {
         id = DOCUT_bush_defense_5
         icon = GFX_goal_DOCUT_bush_defense_5
         x = 14
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_bush_defense_3 }
         prerequisite = { focus = DOCUT_bush_defense_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1171,10 +1175,10 @@ focus_tree = {
         id = DOCUT_bush_defense_6
         icon = GFX_goal_DOCUT_bush_defense_6
         x = 14
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_bush_defense_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1189,8 +1193,8 @@ focus_tree = {
         id = DOCUT_bush_home_1
         icon = GFX_goal_DOCUT_bush_home_1
         x = 18
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_second }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
@@ -1204,10 +1208,10 @@ focus_tree = {
         id = DOCUT_bush_home_2
         icon = GFX_goal_DOCUT_bush_home_2
         x = 18
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_bush_home_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1220,10 +1224,10 @@ focus_tree = {
         id = DOCUT_bush_home_3
         icon = GFX_goal_DOCUT_bush_home_3
         x = 17
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_bush_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1235,10 +1239,10 @@ focus_tree = {
         id = DOCUT_bush_home_4
         icon = GFX_goal_DOCUT_bush_home_4
         x = 19
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_bush_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1251,11 +1255,11 @@ focus_tree = {
         id = DOCUT_bush_home_5
         icon = GFX_goal_DOCUT_bush_home_5
         x = 18
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_bush_home_3 }
         prerequisite = { focus = DOCUT_bush_home_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1270,10 +1274,10 @@ focus_tree = {
         id = DOCUT_bush_home_6
         icon = GFX_goal_DOCUT_bush_home_6
         x = 18
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_bush_home_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_bush has_country_flag = docut_admin_bush } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1287,8 +1291,8 @@ focus_tree = {
         id = DOCUT_buchanan_jobs_1
         icon = GFX_goal_DOCUT_buchanan_jobs_1
         x = 2
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bell }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -1303,10 +1307,10 @@ focus_tree = {
         id = DOCUT_buchanan_jobs_2
         icon = GFX_goal_DOCUT_buchanan_jobs_2
         x = 2
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_buchanan_jobs_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1319,10 +1323,10 @@ focus_tree = {
         id = DOCUT_buchanan_jobs_3
         icon = GFX_goal_DOCUT_buchanan_jobs_3
         x = 1
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1334,10 +1338,10 @@ focus_tree = {
         id = DOCUT_buchanan_jobs_4
         icon = GFX_goal_DOCUT_buchanan_jobs_4
         x = 3
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1349,11 +1353,11 @@ focus_tree = {
         id = DOCUT_buchanan_jobs_5
         icon = GFX_goal_DOCUT_buchanan_jobs_5
         x = 2
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_jobs_3 }
         prerequisite = { focus = DOCUT_buchanan_jobs_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1367,10 +1371,10 @@ focus_tree = {
         id = DOCUT_buchanan_jobs_6
         icon = GFX_goal_DOCUT_buchanan_jobs_6
         x = 2
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_jobs_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1384,8 +1388,8 @@ focus_tree = {
         id = DOCUT_buchanan_world_1
         icon = GFX_goal_DOCUT_buchanan_world_1
         x = 6
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bell }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -1399,10 +1403,10 @@ focus_tree = {
         id = DOCUT_buchanan_world_2
         icon = GFX_goal_DOCUT_buchanan_world_2
         x = 6
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_buchanan_world_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1415,10 +1419,10 @@ focus_tree = {
         id = DOCUT_buchanan_world_3
         icon = GFX_goal_DOCUT_buchanan_world_3
         x = 5
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1431,10 +1435,10 @@ focus_tree = {
         id = DOCUT_buchanan_world_4
         icon = GFX_goal_DOCUT_buchanan_world_4
         x = 7
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1447,11 +1451,11 @@ focus_tree = {
         id = DOCUT_buchanan_world_5
         icon = GFX_goal_DOCUT_buchanan_world_5
         x = 6
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_world_3 }
         prerequisite = { focus = DOCUT_buchanan_world_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1466,10 +1470,10 @@ focus_tree = {
         id = DOCUT_buchanan_world_6
         icon = GFX_goal_DOCUT_buchanan_world_6
         x = 6
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_world_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1483,8 +1487,8 @@ focus_tree = {
         id = DOCUT_buchanan_defense_1
         icon = GFX_goal_DOCUT_buchanan_defense_1
         x = 14
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bell }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -1499,10 +1503,10 @@ focus_tree = {
         id = DOCUT_buchanan_defense_2
         icon = GFX_goal_DOCUT_buchanan_defense_2
         x = 14
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_buchanan_defense_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1515,10 +1519,10 @@ focus_tree = {
         id = DOCUT_buchanan_defense_3
         icon = GFX_goal_DOCUT_buchanan_defense_3
         x = 13
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1531,10 +1535,10 @@ focus_tree = {
         id = DOCUT_buchanan_defense_4
         icon = GFX_goal_DOCUT_buchanan_defense_4
         x = 15
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1546,11 +1550,11 @@ focus_tree = {
         id = DOCUT_buchanan_defense_5
         icon = GFX_goal_DOCUT_buchanan_defense_5
         x = 14
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_defense_3 }
         prerequisite = { focus = DOCUT_buchanan_defense_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1565,10 +1569,10 @@ focus_tree = {
         id = DOCUT_buchanan_defense_6
         icon = GFX_goal_DOCUT_buchanan_defense_6
         x = 14
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_defense_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1583,8 +1587,8 @@ focus_tree = {
         id = DOCUT_buchanan_home_1
         icon = GFX_goal_DOCUT_buchanan_home_1
         x = 18
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bell }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
@@ -1598,10 +1602,10 @@ focus_tree = {
         id = DOCUT_buchanan_home_2
         icon = GFX_goal_DOCUT_buchanan_home_2
         x = 18
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_buchanan_home_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1614,10 +1618,10 @@ focus_tree = {
         id = DOCUT_buchanan_home_3
         icon = GFX_goal_DOCUT_buchanan_home_3
         x = 17
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1630,10 +1634,10 @@ focus_tree = {
         id = DOCUT_buchanan_home_4
         icon = GFX_goal_DOCUT_buchanan_home_4
         x = 19
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1645,11 +1649,11 @@ focus_tree = {
         id = DOCUT_buchanan_home_5
         icon = GFX_goal_DOCUT_buchanan_home_5
         x = 18
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_home_3 }
         prerequisite = { focus = DOCUT_buchanan_home_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1663,10 +1667,10 @@ focus_tree = {
         id = DOCUT_buchanan_home_6
         icon = GFX_goal_DOCUT_buchanan_home_6
         x = 18
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_buchanan_home_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_buchanan has_country_flag = docut_admin_buchanan } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1680,8 +1684,8 @@ focus_tree = {
         id = DOCUT_clinton_jobs_1
         icon = GFX_goal_DOCUT_clinton_jobs_1
         x = 2
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_rock }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -1696,10 +1700,10 @@ focus_tree = {
         id = DOCUT_clinton_jobs_2
         icon = GFX_goal_DOCUT_clinton_jobs_2
         x = 2
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_clinton_jobs_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1712,10 +1716,10 @@ focus_tree = {
         id = DOCUT_clinton_jobs_3
         icon = GFX_goal_DOCUT_clinton_jobs_3
         x = 1
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1727,10 +1731,10 @@ focus_tree = {
         id = DOCUT_clinton_jobs_4
         icon = GFX_goal_DOCUT_clinton_jobs_4
         x = 3
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1742,11 +1746,11 @@ focus_tree = {
         id = DOCUT_clinton_jobs_5
         icon = GFX_goal_DOCUT_clinton_jobs_5
         x = 2
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_jobs_3 }
         prerequisite = { focus = DOCUT_clinton_jobs_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1760,10 +1764,10 @@ focus_tree = {
         id = DOCUT_clinton_jobs_6
         icon = GFX_goal_DOCUT_clinton_jobs_6
         x = 2
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_jobs_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1777,8 +1781,8 @@ focus_tree = {
         id = DOCUT_clinton_world_1
         icon = GFX_goal_DOCUT_clinton_world_1
         x = 6
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_rock }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -1793,10 +1797,10 @@ focus_tree = {
         id = DOCUT_clinton_world_2
         icon = GFX_goal_DOCUT_clinton_world_2
         x = 6
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_clinton_world_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1810,10 +1814,10 @@ focus_tree = {
         id = DOCUT_clinton_world_3
         icon = GFX_goal_DOCUT_clinton_world_3
         x = 5
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1827,10 +1831,10 @@ focus_tree = {
         id = DOCUT_clinton_world_4
         icon = GFX_goal_DOCUT_clinton_world_4
         x = 7
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1843,11 +1847,11 @@ focus_tree = {
         id = DOCUT_clinton_world_5
         icon = GFX_goal_DOCUT_clinton_world_5
         x = 6
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_world_3 }
         prerequisite = { focus = DOCUT_clinton_world_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1862,10 +1866,10 @@ focus_tree = {
         id = DOCUT_clinton_world_6
         icon = GFX_goal_DOCUT_clinton_world_6
         x = 6
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_world_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1881,8 +1885,8 @@ focus_tree = {
         id = DOCUT_clinton_defense_1
         icon = GFX_goal_DOCUT_clinton_defense_1
         x = 14
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_rock }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -1897,10 +1901,10 @@ focus_tree = {
         id = DOCUT_clinton_defense_2
         icon = GFX_goal_DOCUT_clinton_defense_2
         x = 14
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_clinton_defense_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -1913,10 +1917,10 @@ focus_tree = {
         id = DOCUT_clinton_defense_3
         icon = GFX_goal_DOCUT_clinton_defense_3
         x = 13
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1928,10 +1932,10 @@ focus_tree = {
         id = DOCUT_clinton_defense_4
         icon = GFX_goal_DOCUT_clinton_defense_4
         x = 15
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -1944,11 +1948,11 @@ focus_tree = {
         id = DOCUT_clinton_defense_5
         icon = GFX_goal_DOCUT_clinton_defense_5
         x = 14
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_defense_3 }
         prerequisite = { focus = DOCUT_clinton_defense_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -1963,10 +1967,10 @@ focus_tree = {
         id = DOCUT_clinton_defense_6
         icon = GFX_goal_DOCUT_clinton_defense_6
         x = 14
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_defense_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -1982,8 +1986,8 @@ focus_tree = {
         id = DOCUT_clinton_home_1
         icon = GFX_goal_DOCUT_clinton_home_1
         x = 18
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_rock }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
@@ -1998,10 +2002,10 @@ focus_tree = {
         id = DOCUT_clinton_home_2
         icon = GFX_goal_DOCUT_clinton_home_2
         x = 18
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_clinton_home_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -2014,10 +2018,10 @@ focus_tree = {
         id = DOCUT_clinton_home_3
         icon = GFX_goal_DOCUT_clinton_home_3
         x = 17
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2029,10 +2033,10 @@ focus_tree = {
         id = DOCUT_clinton_home_4
         icon = GFX_goal_DOCUT_clinton_home_4
         x = 19
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2044,11 +2048,11 @@ focus_tree = {
         id = DOCUT_clinton_home_5
         icon = GFX_goal_DOCUT_clinton_home_5
         x = 18
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_home_3 }
         prerequisite = { focus = DOCUT_clinton_home_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -2063,10 +2067,10 @@ focus_tree = {
         id = DOCUT_clinton_home_6
         icon = GFX_goal_DOCUT_clinton_home_6
         x = 18
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_clinton_home_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_clinton has_country_flag = docut_admin_clinton } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -2080,8 +2084,8 @@ focus_tree = {
         id = DOCUT_brown_jobs_1
         icon = GFX_goal_DOCUT_brown_jobs_1
         x = 2
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bear }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -2096,10 +2100,10 @@ focus_tree = {
         id = DOCUT_brown_jobs_2
         icon = GFX_goal_DOCUT_brown_jobs_2
         x = 2
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_brown_jobs_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -2112,10 +2116,10 @@ focus_tree = {
         id = DOCUT_brown_jobs_3
         icon = GFX_goal_DOCUT_brown_jobs_3
         x = 1
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_brown_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2127,10 +2131,10 @@ focus_tree = {
         id = DOCUT_brown_jobs_4
         icon = GFX_goal_DOCUT_brown_jobs_4
         x = 3
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_brown_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2142,11 +2146,11 @@ focus_tree = {
         id = DOCUT_brown_jobs_5
         icon = GFX_goal_DOCUT_brown_jobs_5
         x = 2
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_brown_jobs_3 }
         prerequisite = { focus = DOCUT_brown_jobs_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -2160,10 +2164,10 @@ focus_tree = {
         id = DOCUT_brown_jobs_6
         icon = GFX_goal_DOCUT_brown_jobs_6
         x = 2
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_brown_jobs_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -2177,8 +2181,8 @@ focus_tree = {
         id = DOCUT_brown_world_1
         icon = GFX_goal_DOCUT_brown_world_1
         x = 6
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bear }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -2193,10 +2197,10 @@ focus_tree = {
         id = DOCUT_brown_world_2
         icon = GFX_goal_DOCUT_brown_world_2
         x = 6
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_brown_world_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -2209,10 +2213,10 @@ focus_tree = {
         id = DOCUT_brown_world_3
         icon = GFX_goal_DOCUT_brown_world_3
         x = 5
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_brown_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2225,10 +2229,10 @@ focus_tree = {
         id = DOCUT_brown_world_4
         icon = GFX_goal_DOCUT_brown_world_4
         x = 7
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_brown_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2241,11 +2245,11 @@ focus_tree = {
         id = DOCUT_brown_world_5
         icon = GFX_goal_DOCUT_brown_world_5
         x = 6
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_brown_world_3 }
         prerequisite = { focus = DOCUT_brown_world_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -2260,10 +2264,10 @@ focus_tree = {
         id = DOCUT_brown_world_6
         icon = GFX_goal_DOCUT_brown_world_6
         x = 6
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_brown_world_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -2279,8 +2283,8 @@ focus_tree = {
         id = DOCUT_brown_defense_1
         icon = GFX_goal_DOCUT_brown_defense_1
         x = 14
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bear }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -2295,10 +2299,10 @@ focus_tree = {
         id = DOCUT_brown_defense_2
         icon = GFX_goal_DOCUT_brown_defense_2
         x = 14
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_brown_defense_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -2311,10 +2315,10 @@ focus_tree = {
         id = DOCUT_brown_defense_3
         icon = GFX_goal_DOCUT_brown_defense_3
         x = 13
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_brown_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2327,10 +2331,10 @@ focus_tree = {
         id = DOCUT_brown_defense_4
         icon = GFX_goal_DOCUT_brown_defense_4
         x = 15
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_brown_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2342,11 +2346,11 @@ focus_tree = {
         id = DOCUT_brown_defense_5
         icon = GFX_goal_DOCUT_brown_defense_5
         x = 14
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_brown_defense_3 }
         prerequisite = { focus = DOCUT_brown_defense_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -2361,10 +2365,10 @@ focus_tree = {
         id = DOCUT_brown_defense_6
         icon = GFX_goal_DOCUT_brown_defense_6
         x = 14
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_brown_defense_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -2378,8 +2382,8 @@ focus_tree = {
         id = DOCUT_brown_home_1
         icon = GFX_goal_DOCUT_brown_home_1
         x = 18
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_bear }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
@@ -2393,10 +2397,10 @@ focus_tree = {
         id = DOCUT_brown_home_2
         icon = GFX_goal_DOCUT_brown_home_2
         x = 18
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_brown_home_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -2409,10 +2413,10 @@ focus_tree = {
         id = DOCUT_brown_home_3
         icon = GFX_goal_DOCUT_brown_home_3
         x = 17
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_brown_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2424,10 +2428,10 @@ focus_tree = {
         id = DOCUT_brown_home_4
         icon = GFX_goal_DOCUT_brown_home_4
         x = 19
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_brown_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2440,11 +2444,11 @@ focus_tree = {
         id = DOCUT_brown_home_5
         icon = GFX_goal_DOCUT_brown_home_5
         x = 18
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_brown_home_3 }
         prerequisite = { focus = DOCUT_brown_home_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -2458,10 +2462,10 @@ focus_tree = {
         id = DOCUT_brown_home_6
         icon = GFX_goal_DOCUT_brown_home_6
         x = 18
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_brown_home_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_brown has_country_flag = docut_admin_brown } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -2475,8 +2479,8 @@ focus_tree = {
         id = DOCUT_perot_jobs_1
         icon = GFX_goal_DOCUT_perot_jobs_1
         x = 2
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_texas }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -2491,10 +2495,10 @@ focus_tree = {
         id = DOCUT_perot_jobs_2
         icon = GFX_goal_DOCUT_perot_jobs_2
         x = 2
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_perot_jobs_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -2507,10 +2511,10 @@ focus_tree = {
         id = DOCUT_perot_jobs_3
         icon = GFX_goal_DOCUT_perot_jobs_3
         x = 1
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_perot_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2522,10 +2526,10 @@ focus_tree = {
         id = DOCUT_perot_jobs_4
         icon = GFX_goal_DOCUT_perot_jobs_4
         x = 3
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_perot_jobs_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2537,11 +2541,11 @@ focus_tree = {
         id = DOCUT_perot_jobs_5
         icon = GFX_goal_DOCUT_perot_jobs_5
         x = 2
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_perot_jobs_3 }
         prerequisite = { focus = DOCUT_perot_jobs_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -2555,10 +2559,10 @@ focus_tree = {
         id = DOCUT_perot_jobs_6
         icon = GFX_goal_DOCUT_perot_jobs_6
         x = 2
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_perot_jobs_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -2572,8 +2576,8 @@ focus_tree = {
         id = DOCUT_perot_world_1
         icon = GFX_goal_DOCUT_perot_world_1
         x = 6
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_texas }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -2588,10 +2592,10 @@ focus_tree = {
         id = DOCUT_perot_world_2
         icon = GFX_goal_DOCUT_perot_world_2
         x = 6
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_perot_world_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -2604,10 +2608,10 @@ focus_tree = {
         id = DOCUT_perot_world_3
         icon = GFX_goal_DOCUT_perot_world_3
         x = 5
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_perot_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2620,10 +2624,10 @@ focus_tree = {
         id = DOCUT_perot_world_4
         icon = GFX_goal_DOCUT_perot_world_4
         x = 7
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_perot_world_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2636,11 +2640,11 @@ focus_tree = {
         id = DOCUT_perot_world_5
         icon = GFX_goal_DOCUT_perot_world_5
         x = 6
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_perot_world_3 }
         prerequisite = { focus = DOCUT_perot_world_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -2655,10 +2659,10 @@ focus_tree = {
         id = DOCUT_perot_world_6
         icon = GFX_goal_DOCUT_perot_world_6
         x = 6
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_perot_world_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -2672,8 +2676,8 @@ focus_tree = {
         id = DOCUT_perot_defense_1
         icon = GFX_goal_DOCUT_perot_defense_1
         x = 14
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_texas }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -2689,10 +2693,10 @@ focus_tree = {
         id = DOCUT_perot_defense_2
         icon = GFX_goal_DOCUT_perot_defense_2
         x = 14
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_perot_defense_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -2705,10 +2709,10 @@ focus_tree = {
         id = DOCUT_perot_defense_3
         icon = GFX_goal_DOCUT_perot_defense_3
         x = 13
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_perot_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2720,10 +2724,10 @@ focus_tree = {
         id = DOCUT_perot_defense_4
         icon = GFX_goal_DOCUT_perot_defense_4
         x = 15
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_perot_defense_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2736,11 +2740,11 @@ focus_tree = {
         id = DOCUT_perot_defense_5
         icon = GFX_goal_DOCUT_perot_defense_5
         x = 14
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_perot_defense_3 }
         prerequisite = { focus = DOCUT_perot_defense_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -2755,10 +2759,10 @@ focus_tree = {
         id = DOCUT_perot_defense_6
         icon = GFX_goal_DOCUT_perot_defense_6
         x = 14
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_perot_defense_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {
@@ -2773,8 +2777,8 @@ focus_tree = {
         id = DOCUT_perot_home_1
         icon = GFX_goal_DOCUT_perot_home_1
         x = 18
-        y = 2
-        cost = 6
+        y = 10
+        cost = 42
         prerequisite = { focus = DOCUS_texas }
         available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
@@ -2788,10 +2792,10 @@ focus_tree = {
         id = DOCUT_perot_home_2
         icon = GFX_goal_DOCUT_perot_home_2
         x = 18
-        y = 3
-        cost = 6
+        y = 11
+        cost = 42
         prerequisite = { focus = DOCUT_perot_home_1 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 10 }
         completion_reward = {
@@ -2804,10 +2808,10 @@ focus_tree = {
         id = DOCUT_perot_home_3
         icon = GFX_goal_DOCUT_perot_home_3
         x = 17
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_perot_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1994.6.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2820,10 +2824,10 @@ focus_tree = {
         id = DOCUT_perot_home_4
         icon = GFX_goal_DOCUT_perot_home_4
         x = 19
-        y = 4
-        cost = 7
+        y = 12
+        cost = 49
         prerequisite = { focus = DOCUT_perot_home_2 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.1.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 7 }
         completion_reward = {
@@ -2835,11 +2839,11 @@ focus_tree = {
         id = DOCUT_perot_home_5
         icon = GFX_goal_DOCUT_perot_home_5
         x = 18
-        y = 5
-        cost = 7
+        y = 13
+        cost = 49
         prerequisite = { focus = DOCUT_perot_home_3 }
         prerequisite = { focus = DOCUT_perot_home_4 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1995.8.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 9 }
         completion_reward = {
@@ -2854,10 +2858,10 @@ focus_tree = {
         id = DOCUT_perot_home_6
         icon = GFX_goal_DOCUT_perot_home_6
         x = 18
-        y = 6
-        cost = 7
+        y = 14
+        cost = 49
         prerequisite = { focus = DOCUT_perot_home_5 }
-        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } NOT = { date < 1996.3.1 } }
+        available = { custom_trigger_tooltip = { tooltip = DOCUT_active_perot has_country_flag = docut_admin_perot } }
         cancel_if_invalid = yes
         ai_will_do = { factor = 12 }
         completion_reward = {

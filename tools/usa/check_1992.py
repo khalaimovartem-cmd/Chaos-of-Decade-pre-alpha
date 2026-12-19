@@ -171,13 +171,13 @@ def main():
                 assert prereqs[path[j]] == {path[n] for n in parents}
                 assert nodes[path[j]].count('prerequisite =') == len(parents)
                 assert ('country_event =' in nodes[path[j]]) == (j in [2,6])
-        # Account for calendar gates and the default seven days per point.
+        # Focus costs are in days (FOCUS_POINT_DAYS = 1); the focuses have no calendar gates.
         today, done = date(1993, 1, 20), set()
         while done != visible:
             available = [k for k in visible - done if prereqs[k] <= done]
             assert available, candidate
             focus = min(available, key=lambda k: (earliest(k), k))
-            today = max(today, earliest(focus)) + timedelta(days=int(get(nodes[focus], 'cost'))*7)
+            today = max(today, earliest(focus)) + timedelta(days=int(get(nodes[focus], "cost")))
             done.add(focus)
         assert today < date(1997, 1, 20), (candidate, today)
     assert all_visible == set(nodes)

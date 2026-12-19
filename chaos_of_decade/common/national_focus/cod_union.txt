@@ -2,7 +2,14 @@ focus_tree = {
     id = DOC91_tree
     country = { factor = 0 modifier = { add = 100 original_tag = SOV } }
     default = no
-    initial_show_position = { x = 3 y = 0 }
+    # Each later branch has its own columns, so the completed focuses of the previous one never cover it.
+    # DOC91 1-5, the failed coup (DOC130_H) 9, the collective GKChP 9-17, the GKChP leaders 19-23.
+    initial_show_position = {
+        x = 3 y = 0
+        offset = { x = 6 y = 0 trigger = { has_global_flag = doc112_coup_failed } }
+        offset = { x = 10 y = 0 trigger = { has_global_flag = doc112_coup_won NOT = { has_country_flag = doc132_ruler_set } } }
+        offset = { x = 18 y = 0 trigger = { has_global_flag = doc112_coup_won has_country_flag = doc132_ruler_set } }
+    }
     focus = {
         id = DOC91_year
         icon = GFX_goal_DOC91_year
@@ -365,7 +372,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_return
         icon = GFX_goal_DOC130_H_return
-        x = 3
+        x = 9
         y = 0
         cost = 2
         allow_branch = { has_global_flag = doc112_coup_failed }
@@ -381,7 +388,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_congress
         icon = GFX_goal_DOC130_H_congress
-        x = 3
+        x = 9
         y = 1
         cost = 12
         prerequisite = { focus = DOC130_H_return }
@@ -396,7 +403,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_baltic
         icon = GFX_goal_DOC130_H_baltic
-        x = 3
+        x = 9
         y = 2
         cost = 1
         prerequisite = { focus = DOC130_H_congress }
@@ -410,7 +417,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_transition
         icon = GFX_goal_DOC130_H_transition
-        x = 3
+        x = 9
         y = 3
         cost = 14
         prerequisite = { focus = DOC130_H_baltic }
@@ -425,7 +432,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_trade
         icon = GFX_goal_DOC130_H_trade
-        x = 3
+        x = 9
         y = 4
         cost = 28
         prerequisite = { focus = DOC130_H_transition }
@@ -440,7 +447,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_sovereigns
         icon = GFX_goal_DOC130_H_sovereigns
-        x = 3
+        x = 9
         y = 5
         cost = 27
         prerequisite = { focus = DOC130_H_trade }
@@ -454,7 +461,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_attempt
         icon = GFX_goal_DOC130_H_attempt
-        x = 3
+        x = 9
         y = 6
         cost = 11
         prerequisite = { focus = DOC130_H_sovereigns }
@@ -468,7 +475,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_kyiv
         icon = GFX_goal_DOC130_H_kyiv
-        x = 3
+        x = 9
         y = 7
         cost = 6
         prerequisite = { focus = DOC130_H_attempt }
@@ -482,7 +489,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_without_ukraine
         icon = GFX_goal_DOC130_H_without_ukraine
-        x = 3
+        x = 9
         y = 8
         cost = 7
         prerequisite = { focus = DOC130_H_kyiv }
@@ -496,7 +503,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_fragments
         icon = GFX_goal_DOC130_H_fragments
-        x = 3
+        x = 9
         y = 9
         cost = 13
         prerequisite = { focus = DOC130_H_without_ukraine }
@@ -510,7 +517,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_resignation
         icon = GFX_goal_DOC130_H_resignation
-        x = 3
+        x = 9
         y = 10
         cost = 4
         prerequisite = { focus = DOC130_H_fragments }
@@ -524,7 +531,7 @@ hidden_effect = {
     focus = {
         id = DOC130_H_end
         icon = GFX_goal_DOC130_H_end
-        x = 3
+        x = 9
         y = 11
         cost = 1
         prerequisite = { focus = DOC130_H_resignation }
@@ -538,7 +545,7 @@ hidden_effect = {
     focus = {
         id = DOC132_power
         icon = GFX_goal_DOC132_power
-        x = 7
+        x = 13
         y = 0
         cost = 3
         # The collective committee gives way to the branch of the leader it chose.
@@ -558,7 +565,7 @@ hidden_effect = {
     focus = {
         id = DOC132_session
         icon = GFX_goal_DOC132_session
-        x = 7
+        x = 13
         y = 1
         cost = 7
         prerequisite = { focus = DOC132_power }
@@ -573,7 +580,7 @@ hidden_effect = {
     focus = {
         id = DOC132_moscow
         icon = GFX_goal_DOC132_moscow
-        x = 3
+        x = 9
         y = 2
         cost = 7
         prerequisite = { focus = DOC132_session }
@@ -590,7 +597,7 @@ hidden_effect = {
     focus = {
         id = DOC132_white_house
         icon = GFX_goal_DOC132_white_house
-        x = 3
+        x = 9
         y = 3
         cost = 7
         prerequisite = { focus = DOC132_moscow }
@@ -607,7 +614,7 @@ hidden_effect = {
     focus = {
         id = DOC132_second_capital
         icon = GFX_goal_DOC132_second_capital
-        x = 3
+        x = 9
         y = 4
         cost = 7
         prerequisite = { focus = DOC132_white_house }
@@ -625,7 +632,7 @@ hidden_effect = {
     focus = {
         id = DOC132_russia
         icon = GFX_goal_DOC132_russia
-        x = 3
+        x = 9
         y = 5
         cost = 14
         prerequisite = { focus = DOC132_second_capital }
@@ -643,7 +650,7 @@ hidden_effect = {
     focus = {
         id = DOC132_administration
         icon = GFX_goal_DOC132_administration
-        x = 7
+        x = 13
         y = 2
         cost = 14
         prerequisite = { focus = DOC132_session }
@@ -660,7 +667,7 @@ hidden_effect = {
     focus = {
         id = DOC132_perestroika
         icon = GFX_goal_DOC132_perestroika
-        x = 7
+        x = 13
         y = 3
         cost = 14
         prerequisite = { focus = DOC132_administration }
@@ -674,7 +681,7 @@ hidden_effect = {
     focus = {
         id = DOC132_brink
         icon = GFX_goal_DOC132_brink
-        x = 7
+        x = 13
         y = 4
         cost = 7
         prerequisite = { focus = DOC132_perestroika }
@@ -691,7 +698,7 @@ hidden_effect = {
     focus = {
         id = DOC132_hold
         icon = GFX_goal_DOC132_hold
-        x = 7
+        x = 13
         y = 5
         cost = 14
         prerequisite = { focus = DOC132_brink }
@@ -708,7 +715,7 @@ hidden_effect = {
     focus = {
         id = DOC132_who_rules
         icon = GFX_goal_DOC132_who_rules
-        x = 11
+        x = 17
         y = 2
         cost = 7
         prerequisite = { focus = DOC132_session }
@@ -723,7 +730,7 @@ hidden_effect = {
     focus = {
         id = DOC132_emergency_powers
         icon = GFX_goal_DOC132_emergency_powers
-        x = 11
+        x = 17
         y = 3
         cost = 14
         prerequisite = { focus = DOC132_who_rules }
@@ -741,7 +748,7 @@ hidden_effect = {
     focus = {
         id = DOC132_cracks
         icon = GFX_goal_DOC132_cracks
-        x = 11
+        x = 17
         y = 4
         cost = 7
         prerequisite = { focus = DOC132_emergency_powers }
@@ -756,7 +763,7 @@ hidden_effect = {
     focus = {
         id = DOC132_last_session
         icon = GFX_goal_DOC132_last_session
-        x = 7
+        x = 13
         y = 6
         cost = 7
         prerequisite = { focus = DOC132_white_house }
@@ -773,7 +780,7 @@ hidden_effect = {
     focus = {
         id = DOC132_future
         icon = GFX_goal_DOC132_future
-        x = 7
+        x = 13
         y = 7
         cost = 7
         prerequisite = { focus = DOC132_last_session }
@@ -797,7 +804,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_first
         icon = GFX_goal_DOC132_Y_first
-        x = 3
+        x = 21
         y = 0
         cost = 3
         allow_branch = { has_country_flag = doc132_ruler_yanaev }
@@ -813,7 +820,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_reconcile
         icon = GFX_goal_DOC132_Y_reconcile
-        x = 3
+        x = 21
         y = 1
         cost = 5
         prerequisite = { focus = DOC132_Y_first }
@@ -829,7 +836,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_above
         icon = GFX_goal_DOC132_Y_above
-        x = 3
+        x = 21
         y = 2
         cost = 3
         prerequisite = { focus = DOC132_Y_reconcile }
@@ -845,7 +852,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_outplayed
         icon = GFX_goal_DOC132_Y_outplayed
-        x = 3
+        x = 21
         y = 3
         cost = 1
         prerequisite = { focus = DOC132_Y_above }
@@ -866,7 +873,7 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_heirs
         icon = GFX_goal_DOC133_Y_heirs
-        x = 3
+        x = 21
         y = 4
         cost = 5
         prerequisite = { focus = DOC132_Y_outplayed }
@@ -882,7 +889,7 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_united
         icon = GFX_goal_DOC133_Y_united
-        x = 1
+        x = 19
         y = 5
         cost = 7
         prerequisite = { focus = DOC133_Y_heirs }
@@ -906,7 +913,7 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_common
         icon = GFX_goal_DOC133_Y_common
-        x = 5
+        x = 23
         y = 5
         cost = 10
         prerequisite = { focus = DOC133_Y_heirs }
@@ -931,7 +938,7 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_envoys
         icon = GFX_goal_DOC133_Y_envoys
-        x = 1
+        x = 19
         y = 6
         cost = 7
         prerequisite = { focus = DOC133_Y_united }
@@ -952,7 +959,7 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_reserves
         icon = GFX_goal_DOC133_Y_reserves
-        x = 3
+        x = 21
         y = 7
         cost = 7
         prerequisite = { focus = DOC133_Y_envoys }
@@ -976,7 +983,7 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_fix
         icon = GFX_goal_DOC133_Y_fix
-        x = 3
+        x = 21
         y = 8
         cost = 7
         prerequisite = { focus = DOC133_Y_reserves }
@@ -999,7 +1006,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_paper
         icon = GFX_goal_DOC132_Y_paper
-        x = 1
+        x = 19
         y = 9
         cost = 5
         prerequisite = { focus = DOC133_Y_fix }
@@ -1020,7 +1027,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_silence
         icon = GFX_goal_DOC132_Y_silence
-        x = 5
+        x = 23
         y = 9
         cost = 5
         prerequisite = { focus = DOC133_Y_fix }
@@ -1036,7 +1043,7 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_gorbachev
         icon = GFX_goal_DOC133_Y_gorbachev
-        x = 3
+        x = 21
         y = 10
         cost = 5
         prerequisite = { focus = DOC132_Y_paper focus = DOC132_Y_silence }
@@ -1052,7 +1059,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_everyone
         icon = GFX_goal_DOC132_Y_everyone
-        x = 3
+        x = 21
         y = 11
         cost = 5
         prerequisite = { focus = DOC133_Y_gorbachev }
@@ -1073,7 +1080,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_no_government
         icon = GFX_goal_DOC132_Y_no_government
-        x = 3
+        x = 21
         y = 12
         cost = 3
         prerequisite = { focus = DOC132_Y_everyone }
@@ -1088,7 +1095,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_gone
         icon = GFX_goal_DOC132_Y_gone
-        x = 3
+        x = 21
         y = 13
         cost = 3
         prerequisite = { focus = DOC132_Y_no_government }
@@ -1105,7 +1112,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_responsibility
         icon = GFX_goal_DOC132_Z_responsibility
-        x = 3
+        x = 21
         y = 0
         cost = 3
         allow_branch = { has_country_flag = doc132_ruler_yazov }
@@ -1122,7 +1129,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_command
         icon = GFX_goal_DOC132_Z_command
-        x = 3
+        x = 21
         y = 1
         cost = 5
         prerequisite = { focus = DOC132_Z_responsibility }
@@ -1138,7 +1145,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_generals
         icon = GFX_goal_DOC132_Z_generals
-        x = 3
+        x = 21
         y = 2
         cost = 3
         prerequisite = { focus = DOC132_Z_command }
@@ -1154,7 +1161,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_protected
         icon = GFX_goal_DOC132_Z_protected
-        x = 3
+        x = 21
         y = 3
         cost = 1
         prerequisite = { focus = DOC132_Z_generals }
@@ -1178,7 +1185,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_orders
         icon = GFX_goal_DOC132_Z_orders
-        x = 3
+        x = 21
         y = 4
         cost = 5
         prerequisite = { focus = DOC132_Z_protected }
@@ -1194,7 +1201,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_last_line
         icon = GFX_goal_DOC132_Z_last_line
-        x = 1
+        x = 19
         y = 5
         cost = 7
         prerequisite = { focus = DOC132_Z_orders }
@@ -1210,7 +1217,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_state_emergency
         icon = GFX_goal_DOC132_Z_state_emergency
-        x = 5
+        x = 23
         y = 5
         cost = 7
         prerequisite = { focus = DOC132_Z_orders }
@@ -1227,7 +1234,7 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_districts
         icon = GFX_goal_DOC132_Z_districts
-        x = 1
+        x = 19
         y = 6
         cost = 10
         prerequisite = { focus = DOC132_Z_last_line }
@@ -1249,7 +1256,7 @@ hidden_effect = {
     focus = {
         id = DOC133_Z_civil
         icon = GFX_goal_DOC133_Z_civil
-        x = 5
+        x = 23
         y = 6
         cost = 10
         prerequisite = { focus = DOC132_Z_state_emergency }
@@ -1267,7 +1274,7 @@ hidden_effect = {
     focus = {
         id = DOC133_Z_under
         icon = GFX_goal_DOC133_Z_under
-        x = 3
+        x = 21
         y = 7
         cost = 7
         prerequisite = { focus = DOC132_Z_districts }
@@ -1285,7 +1292,7 @@ hidden_effect = {
     focus = {
         id = DOC132_K_necessity
         icon = GFX_goal_DOC132_K_necessity
-        x = 3
+        x = 21
         y = 0
         cost = 3
         allow_branch = { has_country_flag = doc132_ruler_kryuchkov }
@@ -1301,7 +1308,7 @@ hidden_effect = {
     focus = {
         id = DOC132_K_information
         icon = GFX_goal_DOC132_K_information
-        x = 3
+        x = 21
         y = 1
         cost = 5
         prerequisite = { focus = DOC132_K_necessity }
@@ -1317,7 +1324,7 @@ hidden_effect = {
     focus = {
         id = DOC132_K_closed_doors
         icon = GFX_goal_DOC132_K_closed_doors
-        x = 3
+        x = 21
         y = 2
         cost = 3
         prerequisite = { focus = DOC132_K_information }
@@ -1333,7 +1340,7 @@ hidden_effect = {
     focus = {
         id = DOC132_K_state_first
         icon = GFX_goal_DOC132_K_state_first
-        x = 3
+        x = 21
         y = 3
         cost = 1
         prerequisite = { focus = DOC132_K_closed_doors }
@@ -1357,7 +1364,7 @@ hidden_effect = {
     focus = {
         id = DOC132_K_manageability
         icon = GFX_goal_DOC132_K_manageability
-        x = 3
+        x = 21
         y = 4
         cost = 5
         prerequisite = { focus = DOC132_K_state_first }
@@ -1373,7 +1380,7 @@ hidden_effect = {
     focus = {
         id = DOC132_K_vertical
         icon = GFX_goal_DOC132_K_vertical
-        x = 1
+        x = 19
         y = 5
         cost = 7
         prerequisite = { focus = DOC132_K_manageability }
@@ -1389,7 +1396,7 @@ hidden_effect = {
     focus = {
         id = DOC132_K_apparatus
         icon = GFX_goal_DOC132_K_apparatus
-        x = 5
+        x = 23
         y = 5
         cost = 7
         prerequisite = { focus = DOC132_K_manageability }
@@ -1405,7 +1412,7 @@ hidden_effect = {
     focus = {
         id = DOC132_K_center
         icon = GFX_goal_DOC132_K_center
-        x = 1
+        x = 19
         y = 6
         cost = 7
         prerequisite = { focus = DOC132_K_vertical }
@@ -1420,7 +1427,7 @@ hidden_effect = {
     focus = {
         id = DOC133_K_continuity
         icon = GFX_goal_DOC133_K_continuity
-        x = 5
+        x = 23
         y = 6
         cost = 10
         prerequisite = { focus = DOC132_K_apparatus }
@@ -1440,7 +1447,7 @@ hidden_effect = {
     focus = {
         id = DOC133_K_control
         icon = GFX_goal_DOC133_K_control
-        x = 3
+        x = 21
         y = 7
         cost = 7
         prerequisite = { focus = DOC132_K_center }
@@ -1458,7 +1465,7 @@ hidden_effect = {
     focus = {
         id = DOC132_P_order
         icon = GFX_goal_DOC132_P_order
-        x = 3
+        x = 21
         y = 0
         cost = 3
         allow_branch = { has_country_flag = doc132_ruler_pugo }
@@ -1474,7 +1481,7 @@ hidden_effect = {
     focus = {
         id = DOC132_P_legality
         icon = GFX_goal_DOC132_P_legality
-        x = 3
+        x = 21
         y = 1
         cost = 5
         prerequisite = { focus = DOC132_P_order }
@@ -1490,7 +1497,7 @@ hidden_effect = {
     focus = {
         id = DOC132_P_mvd
         icon = GFX_goal_DOC132_P_mvd
-        x = 3
+        x = 21
         y = 2
         cost = 3
         prerequisite = { focus = DOC132_P_legality }
@@ -1506,7 +1513,7 @@ hidden_effect = {
     focus = {
         id = DOC132_P_union_lives
         icon = GFX_goal_DOC132_P_union_lives
-        x = 3
+        x = 21
         y = 3
         cost = 1
         prerequisite = { focus = DOC132_P_mvd }
@@ -1530,7 +1537,7 @@ hidden_effect = {
     focus = {
         id = DOC132_P_streets
         icon = GFX_goal_DOC132_P_streets
-        x = 3
+        x = 21
         y = 4
         cost = 5
         prerequisite = { focus = DOC132_P_union_lives }
@@ -1546,7 +1553,7 @@ hidden_effect = {
     focus = {
         id = DOC132_P_regions
         icon = GFX_goal_DOC132_P_regions
-        x = 1
+        x = 19
         y = 5
         cost = 7
         prerequisite = { focus = DOC132_P_streets }
@@ -1561,7 +1568,7 @@ hidden_effect = {
     focus = {
         id = DOC132_P_arbitrariness
         icon = GFX_goal_DOC132_P_arbitrariness
-        x = 5
+        x = 23
         y = 5
         cost = 7
         prerequisite = { focus = DOC132_P_streets }
@@ -1582,7 +1589,7 @@ hidden_effect = {
     focus = {
         id = DOC133_P_soviets
         icon = GFX_goal_DOC133_P_soviets
-        x = 1
+        x = 19
         y = 6
         cost = 7
         prerequisite = { focus = DOC132_P_regions }
@@ -1598,7 +1605,7 @@ hidden_effect = {
     focus = {
         id = DOC133_P_law
         icon = GFX_goal_DOC133_P_law
-        x = 5
+        x = 23
         y = 6
         cost = 10
         prerequisite = { focus = DOC132_P_arbitrariness }
@@ -1618,7 +1625,7 @@ hidden_effect = {
     focus = {
         id = DOC132_P_stability
         icon = GFX_goal_DOC132_P_stability
-        x = 3
+        x = 21
         y = 7
         cost = 7
         prerequisite = { focus = DOC133_P_soviets }
