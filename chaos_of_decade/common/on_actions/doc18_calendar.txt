@@ -49,7 +49,8 @@ on_actions = {
             doc130_initialize = yes
             if = {
                 limit = {
-                    NOT = { date < 1991.8.19 }
+                    # The coup begins the day after the focus "Departure to Foros", not on a fixed date.
+                    has_global_flag = doc112_day_foros
                     NOT = { has_global_flag = doc112_day_coup }
                     NOT = { has_global_flag = DOC18_august_done }
                     NOT = { has_global_flag = doc112_renewed }
@@ -65,9 +66,14 @@ on_actions = {
                 set_temp_variable = { doc121_reason = 12 }
                 doc112_change = yes
             }
+            # Count the days of the coup: the outcome comes on its third day, as on 21 August 1991.
+            if = {
+                limit = { has_global_flag = doc112_day_coup NOT = { has_global_flag = doc130_outcome_offered } }
+                add_to_variable = { global.doc112_coup_days = 1 }
+            }
             if = {
                 limit = {
-                    NOT = { date < 1991.8.21 }
+                    check_variable = { global.doc112_coup_days > 2 }
                     NOT = { has_global_flag = doc130_outcome_offered }
                     doc130_coup_unresolved = yes
                 }

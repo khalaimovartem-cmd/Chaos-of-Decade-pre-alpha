@@ -1,44 +1,105 @@
+﻿# Not on the map at the start of 1991. The country appears through the world events of 1991-1993
+# (common/scripted_effects/docw_world.txt), so its government is that of the early 1990s.
 capital = 550
+recruit_character = DOCW_afwerki
+set_politics = { ruling_party = neutrality elections_allowed = no }
+set_popularities = { neutrality = 85 democratic = 10 communism = 5 }
+set_stability = 0.5
+set_war_support = 0.3
+set_research_slots = 3
+set_technology = { infantry_weapons = 1 tech_support = 1 tech_trucks = 1 gw_artillery = 1 }
+add_ideas = { civilian_economy volunteer_only free_trade }
 
-# Starting tech
+# DOC_TECH BEGIN - tools/tech/make_techtree.ps1: the west bloc and the shared lines up to 1968.
 set_technology = {
-	infantry_weapons = 1
+	doc_usa_m14 = 1
+	doc_usa_m16 = 1
+	doc_usa_airborne = 1
+	doc_usa_marines = 1
+	doc_usa_m113 = 1
+	doc_usa_m35 = 1
+	doc_usa_logistics = 1
+	doc_x_eng = 1
+	doc_usa_m60 = 1
+	doc_usa_m109 = 1
+	doc_usa_vulcan = 1
+	doc_n_dd1 = 1
+	doc_n_cg1 = 1
+	doc_n_cv1 = 1
+	doc_n_ssm1 = 1
+	doc_n_ssk1 = 1
+	doc_n_ssn1 = 1
+	doc_n_ssbn = 1
+	doc_n_lst = 1
+	doc_n_asw1 = 1
+	doc_a_f2 = 1
+	doc_a_f3 = 1
+	doc_a_strat1 = 1
+	doc_a_tanker = 1
+	doc_a_transport = 1
+	doc_a_cv1 = 1
+	doc_el_mainframe = 1
+	doc_el_oth = 1
+	doc_el_spysat = 1
+	doc_el_crypto1 = 1
+	doc_in_auto = 1
+	doc_in_prefab = 1
+	doc_in_offshore = 1
+	doc_in_nuclear1 = 1
 }
-
-set_convoys = 10
-
-recruit_character = ERI_awt
-recruit_character = ERI_acd2
-recruit_character = ERI_nt
-recruit_character = ERI_aco2
-recruit_character = ERI_acas
-recruit_character = ERI_acr
-recruit_character = ERI_mt
-recruit_character = ERI_stc
-recruit_character = ERI_aa2
-recruit_character = ERI_ncm
-recruit_character = ERI_communist_guy
-recruit_character = ERI_ncs
-recruit_character = ERI_pot
-recruit_character = ERI_nccr
-recruit_character = ERI_fascist_guy
-recruit_character = ERI_coi
-recruit_character = ERI_ai2
-recruit_character = ERI_democratic_guy
-recruit_character = ERI_ar
-recruit_character = ERI_acgs
-
-
-
-set_politics = {
-	ruling_party = democratic
-	last_election = "1936.1.1"
-	election_frequency = 48
-	elections_allowed = yes
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+		name = "F-5A Freedom Fighter"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_1x
+			special_type_slot_1 = air_air_radar_1
+			special_type_slot_2 = drop_tanks
+		}
+	}
+	create_equipment_variant = {
+		name = "F-4 Phantom II"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_1x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			engine_type_slot = jet_engine_axial_1x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+		}
+	}
 }
-set_popularities = {
-	democratic = 55
-	fascism = 15
-	communism = 5
-	neutrality = 25
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "Эсминец УРО"
+		type = ship_hull_light_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = light_ship_engine_4
+			fixed_ship_torpedo_slot = ship_torpedo_4
+			front_1_custom_slot = ship_anti_air_4
+			mid_1_custom_slot = ship_torpedo_4
+			mid_2_custom_slot = ship_anti_air_4
+			rear_1_custom_slot = ship_depth_charge_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Дизельная подводная лодка"
+		type = ship_hull_submarine_4
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_4
+			fixed_ship_engine_slot = sub_ship_engine_4
+			front_1_custom_slot = ship_torpedo_sub_4
+			mid_1_custom_slot = ship_sub_snorkel_2
+		}
+	}
 }
+# DOC_TECH END

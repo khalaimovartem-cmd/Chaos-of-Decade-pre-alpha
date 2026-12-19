@@ -1,0 +1,7 @@
+# The campaigns of 1993: the referendum of 25 April and the elections of 12 December.
+DOC193_campaign = {
+    icon = GFX_decision_category_generic_political_actions
+    allowed = { original_tag = RSR }
+    visible = { OR = { has_country_flag = doc193_ref_campaign has_country_flag = doc193_duma_campaign } }
+    priority = 125
+}

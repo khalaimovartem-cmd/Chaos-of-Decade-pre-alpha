@@ -1,0 +1,147 @@
+ideas = {
+    country = {
+        # ---------- Ukraine, 1992-1993 ----------
+        DOCREP_UKR_young_state = {
+            picture = generic_disjointed_gov
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.10 stability_factor = -0.05 }
+        }
+        DOCREP_UKR_nuclear_power = {
+            picture = generic_rocket_bonus
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { war_support_factor = 0.10 trade_opinion_factor = -0.30 stability_factor = -0.03 }
+        }
+        DOCREP_UKR_aid = {
+            picture = generic_foreign_capital
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = -0.03 research_speed_factor = 0.03 }
+        }
+        DOCREP_UKR_kuchma_powers = {
+            picture = generic_central_management
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { industrial_capacity_factory = 0.05 production_speed_buildings_factor = 0.10 political_power_factor = -0.10 }
+        }
+        DOCREP_UKR_small_business = {
+            picture = generic_economic_increase
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = -0.02 production_speed_buildings_factor = 0.05 }
+        }
+        DOCREP_UKR_crimea_knot = {
+            picture = generic_democratic_opposition
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { stability_factor = -0.03 drift_defence_factor = 0.05 }
+        }
+        DOCREP_UKR_cis_trade = {
+            picture = generic_goods_red_bonus
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = -0.02 industrial_capacity_factory = 0.03 }
+        }
+        DOCREP_UKR_west_partner = {
+            picture = generic_flexible_foreign_policy
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { research_speed_factor = 0.03 trade_opinion_factor = 0.15 }
+        }
+        DOCREP_UKR_new_course = {
+            picture = generic_political_support
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.10 stability_factor = 0.05 }
+        }
+        DOCREP_UKR_continuity = {
+            picture = generic_constitutional_guarantees
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { stability_factor = 0.03 drift_defence_factor = 0.10 }
+        }
+        DOCREP_UKR_own_way = {
+            picture = generic_pp_unity_bonus
+            allowed = { original_tag = UKR }
+            removal_cost = -1
+            modifier = { stability_factor = 0.05 political_power_factor = 0.05 }
+        }
+
+        # ---------- Belarus, 1992-1994 ----------
+        DOCREP_BLR_two_centers = {
+            picture = generic_disjointed_gov
+            allowed = { original_tag = BLR }
+            removal_cost = -1
+            modifier = { political_power_factor = -0.10 }
+        }
+        DOCREP_BLR_ruble_union = {
+            picture = generic_devalue_currency
+            allowed = { original_tag = BLR }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = -0.03 industrial_capacity_factory = 0.05 political_power_factor = -0.05 }
+        }
+        DOCREP_BLR_populist_wave = {
+            picture = generic_political_support
+            allowed = { original_tag = BLR }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.10 stability_factor = -0.03 }
+        }
+        DOCREP_BLR_presidential = {
+            picture = generic_central_management
+            allowed = { original_tag = BLR }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.15 stability_factor = 0.05 }
+        }
+        DOCREP_BLR_parliamentary = {
+            picture = generic_constitutional_guarantees
+            allowed = { original_tag = BLR }
+            removal_cost = -1
+            modifier = { stability_factor = 0.08 political_power_factor = -0.05 research_speed_factor = 0.02 }
+        }
+
+        # ---------- Kazakhstan, 1992-1994 ----------
+        DOCREP_KAZ_nuclear_power = {
+            picture = generic_rocket_bonus
+            allowed = { original_tag = KAZ }
+            removal_cost = -1
+            modifier = { war_support_factor = 0.10 trade_opinion_factor = -0.30 stability_factor = -0.03 }
+        }
+        DOCREP_KAZ_space_rent = {
+            picture = generic_research_bonus
+            allowed = { original_tag = KAZ }
+            removal_cost = -1
+            modifier = { research_speed_factor = 0.03 political_power_factor = 0.05 }
+        }
+        DOCREP_KAZ_oil_money = {
+            picture = generic_fuel_reserves
+            allowed = { original_tag = KAZ }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = -0.03 political_power_factor = 0.05 }
+        }
+        DOCREP_KAZ_oil_state = {
+            picture = generic_nationalization
+            allowed = { original_tag = KAZ }
+            removal_cost = -1
+            modifier = { industrial_capacity_factory = 0.03 stability_factor = 0.02 }
+        }
+        DOCREP_KAZ_multivector = {
+            picture = generic_flexible_foreign_policy
+            allowed = { original_tag = KAZ }
+            removal_cost = -1
+            modifier = { trade_opinion_factor = 0.20 political_power_factor = 0.05 }
+        }
+        DOCREP_KAZ_new_capital = {
+            picture = generic_build_infrastructure
+            allowed = { original_tag = KAZ }
+            removal_cost = -1
+            modifier = { stability_factor = 0.03 production_speed_buildings_factor = 0.10 }
+        }
+        DOCREP_KAZ_strong_president = {
+            picture = generic_central_management
+            allowed = { original_tag = KAZ }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.15 stability_factor = 0.05 drift_defence_factor = 0.10 }
+        }
+    }
+}

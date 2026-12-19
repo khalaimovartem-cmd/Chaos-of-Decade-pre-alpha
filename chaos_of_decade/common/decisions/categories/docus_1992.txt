@@ -1,0 +1,5 @@
+DOCUS_campaign = {
+    allowed = { original_tag = USA }
+    visible = { docus_campaign_active = yes }
+    priority = 150
+}

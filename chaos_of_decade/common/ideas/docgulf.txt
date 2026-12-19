@@ -1,0 +1,102 @@
+# The Gulf War of 1991 (common/scripted_effects/docgulf_war.txt, events/docgulf_war.txt).
+ideas = {
+    country = {
+        # The UN mandate force: thirty-four states, their air forces and their supply lines.
+        DOCG_un_mandate = {
+            picture = generic_volunteer_expedition_bonus
+            allowed = { original_tag = UNM }
+            removal_cost = -1
+            modifier = {
+                army_attack_factor = 0.25
+                army_defence_factor = 0.20
+                army_org_factor = 0.15
+                breakthrough_factor = 0.20
+                planning_speed = 0.50
+                max_planning = 0.25
+                supply_consumption_factor = -0.30
+                attrition = -0.30
+                land_reinforce_rate = 0.05
+                surrender_limit = 0.50
+                experience_gain_army = 0.10
+            }
+        }
+        # Resolution 661 of 6 August 1990: the embargo on Iraq and occupied Kuwait.
+        DOCG_embargo = {
+            picture = generic_economic_crisis
+            allowed = { original_tag = IRQ }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.05
+                production_speed_buildings_factor = -0.10
+                stability_factor = -0.03
+            }
+        }
+        # Thirty-eight days of bombing before and during the ground war.
+        DOCG_air_campaign = {
+            picture = generic_disjointed_gov
+            allowed = { original_tag = IRQ }
+            removal_cost = -1
+            modifier = {
+                army_org_factor = -0.25
+                army_attack_factor = -0.20
+                army_defence_factor = -0.15
+                army_speed_factor = -0.25
+                supply_consumption_factor = 0.25
+                industrial_capacity_factory = -0.25
+            }
+        }
+        # Saddam Hussein promises the mother of all battles.
+        DOCG_mother_of_battles = {
+            picture = generic_morale_bonus
+            allowed = { original_tag = IRQ }
+            removal_cost = -1
+            modifier = {
+                army_morale_factor = 0.10
+                army_core_defence_factor = 0.10
+                war_support_factor = 0.10
+            }
+        }
+        # The coalition has left Kuwait: the nineteenth province stays Iraqi.
+        DOCG_victor = {
+            picture = generic_political_support
+            allowed = { original_tag = IRQ }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.10
+                war_support_factor = 0.10
+                political_power_factor = 0.10
+            }
+        }
+        # Liberated Kuwait: the return of the emir and seven hundred burning oil wells.
+        DOCG_liberated_kuwait = {
+            picture = generic_economic_recovery
+            allowed = { original_tag = KUW }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.10
+                production_speed_buildings_factor = -0.20
+            }
+        }
+        # The veterans of Desert Storm; the shadow of Vietnam is gone.
+        DOCG_gulf_veterans = {
+            picture = generic_army_war_college
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = {
+                war_support_factor = 0.05
+                experience_gain_army = 0.05
+                army_org_factor = 0.03
+            }
+        }
+        # The defeat in the desert brings Vietnam back.
+        DOCG_vietnam_syndrome = {
+            picture = generic_army_problems
+            allowed = { original_tag = USA }
+            removal_cost = -1
+            modifier = {
+                war_support_factor = -0.15
+                stability_factor = -0.05
+            }
+        }
+    }
+}

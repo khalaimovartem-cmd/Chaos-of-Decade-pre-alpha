@@ -2367,6 +2367,7 @@ doc132_rsr_inherits = {
         }
         set_global_flag = doc112_dissolved
         set_global_flag = doc132_union_inherited
+        every_country = { limit = { OR = { original_tag = UKR original_tag = BLR original_tag = KAZ } exists = yes } mark_focus_tree_layout_dirty = yes }
         set_global_flag = doc133_outcome_rsr
         clr_global_flag = doc133_outcome_union
         doc130_end_dual_power = yes
@@ -2383,7 +2384,6 @@ doc132_rsr_inherits = {
             clr_country_flag = doc112_board_open
             clr_country_flag = doc132_ui_open
         }
-        docecon_union_succession = yes
         if = {
             limit = { RSR = { is_subject_of = SOV } }
             end_puppet = RSR
@@ -2414,6 +2414,7 @@ doc132_rsr_inherits = {
         }
         RSR = {
             annex_country = { target = SOV transfer_troops = yes }
+            set_capital = { state = 219 }
             if = {
                 limit = { has_country_flag = doc132_ruler_yazov }
                 recruit_character = DOC132_yazov_rsr

@@ -1,0 +1,45 @@
+# Inflation of 1992-1995 as national spirits (replaces the economy module removed in 0.1.17).
+# Three stages, each a country flag and a spirit: doc_infl_hyper (DOCE_hyperinflation), doc_infl_high
+# (DOCE_high_inflation), doc_infl_moderate (DOCE_moderate_inflation). Story effects move a country up or down;
+# without new shocks a stage fades by itself (doce_inflation_month, monthly in the former Soviet states):
+# hyperinflation after 15 months, high inflation after 18, moderate after 24.
+
+doce_inflation_clear = {
+    clr_country_flag = doc_infl_hyper
+    clr_country_flag = doc_infl_high
+    clr_country_flag = doc_infl_moderate
+    if = { limit = { has_idea = DOCE_hyperinflation } remove_ideas = DOCE_hyperinflation }
+    if = { limit = { has_idea = DOCE_high_inflation } remove_ideas = DOCE_high_inflation }
+    if = { limit = { has_idea = DOCE_moderate_inflation } remove_ideas = DOCE_moderate_inflation }
+    set_variable = { doc_infl_months = 0 }
+}
+doce_inflation_set_hyper = { doce_inflation_clear = yes set_country_flag = doc_infl_hyper add_ideas = DOCE_hyperinflation }
+doce_inflation_set_high = { doce_inflation_clear = yes set_country_flag = doc_infl_high add_ideas = DOCE_high_inflation }
+doce_inflation_set_moderate = { doce_inflation_clear = yes set_country_flag = doc_infl_moderate add_ideas = DOCE_moderate_inflation }
+
+# One stage up: a new price shock, emission, cheap credits.
+doce_inflation_raise = {
+    if = { limit = { has_country_flag = doc_infl_hyper } set_variable = { doc_infl_months = 0 } }
+    else_if = { limit = { has_country_flag = doc_infl_high } doce_inflation_set_hyper = yes }
+    else_if = { limit = { has_country_flag = doc_infl_moderate } doce_inflation_set_high = yes }
+    else = { doce_inflation_set_moderate = yes }
+}
+# One stage down: stabilisation, a tight budget, a new currency.
+doce_inflation_lower = {
+    if = { limit = { has_country_flag = doc_infl_hyper } doce_inflation_set_high = yes }
+    else_if = { limit = { has_country_flag = doc_infl_high } doce_inflation_set_moderate = yes }
+    else_if = { limit = { has_country_flag = doc_infl_moderate } doce_inflation_clear = yes }
+}
+# Monthly.
+doce_inflation_month = {
+    if = {
+        limit = { OR = { has_country_flag = doc_infl_hyper has_country_flag = doc_infl_high has_country_flag = doc_infl_moderate } }
+        add_to_variable = { doc_infl_months = 1 }
+        if = { limit = { has_country_flag = doc_infl_hyper check_variable = { doc_infl_months > 14 } } doce_inflation_set_high = yes }
+        else_if = { limit = { has_country_flag = doc_infl_high check_variable = { doc_infl_months > 17 } } doce_inflation_set_moderate = yes }
+        else_if = { limit = { has_country_flag = doc_infl_moderate check_variable = { doc_infl_months > 23 } } doce_inflation_clear = yes }
+    }
+}
+# Foreign loans and cheap credits: short spirits.
+doce_foreign_credit = { add_timed_idea = { idea = DOCE_foreign_credit days = 365 } }
+doce_cheap_credit = { add_timed_idea = { idea = DOCE_cheap_credit days = 180 } }

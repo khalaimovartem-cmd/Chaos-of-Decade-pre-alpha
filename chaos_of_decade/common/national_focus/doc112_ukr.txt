@@ -2,7 +2,12 @@ focus_tree = {
     id = DOC112_UKR_tree
     country = { factor = 0 modifier = { add = 100 original_tag = UKR } }
     default = no
-    initial_show_position = { x = 4 y = 0 }
+    # After the Union the view opens on the 1992-1993 branch below (shared focuses in docrep_republics.txt).
+    initial_show_position = {
+        x = 4 y = 0
+        offset = { x = 3 y = 12 trigger = { has_global_flag = doc112_dissolved } }
+    }
+    shared_focus = DOCREP_UKR_root
 
     focus = {
         id = DOC112_UKR_threshold
@@ -389,7 +394,6 @@ focus_tree = {
             factor = 2
         }
         completion_reward = {
-            custom_effect_tooltip = docecon_UKR_industry_tt
             add_ideas = DOC112_i_UKR_directorates
             if = {
                 limit = {

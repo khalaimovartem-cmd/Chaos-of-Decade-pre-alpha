@@ -1,0 +1,11 @@
+on_actions = {
+    # Russia drives the calendar of the post-Soviet space after the failed coup.
+    on_daily_RSR = {
+        effect = {
+            if = {
+                limit = { has_global_flag = doc112_coup_failed }
+                doc192_daily = yes
+            }
+        }
+    }
+}

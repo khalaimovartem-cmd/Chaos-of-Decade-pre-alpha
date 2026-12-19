@@ -133,7 +133,7 @@ W '    if = { limit = { check_variable = { docopp_leader = 3 } } add_to_temp_var
 W '    if = { limit = { check_variable = { docopp_leader = 4 } } add_to_temp_variable = { docopp_g_dc = 0.3 } add_to_temp_variable = { docopp_g_do = -0.3 } }'
 W '    set_variable = { docopp_gf_eco = 0 }'
 W '    if = {'
-W '        limit = { has_country_flag = docecon_initialized OR = { check_variable = { docecon_inflation > 25 } check_variable = { docecon_arrears > 0 } } }'
+W '        limit = { doce_any_inflation = yes }'
 W '        add_to_temp_variable = { docopp_g_dc = -0.4 }'
 W '        add_to_temp_variable = { docopp_g_do = 0.3 }'
 W '        set_variable = { docopp_gf_eco = 1 }'
@@ -325,7 +325,6 @@ foreach ($r in $Regions) {
     W "    if = { limit = { check_variable = { docopp_m_$j = 9 } } set_temp_variable = { docopp_add_c = 0 } set_temp_variable = { docopp_add_o = 3 } }"
     W "    add_to_variable = { docopp_c_$j = docopp_add_c }"
     W "    add_to_variable = { docopp_o_$j = docopp_add_o }"
-    W "    if = { limit = { check_variable = { docopp_m_$j = 3 } has_country_flag = docecon_initialized } add_to_variable = { docecon_debt = 4 } }"
     W "    if = { limit = { check_variable = { docopp_m_$j = 4 } } add_to_variable = { doc132_paralysis = -0.5 } }"
     W "    if = { limit = { check_variable = { docopp_m_$j = 12 } } add_to_variable = { doc132_paralysis = -1 } }"
     W "    # A Yanaev measure that barely works still costs the apparatus."

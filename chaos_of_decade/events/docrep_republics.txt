@@ -1,0 +1,300 @@
+add_namespace = docrep
+
+# Chaos of Decade: decisions of Ukraine, Belarus and Kazakhstan in 1992-1993 (focus tree docrep_republics.txt).
+
+########## UKRAINE ##########
+
+# The Black Sea Fleet.
+country_event = {
+    id = docrep.1
+    title = docrep.1.t
+    desc = docrep.1.d
+    picture = GFX_DOC192_pic_fleet
+    is_triggered_only = yes
+    option = {
+        name = docrep.1.a
+        ai_chance = { base = 60 }
+        add_stability = 0.02
+        navy_experience = 10
+        set_country_flag = docrep_ukr_fleet_split
+        if = { limit = { country_exists = RSR } add_opinion_modifier = { target = RSR modifier = docrep_trust } reverse_add_opinion_modifier = { target = RSR modifier = docrep_trust } }
+    }
+    option = {
+        name = docrep.1.b
+        ai_chance = { base = 20 }
+        add_war_support = 0.05
+        add_stability = -0.03
+        navy_experience = 25
+        set_country_flag = docrep_ukr_fleet_claim
+        if = { limit = { country_exists = RSR } add_opinion_modifier = { target = RSR modifier = docrep_quarrel } reverse_add_opinion_modifier = { target = RSR modifier = docrep_quarrel } }
+    }
+    option = {
+        name = docrep.1.c
+        ai_chance = { base = 20 }
+        add_political_power = 40
+        add_stability = -0.04
+        set_country_flag = doc193_fleet_for_debts
+        custom_effect_tooltip = DOC193_debt_down_tt
+    }
+}
+
+# The nuclear inheritance.
+country_event = {
+    id = docrep.2
+    title = docrep.2.t
+    desc = docrep.2.d
+    picture = GFX_DOC192_pic_un
+    is_triggered_only = yes
+    option = {
+        name = docrep.2.a
+        ai_chance = { base = 50 }
+        add_stability = 0.02
+        set_country_flag = docrep_ukr_denuclear
+        add_timed_idea = { idea = DOCREP_UKR_aid days = 730 }
+        if = { limit = { country_exists = USA } add_opinion_modifier = { target = USA modifier = docrep_trust } reverse_add_opinion_modifier = { target = USA modifier = docrep_trust } }
+    }
+    option = {
+        name = docrep.2.b
+        ai_chance = { base = 45 }
+        add_political_power = 60
+        add_stability = -0.02
+        set_country_flag = docrep_ukr_bargain
+    }
+    option = {
+        name = docrep.2.c
+        ai_chance = { base = 5 }
+        add_war_support = 0.05
+        add_nuclear_bombs = 10
+        add_ideas = DOCREP_UKR_nuclear_power
+        set_country_flag = docrep_ukr_nuclear_power
+        hidden_effect = {
+            every_country = {
+                limit = { OR = { original_tag = USA original_tag = RSR } exists = yes }
+                add_opinion_modifier = { target = PREV modifier = docrep_nuclear_defiance }
+            }
+        }
+        custom_effect_tooltip = DOCREP_nuclear_defiance_tt
+    }
+}
+
+# Kuchma asks for special powers.
+country_event = {
+    id = docrep.3
+    title = docrep.3.t
+    desc = docrep.3.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = docrep.3.a
+        ai_chance = { base = 60 }
+        add_timed_idea = { idea = DOCREP_UKR_kuchma_powers days = 270 }
+        custom_effect_tooltip = DOCREP_inflation_lower_tt
+        doce_inflation_lower = yes
+        set_country_flag = docrep_ukr_kuchma_powers
+    }
+    option = {
+        name = docrep.3.b
+        ai_chance = { base = 40 }
+        add_political_power = 30
+        add_stability = 0.02
+    }
+}
+
+# Crimea.
+country_event = {
+    id = docrep.4
+    title = docrep.4.t
+    desc = docrep.4.d
+    picture = GFX_DOC192_pic_federation
+    is_triggered_only = yes
+    option = {
+        name = docrep.4.a
+        ai_chance = { base = 70 }
+        add_stability = 0.03
+        add_political_power = -20
+        set_country_flag = docrep_ukr_crimea_autonomy
+    }
+    option = {
+        name = docrep.4.b
+        ai_chance = { base = 30 }
+        add_political_power = 20
+        add_ideas = DOCREP_UKR_crimea_knot
+        set_country_flag = docrep_ukr_crimea_hard
+        if = { limit = { country_exists = RSR } add_opinion_modifier = { target = RSR modifier = docrep_quarrel } reverse_add_opinion_modifier = { target = RSR modifier = docrep_quarrel } }
+    }
+}
+
+# The early elections of 1994.
+country_event = {
+    id = docrep.5
+    title = docrep.5.t
+    desc = docrep.5.d
+    picture = GFX_DOC193_pic_ballot
+    is_triggered_only = yes
+    option = {
+        name = docrep.5.a
+        ai_chance = { base = 60 }
+        add_ideas = DOCREP_UKR_new_course
+        add_stability = -0.02
+        set_country_flag = docrep_ukr_new_course
+    }
+    option = {
+        name = docrep.5.b
+        ai_chance = { base = 40 }
+        add_ideas = DOCREP_UKR_continuity
+        add_political_power = 40
+    }
+}
+
+########## BELARUS ##########
+
+# The Topol missiles.
+country_event = {
+    id = docrep.10
+    title = docrep.10.t
+    desc = docrep.10.d
+    picture = GFX_DOC192_pic_army
+    is_triggered_only = yes
+    option = {
+        name = docrep.10.a
+        ai_chance = { base = 60 }
+        add_stability = 0.02
+        doce_foreign_credit = yes
+        set_country_flag = docrep_blr_denuclear
+        if = { limit = { country_exists = USA } add_opinion_modifier = { target = USA modifier = docrep_trust } reverse_add_opinion_modifier = { target = USA modifier = docrep_trust } }
+    }
+    option = {
+        name = docrep.10.b
+        ai_chance = { base = 40 }
+        add_political_power = 30
+        set_country_flag = docrep_blr_russian_command
+        if = { limit = { country_exists = RSR } add_opinion_modifier = { target = RSR modifier = doc112_partner } reverse_add_opinion_modifier = { target = RSR modifier = doc112_partner } }
+    }
+}
+
+# The Kebich government and the ruble zone.
+country_event = {
+    id = docrep.11
+    title = docrep.11.t
+    desc = docrep.11.d
+    picture = GFX_DOC193_pic_banknotes
+    is_triggered_only = yes
+    option = {
+        name = docrep.11.a
+        ai_chance = { base = 70 }
+        add_ideas = DOCREP_BLR_ruble_union
+        set_country_flag = docrep_blr_ruble_union
+        if = { limit = { country_exists = RSR } add_opinion_modifier = { target = RSR modifier = doc112_partner } reverse_add_opinion_modifier = { target = RSR modifier = doc112_partner } }
+    }
+    option = {
+        name = docrep.11.b
+        ai_chance = { base = 30 }
+        add_stability = -0.02
+        add_political_power = 20
+        if = {
+            limit = { NOT = { has_country_flag = doc193_own_currency } }
+            custom_effect_tooltip = DOCREP_own_currency_tt
+            doc193_national_currency = yes
+        }
+    }
+}
+
+# The anti-corruption commission and the speaker.
+country_event = {
+    id = docrep.12
+    title = docrep.12.t
+    desc = docrep.12.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = docrep.12.a
+        ai_chance = { base = 70 }
+        add_stability = -0.03
+        add_ideas = DOCREP_BLR_populist_wave
+        set_country_flag = docrep_blr_speaker_fell
+    }
+    option = {
+        name = docrep.12.b
+        ai_chance = { base = 30 }
+        add_political_power = -40
+        add_stability = 0.02
+    }
+}
+
+# The constitution of 1994.
+country_event = {
+    id = docrep.13
+    title = docrep.13.t
+    desc = docrep.13.d
+    picture = GFX_DOC193_pic_constitution
+    is_triggered_only = yes
+    immediate = { hidden_effect = { if = { limit = { has_idea = DOCREP_BLR_two_centers } remove_ideas = DOCREP_BLR_two_centers } } }
+    option = {
+        name = docrep.13.a
+        ai_chance = { base = 50 modifier = { factor = 3 has_country_flag = docrep_blr_speaker_fell } }
+        if = { limit = { has_idea = DOCREP_BLR_populist_wave } remove_ideas = DOCREP_BLR_populist_wave }
+        add_ideas = DOCREP_BLR_presidential
+    }
+    option = {
+        name = docrep.13.b
+        ai_chance = { base = 50 }
+        if = { limit = { has_idea = DOCREP_BLR_populist_wave } remove_ideas = DOCREP_BLR_populist_wave }
+        add_ideas = DOCREP_BLR_parliamentary
+    }
+}
+
+########## KAZAKHSTAN ##########
+
+# The fourth nuclear arsenal.
+country_event = {
+    id = docrep.20
+    title = docrep.20.t
+    desc = docrep.20.d
+    picture = GFX_DOC192_pic_un
+    is_triggered_only = yes
+    option = {
+        name = docrep.20.a
+        ai_chance = { base = 90 }
+        add_stability = 0.02
+        doce_foreign_credit = yes
+        set_country_flag = docrep_kaz_denuclear
+        if = { limit = { country_exists = USA } add_opinion_modifier = { target = USA modifier = docrep_trust } reverse_add_opinion_modifier = { target = USA modifier = docrep_trust } }
+    }
+    option = {
+        name = docrep.20.b
+        ai_chance = { base = 10 }
+        add_war_support = 0.05
+        add_nuclear_bombs = 5
+        add_ideas = DOCREP_KAZ_nuclear_power
+        set_country_flag = docrep_kaz_nuclear_power
+        hidden_effect = {
+            every_country = {
+                limit = { OR = { original_tag = USA original_tag = RSR } exists = yes }
+                add_opinion_modifier = { target = PREV modifier = docrep_nuclear_defiance }
+            }
+        }
+        custom_effect_tooltip = DOCREP_nuclear_defiance_tt
+    }
+}
+
+# Tengiz.
+country_event = {
+    id = docrep.21
+    title = docrep.21.t
+    desc = docrep.21.d
+    picture = GFX_DOC193_pic_tengiz
+    is_triggered_only = yes
+    option = {
+        name = docrep.21.a
+        ai_chance = { base = 70 }
+        add_ideas = DOCREP_KAZ_oil_money
+        doce_foreign_credit = yes
+        if = { limit = { country_exists = USA } add_opinion_modifier = { target = USA modifier = docrep_trust } reverse_add_opinion_modifier = { target = USA modifier = docrep_trust } }
+    }
+    option = {
+        name = docrep.21.b
+        ai_chance = { base = 30 }
+        add_ideas = DOCREP_KAZ_oil_state
+        add_political_power = 30
+    }
+}

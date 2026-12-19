@@ -1,0 +1,107 @@
+DOC193_campaign = {
+
+    # ---------- The referendum: "Yes - yes - no - yes" ----------
+
+    DOC193_ref_tv = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 30
+        days_re_enable = 7
+        visible = { has_country_flag = doc193_ref_campaign }
+        complete_effect = { doc193_campaign = yes }
+        ai_will_do = { factor = 2 }
+    }
+
+    DOC193_ref_governors = {
+        icon = GFX_decision_generic_operation
+        cost = 40
+        fire_only_once = yes
+        visible = { has_country_flag = doc193_ref_campaign }
+        complete_effect = {
+            doc193_campaign = yes
+            add_stability = -0.01
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    DOC193_ref_concert = {
+        icon = GFX_decision_generic_civil_support
+        cost = 20
+        fire_only_once = yes
+        visible = { has_country_flag = doc193_ref_campaign }
+        complete_effect = { doc193_campaign_small = yes }
+        ai_will_do = { factor = 1 }
+    }
+
+    DOC193_ref_wages = {
+        icon = GFX_decision_generic_industry
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = doc193_ref_campaign }
+        complete_effect = {
+            doc193_campaign = yes
+            custom_effect_tooltip = DOC193_prices_up_tt
+            doce_inflation_raise = yes
+        }
+        ai_will_do = { factor = 1 }
+    }
+
+    # ---------- The elections of 12 December ----------
+
+    DOC193_duma_choice = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 40
+        days_re_enable = 10
+        visible = { has_country_flag = doc193_duma_campaign }
+        complete_effect = { doc193_campaign = yes }
+        ai_will_do = { factor = 2 }
+    }
+
+    DOC193_duma_airtime = {
+        icon = GFX_decision_generic_civil_support
+        cost = 30
+        fire_only_once = yes
+        visible = { has_country_flag = doc193_duma_campaign }
+        complete_effect = { doc193_campaign = yes }
+        ai_will_do = { factor = 1 }
+    }
+
+    DOC193_duma_press = {
+        icon = GFX_decision_generic_break_treaty
+        cost = 25
+        fire_only_once = yes
+        visible = { has_country_flag = doc193_duma_campaign }
+        complete_effect = {
+            doc193_campaign_large = yes
+            add_stability = -0.03
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    DOC193_duma_regions = {
+        icon = GFX_decision_generic_operation
+        cost = 35
+        fire_only_once = yes
+        visible = { has_country_flag = doc193_duma_campaign }
+        complete_effect = {
+            doc193_campaign = yes
+            add_political_power = -10
+        }
+        ai_will_do = { factor = 1 }
+    }
+}
+
+DOC192_branches = {
+
+    # 1993: the President meets the commanders of the districts and the Defence Ministry.
+    DOC193_generals = {
+        icon = GFX_decision_generic_operation
+        cost = 40
+        days_re_enable = 60
+        visible = { doc193_russia_line = yes NOT = { has_global_flag = doc193_crisis_over } NOT = { date < 1993.1.1 } }
+        complete_effect = {
+            doc193_army_small = yes
+            add_political_power = -10
+        }
+        ai_will_do = { factor = 1 }
+    }
+}

@@ -663,6 +663,8 @@ doc112_final_transfer = {
             NOT = { has_global_flag = doc112_dissolved }
         }
         set_global_flag = doc112_dissolved
+        # The republics open their 1992-1993 branches (docrep_republics.txt).
+        every_country = { limit = { OR = { original_tag = UKR original_tag = BLR original_tag = KAZ } exists = yes } mark_focus_tree_layout_dirty = yes }
         if = {
             limit = {
                 RSR = { is_subject_of = SOV }
@@ -769,12 +771,20 @@ doc112_final_transfer = {
         remove_dynamic_modifier = { modifier = doc112_statehood }
         if = {
             limit = { country_exists = RSR }
-            docecon_union_succession = yes
             if = {
                 limit = { is_ai = no RSR = { is_ai = yes } }
                 RSR = { change_tag_from = SOV }
             }
+            # The Soviet Army is not inherited whole: each successor takes the divisions on its soil (doc_army_split,
+            # common/scripted_effects/doc_vpk_army.txt), Russia inherits the rest - Moscow, the groups of forces
+            # abroad and the garrisons that stay Russian in the other republics.
+            SOV = { doc_army_split = yes }
             RSR = { annex_country = { target = SOV transfer_troops = yes } }
+            # Moscow passes to Russia with the rest of the Union and becomes its capital again.
+            RSR = {
+                set_capital = { state = 219 }
+                doc192_on_dissolution = yes
+            }
         }
 
     }
@@ -840,6 +850,8 @@ doc130_end_dual_power = {
                     limit = { has_power_balance = { id = DOC19_rsr_balance } }
                     remove_power_balance = { id = DOC19_rsr_balance }
                 }
+                # After August the dual power with the Kremlin turns into the conflict with the Congress.
+                doc192_start_politics = yes
             }
         }
     }
@@ -1087,6 +1099,8 @@ doc121_coup_failure = {
             add_stability = 0.05
             add_political_power = 30
             country_event = { id = doc130_august.22 }
+            # The old RSFSR branch gives way to the branch of the post-August Russia.
+            mark_focus_tree_layout_dirty = yes
         }
         UKR = { set_variable = { doc112_stance = 5 } }
         BLR = { set_variable = { doc112_stance = 7 } }
@@ -1310,16 +1324,7 @@ doc112_calendar_tick = {
         }
         country_event = { id = doc112_rep.22 }
     }
-    if = {
-        limit = {
-            NOT = { date < 1991.8.18 }
-            NOT = { has_global_flag = doc112_day_foros }
-            doc112_negotiations_open = yes
-        }
-        set_global_flag = doc112_day_foros
-        set_country_flag = DOC91_president_in_foros
-        country_event = { id = doc91_union.15 }
-    }
+    # Foros: no longer on 18 August; the focus DOC91_foros sends the president to Foros and starts the coup.
 
 
     if = {
@@ -1335,6 +1340,7 @@ doc112_calendar_tick = {
             }
             RSR = {
                 set_cosmetic_tag = RSR_DOC112_AUG
+                set_portraits = { character = DOC_RSR_leader civilian = { large = "gfx/leaders/DOC/DOC192_yeltsin_federation.dds" } }
             }
         }
     }

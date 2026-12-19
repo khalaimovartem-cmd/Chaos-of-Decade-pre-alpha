@@ -1,0 +1,932 @@
+add_namespace = doc192
+
+# ---------- August - December 1991 ----------
+
+country_event = {
+    id = doc192.1
+    title = doc192.1.t
+    desc = doc192.1.d
+    picture = GFX_DOC130_picture_august
+    is_triggered_only = yes
+    option = { name = doc192.1.a }
+}
+
+country_event = {
+    id = doc192.2
+    title = doc192.2.t
+    desc = doc192.2.d
+    picture = GFX_DOC192_pic_cpsu
+    is_triggered_only = yes
+    option = {
+        name = doc192.2.a
+        ai_chance = { base = 85 }
+        add_popularity = { ideology = communism popularity = -0.12 }
+        add_political_power = 30
+        set_country_flag = doc192_cpsu_banned
+        doc192_president_small = yes
+    }
+    option = {
+        name = doc192.2.b
+        ai_chance = { base = 15 }
+        add_popularity = { ideology = communism popularity = -0.05 }
+        add_stability = 0.02
+        doc192_congress_small = yes
+    }
+}
+
+country_event = {
+    id = doc192.3
+    title = doc192.3.t
+    desc = doc192.3.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    option = { name = doc192.3.a }
+}
+
+country_event = {
+    id = doc192.4
+    title = doc192.4.t
+    desc = doc192.4.d
+    picture = GFX_DOC192_pic_decree
+    is_triggered_only = yes
+    option = {
+        name = doc192.4.a
+        ai_chance = { base = 80 }
+        add_stability = 0.02
+        add_political_power = 10
+    }
+    option = {
+        name = doc192.4.b
+        ai_chance = { base = 20 }
+        add_political_power = 40
+        add_stability = -0.01
+        doc192_president_small = yes
+    }
+}
+
+country_event = {
+    id = doc192.5
+    title = doc192.5.t
+    desc = doc192.5.d
+    picture = GFX_DOC192_pic_powers
+    is_triggered_only = yes
+    option = { name = doc192.5.a }
+}
+
+country_event = {
+    id = doc192.6
+    title = doc192.6.t
+    desc = doc192.6.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc192.6.a
+        ai_chance = { base = 90 }
+        set_country_flag = doc192_course_gaidar
+        add_ideas = DOC192_reformers
+        doc192_congress_small = yes
+        custom_effect_tooltip = DOC192_course_gaidar_tt
+    }
+    option = {
+        name = doc192.6.b
+        ai_chance = { base = 10 modifier = { factor = 0 is_historical_focus_on = yes } }
+        set_country_flag = doc192_course_gradual
+        add_ideas = DOC192_gradualists
+        add_stability = 0.02
+        custom_effect_tooltip = DOC192_course_gradual_tt
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+country_event = {
+    id = doc192.7
+    title = doc192.7.t
+    desc = doc192.7.d
+    picture = GFX_DOC91_event_hawks
+    is_triggered_only = yes
+    option = {
+        name = doc192.7.a
+        ai_chance = { base = 80 }
+        add_political_power = -30
+        add_stability = -0.02
+        add_ideas = DOC192_chechen_knot
+        set_country_flag = doc192_chechnya_failed
+        doc192_congress = yes
+    }
+    option = {
+        name = doc192.7.b
+        ai_chance = { base = 20 }
+        add_political_power = -10
+        set_country_flag = doc192_chechnya_talks
+        doc192_congress_small = yes
+    }
+}
+
+country_event = {
+    id = doc192.8
+    title = doc192.8.t
+    desc = doc192.8.d
+    picture = GFX_DOC130_picture_december
+    is_triggered_only = yes
+    option = { name = doc192.8.a }
+}
+
+country_event = {
+    id = doc192.9
+    title = doc192.9.t
+    desc = doc192.9.d
+    picture = GFX_DOC192_pic_un
+    is_triggered_only = yes
+    option = { name = doc192.9.a }
+}
+
+# ---------- 1992: calendar ----------
+
+country_event = {
+    id = doc192.10
+    title = doc192.10.t
+    desc = doc192.10.d
+    picture = GFX_DOC91_event_hawks
+    is_triggered_only = yes
+    option = {
+        name = doc192.10.a
+        ai_chance = { base = 70 }
+        add_stability = -0.02
+        doc192_president_small = yes
+    }
+    option = {
+        name = doc192.10.b
+        ai_chance = { base = 30 }
+        add_political_power = -10
+        doc192_congress_small = yes
+    }
+}
+
+country_event = {
+    id = doc192.11
+    title = doc192.11.t
+    desc = doc192.11.d
+    picture = GFX_DOC192_pic_federation
+    is_triggered_only = yes
+    option = {
+        name = doc192.11.a
+        add_stability = 0.03
+        add_political_power = 20
+    }
+}
+
+# ---------- Shock therapy ----------
+
+country_event = {
+    id = doc192.20
+    title = doc192.20.t
+    desc = doc192.20.d
+    picture = GFX_DOC_event_stores
+    is_triggered_only = yes
+    option = { name = doc192.20.a }
+}
+
+country_event = {
+    id = doc192.21
+    title = doc192.21.t
+    desc = doc192.21.d
+    picture = GFX_DOC192_pic_trade
+    is_triggered_only = yes
+    option = { name = doc192.21.a }
+}
+
+country_event = {
+    id = doc192.22
+    title = doc192.22.t
+    desc = doc192.22.d
+    picture = GFX_DOC192_pic_decree
+    is_triggered_only = yes
+    option = {
+        name = doc192.22.a
+        ai_chance = { base = 70 }
+        add_war_support = -0.03
+        doc192_congress_small = yes
+    }
+    option = {
+        name = doc192.22.b
+        ai_chance = { base = 30 }
+        add_stability = -0.03
+        doc192_congress = yes
+    }
+}
+
+country_event = {
+    id = doc192.23
+    title = doc192.23.t
+    desc = doc192.23.d
+    picture = GFX_DOC192_pic_imf
+    is_triggered_only = yes
+    option = { name = doc192.23.a }
+}
+
+country_event = {
+    id = doc192.24
+    title = doc192.24.t
+    desc = doc192.24.d
+    picture = GFX_DOC192_pic_decree
+    is_triggered_only = yes
+    option = { name = doc192.24.a }
+}
+
+country_event = {
+    id = doc192.25
+    title = doc192.25.t
+    desc = doc192.25.d
+    picture = GFX_DOC192_pic_bank
+    is_triggered_only = yes
+    option = {
+        name = doc192.25.a
+        ai_chance = { base = 80 }
+        doc192_ruble_split = yes
+        hidden_effect = {
+            every_country = {
+                limit = { doc192_ruble_republic = yes }
+                add_opinion_modifier = { target = ROOT modifier = DOC192_ruble_split }
+            }
+        }
+    }
+    option = {
+        name = doc192.25.b
+        ai_chance = { base = 20 }
+        doc192_ruble_common = yes
+    }
+}
+
+country_event = {
+    id = doc192.26
+    title = doc192.26.t
+    desc = doc192.26.d
+    picture = GFX_DOC192_pic_voucher
+    is_triggered_only = yes
+    option = { name = doc192.26.a }
+}
+
+country_event = {
+    id = doc192.27
+    title = doc192.27.t
+    desc = doc192.27.d
+    picture = GFX_DOC192_pic_bank
+    is_triggered_only = yes
+    option = { name = doc192.27.a }
+}
+
+# ---------- The gradual course ----------
+
+country_event = {
+    id = doc192.30
+    title = doc192.30.t
+    desc = doc192.30.d
+    picture = GFX_DOC_event_stores
+    is_triggered_only = yes
+    option = { name = doc192.30.a }
+}
+
+country_event = {
+    id = doc192.31
+    title = doc192.31.t
+    desc = doc192.31.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    option = { name = doc192.31.a }
+}
+
+country_event = {
+    id = doc192.32
+    title = doc192.32.t
+    desc = doc192.32.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    option = {
+        name = doc192.32.a
+        hidden_effect = {
+            every_country = {
+                limit = { doc192_ruble_republic = yes }
+                add_opinion_modifier = { target = ROOT modifier = DOC192_peace_mediator }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = doc192.33
+    title = doc192.33.t
+    desc = doc192.33.d
+    picture = GFX_DOC192_pic_decree
+    is_triggered_only = yes
+    option = { name = doc192.33.a }
+}
+
+country_event = {
+    id = doc192.34
+    title = doc192.34.t
+    desc = doc192.34.d
+    picture = GFX_DOC192_pic_imf
+    is_triggered_only = yes
+    option = { name = doc192.34.a }
+}
+
+# ---------- President and Congress ----------
+
+country_event = {
+    id = doc192.35
+    title = doc192.35.t
+    desc = doc192.35.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = { name = doc192.35.a }
+}
+
+country_event = {
+    id = doc192.36
+    title = doc192.36.t
+    desc = doc192.36.d
+    picture = GFX_DOC_event_protocol
+    is_triggered_only = yes
+    option = {
+        name = doc192.36.a
+        ai_chance = { base = 70 }
+        add_political_power = 15
+        doc192_congress_small = yes
+    }
+    option = {
+        name = doc192.36.b
+        ai_chance = { base = 15 }
+        add_political_power = 30
+        doc192_congress = yes
+    }
+    option = {
+        name = doc192.36.c
+        ai_chance = { base = 15 }
+        add_political_power = -20
+        add_stability = 0.02
+        doc192_president_small = yes
+    }
+}
+
+country_event = {
+    id = doc192.37
+    title = doc192.37.t
+    desc = doc192.37.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc192.37.a
+        ai_chance = { base = 80 }
+        add_ideas = DOC192_industrial_lobby
+        add_stability = 0.02
+        set_country_flag = doc192_industrialists
+        doc192_congress_small = yes
+    }
+    option = {
+        name = doc192.37.b
+        ai_chance = { base = 20 }
+        add_political_power = 20
+        doc192_congress = yes
+    }
+}
+
+country_event = {
+    id = doc192.38
+    title = doc192.38.t
+    desc = doc192.38.d
+    picture = GFX_DOC192_pic_decree
+    is_triggered_only = yes
+    option = {
+        name = doc192.38.a
+        ai_chance = { base = 60 }
+        add_stability = -0.01
+        set_country_flag = doc192_presidential_draft
+        doc192_president = yes
+    }
+    option = {
+        name = doc192.38.b
+        ai_chance = { base = 40 }
+        add_stability = 0.02
+        set_country_flag = doc192_compromise_draft
+        doc192_congress_small = yes
+    }
+}
+
+country_event = {
+    id = doc192.39
+    title = doc192.39.t
+    desc = doc192.39.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc192.39.a
+        ai_chance = { base = 60 }
+        add_stability = 0.03
+        doc192_congress_small = yes
+    }
+    option = {
+        name = doc192.39.b
+        ai_chance = { base = 40 }
+        add_stability = -0.02
+        doc192_president_small = yes
+    }
+}
+
+# The Sixth Congress of People's Deputies, 6-21 April 1992.
+country_event = {
+    id = doc192.40
+    title = doc192.40.t
+    desc = doc192.40.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc192.40.a
+        ai_chance = { base = 75 }
+        custom_effect_tooltip = DOC192_sixth_defend_tt
+        country_event = { id = doc192.44 days = 7 }
+    }
+    option = {
+        name = doc192.40.b
+        ai_chance = { base = 25 }
+        add_stability = 0.02
+        doc192_congress = yes
+        country_event = { id = doc192.43 days = 14 }
+    }
+}
+
+country_event = {
+    id = doc192.41
+    title = doc192.41.t
+    desc = doc192.41.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc192.41.a
+        add_stability = 0.02
+        doc192_president_small = yes
+    }
+}
+
+country_event = {
+    id = doc192.42
+    title = doc192.42.t
+    desc = doc192.42.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc192.42.a
+        add_political_power = -20
+        doc192_congress = yes
+    }
+}
+
+country_event = {
+    id = doc192.43
+    title = doc192.43.t
+    desc = doc192.43.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc192.43.a
+        add_political_power = 10
+    }
+}
+
+# The government's resignation tests the Congress: a strong President makes it retreat.
+country_event = {
+    id = doc192.44
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { power_balance_value = { id = DOC192_power value < -0.25 } }
+            country_event = { id = doc192.41 }
+        }
+        else = { country_event = { id = doc192.42 } }
+    }
+}
+
+country_event = {
+    id = doc192.45
+    title = doc192.45.t
+    desc = doc192.45.d
+    picture = GFX_DOC192_pic_bank
+    is_triggered_only = yes
+    option = {
+        name = doc192.45.a
+        ai_chance = { base = 80 }
+        doc192_credit_emission = yes
+        add_stability = 0.03
+        doc192_congress_small = yes
+    }
+    option = {
+        name = doc192.45.b
+        ai_chance = { base = 20 }
+        add_political_power = -40
+        doc192_congress = yes
+    }
+}
+
+country_event = {
+    id = doc192.46
+    title = doc192.46.t
+    desc = doc192.46.d
+    picture = GFX_DOC130_picture_protocol
+    is_triggered_only = yes
+    option = {
+        name = doc192.46.a
+        ai_chance = { base = 70 }
+        add_political_power = -15
+        if = {
+            limit = { country_exists = GEO }
+            GEO = { add_opinion_modifier = { target = ROOT modifier = DOC192_peace_mediator } }
+        }
+    }
+    option = {
+        name = doc192.46.b
+        ai_chance = { base = 30 }
+        add_political_power = 10
+    }
+}
+
+country_event = {
+    id = doc192.47
+    title = doc192.47.t
+    desc = doc192.47.d
+    picture = GFX_DOC91_event_hawks
+    is_triggered_only = yes
+    immediate = { set_country_flag = doc192_prigorodny }
+    option = {
+        name = doc192.47.a
+        ai_chance = { base = 80 }
+        add_stability = -0.03
+        add_war_support = 0.03
+        set_country_flag = doc192_prigorodny_emergency
+    }
+    option = {
+        name = doc192.47.b
+        ai_chance = { base = 20 }
+        add_stability = -0.05
+        add_political_power = 10
+    }
+}
+
+country_event = {
+    id = doc192.48
+    title = doc192.48.t
+    desc = doc192.48.d
+    picture = GFX_DOC192_pic_cpsu
+    is_triggered_only = yes
+    option = {
+        name = doc192.48.a
+        add_popularity = { ideology = communism popularity = 0.04 }
+        doc192_congress_small = yes
+    }
+}
+
+country_event = {
+    id = doc192.50
+    title = doc192.50.t
+    desc = doc192.50.d
+    picture = GFX_DOC192_pic_decree
+    is_triggered_only = yes
+    option = {
+        name = doc192.50.a
+        ai_chance = { base = 75 }
+        add_stability = -0.02
+        doc192_president_small = yes
+    }
+    option = {
+        name = doc192.50.b
+        ai_chance = { base = 25 }
+        add_stability = 0.01
+        doc192_congress_small = yes
+    }
+}
+
+# ---------- Army and the Commonwealth ----------
+
+country_event = {
+    id = doc192.51
+    title = doc192.51.t
+    desc = doc192.51.d
+    picture = GFX_DOC130_picture_alma
+    is_triggered_only = yes
+    option = {
+        name = doc192.51.a
+        ai_chance = { base = 70 }
+        add_political_power = 15
+    }
+    option = {
+        name = doc192.51.b
+        ai_chance = { base = 30 }
+        army_experience = 10
+        doc192_congress_small = yes
+    }
+}
+
+# Ukraine receives the Russian position on the Black Sea Fleet.
+country_event = {
+    id = doc192.52
+    title = doc192.52.t
+    desc = doc192.52.d
+    picture = GFX_DOC192_pic_fleet
+    is_triggered_only = yes
+    option = {
+        name = doc192.52.a
+        ai_chance = { base = 75 }
+        add_opinion_modifier = { target = FROM modifier = DOC192_fleet_accord }
+        FROM = {
+            add_opinion_modifier = { target = ROOT modifier = DOC192_fleet_accord }
+            country_event = { id = doc192.55 }
+        }
+    }
+    option = {
+        name = doc192.52.b
+        ai_chance = { base = 25 }
+        add_political_power = 20
+        add_opinion_modifier = { target = FROM modifier = DOC192_fleet_dispute }
+        FROM = {
+            add_opinion_modifier = { target = ROOT modifier = DOC192_fleet_dispute }
+            country_event = { id = doc192.59 }
+        }
+    }
+}
+
+country_event = {
+    id = doc192.53
+    title = doc192.53.t
+    desc = doc192.53.d
+    picture = GFX_DOC192_pic_army
+    is_triggered_only = yes
+    option = { name = doc192.53.a }
+}
+
+country_event = {
+    id = doc192.54
+    title = doc192.54.t
+    desc = doc192.54.d
+    picture = GFX_DOC91_event_riga
+    is_triggered_only = yes
+    option = {
+        name = doc192.54.a
+        add_stability = -0.02
+        every_country = {
+            limit = { OR = { tag = LIT tag = LAT tag = EST } exists = yes }
+            add_opinion_modifier = { target = ROOT modifier = DOC192_troops_left }
+        }
+    }
+}
+
+country_event = {
+    id = doc192.55
+    title = doc192.55.t
+    desc = doc192.55.d
+    picture = GFX_DOC192_pic_fleet
+    is_triggered_only = yes
+    option = {
+        name = doc192.55.a
+        add_political_power = 20
+    }
+}
+
+country_event = {
+    id = doc192.56
+    title = doc192.56.t
+    desc = doc192.56.d
+    picture = GFX_DOC192_pic_dniester
+    is_triggered_only = yes
+    option = {
+        name = doc192.56.a
+        ai_chance = { base = 70 }
+        add_war_support = 0.03
+        if = {
+            limit = { country_exists = MOL }
+            MOL = { add_opinion_modifier = { target = ROOT modifier = DOC192_dniester_army } }
+        }
+        if = { limit = { NOT = { has_idea = DOC192_peacekeepers } } add_ideas = DOC192_peacekeepers }
+    }
+    option = {
+        name = doc192.56.b
+        ai_chance = { base = 30 }
+        add_political_power = 15
+        doc192_congress_small = yes
+    }
+}
+
+country_event = {
+    id = doc192.57
+    title = doc192.57.t
+    desc = doc192.57.d
+    picture = GFX_DOC192_pic_dagomys
+    is_triggered_only = yes
+    option = {
+        name = doc192.57.a
+        ai_chance = { base = 80 }
+        if = { limit = { NOT = { has_idea = DOC192_peacekeepers } } add_ideas = DOC192_peacekeepers }
+        if = {
+            limit = { country_exists = GEO }
+            GEO = { add_opinion_modifier = { target = ROOT modifier = DOC192_peace_mediator } }
+        }
+    }
+    option = {
+        name = doc192.57.b
+        ai_chance = { base = 20 }
+        add_political_power = 10
+    }
+}
+
+country_event = {
+    id = doc192.58
+    title = doc192.58.t
+    desc = doc192.58.d
+    picture = GFX_DOC91_event_hawks
+    is_triggered_only = yes
+    option = {
+        name = doc192.58.a
+        add_stability = 0.03
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = doc192.59
+    title = doc192.59.t
+    desc = doc192.59.d
+    picture = GFX_DOC192_pic_fleet
+    is_triggered_only = yes
+    option = {
+        name = doc192.59.a
+        add_political_power = -10
+    }
+}
+
+# A former republic is invited to the Collective Security Treaty.
+country_event = {
+    id = doc192.60
+    title = doc192.60.t
+    desc = doc192.60.d
+    picture = GFX_DOC192_pic_cst
+    is_triggered_only = yes
+    option = {
+        name = doc192.60.a
+        ai_chance = { base = 90 }
+        FROM = {
+            add_to_faction = ROOT
+            add_opinion_modifier = { target = ROOT modifier = DOC192_cst_partner }
+        }
+        add_opinion_modifier = { target = FROM modifier = DOC192_cst_partner }
+    }
+    option = {
+        name = doc192.60.b
+        ai_chance = { base = 10 }
+        add_political_power = 15
+    }
+}
+
+# ---------- The Seventh Congress, 1-14 December 1992 ----------
+
+country_event = {
+    id = doc192.70
+    title = doc192.70.t
+    desc = doc192.70.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    immediate = {
+        remove_ideas = DOC192_extra_powers
+        clr_country_flag = doc192_extra_powers
+    }
+    option = {
+        name = doc192.70.a
+        trigger = { has_country_flag = doc192_course_gaidar }
+        ai_chance = { base = 80 }
+        custom_effect_tooltip = DOC192_gaidar_vote_tt
+        country_event = { id = doc192.79 days = 8 }
+    }
+    option = {
+        name = doc192.70.b
+        ai_chance = { base = 20 }
+        doc192_congress_small = yes
+        country_event = { id = doc192.75 days = 13 }
+    }
+}
+
+country_event = {
+    id = doc192.71
+    title = doc192.71.t
+    desc = doc192.71.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc192.71.a
+        remove_ideas = DOC192_reformers
+        add_ideas = DOC192_cabinet_gaidar
+        doc192_congress_small = yes
+        set_global_flag = doc192_vii_done
+        set_country_flag = doc192_pm_gaidar
+    }
+}
+
+country_event = {
+    id = doc192.72
+    title = doc192.72.t
+    desc = doc192.72.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc192.72.a
+        ai_chance = { base = 80 }
+        add_stability = -0.02
+        doc192_president_small = yes
+        country_event = { id = doc192.73 days = 2 }
+    }
+    option = {
+        name = doc192.72.b
+        ai_chance = { base = 20 }
+        doc192_congress = yes
+        country_event = { id = doc192.75 days = 5 }
+    }
+}
+
+country_event = {
+    id = doc192.73
+    title = doc192.73.t
+    desc = doc192.73.d
+    picture = GFX_DOC192_pic_decree
+    is_triggered_only = yes
+    option = {
+        name = doc192.73.a
+        set_global_flag = doc192_referendum_1993
+        custom_effect_tooltip = DOC192_referendum_tt
+        country_event = { id = doc192.75 days = 2 }
+    }
+}
+
+# The rating vote of 14 December 1992: the President chooses from the leaders of the vote.
+country_event = {
+    id = doc192.75
+    title = doc192.75.t
+    desc = doc192.75.d
+    picture = GFX_DOC192_pic_rating
+    is_triggered_only = yes
+    option = {
+        name = doc192.75.a
+        ai_chance = { base = 80 }
+        remove_ideas = { DOC192_reformers DOC192_gradualists }
+        add_ideas = DOC192_cabinet_chernomyrdin
+        doc192_congress_small = yes
+        set_global_flag = doc192_vii_done
+        set_country_flag = doc192_pm_chernomyrdin
+    }
+    option = {
+        name = doc192.75.b
+        ai_chance = { base = 15 }
+        remove_ideas = { DOC192_reformers DOC192_gradualists }
+        add_ideas = DOC192_cabinet_skokov
+        doc192_congress_small = yes
+        set_global_flag = doc192_vii_done
+        set_country_flag = doc192_pm_skokov
+    }
+    option = {
+        name = doc192.75.c
+        trigger = { has_country_flag = doc192_course_gaidar }
+        ai_chance = { base = 5 }
+        remove_ideas = { DOC192_reformers DOC192_gradualists }
+        add_ideas = DOC192_cabinet_gaidar
+        add_stability = -0.03
+        doc192_congress_large = yes
+        set_global_flag = doc192_vii_done
+        set_country_flag = doc192_pm_gaidar
+    }
+}
+
+# The vote on Gaidar: a strong President, or one who prepared an appeal, carries it.
+country_event = {
+    id = doc192.79
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = {
+                OR = {
+                    power_balance_value = { id = DOC192_power value < -0.45 }
+                    AND = {
+                        has_country_flag = doc192_appeal_ready
+                        power_balance_value = { id = DOC192_power value < -0.3 }
+                    }
+                }
+            }
+            country_event = { id = doc192.71 }
+        }
+        else = { country_event = { id = doc192.72 } }
+    }
+}
+
+country_event = {
+    id = doc192.90
+    title = doc192.90.t
+    desc = doc192.90.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = { name = doc192.90.a }
+}

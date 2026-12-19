@@ -1,0 +1,3 @@
+# Inflation stages (common/scripted_effects/doce_inflation.txt).
+doce_any_inflation = { OR = { has_country_flag = doc_infl_hyper has_country_flag = doc_infl_high has_country_flag = doc_infl_moderate } }
+doce_high_or_worse = { OR = { has_country_flag = doc_infl_hyper has_country_flag = doc_infl_high } }

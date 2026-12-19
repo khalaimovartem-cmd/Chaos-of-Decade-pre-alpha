@@ -1,0 +1,182 @@
+ideas = {
+    country = {
+        DOC192_extra_powers = {
+            picture = DOC192_powers
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = { political_power_factor = 0.10 }
+        }
+        DOC192_reformers = {
+            picture = DOC192_course
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                political_power_factor = 0.05
+                stability_factor = -0.03
+            }
+        }
+        DOC192_gradualists = {
+            picture = DOC192_G_directors
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                political_power_factor = -0.03
+                stability_factor = 0.03
+            }
+        }
+        DOC192_market = {
+            picture = DOC192_trade
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                consumer_goods_factor = 0.35
+                political_power_factor = -0.05
+                stability_factor = -0.05
+            }
+        }
+        DOC192_price_shock = {
+            picture = DOC192_prices
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.06
+                war_support_factor = -0.05
+            }
+        }
+        DOC192_price_rise = {
+            picture = DOC192_G_prices
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = { stability_factor = -0.03 }
+        }
+        DOC192_un_seat = {
+            picture = DOC192_heir
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = { political_power_gain = 0.1 }
+        }
+        DOC192_chechen_knot = {
+            picture = DOC192_chechnya
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.02
+                political_power_factor = -0.02
+            }
+        }
+        DOC192_army_reform = {
+            picture = DOC192_army
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                army_org_factor = -0.18
+                conscription_factor = -0.05
+                army_attack_factor = -0.10
+                army_defence_factor = -0.05
+                experience_gain_army_factor = -0.15
+                experience_gain_air_factor = -0.15
+                experience_gain_navy_factor = -0.15
+            }
+        }
+        DOC192_vouchers = {
+            picture = DOC192_vouchers
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                production_factory_max_efficiency_factor = 0.05
+                stability_factor = -0.03
+            }
+        }
+        DOC192_industrial_lobby = {
+            picture = DOC192_industrialists
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.03
+                production_speed_industrial_complex_factor = 0.05
+            }
+        }
+        DOC192_peacekeepers = {
+            picture = DOC192_ossetia
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                war_support_factor = 0.05
+                command_power_gain_mult = 0.10
+            }
+        }
+        DOC192_cabinet_chernomyrdin = {
+            picture = DOC192_industrialists
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.05
+                political_power_factor = 0.03
+            }
+        }
+        DOC192_cabinet_skokov = {
+            picture = DOC192_cis_forces
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                stability_factor = 0.03
+                war_support_factor = 0.05
+                political_power_factor = 0.03
+            }
+        }
+        DOC192_cabinet_gaidar = {
+            picture = DOC192_course
+            allowed = { original_tag = RSR }
+            removal_cost = -1
+            modifier = {
+                political_power_factor = 0.10
+                stability_factor = -0.05
+            }
+        }
+
+        # Former republics.
+        DOC192_georgia_strife = {
+            picture = DOC192_war
+            allowed = { original_tag = GEO }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.15
+                political_power_factor = -0.10
+            }
+        }
+        DOC192_karabakh_war = {
+            picture = DOC192_war
+            allowed = { original_tag = AZR }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.10
+                war_support_factor = 0.10
+                political_power_factor = -0.05
+            }
+        }
+        DOC192_tajik_war = {
+            picture = DOC192_war
+            allowed = { original_tag = TAJ }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.20
+                political_power_factor = -0.20
+            }
+        }
+        DOC192_dniester_war = {
+            picture = DOC192_war
+            allowed = { original_tag = MOL }
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.10
+                political_power_factor = -0.05
+            }
+        }
+        DOC192_dniester_frozen = {
+            picture = DOC192_dniester
+            allowed = { original_tag = MOL }
+            removal_cost = -1
+            modifier = { stability_factor = -0.03 }
+        }
+    }
+}

@@ -1,0 +1,374 @@
+entity = {
+    name = "doc91_sov_entity"
+    pdxmesh = "doc91_sov_mesh"
+    default_state = "idle"
+    state = {
+        name = "idle"
+        animation = "idle"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "move"
+        animation = "march_move"
+        animation_blend_time = 0.2
+        chance = 1
+        event = { sound = { soundeffect = "infantry_move_animation" } }
+    }
+    state = {
+        name = "move"
+        animation = "move"
+        animation_blend_time = 0.2
+        chance = 2
+        event = { sound = { soundeffect = "infantry_move_animation" } }
+    }
+    state = {
+        name = "retreat"
+        animation = "retreat"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "training"
+        animation = "training"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "death"
+        animation = "death"
+        animation_blend_time = 0.2
+        looping = no
+    }
+    state = {
+        name = "attack"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.23 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 0.37 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 0.51 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.42 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.56 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+    }
+    state = {
+        name = "defend"
+        animation = "support_attack"
+        animation_blend_time = 0.2
+        event = { time = 0.38 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.36 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 2.31 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+    }
+    state = {
+        name = "support_attack"
+        animation = "support_attack"
+        animation_blend_time = 0.2
+        event = { time = 0.38 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.36 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 2.31 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+    }
+    scale = 0.8
+}
+
+entity = {
+    name = "doc91_woodland_entity"
+    pdxmesh = "doc91_woodland_mesh"
+    default_state = "idle"
+    state = {
+        name = "idle"
+        animation = "idle"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "move"
+        animation = "march_move"
+        animation_blend_time = 0.2
+        chance = 1
+        event = { sound = { soundeffect = "infantry_move_animation" } }
+    }
+    state = {
+        name = "move"
+        animation = "move"
+        animation_blend_time = 0.2
+        chance = 2
+        event = { sound = { soundeffect = "infantry_move_animation" } }
+    }
+    state = {
+        name = "retreat"
+        animation = "retreat"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "training"
+        animation = "training"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "death"
+        animation = "death"
+        animation_blend_time = 0.2
+        looping = no
+    }
+    state = {
+        name = "attack"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.23 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 0.37 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 0.51 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.42 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.56 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+    }
+    state = {
+        name = "defend"
+        animation = "support_attack"
+        animation_blend_time = 0.2
+        event = { time = 0.38 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.36 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 2.31 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+    }
+    state = {
+        name = "support_attack"
+        animation = "support_attack"
+        animation_blend_time = 0.2
+        event = { time = 0.38 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.36 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 2.31 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+    }
+    scale = 0.8
+}
+
+entity = {
+    name = "doc91_gulf_entity"
+    pdxmesh = "doc91_gulf_mesh"
+    default_state = "idle"
+    state = {
+        name = "idle"
+        animation = "idle"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "move"
+        animation = "march_move"
+        animation_blend_time = 0.2
+        chance = 1
+        event = { sound = { soundeffect = "infantry_move_animation" } }
+    }
+    state = {
+        name = "move"
+        animation = "move"
+        animation_blend_time = 0.2
+        chance = 2
+        event = { sound = { soundeffect = "infantry_move_animation" } }
+    }
+    state = {
+        name = "retreat"
+        animation = "retreat"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "training"
+        animation = "training"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "death"
+        animation = "death"
+        animation_blend_time = 0.2
+        looping = no
+    }
+    state = {
+        name = "attack"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.23 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 0.37 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 0.51 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.42 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.56 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+    }
+    state = {
+        name = "defend"
+        animation = "support_attack"
+        animation_blend_time = 0.2
+        event = { time = 0.38 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.36 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 2.31 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+    }
+    state = {
+        name = "support_attack"
+        animation = "support_attack"
+        animation_blend_time = 0.2
+        event = { time = 0.38 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 1.36 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+        event = { time = 2.31 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = yes light = "muzzle_flash" sound = { soundeffect = "infantry_rifle_attack" } }
+    }
+    scale = 0.8
+}
+
+entity = {
+    name = "doc91_t80u_entity"
+    pdxmesh = "doc91_t80u_mesh"
+    default_state = "idle"
+    state = {
+        name = "idle"
+        animation = "idle"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "move"
+        animation = "move"
+        animation_blend_time = 0.2
+        event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+        event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+    }
+    state = {
+        name = "retreat"
+        animation = "move"
+        animation_blend_time = 0.2
+        event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+        event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+    }
+    state = {
+        name = "training"
+        animation = "idle"
+        animation_blend_time = 0.2
+    }
+    game_data = { texture_anim_speed = 0.575451 }
+    state = {
+        name = "attack"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = "medium_armour_fire" } }
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+    }
+    state = {
+        name = "defend"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = "medium_armour_fire" } }
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+    }
+    state = {
+        name = "support_attack"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = "medium_armour_fire" } }
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+    }
+    scale = 0.6
+}
+
+entity = {
+    name = "doc91_m1a1_entity"
+    pdxmesh = "doc91_m1a1_mesh"
+    default_state = "idle"
+    state = {
+        name = "idle"
+        animation = "idle"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "move"
+        animation = "move"
+        animation_blend_time = 0.2
+        event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+        event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+    }
+    state = {
+        name = "retreat"
+        animation = "move"
+        animation_blend_time = 0.2
+        event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+        event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+    }
+    state = {
+        name = "training"
+        animation = "idle"
+        animation_blend_time = 0.2
+    }
+    game_data = { texture_anim_speed = 0.592556 }
+    state = {
+        name = "attack"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = "medium_armour_fire" } }
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+    }
+    state = {
+        name = "defend"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = "medium_armour_fire" } }
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+    }
+    state = {
+        name = "support_attack"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = "medium_armour_fire" } }
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+    }
+    scale = 0.6
+}
+
+entity = {
+    name = "doc91_m1a2_entity"
+    pdxmesh = "doc91_m1a2_mesh"
+    default_state = "idle"
+    state = {
+        name = "idle"
+        animation = "idle"
+        animation_blend_time = 0.2
+    }
+    state = {
+        name = "move"
+        animation = "move"
+        animation_blend_time = 0.2
+        event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+        event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+    }
+    state = {
+        name = "retreat"
+        animation = "move"
+        animation_blend_time = 0.2
+        event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+        event = { time = 0 node = "exhaust" particle = "tank_exhaust_particle" trigger_once = yes }
+        event = { time = 0 node = "left_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+        event = { time = 0 node = "right_tracks" particle = "doc91_dust_particle" keep_particle = no trigger_once = yes }
+    }
+    state = {
+        name = "training"
+        animation = "idle"
+        animation_blend_time = 0.2
+    }
+    game_data = { texture_anim_speed = 0.592556 }
+    state = {
+        name = "attack"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = "medium_armour_fire" } }
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+    }
+    state = {
+        name = "defend"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = "medium_armour_fire" } }
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+    }
+    state = {
+        name = "support_attack"
+        animation = "attack"
+        animation_blend_time = 0.2
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = "medium_armour_fire" } }
+        event = { time = 0.48 node = "barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+    }
+    scale = 0.6
+}

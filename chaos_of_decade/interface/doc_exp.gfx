@@ -1,0 +1,31 @@
+spriteTypes = {
+    # The doc_exp_folder (tools/arsenal/make_arsenal.ps1).
+    spriteType = { name = "GFX_doc_exp_folder_tab" textureFile = "gfx/interface/techtree/doc_exp_tab.dds" noOfFrames = 2 }
+    corneredTileSpriteType = { name = "GFX_doc_exp_blueprint_bg" textureFile = "gfx/interface/techtree/doc_exp_grid.dds" size = { x = 140 y = 140 } borderSize = { x = 0 y = 0 } tilingCenter = yes alwaystransparent = yes }
+    spriteType = { name = "GFX_doc_exp_ak_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_ak.dds" }
+    spriteType = { name = "GFX_doc_exp_tabuk_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_tabuk.dds" }
+    spriteType = { name = "GFX_doc_exp_ak74_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_ak74.dds" }
+    spriteType = { name = "GFX_doc_exp_commandos_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_commandos.dds" }
+    spriteType = { name = "GFX_doc_exp_guard_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_guard.dds" }
+    spriteType = { name = "GFX_doc_exp_mountain_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_mountain.dds" }
+    spriteType = { name = "GFX_doc_exp_advisers_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_advisers.dds" }
+    spriteType = { name = "GFX_doc_exp_conscription_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_conscription.dds" }
+    spriteType = { name = "GFX_doc_exp_trench_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_trench.dds" }
+    spriteType = { name = "GFX_doc_exp_btr60_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_btr60.dds" }
+    spriteType = { name = "GFX_doc_exp_bmp1_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_bmp1.dds" }
+    spriteType = { name = "GFX_doc_exp_bmp2_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_bmp2.dds" }
+    spriteType = { name = "GFX_doc_exp_t55_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_t55.dds" }
+    spriteType = { name = "GFX_doc_exp_t62_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_t62.dds" }
+    spriteType = { name = "GFX_doc_exp_t72m_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_t72m.dds" }
+    spriteType = { name = "GFX_doc_exp_upgrades_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_upgrades.dds" }
+    spriteType = { name = "GFX_doc_exp_d30_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_d30.dds" }
+    spriteType = { name = "GFX_doc_exp_gc45_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_gc45.dds" }
+    spriteType = { name = "GFX_doc_exp_grad_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_grad.dds" }
+    spriteType = { name = "GFX_doc_exp_astros_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_astros.dds" }
+    spriteType = { name = "GFX_doc_exp_scud_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_scud.dds" }
+    spriteType = { name = "GFX_doc_exp_zu23_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_zu23.dds" }
+    spriteType = { name = "GFX_doc_exp_shilka_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_shilka.dds" }
+    spriteType = { name = "GFX_doc_exp_strela_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_strela.dds" }
+    spriteType = { name = "GFX_doc_exp_malyutka_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_malyutka.dds" }
+    spriteType = { name = "GFX_doc_exp_konkurs_medium" textureFile = "gfx/interface/technologies/doc_exp/doc_exp_konkurs.dds" }
+}

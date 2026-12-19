@@ -1,0 +1,282 @@
+guiTypes = {
+    containerWindowType = {
+        name = "docus_election_window"
+        orientation = center
+        position = { x = -462 y = -268 }
+        size = { width = 924 height = 536 }
+        moveable = yes
+        background = { name = "plate" spriteType = "GFX_DOCUS_panel" }
+        instantTextBoxType = {
+            name = "docus_title"
+            position = { x = 288 y = 18 }
+            font = "hoi_24header"
+            text = "DOCUS_title"
+            maxWidth = 348 maxHeight = 31 format = centre
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_sub"
+            position = { x = 26 y = 51 }
+            font = "hoi_16mbs"
+            text = "DOCUS_sub"
+            maxWidth = 872 maxHeight = 24 format = centre
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docus_close"
+            position = { x = 879 y = 16 }
+            spriteType = "GFX_DOC112_close"
+            buttonText = ""
+            buttonFont = "hoi_18mbs"
+            pdx_tooltip = "DOCUS_close_tt"
+            clicksound = click_default
+        }
+        instantTextBoxType = {
+            name = "docus_republicans"
+            position = { x = 24 y = 96 }
+            font = "hoi_18mbs"
+            text = "DOCUS_gop_long"
+            maxWidth = 347 maxHeight = 24 format = centre
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_democrats"
+            position = { x = 378 y = 96 }
+            font = "hoi_18mbs"
+            text = "DOCUS_dem_long"
+            maxWidth = 347 maxHeight = 24 format = centre
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_independent"
+            position = { x = 732 y = 96 }
+            font = "hoi_18mbs"
+            text = "DOCUS_independent"
+            maxWidth = 169 maxHeight = 24 format = centre
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "docus_photo_bush"
+            position = { x = 46 y = 135 }
+            spriteType = "GFX_DOCUS_photo_bush"
+            scale = 0.8
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_name_bush"
+            position = { x = 25 y = 309 }
+            font = "hoi_18mbs"
+            text = "DOCUS_name_bush"
+            maxWidth = 167 maxHeight = 23 format = centre
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_tag_bush"
+            position = { x = 25 y = 340 }
+            font = "hoi_16mbs"
+            text = "DOCUS_tag_bush"
+            maxWidth = 167 maxHeight = 21 format = centre
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docus_pick_bush"
+            position = { x = 33 y = 362 }
+            spriteType = "GFX_DOCUS_gop"
+            buttonText = "DOCUS_choose"
+            buttonFont = "hoi_18mbs"
+            pdx_tooltip = "DOCUS_tip_bush"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "docus_mark_bush"
+            position = { x = 22 y = 123 }
+            spriteType = "GFX_DOCUS_selection"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "docus_photo_buchanan"
+            position = { x = 223 y = 135 }
+            spriteType = "GFX_DOCUS_photo_buchanan"
+            scale = 0.8
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_name_buchanan"
+            position = { x = 202 y = 309 }
+            font = "hoi_18mbs"
+            text = "DOCUS_name_buchanan"
+            maxWidth = 167 maxHeight = 23 format = centre
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_tag_buchanan"
+            position = { x = 202 y = 340 }
+            font = "hoi_16mbs"
+            text = "DOCUS_tag_buchanan"
+            maxWidth = 167 maxHeight = 21 format = centre
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docus_pick_buchanan"
+            position = { x = 210 y = 362 }
+            spriteType = "GFX_DOCUS_gop"
+            buttonText = "DOCUS_choose"
+            buttonFont = "hoi_18mbs"
+            pdx_tooltip = "DOCUS_tip_buchanan"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "docus_mark_buchanan"
+            position = { x = 199 y = 123 }
+            spriteType = "GFX_DOCUS_selection"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "docus_photo_clinton"
+            position = { x = 400 y = 135 }
+            spriteType = "GFX_DOCUS_photo_clinton"
+            scale = 0.8
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_name_clinton"
+            position = { x = 379 y = 309 }
+            font = "hoi_18mbs"
+            text = "DOCUS_name_clinton"
+            maxWidth = 167 maxHeight = 23 format = centre
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_tag_clinton"
+            position = { x = 379 y = 340 }
+            font = "hoi_16mbs"
+            text = "DOCUS_tag_clinton"
+            maxWidth = 167 maxHeight = 21 format = centre
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docus_pick_clinton"
+            position = { x = 387 y = 362 }
+            spriteType = "GFX_DOCUS_dem"
+            buttonText = "DOCUS_choose"
+            buttonFont = "hoi_18mbs"
+            pdx_tooltip = "DOCUS_tip_clinton"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "docus_mark_clinton"
+            position = { x = 376 y = 123 }
+            spriteType = "GFX_DOCUS_selection"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "docus_photo_brown"
+            position = { x = 577 y = 135 }
+            spriteType = "GFX_DOCUS_photo_brown"
+            scale = 0.8
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_name_brown"
+            position = { x = 556 y = 309 }
+            font = "hoi_18mbs"
+            text = "DOCUS_name_brown"
+            maxWidth = 167 maxHeight = 23 format = centre
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_tag_brown"
+            position = { x = 556 y = 340 }
+            font = "hoi_16mbs"
+            text = "DOCUS_tag_brown"
+            maxWidth = 167 maxHeight = 21 format = centre
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docus_pick_brown"
+            position = { x = 564 y = 362 }
+            spriteType = "GFX_DOCUS_dem"
+            buttonText = "DOCUS_choose"
+            buttonFont = "hoi_18mbs"
+            pdx_tooltip = "DOCUS_tip_brown"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "docus_mark_brown"
+            position = { x = 553 y = 123 }
+            spriteType = "GFX_DOCUS_selection"
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "docus_photo_perot"
+            position = { x = 754 y = 135 }
+            spriteType = "GFX_DOCUS_photo_perot"
+            scale = 0.8
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_name_perot"
+            position = { x = 733 y = 309 }
+            font = "hoi_18mbs"
+            text = "DOCUS_name_perot"
+            maxWidth = 167 maxHeight = 23 format = centre
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_tag_perot"
+            position = { x = 733 y = 340 }
+            font = "hoi_16mbs"
+            text = "DOCUS_tag_perot"
+            maxWidth = 167 maxHeight = 21 format = centre
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docus_pick_perot"
+            position = { x = 741 y = 362 }
+            spriteType = "GFX_DOCUS_ind"
+            buttonText = "DOCUS_choose"
+            buttonFont = "hoi_18mbs"
+            pdx_tooltip = "DOCUS_tip_perot"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "docus_mark_perot"
+            position = { x = 730 y = 123 }
+            spriteType = "GFX_DOCUS_selection"
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_details"
+            position = { x = 39 y = 425 }
+            font = "hoi_16mbs"
+            text = "DOCUS_details"
+            maxWidth = 626 maxHeight = 51 format = left
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "docus_confirm"
+            position = { x = 679 y = 427 }
+            spriteType = "GFX_DOCUS_confirm"
+            buttonText = "DOCUS_confirm"
+            buttonFont = "hoi_18mbs"
+            pdx_tooltip = "DOCUS_confirm_tt"
+            clicksound = click_default
+        }
+        instantTextBoxType = {
+            name = "docus_record"
+            position = { x = 25 y = 494 }
+            font = "hoi_16mbs"
+            text = "DOCUS_record"
+            maxWidth = 422 maxHeight = 27 format = left
+            alwaystransparent = yes
+        }
+        instantTextBoxType = {
+            name = "docus_staff"
+            position = { x = 449 y = 494 }
+            font = "hoi_16mbs"
+            text = "DOCUS_prepared"
+            maxWidth = 451 maxHeight = 27 format = right
+            alwaystransparent = yes
+        }
+    }
+}

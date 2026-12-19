@@ -7,7 +7,8 @@ state = {
 	
 	history = {
 		
-		owner = KUW
+		# Occupied and annexed by Iraq on 2 August 1990 (the Gulf War: common/scripted_effects/docgulf_war.txt).
+		owner = IRQ
 		add_core_of = KUW
 		victory_points = {
 			8085 1 # Kuwait City

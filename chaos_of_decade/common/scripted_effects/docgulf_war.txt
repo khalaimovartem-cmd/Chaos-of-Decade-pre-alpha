@@ -1,0 +1,160 @@
+# The Gulf War of 1991 (GULF_WAR.md). docgulf_tick runs daily from docw_world_tick in the scope of the United States.
+#  1 January 1991: Iraq holds and has annexed Kuwait (history/states/656-Kuwait.txt); the UN embargo is on.
+#  15 January: the ultimatum of Resolution 678 expires and Iraq chooses: fight or leave (docgulf.1).
+#  17 January: Desert Storm. Iraq releases the UN mandate force (UNM) in western Kuwait (province 13367), the force
+#  gets its divisions and declares war; Iraq keeps Kuwait City and the north (8085, 13366) - docgulf.10.
+#  The coalition wins when it holds the whole of Kuwait or Iraq capitulates (docgulf_victory): the historical road.
+#  It loses when Iraq holds the whole of Kuwait, when the force is gone or on 1 September 1991, when the
+#  mandate runs out (docgulf_defeat): Kuwait becomes the nineteenth province of Iraq.
+
+docgulf_tick = {
+    # 15 January: the deadline of the ultimatum.
+    if = {
+        limit = { NOT = { date < 1991.1.15 } NOT = { has_global_flag = docgulf_ultimatum } }
+        set_global_flag = docgulf_ultimatum
+        if = {
+            limit = { country_exists = IRQ 656 = { is_owned_by = IRQ } }
+            IRQ = { country_event = { id = docgulf.1 } }
+        }
+    }
+    # 17 January: the war.
+    if = {
+        limit = { NOT = { date < 1991.1.17 } NOT = { has_global_flag = docgulf_started } }
+        set_global_flag = docgulf_started
+        if = {
+            limit = {
+                country_exists = IRQ
+                656 = { is_owned_by = IRQ }
+                NOT = { has_global_flag = docgulf_peace }
+                NOT = { country_exists = UNM }
+            }
+            IRQ = { country_event = { id = docgulf.10 } }
+        }
+    }
+    # The end of the war.
+    if = {
+        limit = { has_global_flag = docgulf_war NOT = { has_global_flag = docgulf_over } }
+        if = {
+            limit = {
+                country_exists = UNM
+                OR = {
+                    656 = { is_fully_controlled_by = UNM }
+                    AND = { country_exists = IRQ IRQ = { has_capitulated = yes } }
+                }
+            }
+            docgulf_victory = yes
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    NOT = { country_exists = UNM }
+                    656 = { is_fully_controlled_by = IRQ }
+                    AND = { country_exists = UNM UNM = { has_capitulated = yes } }
+                    NOT = { date < 1991.9.1 }
+                }
+            }
+            docgulf_defeat = yes
+        }
+    }
+}
+
+# The coalition has won: a cease-fire, Kuwait is free, the troops go home. The historical road continues
+# with the uprisings in Iraq (docw.3) and the sanctions.
+docgulf_victory = {
+    set_global_flag = docgulf_over
+    set_global_flag = docgulf_victory
+    # A player who led the coalition goes back to the United States before the force is dissolved.
+    if = {
+        limit = { country_exists = UNM UNM = { is_ai = no } country_exists = USA }
+        USA = { change_tag_from = UNM }
+    }
+    if = {
+        limit = { country_exists = UNM country_exists = IRQ UNM = { has_war_with = IRQ } }
+        UNM = { white_peace = { tag = IRQ } }
+    }
+    set_victory_points = { province = 13367 value = 0 }
+    # If Iraq capitulated and a peace conference gave Iraqi land to the force, it goes back to Iraq.
+    if = {
+        limit = { country_exists = UNM NOT = { country_exists = IRQ } }
+        UNM = { release = IRQ }
+    }
+    if = {
+        limit = { country_exists = UNM country_exists = IRQ }
+        every_state = {
+            limit = { is_owned_by = UNM NOT = { state = 656 } }
+            IRQ = { transfer_state = PREV }
+        }
+    }
+    if = {
+        limit = { country_exists = UNM 656 = { is_owned_by = UNM } }
+        UNM = { release = KUW }
+    }
+    else_if = {
+        limit = { country_exists = IRQ 656 = { is_owned_by = IRQ } }
+        IRQ = { release = KUW }
+    }
+    if = {
+        limit = { country_exists = KUW }
+        KUW = { add_ideas = DOCG_liberated_kuwait add_stability = 0.10 }
+    }
+    if = {
+        limit = { country_exists = IRQ }
+        IRQ = {
+            if = { limit = { has_idea = DOCG_air_campaign } remove_ideas = DOCG_air_campaign }
+            if = { limit = { has_idea = DOCG_mother_of_battles } remove_ideas = DOCG_mother_of_battles }
+            if = { limit = { has_idea = DOCG_embargo } remove_ideas = DOCG_embargo }
+            if = { limit = { NOT = { has_idea = DOCW_un_sanctions } } add_ideas = DOCW_un_sanctions }
+            add_stability = -0.08
+            add_war_support = -0.10
+        }
+    }
+    if = {
+        limit = { country_exists = USA }
+        USA = {
+            load_oob = "DOC_USA_1991_return"
+            add_timed_idea = { idea = DOCG_gulf_veterans days = 730 }
+            add_war_support = 0.10
+            add_political_power = 50
+        }
+    }
+    every_country = { limit = { is_ai = no } news_event = { id = docw.2 } }
+}
+
+# The coalition has lost: Kuwait stays Iraqi and becomes its nineteenth province.
+docgulf_defeat = {
+    set_global_flag = docgulf_over
+    set_global_flag = docgulf_defeat
+    if = {
+        limit = { country_exists = UNM UNM = { is_ai = no } country_exists = USA }
+        USA = { change_tag_from = UNM }
+    }
+    if = {
+        limit = { country_exists = UNM country_exists = IRQ IRQ = { has_war_with = UNM } }
+        IRQ = { white_peace = { tag = UNM } }
+    }
+    set_victory_points = { province = 13367 value = 0 }
+    if = {
+        limit = { country_exists = IRQ }
+        if = { limit = { NOT = { 656 = { is_owned_by = IRQ } } } IRQ = { transfer_state = 656 } }
+        656 = { add_core_of = IRQ }
+        IRQ = {
+            if = { limit = { has_idea = DOCG_air_campaign } remove_ideas = DOCG_air_campaign }
+            if = { limit = { has_idea = DOCG_mother_of_battles } remove_ideas = DOCG_mother_of_battles }
+            add_ideas = DOCG_victor
+            add_stability = 0.10
+            add_war_support = 0.10
+            add_political_power = 100
+        }
+    }
+    if = {
+        limit = { country_exists = USA }
+        USA = {
+            load_oob = "DOC_USA_1991_remnants"
+            add_timed_idea = { idea = DOCG_vietnam_syndrome days = 730 }
+            add_stability = -0.05
+            add_war_support = -0.10
+        }
+    }
+    if = { limit = { country_exists = SAU } SAU = { add_stability = -0.05 } }
+    every_country = { limit = { is_ai = no } news_event = { id = docgulf.20 } }
+}

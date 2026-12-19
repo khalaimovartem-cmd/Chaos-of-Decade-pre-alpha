@@ -1,4 +1,4 @@
-capital = 670
+﻿capital = 670
 recruit_character = DOC_LAO_1991
 set_politics = { ruling_party = communism elections_allowed = no }
 set_popularities = { communism = 100 }
@@ -7,3 +7,109 @@ set_war_support = 0.1
 set_research_slots = 3
 set_technology = { infantry_weapons = 1 tech_support = 1 tech_trucks = 1 gw_artillery = 1 }
 add_ideas = { civilian_economy volunteer_only free_trade DOC_NO_CONTENT }
+
+# DOC_ARSENAL BEGIN - tools/arsenal/apply_history.ps1
+# Export arms.
+set_technology = {
+	doc_exp_ak = 1
+	doc_exp_advisers = 1
+	doc_exp_btr60 = 1
+	doc_exp_d30 = 1
+	doc_exp_zu23 = 1
+	doc_exp_malyutka = 1
+}
+# DOC_ARSENAL END
+
+# DOC_TECH BEGIN - tools/tech/make_techtree.ps1: the east bloc and the shared lines up to 1968.
+set_technology = {
+	doc_exp_ak = 1
+	doc_exp_commandos = 1
+	doc_exp_advisers = 1
+	doc_exp_btr60 = 1
+	doc_x_eng = 1
+	doc_exp_t55 = 1
+	doc_exp_d30 = 1
+	doc_exp_grad = 1
+	doc_exp_zu23 = 1
+	doc_exp_shilka = 1
+	doc_exp_malyutka = 1
+	doc_n_dd1 = 1
+	doc_n_cg1 = 1
+	doc_n_cv1 = 1
+	doc_n_ssm1 = 1
+	doc_n_ssk1 = 1
+	doc_n_ssn1 = 1
+	doc_n_ssbn = 1
+	doc_n_lst = 1
+	doc_n_asw1 = 1
+	doc_a_f2 = 1
+	doc_a_f3 = 1
+	doc_a_strat1 = 1
+	doc_a_tanker = 1
+	doc_a_transport = 1
+	doc_a_cv1 = 1
+	doc_el_mainframe = 1
+	doc_el_oth = 1
+	doc_el_spysat = 1
+	doc_el_crypto1 = 1
+	doc_in_auto = 1
+	doc_in_prefab = 1
+	doc_in_offshore = 1
+	doc_in_nuclear1 = 1
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+		name = "МиГ-21МФ"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_1x
+			special_type_slot_1 = air_air_radar_1
+			special_type_slot_2 = drop_tanks
+		}
+	}
+	create_equipment_variant = {
+		name = "МиГ-23МС"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_1x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			engine_type_slot = jet_engine_axial_1x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+		}
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "Эсминец проекта 61"
+		type = ship_hull_light_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = light_ship_engine_4
+			fixed_ship_torpedo_slot = ship_torpedo_4
+			front_1_custom_slot = ship_anti_air_4
+			mid_1_custom_slot = ship_torpedo_4
+			mid_2_custom_slot = ship_anti_air_4
+			rear_1_custom_slot = ship_depth_charge_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Проект 633"
+		type = ship_hull_submarine_4
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_4
+			fixed_ship_engine_slot = sub_ship_engine_4
+			front_1_custom_slot = ship_torpedo_sub_4
+			mid_1_custom_slot = ship_sub_snorkel_2
+		}
+	}
+}
+# DOC_TECH END

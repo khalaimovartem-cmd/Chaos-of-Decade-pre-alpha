@@ -3,7 +3,7 @@ doc112_negotiations_open = {
     NOT = { has_global_flag = DOC18_august_done }
     NOT = { has_global_flag = doc112_renewed }
     NOT = { has_global_flag = doc112_belavezha }
-    date < 1991.8.19
+    NOT = { has_global_flag = doc112_day_coup }
 }
 
 doc112_delegations_ready = {

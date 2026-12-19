@@ -1,0 +1,792 @@
+﻿add_namespace = doc193
+
+# ---------- The government of 1993 ----------
+
+country_event = {
+    id = doc193.1
+    title = doc193.1.t
+    desc = doc193.1.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc193.1.a
+        trigger = { has_country_flag = doc192_pm_chernomyrdin }
+        add_political_power = 30
+        add_stability = 0.02
+        custom_effect_tooltip = DOC193_trend_up_tt
+    }
+    option = {
+        name = doc193.1.b
+        trigger = { has_country_flag = doc192_pm_skokov }
+        add_stability = 0.03
+        army_experience = 10
+        custom_effect_tooltip = DOC193_prices_up_tt
+        doce_inflation_raise = yes
+    }
+    option = {
+        name = doc193.1.c
+        trigger = { has_country_flag = doc192_pm_gaidar }
+        add_political_power = 20
+        add_stability = -0.02
+        custom_effect_tooltip = DOC193_prices_down_tt
+        doce_inflation_lower = yes
+    }
+    option = {
+        name = doc193.1.e
+        trigger = { NOT = { has_country_flag = doc192_pm_chernomyrdin has_country_flag = doc192_pm_skokov has_country_flag = doc192_pm_gaidar } }
+        add_political_power = 25
+    }
+}
+
+# ---------- March: two Congresses ----------
+
+country_event = {
+    id = doc193.10
+    title = doc193.10.t
+    desc = doc193.10.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc193.10.a
+        ai_chance = { base = 70 }
+        doc192_congress = yes
+        add_political_power = 20
+        set_country_flag = doc193_answer_ready
+    }
+    option = {
+        name = doc193.10.b
+        ai_chance = { base = 30 }
+        doc192_congress_large = yes
+        add_stability = 0.03
+        set_country_flag = doc193_compromise_93
+    }
+}
+
+# 20 March: the television address on the special order of government.
+country_event = {
+    id = doc193.11
+    title = doc193.11.t
+    desc = doc193.11.d
+    picture = GFX_DOC193_pic_address
+    is_triggered_only = yes
+    option = {
+        name = doc193.11.a
+        ai_chance = { base = 70 }
+        doc192_president_large = yes
+        add_stability = -0.03
+        add_timed_idea = { idea = DOC193_special_order_idea days = 120 }
+        set_country_flag = doc193_special_order
+        custom_effect_tooltip = DOC193_impeachment_risk_tt
+    }
+    option = {
+        name = doc193.11.b
+        ai_chance = { base = 30 }
+        doc192_president_small = yes
+        set_country_flag = doc193_soft_address
+    }
+}
+
+# 26-28 March: the Ninth Congress votes on removing the President.
+country_event = {
+    id = doc193.12
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        doc193_count_impeachment = yes
+        if = {
+            limit = { check_variable = { doc193_imp_votes > 688 } }
+            country_event = { id = doc193.14 days = 2 }
+        }
+        else = { country_event = { id = doc193.13 days = 2 } }
+    }
+}
+
+country_event = {
+    id = doc193.13
+    title = doc193.13.t
+    desc = doc193.13.d
+    picture = GFX_DOC193_pic_impeachment
+    is_triggered_only = yes
+    option = {
+        name = doc193.13.a
+        add_political_power = 25
+        set_country_flag = doc193_referendum_set
+        custom_effect_tooltip = DOC193_referendum_set_tt
+    }
+}
+
+country_event = {
+    id = doc193.14
+    title = doc193.14.t
+    desc = doc193.14.d
+    picture = GFX_DOC193_pic_impeachment
+    is_triggered_only = yes
+    option = {
+        name = doc193.14.a
+        ai_chance = { base = 20 }
+        doc193_rutskoy_takes_power = yes
+        set_global_flag = doc193_crisis_over
+        every_country = { limit = { is_ai = no NOT = { tag = ROOT } } news_event = { id = doc193_news.10 } }
+    }
+    option = {
+        name = doc193.14.b
+        ai_chance = { base = 80 }
+        add_ideas = DOC193_dual_power_93
+        set_country_flag = doc193_siege
+        set_country_flag = doc193_april_siege
+        add_stability = -0.05
+        country_event = { id = doc193.60 days = 5 }
+    }
+}
+
+# April: the President refuses to leave; both sides look to the army.
+country_event = {
+    id = doc193.60
+    title = doc193.60.t
+    desc = doc193.60.d
+    picture = GFX_DOC193_pic_october
+    is_triggered_only = yes
+    option = {
+        name = doc193.60.a
+        ai_chance = { base = 60 }
+        doc193_army_small = yes
+        add_stability = -0.03
+        country_event = { id = doc193.43 days = 3 }
+    }
+    option = {
+        name = doc193.60.b
+        ai_chance = { base = 40 }
+        doc193_campaign = yes
+        country_event = { id = doc193.43 days = 3 }
+    }
+}
+
+# ---------- April: the referendum ----------
+
+country_event = {
+    id = doc193.20
+    title = doc193.20.t
+    desc = doc193.20.d
+    picture = GFX_DOC193_pic_ballot
+    is_triggered_only = yes
+    option = {
+        name = doc193.20.a
+        set_country_flag = doc193_ref_campaign
+        doc193_campaign = yes
+        custom_effect_tooltip = DOC193_ref_decisions_tt
+    }
+}
+
+country_event = {
+    id = doc193.21
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        clr_country_flag = doc193_ref_campaign
+        doc193_count_referendum = yes
+        if = {
+            limit = { check_variable = { doc193_ref_q1 > 50 } }
+            country_event = { id = doc193.22 }
+        }
+        else = { country_event = { id = doc193.23 } }
+    }
+}
+
+country_event = {
+    id = doc193.22
+    title = doc193.22.t
+    desc = doc193.22.d
+    picture = GFX_DOC193_pic_ballot
+    is_triggered_only = yes
+    option = {
+        name = doc193.22.a
+        doc192_president_large = yes
+        add_stability = 0.03
+        add_political_power = 40
+        set_country_flag = doc193_referendum_won
+        every_country = { limit = { is_ai = no NOT = { tag = ROOT } } news_event = { id = doc193_news.16 } }
+    }
+}
+
+country_event = {
+    id = doc193.23
+    title = doc193.23.t
+    desc = doc193.23.d
+    picture = GFX_DOC193_pic_ballot
+    is_triggered_only = yes
+    option = {
+        name = doc193.23.a
+        doc192_congress_large = yes
+        add_stability = -0.05
+        set_country_flag = doc193_referendum_lost
+        every_country = { limit = { is_ai = no NOT = { tag = ROOT } } news_event = { id = doc193_news.17 } }
+    }
+}
+
+# 1 May: clashes on Leninsky Prospekt.
+country_event = {
+    id = doc193.24
+    title = doc193.24.t
+    desc = doc193.24.d
+    picture = GFX_DOC193_pic_may
+    is_triggered_only = yes
+    option = {
+        name = doc193.24.a
+        ai_chance = { base = 50 }
+        add_stability = -0.02
+        doc193_army_small = yes
+        doc192_president_small = yes
+    }
+    option = {
+        name = doc193.24.b
+        ai_chance = { base = 50 }
+        add_stability = 0.01
+        doc192_congress_small = yes
+    }
+}
+
+# ---------- Summer ----------
+
+country_event = {
+    id = doc193.30
+    title = doc193.30.t
+    desc = doc193.30.d
+    picture = GFX_DOC193_pic_conference
+    is_triggered_only = yes
+    option = {
+        name = doc193.30.a
+        ai_chance = { base = 60 }
+        doc192_president = yes
+        set_country_flag = doc193_presidential_draft
+        doc193_campaign_small = yes
+    }
+    option = {
+        name = doc193.30.b
+        ai_chance = { base = 40 }
+        doc192_congress_small = yes
+        add_stability = 0.02
+    }
+}
+
+# 1 July: the Sverdlovsk regional soviet proclaims the Urals Republic.
+country_event = {
+    id = doc193.31
+    title = doc193.31.t
+    desc = doc193.31.d
+    picture = GFX_DOC193_pic_urals
+    is_triggered_only = yes
+    option = {
+        name = doc193.31.a
+        ai_chance = { base = 60 }
+        add_stability = -0.01
+        add_political_power = 15
+        set_country_flag = doc193_urals_tolerated
+    }
+    option = {
+        name = doc193.31.b
+        ai_chance = { base = 40 }
+        doc192_president_small = yes
+        add_stability = -0.02
+    }
+}
+
+# 24 July: the Central Bank withdraws the banknotes of 1961-1992.
+country_event = {
+    id = doc193.32
+    title = doc193.32.t
+    desc = doc193.32.d
+    picture = GFX_DOC193_pic_banknotes
+    is_triggered_only = yes
+    option = {
+        name = doc193.32.a
+        ai_chance = { base = 60 }
+        add_stability = -0.04
+        custom_effect_tooltip = DOC193_prices_down_tt
+        doce_inflation_lower = yes
+        set_global_flag = doc193_ruble_reform
+        custom_effect_tooltip = DOC193_ruble_zone_end_tt
+        hidden_effect = { every_country = { limit = { doc193_ruble_member = yes } country_event = { id = doc193r.30 days = 3 } } }
+    }
+    option = {
+        name = doc193.32.b
+        ai_chance = { base = 40 }
+        add_stability = -0.01
+        custom_effect_tooltip = DOC193_prices_down_small_tt
+        set_global_flag = doc193_ruble_reform
+        custom_effect_tooltip = DOC193_ruble_zone_end_tt
+        hidden_effect = { every_country = { limit = { doc193_ruble_member = yes } country_event = { id = doc193r.30 days = 3 } } }
+    }
+}
+
+# 1 September: the President suspends the Vice-President.
+country_event = {
+    id = doc193.33
+    title = doc193.33.t
+    desc = doc193.33.d
+    picture = GFX_DOC192_pic_decree
+    is_triggered_only = yes
+    option = {
+        name = doc193.33.a
+        ai_chance = { base = 70 }
+        add_political_power = -10
+        doc193_army_small = yes
+        doc192_congress_small = yes
+        set_country_flag = doc193_vp_suspended
+    }
+    option = {
+        name = doc193.33.b
+        ai_chance = { base = 30 }
+        doc192_congress = yes
+    }
+}
+
+# 13 July: the twelfth outpost on the Panj.
+country_event = {
+    id = doc193.56
+    title = doc193.56.t
+    desc = doc193.56.d
+    picture = GFX_DOC193_pic_outpost
+    is_triggered_only = yes
+    option = {
+        name = doc193.56.a
+        ai_chance = { base = 70 }
+        army_experience = 5
+        add_war_support = 0.03
+        add_political_power = -15
+        if = { limit = { country_exists = TAJ TAJ = { doc192_free_republic = yes } } TAJ = { add_stability = 0.02 } }
+    }
+    option = {
+        name = doc193.56.b
+        ai_chance = { base = 30 }
+        add_stability = 0.01
+        add_war_support = -0.02
+    }
+}
+
+# ---------- September - October ----------
+
+# 21 September: decree No. 1400 on the gradual constitutional reform.
+country_event = {
+    id = doc193.40
+    title = doc193.40.t
+    desc = doc193.40.d
+    picture = GFX_DOC193_pic_decree
+    is_triggered_only = yes
+    option = {
+        name = doc193.40.a
+        ai_chance = { base = 85 }
+        set_country_flag = doc193_siege
+        set_country_flag = doc193_decree_signed
+        add_ideas = DOC193_dual_power_93
+        every_country = { limit = { is_ai = no NOT = { tag = ROOT } } news_event = { id = doc193_news.11 } }
+        country_event = { id = doc193.41 days = 1 }
+    }
+    option = {
+        name = doc193.40.b
+        ai_chance = { base = 15 }
+        country_event = { id = doc193.50 }
+    }
+}
+
+# 22 September: the Supreme Soviet swears in Rutskoy; the White House is surrounded.
+country_event = {
+    id = doc193.41
+    title = doc193.41.t
+    desc = doc193.41.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc193.41.a
+        ai_chance = { base = 70 }
+        doc193_army_small = yes
+        add_stability = -0.02
+    }
+    option = {
+        name = doc193.41.b
+        ai_chance = { base = 30 }
+        add_stability = 0.02
+        doc193_campaign_small = yes
+    }
+}
+
+# 3 October: the crowd breaks through to the mayor's office and Ostankino.
+country_event = {
+    id = doc193.42
+    title = doc193.42.t
+    desc = doc193.42.d
+    picture = GFX_DOC193_pic_october
+    is_triggered_only = yes
+    option = {
+        name = doc193.42.a
+        ai_chance = { base = 70 }
+        doc193_army_small = yes
+        add_stability = -0.03
+    }
+    option = {
+        name = doc193.42.b
+        ai_chance = { base = 30 }
+        doc193_campaign_small = yes
+        doc193_army_small = yes
+    }
+}
+
+# The army decides: in April after the impeachment, or on 4 October.
+country_event = {
+    id = doc193.43
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        doc193_count_army = yes
+        clr_country_flag = doc193_siege
+        if = { limit = { has_idea = DOC193_dual_power_93 } remove_ideas = DOC193_dual_power_93 }
+        set_global_flag = doc193_crisis_over
+        if = {
+            limit = { check_variable = { doc193_army_result > 49 } }
+            country_event = { id = doc193.44 }
+        }
+        else = { country_event = { id = doc193.45 } }
+    }
+}
+
+country_event = {
+    id = doc193.44
+    title = doc193.44.t
+    desc = doc193.44.d
+    picture = GFX_DOC193_pic_october
+    is_triggered_only = yes
+    option = {
+        name = doc193.44.a
+        set_country_flag = doc193_president_won
+        set_country_flag = doc193_white_house_stormed
+        add_timed_idea = { idea = DOC193_black_october days = 365 }
+        if = { limit = { has_power_balance = { id = DOC192_power } } add_power_balance_value = { id = DOC192_power value = -0.5 } }
+        add_political_power = 50
+        add_popularity = { ideology = communism popularity = -0.03 }
+        every_country = { limit = { is_ai = no NOT = { tag = ROOT } } news_event = { id = doc193_news.12 } }
+    }
+}
+
+country_event = {
+    id = doc193.45
+    title = doc193.45.t
+    desc = doc193.45.d
+    picture = GFX_DOC193_pic_october
+    is_triggered_only = yes
+    option = {
+        name = doc193.45.a
+        set_country_flag = doc193_congress_won
+        add_stability = -0.05
+        doc193_rutskoy_takes_power = yes
+        every_country = { limit = { is_ai = no NOT = { tag = ROOT } } news_event = { id = doc193_news.13 } }
+    }
+}
+
+# The peaceful way: simultaneous early elections of the President and the deputies.
+country_event = {
+    id = doc193.50
+    title = doc193.50.t
+    desc = doc193.50.d
+    picture = GFX_DOC193_pic_zero
+    is_triggered_only = yes
+    option = {
+        name = doc193.50.a
+        set_country_flag = doc193_zero_option
+        set_country_flag = doc193_presidential_vote_due
+        set_global_flag = doc193_crisis_over
+        add_stability = 0.05
+        doc192_congress_small = yes
+        custom_effect_tooltip = DOC193_zero_tt
+        every_country = { limit = { is_ai = no NOT = { tag = ROOT } } news_event = { id = doc193_news.14 } }
+    }
+}
+
+# ---------- December: the elections ----------
+
+country_event = {
+    id = doc193.70
+    title = doc193.70.t
+    desc = doc193.70.d
+    picture = GFX_DOC193_pic_duma_ballot
+    is_triggered_only = yes
+    option = {
+        name = doc193.70.a
+        ai_chance = { base = 70 }
+        set_country_flag = doc193_front_banned
+        set_country_flag = doc193_duma_campaign
+        doc193_campaign_small = yes
+    }
+    option = {
+        name = doc193.70.b
+        ai_chance = { base = 10 }
+        set_country_flag = doc193_kprf_banned
+        set_country_flag = doc193_duma_campaign
+        add_stability = -0.03
+        doc193_campaign = yes
+    }
+    option = {
+        name = doc193.70.c
+        ai_chance = { base = 20 }
+        set_country_flag = doc193_duma_campaign
+        add_stability = 0.02
+    }
+}
+
+country_event = {
+    id = doc193.71
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        clr_country_flag = doc193_duma_campaign
+        doc193_count_duma = yes
+        country_event = { id = doc193.72 }
+    }
+}
+
+country_event = {
+    id = doc193.72
+    title = doc193.72.t
+    desc = doc193.72.d
+    picture = GFX_DOC193_pic_duma_ballot
+    is_triggered_only = yes
+    option = {
+        name = doc193.72.a
+        doc193_apply_duma = yes
+        set_global_flag = doc193_elections_done
+        every_country = { limit = { is_ai = no NOT = { tag = ROOT } } news_event = { id = doc193_news.15 } }
+        if = {
+            limit = { check_variable = { doc193_v_const > 50 } }
+            country_event = { id = doc193.73 days = 1 }
+        }
+        else = { country_event = { id = doc193.74 days = 1 } }
+        if = {
+            limit = { check_variable = { doc193_v_ldpr > doc193_v_choice } }
+            country_event = { id = doc193.75 days = 2 }
+        }
+    }
+}
+
+country_event = {
+    id = doc193.73
+    title = doc193.73.t
+    desc = doc193.73.d
+    picture = GFX_DOC193_pic_constitution
+    is_triggered_only = yes
+    option = {
+        name = doc193.73.a
+        set_country_flag = doc193_constitution_adopted
+        if = {
+            limit = { has_country_flag = doc193_zero_option }
+            add_ideas = DOC193_constitution_compromise
+            add_stability = 0.05
+        }
+        else = {
+            add_ideas = DOC193_constitution
+            if = { limit = { has_power_balance = { id = DOC192_power } } add_power_balance_value = { id = DOC192_power value = -0.3 } }
+        }
+    }
+}
+
+country_event = {
+    id = doc193.74
+    title = doc193.74.t
+    desc = doc193.74.d
+    picture = GFX_DOC193_pic_constitution
+    is_triggered_only = yes
+    option = {
+        name = doc193.74.a
+        add_ideas = DOC193_no_constitution
+        add_stability = -0.03
+    }
+}
+
+country_event = {
+    id = doc193.75
+    title = doc193.75.t
+    desc = doc193.75.d
+    picture = GFX_DOC193_pic_duma_ballot
+    is_triggered_only = yes
+    option = {
+        name = doc193.75.a
+        add_stability = -0.02
+        add_war_support = 0.02
+    }
+}
+
+# ---------- 12 June 1994: the early presidential election ----------
+
+country_event = {
+    id = doc193.80
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        clr_country_flag = doc193_presidential_vote_due
+        if = {
+            limit = { doc193_rutskoy_regime = yes }
+            if = {
+                limit = { has_stability > 0.3 }
+                country_event = { id = doc193.83 }
+            }
+            else = { country_event = { id = doc193.84 } }
+        }
+        else = {
+            doc193_read_balance = yes
+            set_variable = { doc193_v_president = doc193_bal }
+            multiply_variable = { doc193_v_president = -25 }
+            add_to_variable = { doc193_v_president = 50 }
+            set_temp_variable = { doc193_t = doc193_campaign }
+            subtract_from_temp_variable = { doc193_t = 4 }
+            add_to_variable = { doc193_v_president = doc193_t }
+            set_temp_variable = { doc193_t = stability }
+            subtract_from_temp_variable = { doc193_t = 0.4 }
+            multiply_temp_variable = { doc193_t = 20 }
+            add_to_variable = { doc193_v_president = doc193_t }
+            set_temp_variable_to_random = { var = doc193_r min = -4 max = 4 }
+            add_to_variable = { doc193_v_president = doc193_r }
+            clamp_variable = { var = doc193_v_president min = 30 max = 70 }
+            if = {
+                limit = { check_variable = { doc193_v_president > 50 } }
+                country_event = { id = doc193.81 }
+            }
+            else = { country_event = { id = doc193.82 } }
+        }
+    }
+}
+
+country_event = {
+    id = doc193.81
+    title = doc193.81.t
+    desc = doc193.81.d
+    picture = GFX_DOC193_pic_ballot
+    is_triggered_only = yes
+    option = {
+        name = doc193.81.a
+        add_stability = 0.05
+        add_political_power = 50
+        if = { limit = { has_character = DOC_RSR_leader } DOC_RSR_leader = { add_country_leader_trait = DOC19_elected } }
+    }
+}
+
+country_event = {
+    id = doc193.82
+    title = doc193.82.t
+    desc = doc193.82.d
+    picture = GFX_DOC193_pic_ballot
+    is_triggered_only = yes
+    option = {
+        name = doc193.82.a
+        doc193_rutskoy_takes_power = yes
+        DOC193_rutskoy_president = { add_country_leader_trait = DOC19_elected }
+        every_country = { limit = { is_ai = no NOT = { tag = ROOT } } news_event = { id = doc193_news.13 } }
+    }
+}
+
+country_event = {
+    id = doc193.83
+    title = doc193.83.t
+    desc = doc193.83.d
+    picture = GFX_DOC193_pic_ballot
+    is_triggered_only = yes
+    option = {
+        name = doc193.83.a
+        add_stability = 0.05
+        if = { limit = { has_character = DOC193_rutskoy_president } DOC193_rutskoy_president = { add_country_leader_trait = DOC19_elected } }
+    }
+}
+
+country_event = {
+    id = doc193.84
+    title = doc193.84.t
+    desc = doc193.84.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc193.84.a
+        add_stability = -0.05
+        add_political_power = 30
+    }
+}
+
+# ---------- The Supreme Soviet in power (alternative) ----------
+
+country_event = {
+    id = doc193.85
+    title = doc193.85.t
+    desc = doc193.85.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc193.85.a
+        ai_chance = { base = 60 }
+        add_stability = 0.03
+        add_popularity = { ideology = neutrality popularity = 0.05 }
+    }
+    option = {
+        name = doc193.85.b
+        ai_chance = { base = 40 }
+        add_political_power = 40
+        add_popularity = { ideology = communism popularity = 0.05 }
+    }
+}
+
+country_event = {
+    id = doc193.86
+    title = doc193.86.t
+    desc = doc193.86.d
+    picture = GFX_DOC130_picture_parliament
+    is_triggered_only = yes
+    option = {
+        name = doc193.86.a
+        ai_chance = { base = 50 }
+        custom_effect_tooltip = DOC193_prices_up_tt
+        doce_inflation_raise = yes
+        add_stability = 0.04
+    }
+    option = {
+        name = doc193.86.b
+        ai_chance = { base = 50 }
+        custom_effect_tooltip = DOC193_trend_up_tt
+        add_political_power = 30
+    }
+}
+
+# ---------- The year ends ----------
+
+country_event = {
+    id = doc193.90
+    title = doc193.90.t
+    desc = doc193.90.d
+    picture = GFX_DOC193_pic_constitution
+    is_triggered_only = yes
+    option = { name = doc193.90.a }
+}
+
+# 22 October 1993: Georgia asks to join the Commonwealth.
+country_event = {
+    id = doc193.55
+    title = doc193.55.t
+    desc = doc193.55.d
+    picture = GFX_DOC192_pic_dagomys
+    is_triggered_only = yes
+    option = {
+        name = doc193.55.a
+        add_political_power = 20
+    }
+}
+
+add_namespace = doc193_news
+
+news_event = { id = doc193_news.1 title = doc193_news.1.t desc = doc193_news.1.d picture = GFX_DOC193_news_1 is_triggered_only = yes major = no option = { name = doc193_news.1.a } }
+news_event = { id = doc193_news.2 title = doc193_news.2.t desc = doc193_news.2.d picture = GFX_DOC193_news_2 is_triggered_only = yes major = no option = { name = doc193_news.2.a } }
+news_event = { id = doc193_news.3 title = doc193_news.3.t desc = doc193_news.3.d picture = GFX_DOC193_news_3 is_triggered_only = yes major = no option = { name = doc193_news.3.a } }
+news_event = { id = doc193_news.4 title = doc193_news.4.t desc = doc193_news.4.d picture = GFX_DOC193_news_4 is_triggered_only = yes major = no option = { name = doc193_news.4.a } }
+news_event = { id = doc193_news.5 title = doc193_news.5.t desc = doc193_news.5.d picture = GFX_DOC193_news_5 is_triggered_only = yes major = no option = { name = doc193_news.5.a } }
+news_event = { id = doc193_news.6 title = doc193_news.6.t desc = doc193_news.6.d picture = GFX_DOC193_news_6 is_triggered_only = yes major = no option = { name = doc193_news.6.a } }
+news_event = { id = doc193_news.7 title = doc193_news.7.t desc = doc193_news.7.d picture = GFX_DOC193_news_7 is_triggered_only = yes major = no option = { name = doc193_news.7.a } }
+news_event = { id = doc193_news.10 title = doc193_news.10.t desc = doc193_news.10.d picture = GFX_DOC193_news_10 is_triggered_only = yes major = no option = { name = doc193_news.10.a } }
+news_event = { id = doc193_news.11 title = doc193_news.11.t desc = doc193_news.11.d picture = GFX_DOC193_news_11 is_triggered_only = yes major = no option = { name = doc193_news.11.a } }
+news_event = { id = doc193_news.12 title = doc193_news.12.t desc = doc193_news.12.d picture = GFX_DOC193_news_12 is_triggered_only = yes major = no option = { name = doc193_news.12.a } }
+news_event = { id = doc193_news.13 title = doc193_news.13.t desc = doc193_news.13.d picture = GFX_DOC193_news_13 is_triggered_only = yes major = no option = { name = doc193_news.13.a } }
+news_event = { id = doc193_news.14 title = doc193_news.14.t desc = doc193_news.14.d picture = GFX_DOC193_news_14 is_triggered_only = yes major = no option = { name = doc193_news.14.a } }
+news_event = { id = doc193_news.15 title = doc193_news.15.t desc = doc193_news.15.d picture = GFX_DOC193_news_15 is_triggered_only = yes major = no option = { name = doc193_news.15.a } }
+news_event = { id = doc193_news.16 title = doc193_news.16.t desc = doc193_news.16.d picture = GFX_DOC193_news_16 is_triggered_only = yes major = no option = { name = doc193_news.16.a } }
+news_event = { id = doc193_news.17 title = doc193_news.17.t desc = doc193_news.17.d picture = GFX_DOC193_news_16 is_triggered_only = yes major = no option = { name = doc193_news.17.a } }

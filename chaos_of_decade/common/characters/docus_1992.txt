@@ -1,0 +1,17 @@
+characters = {
+    DOCUS_buchanan = {
+        name = DOCUS_name_buchanan
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCUS_buchanan.dds" } }
+        country_leader = { ideology = conservatism expire = "2100.1.1.1" }
+    }
+    DOCUS_brown = {
+        name = DOCUS_name_brown
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCUS_brown.dds" } }
+        country_leader = { ideology = liberalism expire = "2100.1.1.1" }
+    }
+    DOCUS_perot = {
+        name = DOCUS_name_perot
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOCUS_perot.dds" } }
+        country_leader = { ideology = liberalism expire = "2100.1.1.1" }
+    }
+}

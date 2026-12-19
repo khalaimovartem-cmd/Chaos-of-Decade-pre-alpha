@@ -2,13 +2,22 @@ focus_tree = {
     id = DOC91_tree
     country = { factor = 0 modifier = { add = 100 original_tag = SOV } }
     default = no
-    initial_show_position = { x = 3 y = 0 }
+    # Each later branch has its own columns, so the completed focuses of the previous one never cover it.
+    # DOC91 1-5, the failed coup (DOC130_H) 9, the collective GKChP 9-17, the GKChP leaders 19-23.
+    initial_show_position = {
+        x = 3 y = 0
+        offset = { x = 6 y = 0 trigger = { has_global_flag = doc112_coup_failed } }
+        offset = { x = 10 y = 0 trigger = { has_global_flag = doc112_coup_won NOT = { has_country_flag = doc132_ruler_set } } }
+        offset = { x = 18 y = 0 trigger = { has_global_flag = doc112_coup_won has_country_flag = doc132_ruler_set } }
+    }
     focus = {
         id = DOC91_year
         icon = GFX_goal_DOC91_year
         x = 3
         y = 0
         cost = 1
+        # The treaty branch closes once the August outcome opens its own branch.
+        allow_branch = { NOT = { has_global_flag = doc112_coup_failed } NOT = { has_global_flag = doc112_coup_won } }
         ai_will_do = { factor = 1 }
         completion_reward = {
             country_event = { id = doc91_union.1 }
@@ -216,7 +225,6 @@ hidden_effect = {
         cancel_if_invalid = yes
         ai_will_do = { factor = 1 }
         completion_reward = {
-            custom_effect_tooltip = docecon_union_treaty_tt
             hidden_effect = { SOV = { country_event = { id = doc121_union.1 } } }
 
             SOV = { if = { limit = { has_power_balance = { id = DOC17_moscow } } add_power_balance_value = { id = DOC17_moscow value = -0.08 } } }
@@ -266,7 +274,7 @@ hidden_effect = {
                 has_country_flag = DOC18_guarantees
                 NOT = { has_country_flag = DOC18_ballot_taken }
                 NOT = { power_balance_value = { id = DOC17_moscow value > -0.85 } }
-                political_power > 19
+                has_political_power > 19
                 date < 1991.5.1
             }
         }
@@ -351,11 +359,13 @@ hidden_effect = {
     RSR = { if = { limit = { has_power_balance = { id = DOC19_rsr_balance } } add_power_balance_value = { id = DOC19_rsr_balance value = 0.08 } } }
 }
             add_political_power = -10
+            custom_effect_tooltip = DOC112_foros_date
             hidden_effect = {
                 set_country_flag = DOC91_president_in_foros
-
+                # The GKChP acts on the next day: on_daily_SOV starts the coup once this flag is set.
+                set_global_flag = doc112_day_foros
+                country_event = { id = doc91_union.15 }
             }
-            custom_effect_tooltip = DOC112_foros_date
         }
     }
 
@@ -366,7 +376,7 @@ hidden_effect = {
         y = 0
         cost = 2
         allow_branch = { has_global_flag = doc112_coup_failed }
-        available = { NOT = { date < 1991.8.22 } }
+        available = { has_global_flag = doc112_coup_failed }
         ai_will_do = { factor = 25 }
         completion_reward = {
             add_political_power = 15
@@ -535,11 +545,12 @@ hidden_effect = {
     focus = {
         id = DOC132_power
         icon = GFX_goal_DOC132_power
-        x = 17
+        x = 13
         y = 0
         cost = 3
-        allow_branch = { has_global_flag = doc112_coup_won }
-        available = { NOT = { date < 1991.8.22 } }
+        # The collective committee gives way to the branch of the leader it chose.
+        allow_branch = { has_global_flag = doc112_coup_won NOT = { has_country_flag = doc132_ruler_set } }
+        available = { has_global_flag = doc112_coup_won }
         search_filters = { FOCUS_FILTER_POLITICAL }
         ai_will_do = { factor = 25 }
         completion_reward = {
@@ -554,7 +565,7 @@ hidden_effect = {
     focus = {
         id = DOC132_session
         icon = GFX_goal_DOC132_session
-        x = 17
+        x = 13
         y = 1
         cost = 7
         prerequisite = { focus = DOC132_power }
@@ -569,7 +580,7 @@ hidden_effect = {
     focus = {
         id = DOC132_moscow
         icon = GFX_goal_DOC132_moscow
-        x = 13
+        x = 9
         y = 2
         cost = 7
         prerequisite = { focus = DOC132_session }
@@ -586,7 +597,7 @@ hidden_effect = {
     focus = {
         id = DOC132_white_house
         icon = GFX_goal_DOC132_white_house
-        x = 13
+        x = 9
         y = 3
         cost = 7
         prerequisite = { focus = DOC132_moscow }
@@ -603,7 +614,7 @@ hidden_effect = {
     focus = {
         id = DOC132_second_capital
         icon = GFX_goal_DOC132_second_capital
-        x = 13
+        x = 9
         y = 4
         cost = 7
         prerequisite = { focus = DOC132_white_house }
@@ -621,7 +632,7 @@ hidden_effect = {
     focus = {
         id = DOC132_russia
         icon = GFX_goal_DOC132_russia
-        x = 13
+        x = 9
         y = 5
         cost = 14
         prerequisite = { focus = DOC132_second_capital }
@@ -639,7 +650,7 @@ hidden_effect = {
     focus = {
         id = DOC132_administration
         icon = GFX_goal_DOC132_administration
-        x = 17
+        x = 13
         y = 2
         cost = 14
         prerequisite = { focus = DOC132_session }
@@ -656,7 +667,7 @@ hidden_effect = {
     focus = {
         id = DOC132_perestroika
         icon = GFX_goal_DOC132_perestroika
-        x = 17
+        x = 13
         y = 3
         cost = 14
         prerequisite = { focus = DOC132_administration }
@@ -670,7 +681,7 @@ hidden_effect = {
     focus = {
         id = DOC132_brink
         icon = GFX_goal_DOC132_brink
-        x = 17
+        x = 13
         y = 4
         cost = 7
         prerequisite = { focus = DOC132_perestroika }
@@ -687,7 +698,7 @@ hidden_effect = {
     focus = {
         id = DOC132_hold
         icon = GFX_goal_DOC132_hold
-        x = 17
+        x = 13
         y = 5
         cost = 14
         prerequisite = { focus = DOC132_brink }
@@ -704,7 +715,7 @@ hidden_effect = {
     focus = {
         id = DOC132_who_rules
         icon = GFX_goal_DOC132_who_rules
-        x = 21
+        x = 17
         y = 2
         cost = 7
         prerequisite = { focus = DOC132_session }
@@ -719,7 +730,7 @@ hidden_effect = {
     focus = {
         id = DOC132_emergency_powers
         icon = GFX_goal_DOC132_emergency_powers
-        x = 21
+        x = 17
         y = 3
         cost = 14
         prerequisite = { focus = DOC132_who_rules }
@@ -737,7 +748,7 @@ hidden_effect = {
     focus = {
         id = DOC132_cracks
         icon = GFX_goal_DOC132_cracks
-        x = 21
+        x = 17
         y = 4
         cost = 7
         prerequisite = { focus = DOC132_emergency_powers }
@@ -752,7 +763,7 @@ hidden_effect = {
     focus = {
         id = DOC132_last_session
         icon = GFX_goal_DOC132_last_session
-        x = 17
+        x = 13
         y = 6
         cost = 7
         prerequisite = { focus = DOC132_white_house }
@@ -769,7 +780,7 @@ hidden_effect = {
     focus = {
         id = DOC132_future
         icon = GFX_goal_DOC132_future
-        x = 17
+        x = 13
         y = 7
         cost = 7
         prerequisite = { focus = DOC132_last_session }
@@ -793,10 +804,9 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_first
         icon = GFX_goal_DOC132_Y_first
-        x = 17
-        y = 8
+        x = 21
+        y = 0
         cost = 3
-        prerequisite = { focus = DOC132_future }
         allow_branch = { has_country_flag = doc132_ruler_yanaev }
         search_filters = { FOCUS_FILTER_POLITICAL }
         ai_will_do = { factor = 50 }
@@ -810,8 +820,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_reconcile
         icon = GFX_goal_DOC132_Y_reconcile
-        x = 17
-        y = 9
+        x = 21
+        y = 1
         cost = 5
         prerequisite = { focus = DOC132_Y_first }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -826,8 +836,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_above
         icon = GFX_goal_DOC132_Y_above
-        x = 17
-        y = 10
+        x = 21
+        y = 2
         cost = 3
         prerequisite = { focus = DOC132_Y_reconcile }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -842,8 +852,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_outplayed
         icon = GFX_goal_DOC132_Y_outplayed
-        x = 17
-        y = 11
+        x = 21
+        y = 3
         cost = 1
         prerequisite = { focus = DOC132_Y_above }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -863,8 +873,8 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_heirs
         icon = GFX_goal_DOC133_Y_heirs
-        x = 17
-        y = 12
+        x = 21
+        y = 4
         cost = 5
         prerequisite = { focus = DOC132_Y_outplayed }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -879,8 +889,8 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_united
         icon = GFX_goal_DOC133_Y_united
-        x = 15
-        y = 13
+        x = 19
+        y = 5
         cost = 7
         prerequisite = { focus = DOC133_Y_heirs }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -903,8 +913,8 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_common
         icon = GFX_goal_DOC133_Y_common
-        x = 19
-        y = 13
+        x = 23
+        y = 5
         cost = 10
         prerequisite = { focus = DOC133_Y_heirs }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -928,8 +938,8 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_envoys
         icon = GFX_goal_DOC133_Y_envoys
-        x = 15
-        y = 14
+        x = 19
+        y = 6
         cost = 7
         prerequisite = { focus = DOC133_Y_united }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -949,8 +959,8 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_reserves
         icon = GFX_goal_DOC133_Y_reserves
-        x = 17
-        y = 15
+        x = 21
+        y = 7
         cost = 7
         prerequisite = { focus = DOC133_Y_envoys }
         prerequisite = { focus = DOC133_Y_common }
@@ -964,7 +974,6 @@ hidden_effect = {
                 set_country_flag = docopp_u_3
                 set_country_flag = docopp_u_8
                 set_country_flag = { flag = docopp_reserves days = 60 value = 1 }
-                if = { limit = { has_country_flag = docecon_initialized } add_to_variable = { docecon_debt = 10 } }
                 docopp_ui_update = yes
                 country_event = { id = doc133.64 days = 3 }
             }
@@ -974,8 +983,8 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_fix
         icon = GFX_goal_DOC133_Y_fix
-        x = 17
-        y = 16
+        x = 21
+        y = 8
         cost = 7
         prerequisite = { focus = DOC133_Y_reserves }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -997,8 +1006,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_paper
         icon = GFX_goal_DOC132_Y_paper
-        x = 15
-        y = 17
+        x = 19
+        y = 9
         cost = 5
         prerequisite = { focus = DOC133_Y_fix }
         available = { custom_trigger_tooltip = { tooltip = DOC133_need_ev_paper_tt has_country_flag = doc133_y_ev_paper } }
@@ -1018,8 +1027,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_silence
         icon = GFX_goal_DOC132_Y_silence
-        x = 19
-        y = 17
+        x = 23
+        y = 9
         cost = 5
         prerequisite = { focus = DOC133_Y_fix }
         available = { custom_trigger_tooltip = { tooltip = DOC133_need_ev_silence_tt has_country_flag = doc133_y_ev_silence } }
@@ -1034,8 +1043,8 @@ hidden_effect = {
     focus = {
         id = DOC133_Y_gorbachev
         icon = GFX_goal_DOC133_Y_gorbachev
-        x = 17
-        y = 18
+        x = 21
+        y = 10
         cost = 5
         prerequisite = { focus = DOC132_Y_paper focus = DOC132_Y_silence }
         available = { custom_trigger_tooltip = { tooltip = DOC133_need_ev_gorbachev_tt has_country_flag = doc133_y_ev_gorbachev } }
@@ -1050,8 +1059,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_everyone
         icon = GFX_goal_DOC132_Y_everyone
-        x = 17
-        y = 19
+        x = 21
+        y = 11
         cost = 5
         prerequisite = { focus = DOC133_Y_gorbachev }
         available = { custom_trigger_tooltip = { tooltip = DOC133_need_ev_everyone_tt has_country_flag = doc133_y_ev_everyone } }
@@ -1071,8 +1080,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_no_government
         icon = GFX_goal_DOC132_Y_no_government
-        x = 17
-        y = 20
+        x = 21
+        y = 12
         cost = 3
         prerequisite = { focus = DOC132_Y_everyone }
         available = { custom_trigger_tooltip = { tooltip = DOC133_need_ev_nogov_tt has_country_flag = doc133_y_ev_nogov } }
@@ -1086,8 +1095,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Y_gone
         icon = GFX_goal_DOC132_Y_gone
-        x = 17
-        y = 21
+        x = 21
+        y = 13
         cost = 3
         prerequisite = { focus = DOC132_Y_no_government }
         available = { custom_trigger_tooltip = { tooltip = DOC133_need_collapse_tt has_global_flag = doc133_outcome_collapse } }
@@ -1103,10 +1112,9 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_responsibility
         icon = GFX_goal_DOC132_Z_responsibility
-        x = 17
-        y = 8
+        x = 21
+        y = 0
         cost = 3
-        prerequisite = { focus = DOC132_future }
         allow_branch = { has_country_flag = doc132_ruler_yazov }
         search_filters = { FOCUS_FILTER_POLITICAL }
         ai_will_do = { factor = 50 }
@@ -1121,8 +1129,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_command
         icon = GFX_goal_DOC132_Z_command
-        x = 17
-        y = 9
+        x = 21
+        y = 1
         cost = 5
         prerequisite = { focus = DOC132_Z_responsibility }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1137,8 +1145,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_generals
         icon = GFX_goal_DOC132_Z_generals
-        x = 17
-        y = 10
+        x = 21
+        y = 2
         cost = 3
         prerequisite = { focus = DOC132_Z_command }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1153,8 +1161,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_protected
         icon = GFX_goal_DOC132_Z_protected
-        x = 17
-        y = 11
+        x = 21
+        y = 3
         cost = 1
         prerequisite = { focus = DOC132_Z_generals }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1177,8 +1185,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_orders
         icon = GFX_goal_DOC132_Z_orders
-        x = 17
-        y = 12
+        x = 21
+        y = 4
         cost = 5
         prerequisite = { focus = DOC132_Z_protected }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1193,8 +1201,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_last_line
         icon = GFX_goal_DOC132_Z_last_line
-        x = 15
-        y = 13
+        x = 19
+        y = 5
         cost = 7
         prerequisite = { focus = DOC132_Z_orders }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1209,8 +1217,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_state_emergency
         icon = GFX_goal_DOC132_Z_state_emergency
-        x = 19
-        y = 13
+        x = 23
+        y = 5
         cost = 7
         prerequisite = { focus = DOC132_Z_orders }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1226,8 +1234,8 @@ hidden_effect = {
     focus = {
         id = DOC132_Z_districts
         icon = GFX_goal_DOC132_Z_districts
-        x = 15
-        y = 14
+        x = 19
+        y = 6
         cost = 10
         prerequisite = { focus = DOC132_Z_last_line }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1248,8 +1256,8 @@ hidden_effect = {
     focus = {
         id = DOC133_Z_civil
         icon = GFX_goal_DOC133_Z_civil
-        x = 19
-        y = 14
+        x = 23
+        y = 6
         cost = 10
         prerequisite = { focus = DOC132_Z_state_emergency }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1266,8 +1274,8 @@ hidden_effect = {
     focus = {
         id = DOC133_Z_under
         icon = GFX_goal_DOC133_Z_under
-        x = 17
-        y = 15
+        x = 21
+        y = 7
         cost = 7
         prerequisite = { focus = DOC132_Z_districts }
         prerequisite = { focus = DOC133_Z_civil }
@@ -1284,10 +1292,9 @@ hidden_effect = {
     focus = {
         id = DOC132_K_necessity
         icon = GFX_goal_DOC132_K_necessity
-        x = 17
-        y = 8
+        x = 21
+        y = 0
         cost = 3
-        prerequisite = { focus = DOC132_future }
         allow_branch = { has_country_flag = doc132_ruler_kryuchkov }
         search_filters = { FOCUS_FILTER_POLITICAL }
         ai_will_do = { factor = 50 }
@@ -1301,8 +1308,8 @@ hidden_effect = {
     focus = {
         id = DOC132_K_information
         icon = GFX_goal_DOC132_K_information
-        x = 17
-        y = 9
+        x = 21
+        y = 1
         cost = 5
         prerequisite = { focus = DOC132_K_necessity }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1317,8 +1324,8 @@ hidden_effect = {
     focus = {
         id = DOC132_K_closed_doors
         icon = GFX_goal_DOC132_K_closed_doors
-        x = 17
-        y = 10
+        x = 21
+        y = 2
         cost = 3
         prerequisite = { focus = DOC132_K_information }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1333,8 +1340,8 @@ hidden_effect = {
     focus = {
         id = DOC132_K_state_first
         icon = GFX_goal_DOC132_K_state_first
-        x = 17
-        y = 11
+        x = 21
+        y = 3
         cost = 1
         prerequisite = { focus = DOC132_K_closed_doors }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1357,8 +1364,8 @@ hidden_effect = {
     focus = {
         id = DOC132_K_manageability
         icon = GFX_goal_DOC132_K_manageability
-        x = 17
-        y = 12
+        x = 21
+        y = 4
         cost = 5
         prerequisite = { focus = DOC132_K_state_first }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1373,8 +1380,8 @@ hidden_effect = {
     focus = {
         id = DOC132_K_vertical
         icon = GFX_goal_DOC132_K_vertical
-        x = 15
-        y = 13
+        x = 19
+        y = 5
         cost = 7
         prerequisite = { focus = DOC132_K_manageability }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1389,8 +1396,8 @@ hidden_effect = {
     focus = {
         id = DOC132_K_apparatus
         icon = GFX_goal_DOC132_K_apparatus
-        x = 19
-        y = 13
+        x = 23
+        y = 5
         cost = 7
         prerequisite = { focus = DOC132_K_manageability }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1405,8 +1412,8 @@ hidden_effect = {
     focus = {
         id = DOC132_K_center
         icon = GFX_goal_DOC132_K_center
-        x = 15
-        y = 14
+        x = 19
+        y = 6
         cost = 7
         prerequisite = { focus = DOC132_K_vertical }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1420,8 +1427,8 @@ hidden_effect = {
     focus = {
         id = DOC133_K_continuity
         icon = GFX_goal_DOC133_K_continuity
-        x = 19
-        y = 14
+        x = 23
+        y = 6
         cost = 10
         prerequisite = { focus = DOC132_K_apparatus }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1440,8 +1447,8 @@ hidden_effect = {
     focus = {
         id = DOC133_K_control
         icon = GFX_goal_DOC133_K_control
-        x = 17
-        y = 15
+        x = 21
+        y = 7
         cost = 7
         prerequisite = { focus = DOC132_K_center }
         prerequisite = { focus = DOC133_K_continuity }
@@ -1458,10 +1465,9 @@ hidden_effect = {
     focus = {
         id = DOC132_P_order
         icon = GFX_goal_DOC132_P_order
-        x = 17
-        y = 8
+        x = 21
+        y = 0
         cost = 3
-        prerequisite = { focus = DOC132_future }
         allow_branch = { has_country_flag = doc132_ruler_pugo }
         search_filters = { FOCUS_FILTER_POLITICAL }
         ai_will_do = { factor = 50 }
@@ -1475,8 +1481,8 @@ hidden_effect = {
     focus = {
         id = DOC132_P_legality
         icon = GFX_goal_DOC132_P_legality
-        x = 17
-        y = 9
+        x = 21
+        y = 1
         cost = 5
         prerequisite = { focus = DOC132_P_order }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1491,8 +1497,8 @@ hidden_effect = {
     focus = {
         id = DOC132_P_mvd
         icon = GFX_goal_DOC132_P_mvd
-        x = 17
-        y = 10
+        x = 21
+        y = 2
         cost = 3
         prerequisite = { focus = DOC132_P_legality }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1507,8 +1513,8 @@ hidden_effect = {
     focus = {
         id = DOC132_P_union_lives
         icon = GFX_goal_DOC132_P_union_lives
-        x = 17
-        y = 11
+        x = 21
+        y = 3
         cost = 1
         prerequisite = { focus = DOC132_P_mvd }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1531,8 +1537,8 @@ hidden_effect = {
     focus = {
         id = DOC132_P_streets
         icon = GFX_goal_DOC132_P_streets
-        x = 17
-        y = 12
+        x = 21
+        y = 4
         cost = 5
         prerequisite = { focus = DOC132_P_union_lives }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1547,8 +1553,8 @@ hidden_effect = {
     focus = {
         id = DOC132_P_regions
         icon = GFX_goal_DOC132_P_regions
-        x = 15
-        y = 13
+        x = 19
+        y = 5
         cost = 7
         prerequisite = { focus = DOC132_P_streets }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1562,8 +1568,8 @@ hidden_effect = {
     focus = {
         id = DOC132_P_arbitrariness
         icon = GFX_goal_DOC132_P_arbitrariness
-        x = 19
-        y = 13
+        x = 23
+        y = 5
         cost = 7
         prerequisite = { focus = DOC132_P_streets }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1583,8 +1589,8 @@ hidden_effect = {
     focus = {
         id = DOC133_P_soviets
         icon = GFX_goal_DOC133_P_soviets
-        x = 15
-        y = 14
+        x = 19
+        y = 6
         cost = 7
         prerequisite = { focus = DOC132_P_regions }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1599,8 +1605,8 @@ hidden_effect = {
     focus = {
         id = DOC133_P_law
         icon = GFX_goal_DOC133_P_law
-        x = 19
-        y = 14
+        x = 23
+        y = 6
         cost = 10
         prerequisite = { focus = DOC132_P_arbitrariness }
         search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1619,8 +1625,8 @@ hidden_effect = {
     focus = {
         id = DOC132_P_stability
         icon = GFX_goal_DOC132_P_stability
-        x = 17
-        y = 15
+        x = 21
+        y = 7
         cost = 7
         prerequisite = { focus = DOC133_P_soviets }
         prerequisite = { focus = DOC133_P_law }

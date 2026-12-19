@@ -1,0 +1,47 @@
+characters = {
+    DOC192_georgia_council = {
+        name = DOC192_georgia_council
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC192_georgia_council.dds" } }
+        country_leader = { ideology = despotism expire = "2100.1.1.1" traits = { } }
+    }
+    DOC192_shevardnadze = {
+        name = DOC192_shevardnadze
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC192_shevardnadze.dds" } }
+        country_leader = { ideology = liberalism expire = "2100.1.1.1" traits = { } }
+    }
+    DOC192_mammadov = {
+        name = DOC192_mammadov
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC192_mammadov.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1.1" traits = { } }
+    }
+    DOC192_elchibey = {
+        name = DOC192_elchibey
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC192_elchibey.dds" } }
+        country_leader = { ideology = conservatism expire = "2100.1.1.1" traits = { } }
+    }
+    DOC192_nabiyev = {
+        name = DOC192_nabiyev
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC192_nabiyev.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1.1" traits = { } }
+    }
+    DOC192_iskandarov = {
+        name = DOC192_iskandarov
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC192_iskandarov.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1.1" traits = { } }
+    }
+    DOC192_rahmonov = {
+        name = DOC192_rahmonov
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC192_rahmonov.dds" } }
+        country_leader = { ideology = marxism expire = "2100.1.1.1" traits = { } }
+    }
+    DOC192_meri = {
+        name = DOC192_meri
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC192_meri.dds" } }
+        country_leader = { ideology = conservatism expire = "2100.1.1.1" traits = { } }
+    }
+    DOC192_brazauskas = {
+        name = DOC192_brazauskas
+        portraits = { civilian = { large = "gfx/leaders/DOC/DOC192_brazauskas.dds" } }
+        country_leader = { ideology = socialism expire = "2100.1.1.1" traits = { } }
+    }
+}

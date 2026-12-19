@@ -1,0 +1,46 @@
+DOCUT_desk = {
+    DOCUT_job_fair = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 45
+        fire_only_once = yes
+        visible = { docut_in_term = yes NOT = { date < 1993.3.15 } has_idea = DOCUT_jobless }
+        complete_effect = { if = { limit = { has_idea = DOCUT_jobless } swap_ideas = { remove_idea = DOCUT_jobless add_idea = DOCUT_hiring } } }
+        ai_will_do = { factor = 1 }
+    }
+
+    DOCUT_workshop = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 40
+        fire_only_once = yes
+        visible = { docut_in_term = yes NOT = { date < 1993.3.15 } has_idea = DOCUT_drawdown }
+        complete_effect = { if = { limit = { has_idea = DOCUT_drawdown } swap_ideas = { remove_idea = DOCUT_drawdown add_idea = DOCUT_reskill } } }
+        ai_will_do = { factor = 1 }
+    }
+
+    DOCUT_whip = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 85
+        fire_only_once = yes
+        visible = { docut_in_term = yes date < 1995.11.14 has_idea = DOCUT_opposition }
+        complete_effect = { if = { limit = { has_idea = DOCUT_opposition } swap_ideas = { remove_idea = DOCUT_opposition add_idea = DOCUT_accord } } }
+        ai_will_do = { factor = 2 }
+    }
+
+    DOCUT_payroll = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 70
+        fire_only_once = yes
+        visible = { docut_in_term = yes NOT = { date < 1995.12.16 } date < 1996.1.6 has_idea = DOCUT_shutdown }
+        complete_effect = { if = { limit = { has_idea = DOCUT_shutdown } swap_ideas = { remove_idea = DOCUT_shutdown add_idea = DOCUT_interim } } }
+        ai_will_do = { factor = 1 }
+    }
+
+    DOCUT_school = {
+        icon = GFX_decision_generic_political_discourse
+        cost = 55
+        fire_only_once = yes
+        visible = { docut_in_term = yes NOT = { date < 1996.4.1 } has_idea = DOCUT_gap }
+        complete_effect = { if = { limit = { has_idea = DOCUT_gap } remove_ideas = DOCUT_gap } }
+        ai_will_do = { factor = 2 }
+    }
+}

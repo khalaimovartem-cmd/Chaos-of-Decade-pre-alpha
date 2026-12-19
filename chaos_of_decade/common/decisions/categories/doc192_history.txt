@@ -1,0 +1,7 @@
+DOC192_branches = {
+    icon = GFX_decision_category_generic_political_actions
+    allowed = { original_tag = RSR }
+    visible = { has_power_balance = { id = DOC192_power } }
+    visible_when_empty = yes
+    priority = 120
+}

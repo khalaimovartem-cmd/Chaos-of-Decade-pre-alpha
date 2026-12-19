@@ -97,7 +97,6 @@ bookmarks = {
         KEN = { minor = yes history = DOC_KEN_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
         KIR = { minor = yes history = DOC_KIR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
         KOR = { minor = yes history = DOC_KOR_1991_DESC ideology = democratic version = base_game label = { DOC_filter_asia } }
-        KUW = { minor = yes history = DOC_KUW_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_asia } }
         KYR = { minor = yes history = DOC_KYR_briefing ideology = democratic version = base_game label = { DOC_filter_republics } }
         LAO = { minor = yes history = DOC_LAO_1991_DESC ideology = communism version = base_game label = { DOC_filter_asia } }
         LAT = { minor = yes history = DOC_LAT_briefing ideology = democratic version = base_game label = { DOC_filter_baltic } }
@@ -176,7 +175,7 @@ bookmarks = {
         UGA = { minor = yes history = DOC_UGA_1991_DESC ideology = neutrality version = base_game label = { DOC_filter_africa } }
         UKR = { minor = yes history = DOC_UKR_briefing ideology = communism version = base_game label = { DOC_filter_republics } focuses = { DOC112_UKR_threshold DOC112_UKR_terms DOC112_UKR_act } }
         URG = { minor = yes history = DOC_URG_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
-        USA = { minor = yes history = DOC_USA_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }
+        USA = { minor = yes history = DOCUS_briefing ideology = democratic version = base_game label = { DOC_filter_america } focuses = { DOCUS_union DOCUS_mandate DOCUS_ballot } }
         UZB = { minor = yes history = DOC_UZB_briefing ideology = communism version = base_game label = { DOC_filter_republics } }
         VAN = { minor = yes history = DOC_VAN_1991_DESC ideology = democratic version = base_game label = { DOC_filter_oceania } }
         VCT = { minor = yes history = DOC_VCT_1991_DESC ideology = democratic version = base_game label = { DOC_filter_america } }

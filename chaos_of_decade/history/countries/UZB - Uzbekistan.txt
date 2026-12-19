@@ -1,4 +1,4 @@
-capital = 405
+﻿capital = 405
 recruit_character = DOC_UZB_leader
 set_politics = { ruling_party = communism elections_allowed = no }
 set_popularities = { communism = 100 }
@@ -8,3 +8,459 @@ set_research_slots = 3
 set_technology = { infantry_weapons = 1 tech_support = 1 tech_trucks = 1 gw_artillery = 1 }
 add_ideas = { civilian_economy volunteer_only free_trade DOC_NO_CONTENT }
 set_country_flag = DOC_prototype_country
+
+# ---------- Chaos of Decade: the Soviet military-industrial complex (tools/vpk, common/technologies/doc_vpk.txt) ----------
+# Every republic shares the Soviet technologies up to 1986; the models of 1987-1991 are still being researched.
+set_technology = {
+	doc_vpk_akm = 1 doc_vpk_ak74 = 1 doc_vpk_vdv = 1 doc_vpk_marines = 1 doc_vpk_mountain = 1
+	doc_vpk_bmp1 = 1 doc_vpk_ural = 1 doc_vpk_bmp2 = 1 doc_vpk_btr80 = 1
+	doc_vpk_t64 = 1 doc_vpk_t72 = 1 doc_vpk_t80 = 1 doc_vpk_kontakt = 1 doc_vpk_t80u = 1
+	doc_vpk_d30 = 1 doc_vpk_grad = 1 doc_vpk_uragan = 1
+	doc_vpk_zu23 = 1 doc_vpk_fagot = 1 doc_vpk_tunguska = 1
+	doc_vpk_comms = 1 doc_vpk_asu = 1
+}create_equipment_variant = {
+	name = "Т-64БВ"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_cast_armor
+		engine_type_slot = tank_diesel_engine
+		special_type_slot_1 = auto_loader
+		special_type_slot_2 = stabilizer
+		special_type_slot_3 = smoke_launchers
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 4 tank_nsb_armor_upgrade = 5 }
+}create_equipment_variant = {
+	name = "Т-72Б"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_cast_armor
+		engine_type_slot = tank_diesel_engine
+		special_type_slot_1 = auto_loader
+		special_type_slot_2 = stabilizer
+		special_type_slot_3 = smoke_launchers
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 4 tank_nsb_armor_upgrade = 7 }
+}create_equipment_variant = {
+	name = "Т-80БВ"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_cast_armor
+		engine_type_slot = tank_gas_turbine_engine
+		special_type_slot_1 = auto_loader
+		special_type_slot_2 = stabilizer
+		special_type_slot_3 = smoke_launchers
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 7 tank_nsb_armor_upgrade = 6 }
+}create_equipment_variant = {
+	name = "Т-80У"
+	type = modern_tank_chassis_1
+	parent_version = 0
+	modules = {
+		main_armament_slot = tank_heavy_cannon_3
+		turret_type_slot = tank_modern_tank_turret
+		suspension_type_slot = tank_torsion_bar_suspension
+		armor_type_slot = tank_cast_armor
+		engine_type_slot = tank_gas_turbine_engine
+		special_type_slot_1 = auto_loader
+		special_type_slot_2 = stabilizer
+		special_type_slot_3 = smoke_launchers
+		special_type_slot_4 = tank_radio_3
+	}
+	upgrades = { tank_nsb_engine_upgrade = 7 tank_nsb_armor_upgrade = 8 }
+}
+
+# DOC_TECH BEGIN - tools/tech/make_techtree.ps1: the soviet bloc and the shared lines up to 1990.
+set_technology = {
+	doc_vpk_akm = 1
+	doc_vpk_ak74 = 1
+	doc_vpk_vdv = 1
+	doc_vpk_marines = 1
+	doc_vpk_mountain = 1
+	doc_vpk_bmp1 = 1
+	doc_vpk_bmp2 = 1
+	doc_vpk_btr80 = 1
+	doc_vpk_bmp3 = 1
+	doc_vpk_ural = 1
+	doc_g_nv1 = 1
+	doc_g_armor = 1
+	doc_vpk_comms = 1
+	doc_vpk_asu = 1
+	doc_x_uav1 = 1
+	doc_x_eng = 1
+	doc_x_log = 1
+	doc_x_medevac = 1
+	doc_x_ew1 = 1
+	doc_x_ew2 = 1
+	doc_vpk_t64 = 1
+	doc_vpk_t72 = 1
+	doc_vpk_t80 = 1
+	doc_vpk_kontakt = 1
+	doc_vpk_t80u = 1
+	doc_a_composite = 1
+	doc_a_thermal = 1
+	doc_vpk_d30 = 1
+	doc_s_akatsiya = 1
+	doc_vpk_msta = 1
+	doc_vpk_grad = 1
+	doc_vpk_uragan = 1
+	doc_vpk_smerch = 1
+	doc_vpk_zu23 = 1
+	doc_s_osa = 1
+	doc_vpk_tunguska = 1
+	doc_s_s300 = 1
+	doc_vpk_fagot = 1
+	doc_n_dd1 = 1
+	doc_n_ff1 = 1
+	doc_n_dd2 = 1
+	doc_n_cg1 = 1
+	doc_n_cgn = 1
+	doc_n_cg2 = 1
+	doc_n_cv1 = 1
+	doc_n_vstol = 1
+	doc_n_cv2 = 1
+	doc_n_ssm1 = 1
+	doc_n_sam1 = 1
+	doc_n_ciws = 1
+	doc_n_vls = 1
+	doc_n_ssk1 = 1
+	doc_n_ssn1 = 1
+	doc_n_ssbn = 1
+	doc_n_ssn2 = 1
+	doc_n_lst = 1
+	doc_n_mcm = 1
+	doc_n_lhd = 1
+	doc_n_lcac = 1
+	doc_n_asw1 = 1
+	doc_n_sonar = 1
+	doc_n_mpa = 1
+	doc_a_f2 = 1
+	doc_a_f3 = 1
+	doc_a_f4 = 1
+	doc_a_cas = 1
+	doc_a_lgb = 1
+	doc_a_strike = 1
+	doc_a_strat1 = 1
+	doc_a_mrb = 1
+	doc_a_strat2 = 1
+	doc_a_tanker = 1
+	doc_a_transport = 1
+	doc_a_heli = 1
+	doc_a_awacs = 1
+	doc_a_cv1 = 1
+	doc_a_cv2 = 1
+	doc_el_mainframe = 1
+	doc_el_micro = 1
+	doc_el_pc = 1
+	doc_el_oth = 1
+	doc_el_spysat = 1
+	doc_el_commsat = 1
+	doc_el_nav = 1
+	doc_el_crypto1 = 1
+	doc_el_sigint = 1
+	doc_el_crypto2 = 1
+	doc_in_auto = 1
+	doc_in_cnc = 1
+	doc_in_robot = 1
+	doc_in_prefab = 1
+	doc_in_heavy = 1
+	doc_in_cad = 1
+	doc_in_offshore = 1
+	doc_in_pipeline = 1
+	doc_in_horizontal = 1
+	doc_in_nuclear1 = 1
+	doc_in_container = 1
+	doc_in_nuclear2 = 1
+	doc_vpk_conversion = 1
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+		name = "МиГ-21бис"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_1x
+			special_type_slot_1 = air_air_radar_1
+			special_type_slot_2 = drop_tanks
+		}
+	}
+	create_equipment_variant = {
+		name = "МиГ-23МЛ"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_1x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			engine_type_slot = jet_engine_axial_1x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+		}
+	}
+	create_equipment_variant = {
+		name = "МиГ-29"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_2x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+			special_type_slot_3 = fuel_tanks_small
+		}
+	}
+	create_equipment_variant = {
+		name = "Су-27"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_2x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+			special_type_slot_3 = fuel_tanks_small
+		}
+	}
+	create_equipment_variant = {
+		name = "МиГ-31"
+		type = small_plane_airframe_5
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_2x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+			special_type_slot_3 = fuel_tanks_small
+		}
+	}
+	create_equipment_variant = {
+		name = "Су-25"
+		type = small_plane_cas_airframe_5
+		modules = {
+			fixed_main_weapon_slot = tank_buster_2
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			fixed_auxiliary_weapon_slot_2 = heavy_bomb_locks
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = armor_plate_small
+		}
+	}
+	create_equipment_variant = {
+		name = "Су-24М"
+		type = medium_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_1x
+			engine_type_slot = jet_engine_axial_2x
+			special_type_slot_1 = radio_navigation_2
+			special_type_slot_2 = bomb_sights_2
+		}
+	}
+	create_equipment_variant = {
+		name = "Ту-95МС"
+		type = large_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = large_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+			fixed_auxiliary_weapon_slot_2 = large_bomb_bay
+			engine_type_slot = jet_engine_axial_4x
+			special_type_slot_1 = bomb_sights_2
+			special_type_slot_2 = radio_navigation_2
+			special_type_slot_3 = cannon_defense_turret
+		}
+	}
+	create_equipment_variant = {
+		name = "Ту-160"
+		type = large_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = large_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+			fixed_auxiliary_weapon_slot_2 = large_bomb_bay
+			engine_type_slot = jet_engine_axial_4x
+			special_type_slot_1 = bomb_sights_2
+			special_type_slot_2 = radio_navigation_2
+			special_type_slot_3 = cannon_defense_turret
+		}
+	}
+	create_equipment_variant = {
+		name = "Ту-22М3"
+		type = large_plane_maritime_patrol_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = guided_anti_ship_missile
+			fixed_auxiliary_weapon_slot_1 = guided_anti_ship_missile
+			engine_type_slot = jet_engine_axial_4x
+			special_type_slot_1 = radio_navigation_2
+			special_type_slot_2 = bomb_sights_2
+		}
+	}
+	create_equipment_variant = {
+		name = "Як-38"
+		type = cv_small_plane_airframe_4
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_2_1x
+			fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_1x
+			engine_type_slot = jet_engine_axial_1x
+			special_type_slot_1 = air_air_radar_2
+			special_type_slot_2 = drop_tanks
+		}
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "Проект 1135 «Буревестник»"
+		type = ship_hull_light_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_sonar_3
+			fixed_ship_engine_slot = light_ship_engine_4
+			fixed_ship_torpedo_slot = ship_torpedo_4
+			front_1_custom_slot = ship_depth_charge_4
+			mid_1_custom_slot = ship_torpedo_4
+			mid_2_custom_slot = ship_depth_charge_4
+			rear_1_custom_slot = ship_anti_air_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Проект 1155 «Удалой»"
+		type = ship_hull_light_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_sonar_3
+			fixed_ship_engine_slot = light_ship_engine_4
+			fixed_ship_torpedo_slot = ship_torpedo_4
+			front_1_custom_slot = ship_depth_charge_4
+			mid_1_custom_slot = ship_torpedo_4
+			mid_2_custom_slot = ship_depth_charge_4
+			rear_1_custom_slot = ship_anti_air_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Проект 956 «Современный»"
+		type = ship_hull_light_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = light_ship_engine_4
+			fixed_ship_torpedo_slot = ship_torpedo_4
+			front_1_custom_slot = ship_anti_air_4
+			mid_1_custom_slot = ship_torpedo_4
+			mid_2_custom_slot = ship_anti_air_4
+			rear_1_custom_slot = ship_depth_charge_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Проект 1164 «Атлант»"
+		type = ship_hull_cruiser_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = cruiser_ship_engine_4
+			fixed_ship_armor_slot = ship_armor_cruiser_4
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			front_1_custom_slot = ship_anti_air_4
+			mid_1_custom_slot = ship_torpedo_4
+			rear_1_custom_slot = ship_anti_air_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Проект 1144 «Орлан»"
+		type = ship_hull_cruiser_4
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_4
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = cruiser_ship_engine_4
+			fixed_ship_armor_slot = ship_armor_cruiser_4
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			front_1_custom_slot = ship_anti_air_4
+			mid_1_custom_slot = ship_torpedo_4
+			rear_1_custom_slot = ship_anti_air_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Проект 1143.5 «Адмирал Кузнецов»"
+		type = ship_hull_carrier_3
+		parent_version = 0
+		modules = {
+			fixed_ship_deck_slot_1 = ship_deck_space
+			fixed_ship_deck_slot_2 = ship_deck_space
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = carrier_ship_engine_4
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			front_1_custom_slot = ship_deck_space
+			mid_1_custom_slot = ship_deck_space
+			mid_2_custom_slot = ship_deck_space
+			rear_1_custom_slot = ship_armor_carrier_deck
+		}
+	}
+	create_equipment_variant = {
+		name = "Проект 877 «Палтус»"
+		type = ship_hull_submarine_4
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_4
+			fixed_ship_engine_slot = sub_ship_engine_4
+			front_1_custom_slot = ship_torpedo_sub_4
+			mid_1_custom_slot = ship_sub_snorkel_2
+		}
+	}
+	create_equipment_variant = {
+		name = "Проект 971 «Щука-Б»"
+		type = ship_hull_nuclear_submarine
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_nuclear
+			fixed_ship_engine_slot = sub_ship_nuclear_engine_1
+			front_1_custom_slot = ship_torpedo_sub_4
+			mid_1_custom_slot = ship_anechoic_tile
+			rear_1_custom_slot = sub_missile_launcher
+			rear_2_custom_slot = ship_torpedo_sub_4
+		}
+	}
+	create_equipment_variant = {
+		name = "Проект 941 «Акула»"
+		type = ship_hull_nuclear_submarine
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_nuclear
+			fixed_ship_engine_slot = sub_ship_nuclear_engine_1
+			front_1_custom_slot = ship_torpedo_sub_4
+			mid_1_custom_slot = ship_anechoic_tile
+			rear_1_custom_slot = slbm_launcher
+			rear_2_custom_slot = ship_torpedo_sub_4
+		}
+	}
+}
+# DOC_TECH END

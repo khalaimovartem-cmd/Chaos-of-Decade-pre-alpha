@@ -1,0 +1,22 @@
+on_actions = {
+    # The armies of 1991 (tools/army/make_armies.ps1): the Soviet divisions in the republics and the groups of
+    # forces abroad, the US troops in Germany, Korea and Japan. Once per campaign.
+    on_startup = {
+        effect = {
+            if = {
+                limit = { NOT = { has_global_flag = docarmy_created } }
+                set_global_flag = docarmy_created
+                if = { limit = { country_exists = SOV } SOV = { country_event = { id = docarmy.1 } } }
+                if = { limit = { country_exists = USA } USA = { country_event = { id = docarmy.2 } } }
+            }
+        }
+    }
+    # A republic that leaves the Union takes the divisions on its soil; the garrisons that stay Russian keep
+    # the access until the Union is gone.
+    on_daily_SOV = {
+        effect = {
+            doc_vpk_union_access = yes
+            doc_army_split = yes
+        }
+    }
+}

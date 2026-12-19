@@ -1,0 +1,201 @@
+# World events and US politics (see WORLD_EVENTS.md and USA_1992.md). Runs daily in the scope of the United States.
+
+docw_world_tick = {
+    # January-February 1991: the Gulf War is played out (common/scripted_effects/docgulf_war.txt). Desert Storm
+    # (docw.1) begins on 17 January if Iraq stays in Kuwait; the hundred hours (docw.2) come with the victory.
+    docgulf_tick = yes
+    docus_calendar = yes
+    if = { limit = { has_global_flag = docw_day_inauguration } docut_daily = yes }
+    # April 1991, after a coalition victory: the uprisings in Iraq and the safe haven in the north.
+    if = {
+        limit = { NOT = { date < 1991.4.7 } has_global_flag = docgulf_victory NOT = { has_global_flag = docw_day_haven } }
+        set_global_flag = docw_day_haven
+        every_country = { limit = { is_ai = no } news_event = { id = docw.3 } }
+        if = { limit = { country_exists = IRQ } IRQ = { add_stability = -0.05 } }
+    }
+    # 25 June 1991: Slovenia and Croatia declare independence.
+    if = {
+        limit = { NOT = { date < 1991.6.25 } NOT = { has_global_flag = docw_day_ljubljana } }
+        set_global_flag = docw_day_ljubljana
+        every_country = { limit = { is_ai = no } news_event = { id = docw.4 } }
+        if = { limit = { country_exists = YUG } YUG = { add_stability = -0.05 } }
+    }
+    # 7 July 1991: the Brioni Declaration; the Yugoslav army leaves Slovenia.
+    if = {
+        limit = { NOT = { date < 1991.7.7 } NOT = { has_global_flag = docw_day_brioni } }
+        set_global_flag = docw_day_brioni
+        if = {
+            limit = { country_exists = YUG NOT = { country_exists = SLV } YUG = { owns_state = 853 } }
+            YUG = { release = SLV }
+            every_country = { limit = { is_ai = no } news_event = { id = docw.5 } }
+        }
+    }
+    # 31 July 1991: START I is signed in Moscow.
+    if = {
+        limit = { NOT = { date < 1991.7.31 } NOT = { has_global_flag = docw_day_start1 } }
+        set_global_flag = docw_day_start1
+        if = { limit = { country_exists = SOV NOT = { has_global_flag = doc112_coup_active } } every_country = { limit = { is_ai = no } news_event = { id = docw.6 } } }
+    }
+    # 8 September 1991: Macedonia votes for independence.
+    if = {
+        limit = { NOT = { date < 1991.9.8 } NOT = { has_global_flag = docw_day_skopje } }
+        set_global_flag = docw_day_skopje
+        if = {
+            limit = { country_exists = YUG NOT = { country_exists = MAC } YUG = { owns_state = 106 } }
+            YUG = { release = MAC }
+            every_country = { limit = { is_ai = no } news_event = { id = docw.7 } }
+        }
+    }
+    # 8 October 1991: the moratorium ends; independent Croatia at war.
+    if = {
+        limit = { NOT = { date < 1991.10.8 } NOT = { has_global_flag = docw_day_zagreb } }
+        set_global_flag = docw_day_zagreb
+        if = {
+            limit = { country_exists = YUG NOT = { country_exists = CRO } YUG = { owns_state = 103 } }
+            163 = { add_core_of = CRO }
+            852 = { add_core_of = CRO }
+            YUG = { release = CRO }
+            CRO = { add_ideas = DOCW_homeland_war }
+            YUG = { add_ideas = DOCW_yugoslav_wars }
+            every_country = { limit = { is_ai = no } news_event = { id = docw.8 } }
+        }
+    }
+    # 30 October 1991: the Madrid peace conference.
+    if = {
+        limit = { NOT = { date < 1991.10.30 } NOT = { has_global_flag = docw_day_madrid } }
+        set_global_flag = docw_day_madrid
+        every_country = { limit = { is_ai = no } news_event = { id = docw.9 } }
+    }
+    # 18 November 1991: Vukovar falls.
+    if = {
+        limit = { NOT = { date < 1991.11.18 } NOT = { has_global_flag = docw_day_vukovar } }
+        set_global_flag = docw_day_vukovar
+        if = { limit = { country_exists = CRO } every_country = { limit = { is_ai = no } news_event = { id = docw.10 } } CRO = { add_war_support = 0.05 add_stability = -0.03 } }
+    }
+    # 3 January 1992: the Sarajevo ceasefire in Croatia; UN peacekeepers arrive.
+    if = {
+        limit = { NOT = { date < 1992.1.3 } NOT = { has_global_flag = docw_day_vance } }
+        set_global_flag = docw_day_vance
+        if = { limit = { country_exists = CRO CRO = { has_idea = DOCW_homeland_war } } CRO = { swap_ideas = { remove_idea = DOCW_homeland_war add_idea = DOCW_unprofor } } }
+    }
+    # 7 February 1992: the Maastricht Treaty.
+    if = {
+        limit = { NOT = { date < 1992.2.7 } NOT = { has_global_flag = docw_day_maastricht } }
+        set_global_flag = docw_day_maastricht
+        every_country = { limit = { is_ai = no } news_event = { id = docw.11 } }
+    }
+    # 6 April 1992: Bosnia and Herzegovina is recognised; the siege of Sarajevo.
+    if = {
+        limit = { NOT = { date < 1992.4.6 } NOT = { has_global_flag = docw_day_sarajevo } }
+        set_global_flag = docw_day_sarajevo
+        if = {
+            limit = { country_exists = YUG NOT = { country_exists = BOS } YUG = { owns_state = 104 } }
+            YUG = { release = BOS }
+            BOS = { add_ideas = DOCW_bosnian_war }
+            every_country = { limit = { is_ai = no } news_event = { id = docw.12 } }
+        }
+    }
+    # 29 April 1992: Los Angeles.
+    if = {
+        limit = { NOT = { date < 1992.4.29 } NOT = { has_global_flag = docw_day_la } }
+        set_global_flag = docw_day_la
+        every_country = { limit = { is_ai = no } news_event = { id = docw.13 } }
+        add_stability = -0.03
+    }
+    # 30 May 1992: UN sanctions against Yugoslavia.
+    if = {
+        limit = { NOT = { date < 1992.5.30 } NOT = { has_global_flag = docw_day_757 } }
+        set_global_flag = docw_day_757
+        if = { limit = { country_exists = YUG } YUG = { add_ideas = DOCW_un_sanctions } }
+    }
+    # 3 June 1992: the Earth Summit in Rio.
+    if = {
+        limit = { NOT = { date < 1992.6.3 } NOT = { has_global_flag = docw_day_rio } }
+        set_global_flag = docw_day_rio
+        every_country = { limit = { is_ai = no } news_event = { id = docw.14 } }
+    }
+    # 16 September 1992: Black Wednesday.
+    if = {
+        limit = { NOT = { date < 1992.9.16 } NOT = { has_global_flag = docw_day_wednesday } }
+        set_global_flag = docw_day_wednesday
+        every_country = { limit = { is_ai = no } news_event = { id = docw.15 } }
+        if = { limit = { country_exists = ENG } ENG = { add_stability = -0.03 add_political_power = -30 } }
+    }
+    # 9 December 1992: Operation Restore Hope in Somalia.
+    if = {
+        limit = { NOT = { date < 1992.12.9 } NOT = { has_global_flag = docw_day_somalia } }
+        set_global_flag = docw_day_somalia
+        every_country = { limit = { is_ai = no } news_event = { id = docw.17 } }
+    }
+    # 1 January 1993: Czechoslovakia divides.
+    if = {
+        limit = { NOT = { date < 1993.1.1 } NOT = { has_global_flag = docw_day_divorce } }
+        set_global_flag = docw_day_divorce
+        if = {
+            limit = { country_exists = CZE NOT = { country_exists = SLO } CZE = { owns_state = 70 } }
+            CZE = { release = SLO set_cosmetic_tag = CZE_DOCW }
+            every_country = { limit = { is_ai = no } news_event = { id = docw.18 } }
+        }
+    }
+    # 3 January 1993: START II.
+    if = {
+        limit = { NOT = { date < 1993.1.3 } NOT = { has_global_flag = docw_day_start2 } }
+        set_global_flag = docw_day_start2
+        if = { limit = { country_exists = RSR has_global_flag = doc112_dissolved } every_country = { limit = { is_ai = no } news_event = { id = docw.19 } } }
+    }
+    # 26 February 1993: a bomb under the World Trade Center.
+    if = {
+        limit = { NOT = { date < 1993.2.26 } NOT = { has_global_flag = docw_day_wtc } }
+        set_global_flag = docw_day_wtc
+        every_country = { limit = { is_ai = no } news_event = { id = docw.20 } }
+    }
+    # 24 May 1993: Eritrea becomes independent after the referendum.
+    if = {
+        limit = { NOT = { date < 1993.5.24 } NOT = { has_global_flag = docw_day_asmara } }
+        set_global_flag = docw_day_asmara
+        if = {
+            limit = { country_exists = ETH NOT = { country_exists = ERI } ETH = { owns_state = 550 } }
+            550 = { add_core_of = ERI }
+            ETH = { release = ERI }
+            every_country = { limit = { is_ai = no } news_event = { id = docw.21 } }
+        }
+    }
+    # 13 September 1993: the Oslo Accords.
+    if = {
+        limit = { NOT = { date < 1993.9.13 } NOT = { has_global_flag = docw_day_oslo } }
+        set_global_flag = docw_day_oslo
+        every_country = { limit = { is_ai = no } news_event = { id = docw.22 } }
+    }
+    # 3-4 October 1993: the battle of Mogadishu.
+    if = {
+        limit = { NOT = { date < 1993.10.4 } NOT = { has_global_flag = docw_day_mogadishu } }
+        set_global_flag = docw_day_mogadishu
+        every_country = { limit = { is_ai = no } news_event = { id = docw.23 } }
+        add_war_support = -0.05
+    }
+    # 1 November 1993: the European Union.
+    if = {
+        limit = { NOT = { date < 1993.11.1 } NOT = { has_global_flag = docw_day_eu } }
+        set_global_flag = docw_day_eu
+        every_country = { limit = { is_ai = no } news_event = { id = docw.24 } }
+    }
+    # 8 December 1993: the new administration determines the fate of NAFTA.
+    if = {
+        limit = { NOT = { date < 1993.12.8 } NOT = { has_global_flag = docw_day_nafta } }
+        set_global_flag = docw_day_nafta
+        if = {
+            limit = { has_country_flag = docut_admin_bush }
+            every_country = { limit = { is_ai = no } news_event = { id = docus.6 } }
+            add_political_power = 25
+        }
+        else_if = {
+            limit = { OR = { has_country_flag = docut_admin_perot has_country_flag = docut_admin_buchanan has_country_flag = docut_admin_brown } }
+            every_country = { limit = { is_ai = no } news_event = { id = docus.7 } }
+            add_stability = 0.01
+        }
+        else = {
+            every_country = { limit = { is_ai = no } news_event = { id = docw.25 } }
+            add_political_power = 25
+        }
+    }
+}
